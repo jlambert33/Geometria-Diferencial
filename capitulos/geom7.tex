@@ -1,0 +1,145 @@
+\chapter{Curvatura geodésica e geodésicas}\label{ch:geodesicas_extrinseca}
+
+Nesta aula, introduzimos a curvatura geodésica e o conceito de geodésica, que generaliza a noção de ``linha reta'' para o ambiente de uma superfície. Usamos apenas o que já vimos sobre a Segunda Forma Fundamental: a descrição das geodésicas por equações diferenciais, e a sua invariância por isometrias, ficam para a Parte IV. Em $\mathbb{R}^3$, uma reta caracteriza-se por ter aceleração nula. Em uma superfície, a ``melhor aproximação'' de uma reta será uma curva cuja aceleração não possui componente tangencial à própria superfície, ou seja, toda a sua aceleração atua na direção normal.
+
+% \section{Definição Geométrica}
+
+% \begin{defic}[Geodésica]\index{Geodésica}
+% Uma curva regular $\gamma: I \to S$ é uma \textbf{geodésica} se, em todo o ponto $t \in I$, o seu vetor aceleração $\gamma''(t)$ for normal à superfície, ou seja, paralelo ao vetor normal $N(\gamma(t))$. Equivalentemente, a componente tangencial da aceleração é nula em todos os pontos.
+% \end{defic}
+
+% Uma consequência imediata e fundamental desta definição geométrica é que as geodésicas são naturalmente percorridas com velocidade constante.
+
+% \begin{prop}
+% Se $\gamma: I \to S$ é uma geodésica, então a sua velocidade  $v(t)=\|\gamma'(t)\|$ é constante.
+% \end{prop}
+% \begin{proof}
+% Vamos derivar o quadrado da velocidade em relação ao parâmetro $t$:
+% \[ \frac{d}{dt} \|\gamma'(t)\|^2 = \frac{d}{dt} (\gamma'(t)\cdot \gamma'(t))  = 2 \gamma''(t)\cdot \gamma'(t)=0,\]
+% pois $\gamma''(t)$ e $\gamma'(t)$ são ortogonais. Conclui-se que $\|\gamma'(t)\|^2$ é constante, o que implica que a velocidade escalar $\|\gamma'(t)\|$ também o é.
+% \end{proof}
+
+% Devido a este resultado, assumiremos frequentemente que as geodésicas estão parametrizadas pelo comprimento de arco $s$ (ou um múltiplo constante deste).
+
+\section{Curvatura Geodésica}
+
+Vimos que a curvatura normal $k_n$ mede a forma como a superfície obriga uma curva a dobrar-se no espaço $\mathbb{R}^3$ na direção do vetor normal $N$. Contudo, uma curva pode ter uma informação de curvatura tangente à superfície. Esta flexão lateral, perceptível por um ser bidimensional que habite estritamente a superfície, é quantificada pela curvatura geodésica.
+
+Para estudar este fenômeno, abandonamos temporariamente o referencial de Frenet clássico e construímos um referencial adaptado à superfície, conhecido como \textbf{Referencial de Darboux}\index{Referencial!de Darboux}.
+
+Seja $\gamma(s)$ uma curva regular parametrizada pelo comprimento de arco contida em uma superfície orientada $S$. Em cada ponto $p = \gamma(s)$, consideramos o vetor tangente unitário $T(s) = \gamma'(s)$ e o vetor normal à superfície $N(s) = N(\gamma(s))$. Para completar a base ortonormal com orientação positiva, definimos o \textbf{vetor normal tangente} como:
+\[ V(s) = N(s) \times T(s). \]
+
+O vetor $V(s)$ é, por construção, tangente à superfície e ortogonal à curva. A base ortonormal ordenada $\{T(s), V(s), N(s)\}$ é o \textbf{referencial de Darboux} ao longo de $\gamma$.
+
+Como a curva é parametrizada pelo comprimento de arco, a sua aceleração $\gamma''(s)$ é sempre ortogonal à velocidade $T(s)$. Isto significa que o vetor aceleração vive inteiramente no plano gerado por $V(s)$ e $N(s)$. Podemos, portanto, decompor $\gamma''(s)$ de forma única como uma combinação linear destes dois vetores:
+\[ \gamma''(s) = c_1 V(s) + c_2 N(s). \]
+
+O coeficiente da direção normal $N(s)$ é, como já vimos, a curvatura normal $k_n = \gamma''(s)\cdot N(s)$. O coeficiente da direção $V(s)$ define a nossa nova métrica.
+
+\begin{defic}[Curvatura geodésica]\index{Curvatura!geodésica}
+A componente tangencial da aceleração de uma curva $\gamma(s)$ parametrizada pelo comprimento de arco, dada pelo produto interno na direção de $V$, é denominada \textbf{curvatura geodésica} $k_g$:
+\[ k_g =  \gamma''(s)\cdot V(s) = \gamma''(s)\cdot( N(s) \times \gamma'(s)). \]
+
+A equação de decomposição da aceleração no referencial de Darboux escreve-se, então, como:
+\[ \gamma''(s) = k_g V(s) + k_n N(s). \]
+\end{defic}
+
+Pode-se mostrar que a curvatura geodésica $k_g$ é um \textit{invariante intrínseco}: a menos do sinal, que depende da orientação, ela pode ser calculada apenas com os coeficientes da Primeira Forma Fundamental e suas derivadas. Já a curvatura normal $k_n$ é \textit{extrínseca}. 
+
+\begin{center}
+    \begin{tikzpicture}[x={(170:1cm)},y={(55:.7cm)},z={(90:1cm)},>=stealth]
+  \draw[fill=gray,opacity=1, fill opacity=0.25] (2,-2,0) -- (2,2,0) -- (-2,2,0) -- (-2,-2,0) -- cycle;
+  \draw[looseness=.5] (2.5,-2.5,.8)
+  to[bend right] (2.5,2.5,.8)
+  to[bend right] coordinate[pos=0.45] (mp) (-2.5,2.5,.8) node[above left] {$S$}
+  to[bend left] (-2.5,-2.5,.8)
+  to[bend left] coordinate[pos=0.6] (mm) (2.5,-2.5,.8)
+  -- cycle;
+  \draw[thick,looseness=1.36] (mm)  to[bend right] (mp);
+  % \path[looseness=.2] (mm) to[bend left]
+  % node[pos=.2,pin={[pin distance=1cm,pin edge={solid,<-}]below right:$\gamma$}] {} (0,0,0);
+  \draw (0,0,0) node[below] {$\gamma$};
+  \draw[->] (0,0,0) -- (3,0,0) node[left] {$V$};
+  \draw[->] (0,0,0) -- (0,3,0) node[midway, right] {$T$};
+  \draw[->] (0,0,0) -- (0,0,3) node[right] {$N$};
+  %\draw[dotted] (0,0,2) -- (1,0,2) -- (1,0,0);
+  \draw[dashed] (0,0,2) -- (1,0,2) -- (1,0,0);
+  \draw[->] (0,0,0) -- coordinate[pos=.3] (psi) (1,0,2) node[midway, left] {$\gamma''$};
+  \node[right] at (0,0,1.6) {$k_n$};
+  \node[above] at (.7,0,-.6) {$k_g$};
+  \draw (0,0,.8) to[out=170,in=55] node[above] {$\theta$} (psi);
+\end{tikzpicture}
+\end{center}
+
+No referencial de Frenet, sabemos que $\|\gamma''(s)\| = \kappa$, onde $\kappa \ge 0$ é a curvatura da curva como um objeto do $\mathbb{R}^3$. Ao calcularmos o quadrado da norma do vetor aceleração através do referencial de Darboux, obtemos:
+\[ \kappa^2 =\|\gamma''(s)\|^2 = \|k_g V + k_n N\|^2 = k_g^2 \|V\|^2 + k_n^2 \|N\|^2 = k_g^2 + k_n^2. \]
+
+\begin{teo}[Teorema de Pitágoras das Curvaturas]
+A curvatura total $\kappa$ de uma curva numa superfície está relacionada com a sua curvatura geodésica $k_g$ e a sua curvatura normal $k_n$ pela equação:
+\[ \kappa^2 = k_g^2 + k_n^2. \]
+\end{teo}
+
+% \begin{obs}
+% Esta decomposição reforça a definição de geodésica discutida anteriormente. Uma curva p.p.c.a. é uma \textbf{geodésica} se e só se o seu vetor aceleração for paralelo a $N$. Isto equivale a exigir que a componente tangencial da aceleração seja nula em todos os pontos, ou seja, $k_g = 0$. Numa geodésica, toda a curvatura da trajetória é ditada estritamente pela curvatura normal da superfície ($\kappa^2 = k_n^2$).
+% \end{obs}
+
+\begin{exem}[Paralelos de uma Esfera]
+Considere a esfera $S^2_R$ de raio $R$ centrada na origem, com vetor normal apontando para o exterior $N(p) = p/R$. Vamos analisar um paralelo de latitude $\phi$ (medida em relação ao equador, com $\phi \in (-\pi/2, \pi/2)$).
+
+O paralelo é um círculo euclidiano contido num plano horizontal, cujo raio é $r = R \cos \phi$. Como é um círculo, a sua curvatura total como curva do $\mathbb{R}^3$ é constante e igual ao inverso do seu raio: $\kappa = \frac{1}{R \cos \phi}$. O seu vetor normal principal $n$ aponta para o centro deste círculo menor (no eixo $z$).
+
+O vetor $n$ é horizontal e aponta para o eixo, enquanto $N = p/R$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $n$ e $N$ é $\theta = \pi - \phi$. Pelo Teorema de Meusnier, a curvatura normal deste paralelo é:
+\[ k_n = \kappa \cos \theta = \left( \frac{1}{R \cos \phi} \right) (-\cos \phi) = -\frac{1}{R}. \]
+(Como esperado: com $N(p) = p/R$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/R$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/R$ em qualquer direção.)
+
+Para descobrir o quanto este paralelo se curva \textit{intrinsecamente} sobre a esfera, utilizamos a relação $\kappa^2 = k_g^2 + k_n^2$:
+\begin{align*}
+    k_g^2 &= \kappa^2 - k_n^2 \\
+    k_g^2 &= \left( \frac{1}{R \cos \phi} \right)^2 - \left( \frac{1}{R} \right)^2 \\
+    k_g^2 &= \frac{1 - \cos^2 \phi}{R^2 \cos^2 \phi} = \frac{\sin^2 \phi}{R^2 \cos^2 \phi} = \frac{\tan^2 \phi}{R^2}.
+\end{align*}
+Portanto, a curvatura geodésica do paralelo é $|k_g| = \frac{|\tan \phi|}{R}$. 
+
+Note que no Equador ($\phi = 0$), obtemos $k_g = 0$. À medida que nos aproximamos dos polos ($\phi \to \pi/2$), o paralelo torna-se cada vez mais ``apertado'' sobre a superfície, e a sua curvatura geodésica tende para o infinito.
+\end{exem}
+
+\section{Geodésica}
+
+\begin{defic}[Geodésica]\index{Geodésica}
+Uma curva regular $\gamma: I \to S$ é uma \textbf{geodésica} se, em todo o ponto $t \in I$, o seu vetor aceleração $\gamma''(t)$ for normal à superfície, ou seja, paralelo ao vetor normal $N(\gamma(t))$. Equivalentemente, a curvatura geodésica for identicamente nula ($k_g=0$) em toda a curva.
+\end{defic}
+
+Uma consequência imediata e fundamental desta geometria é que as geodésicas são percorridas naturalmente com velocidade constante.
+
+\begin{prop}
+Se $\gamma: I \to S$ é uma geodésica, então a sua velocidade escalar $v(t)=\|\gamma'(t)\|$ é constante.
+\end{prop}
+\begin{proof}
+Vamos derivar o quadrado da velocidade em relação ao parâmetro $t$:
+\[ \frac{d}{dt} \|\gamma'(t)\|^2 = \frac{d}{dt} (\gamma'(t)\cdot \gamma'(t))  = 2 \gamma''(t)\cdot \gamma'(t)=0, \]
+pois $\gamma''(t)$ e $\gamma'(t)$ são ortogonais. Conclui-se que $\|\gamma'(t)\|^2$ é constante, o que implica que a velocidade escalar $\|\gamma'(t)\|$ também o é.
+\end{proof}
+
+Devido a este resultado, assumiremos frequentemente que as geodésicas estão parametrizadas pelo comprimento de arco $s$ (ou por um múltiplo constante deste).
+
+\begin{prop}
+Toda a reta contida numa superfície $S$ é uma geodésica de $S$.
+\end{prop}
+\begin{proof}
+Seja $\gamma: I \to S$ uma reta contida na superfície. Podemos parametrizá-la pelo comprimento de arco como $\gamma(s) = p + s v$, onde $p \in S$ é um ponto inicial e $v \in \mathbb{R}^3$ é um vetor diretor unitário. 
+
+Derivando em relação a $s$, obtemos o vetor velocidade $\gamma'(s) = v$ e o vetor aceleração $\gamma''(s) = 0$. Como o vetor nulo tem projeção zero em qualquer direção, a componente tangencial da aceleração é identicamente nula em todos os pontos. Portanto, a reta $\gamma$ satisfaz a definição de geodésica.
+\end{proof}
+
+\begin{prop}
+Seja $\gamma$ uma curva plana contida numa superfície $S$. Se o plano suporte de $\gamma$ for ortogonal ao plano tangente de $S$ em todos os pontos de $\gamma$ (ou seja, se o plano contiver o vetor normal $N$ da superfície em toda a curva), então $\gamma$ é uma geodésica.
+\end{prop}
+\begin{proof}
+Seja $\Pi$ o plano que contém a curva $\gamma(s)$, parametrizada pelo comprimento de arco. Como o movimento da curva está restrito a $\Pi$, tanto o seu vetor tangente unitário $T(s) = \gamma'(s)$ quanto o seu vetor aceleração $\gamma''(s)$ pertencem ao plano $\Pi$. 
+
+Por hipótese, o plano $\Pi$ é ortogonal à superfície em cada ponto $\gamma(s)$. Isto significa que a reta normal à superfície está contida no plano, ou seja, o vetor normal da superfície $N(\gamma(s)) \in \Pi$.
+
+Sabemos da cinemática básica que a aceleração $\gamma''(s)$ é ortogonal à velocidade $\gamma'(s)$. Como estamos dentro de um plano bidimensional ($\Pi$), existe apenas uma direção ortogonal a $\gamma'(s)$. Dado que tanto $\gamma''(s)$ quanto $N(\gamma(s))$ são ortogonais a $\gamma'(s)$ e ambos "vivem" no plano $\Pi$, eles têm obrigatoriamente de ser colineares. Logo, $\gamma''(s)$ é paralelo a $N(\gamma(s))$ em todos os pontos, provando que a curva plana $\gamma$ é uma geodésica de $S$.
+\end{proof}
+
