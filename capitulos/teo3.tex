@@ -9,27 +9,24 @@
 
 %Até este ponto, concentramos nosso estudo em propriedades \emph{locais} das superfícies. Ou seja, estudamos características que dependem apenas de uma pequena vizinhança de um ponto $p \in S$. Agora, exploraremos como certas hipóteses podem determinar a geometria \emph{global} de toda a superfície.
 
-Neste capítulo, faremos a transição para a geometria diferencial \emph{global}. O objetivo central é demonstrar que certas restrições locais de curvatura, quando submetidas a hipóteses topológicas de compacidade e conexidade, são suficientes para determinar univocamente a forma de toda a superfície mergulhada. Exploraremos este princípio através do fenômeno da rigidez da esfera, culminando na demonstração de resultados clássicos, como o Teorema de Liebmann, que estabelecem que a imposição de pontos umbílicos em toda a superfície ou de uma curvatura gaussiana constante e estritamente positiva força a superfície a ser, necessariamente, uma esfera geométrica.
+Até aqui, quase todos os resultados foram \emph{locais}: descrevem a superfície perto de um ponto. Esta aula trata de um resultado \emph{global}. Localmente, há muitas superfícies com curvatura Gaussiana constante e positiva que não são pedaços de uma esfera. O Teorema de Liebmann mostra que, entre as superfícies compactas e conexas, só a esfera tem curvatura constante. Diz-se, por isso, que a esfera é \emph{rígida}: não é possível deformá-la sem alterar as distâncias medidas sobre ela.
+
+A demonstração tem duas partes. A primeira caracteriza a esfera pelas curvaturas principais: ela é a única superfície compacta e conexa em que $k_1=k_2$ em todos os pontos. A segunda mostra que, se $K$ é constante, então $k_1=k_2$.
 
 \section{Ponto Umbílico e Superfícies Totalmente Umbílicas}
-
-A hipótese mais simples sobre $\mathcal{W}_p$ é que ele atue, em todo ponto, como uma multiplicação escalar.
 
 \begin{defic}[Ponto umbílico]\index{Ponto!umbílico}
 Um ponto $p$ em uma superfície regular orientada $S \subset \mathbb{R}^3$ é dito \textbf{umbílico} se suas curvaturas principais $k_1$ e $k_2$ são iguais.
 \end{defic}
 
-Equivalentemente, $p$ é umbílico se, para qualquer vetor tangente unitário $w \in T_pS$, a curvatura normal $k_n(w)$ é constante. Neste caso, o mapa de Weingarten $\mathcal W_p: T_pS \to T_pS$ atua como uma multiplicação escalar:
-\[ \mathcal W_p(t) = k t \]
-onde $k = k_1 = k_2$ é a curvatura principal.
-
-Quando um ponto é umbílico, todas as direções tangentes são direções principais, e a curvatura normal é a mesma em todas as direções.
+Em um ponto umbílico, a curvatura normal é a mesma em todas as direções, e toda direção tangente é principal. O mapa de Weingarten é a multiplicação por um número:
+\[ \mathcal W_p(w) = k\, w, \qquad k = k_1 = k_2. \]
 
 \begin{defic}[Superfície totalmente umbílica]\index{Superfície!totalmente umbílica}
 Uma superfície $S$ é \textbf{totalmente umbílica} se todos os seus pontos $p \in S$ são umbílicos.
 \end{defic}
 
-Superfícies totalmente umbílicas são raras e altamente simétricas.
+Os planos ($k=0$) e as esferas de raio $r$ ($|k|=1/r$) são totalmente umbílicos. O objetivo desta seção é mostrar que não há outros exemplos.
 
 \begin{prop}
 Seja $S$ uma superfície conexa e totalmente umbílica. Então $S$ tem curvatura gaussiana constante e satisfaz $K\geqslant 0$. 
@@ -42,28 +39,21 @@ Seja $S$ uma superfície conexa e totalmente umbílica. Então $S$ tem curvatura
 % Se $k \neq 0$, pode-se demonstrar que $k$ é constante. O campo de vetores $\sigma - (1/k) N$ é constante, o que implica que a superfície reside a uma distância constante do centro de curvatura. Logo, $S$ é um aberto de uma esfera.
 %\end{proof}
 \begin{proof}
-Se $S$ é totalmente umbílica, então em todo ponto $p \in S$, as curvaturas principais são iguais, $k_1(p) = k_2(p) = k(p)$. O mapa de Weingarten $\mathcal W_p$ atua como uma multiplicação escalar $\mathcal W_p(w) = k(p) w$ para todo $w \in T_pS$.
-
-Como o mapa de Weingarten é suave, então a função $k: S \to \mathbb{R}$ deve ser suave. Mostraremos que $k$ é constante em $S$. Seja $\sigma: U \to S$ uma parametrização local regular de $S$, e seja $N$ o campo normal unitário compatível com a orientação. Assim, temos as seguintes relações para os vetores base do plano tangente $\sigma_u$ e $\sigma_v$:
+Em cada ponto $p$, temos $\mathcal W_p(w) = k(p)\, w$. A função $k$ é suave, pois $k=H$, a curvatura média. Mostraremos que ela é constante. Seja $\sigma: U \to S$ uma parametrização, com $U$ conexo. Então
 \begin{align*}
 -N_u &= \mathcal{W}(\sigma_u) = k(p) \sigma_u, \\
 -N_v &= \mathcal{W}(\sigma_v) = k(p) \sigma_v.
 \end{align*}
 
-Diferenciamos a primeira equação em relação a $v$ e a segunda  equação em relação a $u$:
+Derivando a primeira equação em relação a $v$ e a segunda em relação a $u$,
 \begin{align*}
 -N_{uv} &= k_v \sigma_u + k \sigma_{uv}, \\
--N_{uv} &= k_u \sigma_v + k \sigma_{vu}.
+-N_{vu} &= k_u \sigma_v + k \sigma_{vu}.
 \end{align*}
 
-Igualando as duas expressões acima, obtemos:
+Como $N_{uv}=N_{vu}$ e $\sigma_{uv}=\sigma_{vu}$,
 $$k_v \sigma_u = k_u \sigma_v.$$
-
-Como a parametrização é regular, os vetores $\sigma_u$ e $\sigma_v$ são linearmente independentes. 
-%A única maneira de uma combinação linear de vetores LI ser nula (neste caso, $k_v \sigma_u + (-k_u) \sigma_v = 0$) é se os coeficientes forem zero.
-Logo, $k_u = 0$ e $k_v = 0$. Isso garante que $k$ é constante em toda a vizinhança da parametrização. Dado que $S$ é conexa, a curvatura $k$ deve ser constante em toda a superfície $S$.
-
-Portanto, a curvatura gaussiana é $K=k_1 k_2=k^2 \geqslant 0$ é constante.
+Os vetores $\sigma_u$ e $\sigma_v$ são linearmente independentes. Logo $k_u = k_v = 0$, e $k$ é constante em $\sigma(U)$. Como $S$ é conexa, $k$ é constante em $S$, e $K=k^2 \geqslant 0$ também é.
 \end{proof}
 
 
@@ -80,8 +70,7 @@ Seja $S$ uma superfície conexa e totalmente umbílica. Então $S$ é um aberto 
 \begin{proof}
 Pela proposição anterior, as curvaturas principais são constantes e iguais a $k=k_1=k_2$.
 
-Suponha que $k = 0$. Então $\mathcal W_p(w) = 0$ para todo $w \in T_pS$. Assim,
-$$N_u = 0 \quad \text{e} \quad N_v = 0.$$
+\textbf{Caso $k = 0$.} Então $N_u = N_v = 0$.
 
 %Logo, o campo normal unitário $N$ é um vetor constante em $S$. 
 Consideramos a função escalar $f: S \to \mathbb{R}$ dada por $f(p) = p \cdot N$. Se $p = \sigma(u, v)$, derivamos $f$ em relação aos parâmetros $u$ e $v$:
@@ -93,59 +82,61 @@ Consideramos a função escalar $f: S \to \mathbb{R}$ dada por $f(p) = p \cdot N
 Como $N_u=N_v=0$ e $S$ é conexa, $N$ é constante, $N=N_0$. Pelo mesmo motivo, $f$ é constante, ou seja, $p \cdot N_0 = c$ para alguma constante $c \in \mathbb{R}$.
 Como $N_0$ é um vetor fixo, esta é a equação de um plano. Assim, $S$ é um aberto deste plano.
 
-Suponha que $k\neq 0$. Definimos um vetor auxiliar $a \in \mathbb{R}^3$:
-$$a(p) = \sigma(u, v) + \frac{1}{k} N(u, v)$$
-
-Queremos mostrar que $a$ é um vetor constante (e, portanto, $a$ é o centro da esfera). Para isso, calculamos as derivadas parciais de $a$:
+\textbf{Caso $k\neq 0$.} Se $S$ é um pedaço de esfera, o centro é obtido partindo de um ponto e andando $1/k$ na direção de $N$. Considere, então,
+$$a = \sigma + \frac{1}{k} N.$$
+Este vetor não depende do ponto, pois
 $$a_u = \sigma_u + \frac{1}{k} N_u = \sigma_u +\frac{1}{k} (-k\sigma_u) = 0.$$
-Analogamente, $a_v = 0$. Logo, $a$ é constante em $S$.
-Calculamos a norma de $\sigma(u,v) -a$:
+Analogamente, $a_v = 0$. Como $S$ é conexa, $a$ é constante em $S$. Além disso,
 $$\|\sigma(u, v) - a\| = \left\| -\frac{1}{k} N(u, v) \right\| = \frac{1}{|k|}.$$
 
-A equação implica que todos os pontos $\sigma(u, v)$ de $S$ estão a uma distância constante $1/|k|$ do ponto fixo $a$.
-
-Dado que $S$ é conexa, $S$ deve ser um aberto da esfera centrada em $a$ com raio $1/|k|$.
+Todos os pontos de $S$ estão à distância $1/|k|$ de $a$. Portanto, $S$ é um aberto da esfera de centro $a$ e raio $1/|k|$.
 \end{proof}
 
 \section{Superfícies compactas}
 
-A compacidade impõe restrições sobre a curvatura de uma superfície $S$.
+Uma superfície compacta cabe dentro de uma esfera. Diminuindo a esfera até que ela encoste na superfície, obtém-se um ponto em que a superfície é pelo menos tão curva quanto a esfera.
 
 \begin{teo}\label{teo:compacta_curvatura}
-Em toda superfície compacta $S$, existe um ponto $m \in S$ no qual a curvatura Gaussiana $K(m)$ é estritamente positiva.
+Em toda superfície compacta $S$, existe um ponto $m \in S$ com $K(m)>0$.
 \end{teo}
 
 \begin{proof}
-Considere a função $f: S \to \mathbb{R}$ dada por
-$$f(p) = \|p\|^2.$$ Esta função é diferenciável (e, portanto, contínua) e mede o quadrado da distância de um ponto $p \in S$ até a origem.
+Considere a função contínua $f: S \to \mathbb{R}$, $f(p) = \|p\|^2$. Como $S$ é compacta, $f$ tem um máximo em algum ponto $m \in S$, o ponto de $S$ mais distante da origem. Seja $r = \|m\| > 0$. A superfície está contida na bola de raio $r$ e toca a esfera de raio $r$ em $m$. Provaremos que $K(m)\geqslant 1/r^2$.
 
-Como $S$ é compacta, $f$ deve atingir seu valor máximo em algum ponto $m \in S$. Este ponto $m$ é o ponto da superfície mais distante da origem. Seja $r = \|m\| > 0$ esta distância máxima. Intuitivamente, a superfície $S$ deve ser tangente à esfera $S_r$ de raio $r$ (centrada na origem) no ponto $m$, e $S$ deve estar dentro desta esfera. Provaremos que $K(m)\geqslant 1/r^2>0$.
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=stealth]
+    \draw[gray,dashed] (0,0) circle (1.8);
+    \draw[thick,maincolor,fill=maincolor!10] plot[domain=0:360,samples=91] ({1.8*(.72+.16*cos(\x)+.12*cos(3*\x))*cos(\x+30)},{1.8*(.72+.16*cos(\x)+.12*cos(3*\x))*sin(\x+30)});
+    \draw[gray] (0,0) -- (1.559,.9) node[pos=.5,above=-1pt,black] {$r$};
+    \draw[gray] ({1.559-.45},{.9+.779}) -- ({1.559+.45},{.9-.779}) node[right,black] {$T_mS$};
+    \draw[->,thick,accentcolor] (1.559,.9) -- ({1.559+.65},{.9+.375}) node[right] {$N=m/r$};
+    \fill (0,0) circle (1.3pt) node[below left] {$0$};
+    \fill (1.559,.9) circle (1.5pt) node[below left=1pt and -1pt] {$m$};
+    \node[maincolor] at (-.45,.5) {$S$};
+    \node[gray] at (-1.55,-1.35) {$S_r$};
+\end{tikzpicture}
 
-Seja $w$ um vetor tangente unitário arbitrário em $T_m(S)$. Considere uma curva $\gamma(t)$ parametrizada por comprimento de arco em $S$ tal que $\gamma(0) = m$ e $\gammap(0) = w$. Como $f$ tem um máximo em $m$, a função composta $f\circ\gamma(t)$ também tem um máximo em $t=0$. Pelo cálculo elementar, devemos ter:
-$$ (f\circ\gamma)'(0) = 0 \quad \text{e} \quad (f\circ\gamma)''(0) \le 0 $$
+\small Em $m$, a superfície está dentro da esfera e tangente a ela. Por isso, curva-se pelo menos tanto quanto a esfera em todas as direções.
+\end{center}
 
-Calculamos a primeira derivada: $f\circ\gamma = \gamma \cdot \gamma$, então $(f\circ\gamma)' = 2\gammap \cdot \gamma$.
-Em $t=0$, obtemos $2w \cdot m=0$ e, como $w$ é um vetor tangente arbitrário, isso prova que o vetor $m$ é ortogonal ao plano tangente $T_m(S)$. Assim, $N(m) = m/r$ é um vetor normal unitário em $m$.
+Seja $w\in T_mS$ unitário, e seja $\gamma(t)$ uma curva em $S$, parametrizada pelo comprimento de arco, com $\gamma(0) = m$ e $\gammap(0) = w$. A função $f\circ\gamma$ tem um máximo em $t=0$. Logo,
+$$ (f\circ\gamma)'(0) = 0 \quad \text{e} \quad (f\circ\gamma)''(0) \le 0. $$
 
-Calculamos a segunda derivada: $(f\circ\gamma)'' = 2\gammap' \cdot \gamma + 2\gammap \cdot \gammap$.
-Avaliando em $t=0$ e usando o fato de que $\gamma$ é p.p.c.a:
-$$ 0 \ge (f\circ\gamma)''(0) = 2(1 + \gammap'(0)\cdot m) $$
-Isso implica $1 + \gammap'(0)\cdot m \le 0$, ou seja, $\gammap'(0)\cdot m \le -1$.
+Como $f\circ\gamma = \gamma \cdot \gamma$, a primeira derivada é $2\gammap \cdot \gamma$. Em $t=0$, isso dá $w \cdot m=0$. Como $w$ é arbitrário, $m$ é ortogonal a $T_mS$, e $N(m) = m/r$ é um vetor normal unitário em $m$.
 
-Agora, a curvatura normal $k_n(w)$ na direção $w$ satisfaz
-$$ k_n(w) =\gammap'(0) \cdot N(m) = \gammap'(0) \cdot \frac{m}{r} = \frac{1}{r} (\gammap'(0)\cdot m)\leqslant -\frac{1}{r}<0$$
+A segunda derivada é $2\gamma'' \cdot \gamma + 2\gammap \cdot \gammap$. Em $t=0$, como $\|\gammap\|=1$,
+$$ 0 \ge (f\circ\gamma)''(0) = 2\left(\gamma''(0)\cdot m+1\right), \qquad\text{ou seja,}\qquad \gamma''(0)\cdot m \le -1. $$
+A curvatura normal na direção $w$ é, então,
+$$ k_n(w) =\gamma''(0) \cdot N(m) = \frac{1}{r}\, \gamma''(0)\cdot m\leqslant -\frac{1}{r}.$$
 
 %Como $m \cdot \gammap'(0) \le -1$, concluímos que $k_n(w) \le -1/r$.
 
-Isso vale para \textit{qualquer} direção $w$. Portanto, as curvaturas principais $k_1(m)$ e $k_2(m)$ (que são os valores mínimo e máximo de $k_n$) devem ambas satisfazer a desigualdade.
-Finalmente, a curvatura Gaussiana em $m$ é:
-$$ K(m) = k_1(m) k_2(m) \ge \left(-\frac{1}{r}\right) \left(-\frac{1}{r}\right) = \frac{1}{r^2} > 0.$$
-
-Portanto, existe um ponto $m$ em $S$ com curvatura Gaussiana estritamente positiva.
+Isso vale em todas as direções e, em particular, nas principais. Logo $k_1(m)$ e $k_2(m)$ são menores ou iguais a $-1/r$, e
+$$ K(m) = k_1(m) k_2(m) \ge \frac{1}{r^2} > 0. \qedhere $$
 \end{proof}
 
 \begin{obs}
-Este teorema nos diz que não existem superfícies compactas em $\mathbb{R}^3$ com $K \leqslant 0$ em todos os pontos. Se uma superfície compacta tiver $K$ constante, esse $K$ deve ser positivo.
+Em particular, não existem superfícies compactas em $\mathbb{R}^3$ com $K \leqslant 0$ em todos os pontos. Se uma superfície compacta tem $K$ constante, então $K>0$.
 \end{obs}
 
 
@@ -153,15 +144,15 @@ Este teorema nos diz que não existem superfícies compactas em $\mathbb{R}^3$ c
     Uma superfície $S$ compacta, conexa e totalmente umbílica é uma esfera.
 \end{prop}
 \begin{proof}
-    Como $S$ é compacta, pelo Teorema \ref{teo:compacta_curvatura} existe $m\in S$ tal que $K(m)>0$. Pelo fato de ser conexa e totalmente umbílica, então $K$ é constante positiva para toda a superfície. Pelo Teorema \ref{teo:total_umbilica}, a superfície $S$ é um aberto de uma esfera $S_r$. Além disso, $S$ compacto implica que é fechado em $\R^3$, que por sua vez também é fechado na esfera $S_r$. Logo, $S$ é aberto e fechado em $S_r$. Como $S_r$ é conexa então $S$ é toda a esfera $S_r$.
+    Pelo Teorema \ref{teo:compacta_curvatura}, existe $m\in S$ com $K(m)>0$. Logo $S$ não é um pedaço de plano e, pelo Teorema \ref{teo:total_umbilica}, é um aberto de uma esfera $S_r$. Como $S$ é compacta, é também um subconjunto fechado de $S_r$. A esfera é conexa, e os seus únicos subconjuntos não vazios abertos e fechados são ela mesma. Portanto, $S=S_r$.
 \end{proof}
 
 \section{O Lema de Hilbert}
 
-O Lema de Hilbert é consequência das Equações de Codazzi-Mainardi (Aula~\ref{ch:teorema_egregium}); é a ferramenta que usamos no teorema de Liebmann.
+O próximo resultado diz que, em um ponto com $K>0$, as curvaturas principais não podem estar o mais afastadas possível uma da outra, a menos que sejam iguais. Ele é consequência das Equações de Codazzi-Mainardi (Aula~\ref{ch:teorema_egregium}).
 
 \begin{prop}[Lema de Hilbert]\index{Lema de Hilbert}\label{prop:hilbert}
-Seja $m$ um ponto de uma superfície $S$ que não é umbílico $(k_{1}(m)>k_{2}(m))$. Se a curvatura principal $k_{1}$ tem um máximo local em $m$, e a curvatura principal $k_{2}$ tem um mínimo local em $m$, então a curvatura Gaussiana $K(m)$ deve ser menor ou igual a zero.
+Seja $m$ um ponto não umbílico de uma superfície $S$, com $k_{1}(m)>k_{2}(m)$. Se $k_{1}$ tem um máximo local em $m$ e $k_{2}$ tem um mínimo local em $m$, então $K(m)\leq0$.
 \end{prop}
 \begin{proof}
 Como $k_1(m) > k_2(m)$, por continuidade temos $k_1 > k_2$ em uma vizinhança de $m$, e nela $k_1$ e $k_2$ são funções suaves. Além disso, em torno de um ponto não umbílico existe uma parametrização $\sigma(u,v)$ cujas curvas coordenadas são linhas de curvatura (Exercício \ref{exer:linha_curvatura}), isto é, com $F = f = 0$ (ver, por exemplo, \cite{docarmo2010portuguese}, Seção 3-4). Podemos escolhê-la de modo que $\sigma(u_0,v_0) = m$ e
@@ -183,29 +174,53 @@ $$ K(m) = -\frac{E_{vv} + G_{uu}}{2EG} \le 0. \qedhere $$
 
 \section{O Teorema de Liebmann}
 
-Como a esfera tem curvatura Gaussiana constante e positiva, o teorema seguinte, de Liebmann, afirma que ela é a \textit{única} superfície compacta e conexa com essa propriedade. Para prová-lo, usamos o Lema de Hilbert (Proposição \ref{prop:hilbert}).
-
 \begin{teo}[Teorema de Liebmann]\index{Teorema!de Liebmann}
 Se $S$ é uma superfície compacta e conexa com curvatura Gaussiana $K$ constante, então $S$ é uma esfera de raio $1/\sqrt{K}$.
 \end{teo}
 
 \begin{proof}
-Pelo Teorema \ref{teo:compacta_curvatura}, se $S$ é compacta, deve existir um ponto com $K > 0$. Como $K$ é constante, $K$ deve ser uma constante positiva em toda a superfície.
+Pelo Teorema \ref{teo:compacta_curvatura}, há um ponto com $K > 0$. Como $K$ é constante, $K>0$ em toda a superfície.
 
-Como $S$ é compacta, as funções contínuas de curvatura principal, $k_1$ e $k_2$, devem atingir seus valores máximo e mínimo em $S$. Suponha, sem perda de generalidade, que $k_1(p) \ge k_2(p)$ para todo $p$.
+Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $S$. Como $k_1k_2=K>0$, elas nunca se anulam e, como $S$ é conexa, têm sinal constante. Trocando $N$ por $-N$, se necessário, podemos supor que são positivas. Seja $m \in S$ um ponto em que $k_1$ é máxima, que existe porque $S$ é compacta. Como $k_2 = K/k_1$, a função $k_2$ é mínima no mesmo ponto.
 
-Seja $m \in S$ um ponto onde $k_1$ atinge seu máximo global.
-Como $K = k_1 k_2$ é constante e $K > 0$, no ponto $m$ onde $k_1$ é máximo, $k_2 = K/k_1$ deve ser mínimo.
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=stealth]
+    \draw[->] (-.2,0) -- (6.4,0) node[right] {$S$};
+    \draw[->] (0,-.2) -- (0,3) node[left] {curvatura};
+    \draw[gray,dashed] (0,1.25) -- (6.2,1.25) node[right] {$\sqrt K$};
+    \draw[thick,accentcolor] plot[domain=0:6.1,samples=80] (\x,{1.25*(1.18+.75*exp(-(\x-3.2)^2)+.12*sin(140*\x))});
+    \draw[thick,maincolor] plot[domain=0:6.1,samples=80] (\x,{1.25/(1.18+.75*exp(-(\x-3.2)^2)+.12*sin(140*\x))});
+    \draw[gray,<->] (3.18,.69) -- (3.18,2.48);
+    \draw[gray,dotted] (3.18,0) -- (3.18,.66);
+    \fill[accentcolor] (3.18,2.54) circle (1.4pt); \fill[maincolor] (3.18,.615) circle (1.4pt);
+    \node[below] at (3.18,0) {$m$};
+    \node[accentcolor,above] at (5.6,1.62) {$k_1$}; \node[maincolor,below] at (5.6,.98) {$k_2$};
+\end{tikzpicture}
 
-Temos duas possibilidades para o ponto $m$:
-\begin{enumerate}
-    \item $k_1(m) > k_2(m)$. Neste caso, $m$ satisfaz todas as hipóteses do Lema de Hilbert (máximo de $k_1$, mínimo de $k_2$, $k_1 > k_2$). O lema implicaria $K(m) \le 0$. Isso é uma contradição, pois sabemos que $K > 0$. Portanto, este caso é impossível.
-    
-    \item $k_1(m) = k_2(m)$. Como $m$ é o ponto de máximo de $k_1$, temos $k_1(p) \le k_1(m)$ para todo $p \in S$. Como $m$ é o ponto de mínimo de $k_2$, temos $k_2(p) \ge k_2(m)$ para todo $p \in S$.
-    Juntando tudo com $k_1(p) \ge k_2(p)$, temos a cadeia de desigualdades:
-    $$ k_1(p) \le k_1(m) = k_2(m) \le k_2(p) \le k_1(p) $$
-    Isso força que $k_1(p) = k_2(p)$ para \textit{todos} os pontos $p \in S$.
-\end{enumerate}
+\small Se $k_1k_2=K$ é constante, $k_1$ é máxima onde $k_2$ é mínima. Em $m$, a distância entre as duas é a maior possível.
+\end{center}
 
-A única possibilidade é que $S$ seja totalmente umbílica. Pela Proposição \ref{prop:compacta_umbilica}, uma superfície compacta e totalmente umbílica é uma esfera. Como $K = k_1 k_2 = k^2$ é constante, o raio é $r = 1/\sqrt{K}$.
+Se $k_1(m) > k_2(m)$, o Lema de Hilbert (Proposição \ref{prop:hilbert}) daria $K(m) \le 0$, uma contradição. Logo $k_1(m) = k_2(m)$. Então, para todo $p\in S$,
+$$ k_1(p) \le k_1(m) = k_2(m) \le k_2(p) \le k_1(p), $$
+e $k_1(p) = k_2(p)$. Assim, $S$ é totalmente umbílica e, pela Proposição \ref{prop:compacta_umbilica}, é uma esfera. Como $K$ é o inverso do quadrado do raio, o raio é $1/\sqrt{K}$.
 \end{proof}
+
+As hipóteses são necessárias. O cilindro tem $K$ constante e não é compacto. E existem superfícies de revolução não compactas com $K=1$ que não são pedaços de esfera: pela fórmula $K=-x''/x$, basta tomar $x(u)=c\cos u$ com $0<c<1$. O caso $c=1$ é a esfera.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    % perfis x=c cos u, z'=sqrt(1-c^2 sin^2 u)
+    \begin{scope}
+        \draw[thick,maincolor,fill=maincolor!10] (-0.000,-1.418) -- (0.047,-1.355) -- (0.094,-1.292) -- (0.140,-1.229) -- (0.185,-1.164) -- (0.230,-1.100) -- (0.272,-1.034) -- (0.313,-0.967) -- (0.353,-0.899) -- (0.390,-0.829) -- (0.424,-0.759) -- (0.456,-0.687) -- (0.485,-0.614) -- (0.512,-0.540) -- (0.535,-0.465) -- (0.554,-0.389) -- (0.571,-0.312) -- (0.583,-0.235) -- (0.593,-0.157) -- (0.598,-0.079) -- (0.600,0.000) -- (0.598,0.079) -- (0.593,0.157) -- (0.583,0.235) -- (0.571,0.312) -- (0.554,0.389) -- (0.535,0.465) -- (0.512,0.540) -- (0.485,0.614) -- (0.456,0.687) -- (0.424,0.759) -- (0.390,0.829) -- (0.353,0.899) -- (0.313,0.967) -- (0.272,1.034) -- (0.230,1.100) -- (0.185,1.164) -- (0.140,1.229) -- (0.094,1.292) -- (0.047,1.355) -- (-0.000,1.418) -- (-0.047,1.355) -- (-0.094,1.292) -- (-0.140,1.229) -- (-0.185,1.164) -- (-0.230,1.100) -- (-0.272,1.034) -- (-0.313,0.967) -- (-0.353,0.899) -- (-0.390,0.829) -- (-0.424,0.759) -- (-0.456,0.687) -- (-0.485,0.614) -- (-0.512,0.540) -- (-0.535,0.465) -- (-0.554,0.389) -- (-0.571,0.312) -- (-0.583,0.235) -- (-0.593,0.157) -- (-0.598,0.079) -- (-0.600,0.000) -- (-0.598,-0.079) -- (-0.593,-0.157) -- (-0.583,-0.235) -- (-0.571,-0.312) -- (-0.554,-0.389) -- (-0.535,-0.465) -- (-0.512,-0.540) -- (-0.485,-0.614) -- (-0.456,-0.687) -- (-0.424,-0.759) -- (-0.390,-0.829) -- (-0.353,-0.899) -- (-0.313,-0.967) -- (-0.272,-1.034) -- (-0.230,-1.100) -- (-0.185,-1.164) -- (-0.140,-1.229) -- (-0.094,-1.292) -- (-0.047,-1.355) -- cycle;
+        \draw[maincolor] (-.6,0) arc (180:360:.6 and .15); \draw[maincolor,dashed] (-.6,0) arc (180:0:.6 and .15);
+        \node at (0,-1.95) {$c=0{,}6$};
+    \end{scope}
+    \begin{scope}[shift={(3.2,0)}]
+        \draw[thick,maincolor,fill=maincolor!10] (0,0) circle (1);
+        \draw[maincolor] (-1,0) arc (180:360:1 and .25); \draw[maincolor,dashed] (-1,0) arc (180:0:1 and .25);
+        \node at (0,-1.95) {$c=1$};
+    \end{scope}
+\end{tikzpicture}
+
+\small Duas superfícies de revolução com $K=1$. A da esquerda tem duas pontas, onde deixa de ser regular; sem elas, não é compacta.
+\end{center}
