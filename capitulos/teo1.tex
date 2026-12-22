@@ -180,6 +180,8 @@ Os Símbolos de Christoffel $\Gamma_{ij}^k$ são valores intrínsecos da superf�
 Além disso, todos os conceitos que são expressos em termos dos símbolos de Christoffel são invariantes por isometria.
 \end{prop}
 
+É o caso das geodésicas: na Aula \ref{ch:geodesicas}, elas são descritas por equações diferenciais que só envolvem os $\Gamma_{ij}^k$. Por isso, isometrias levam geodésicas em geodésicas.
+
 \section{As Equações de Compatibilidade e o Teorema Egregium}
 
 O próximo passo é usar a condição de compatibilidade do Cálculo: as derivadas mistas de terceira ordem devem ser iguais. Especificamente, analisamos a identidade vetorial:
@@ -221,6 +223,25 @@ Portanto, $K$ é uma função apenas de $E, F, G$ e suas derivadas.
 \begin{coro}
 Se duas superfícies $S_1$ e $S_2$ são localmente isométricas, então elas possuem a mesma curvatura Gaussiana em pontos correspondentes. 
 \end{coro}
+
+Quando as curvas coordenadas são ortogonais, a Equação de Gauss se reduz a uma fórmula que pode ser usada diretamente.
+
+\begin{prop}\label{prop:K_ortogonal}
+Seja $\sigma(u,v)$ uma parametrização com $F = 0$. Então
+$$ K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right]. $$
+\end{prop}
+\begin{proof}
+Com $F=0$, os símbolos de Christoffel são
+$$ \Gamma_{11}^1=\frac{E_u}{2E},\quad \Gamma_{11}^2=-\frac{E_v}{2G},\quad \Gamma_{12}^1=\frac{E_v}{2E},\quad \Gamma_{12}^2=\frac{G_u}{2G},\quad \Gamma_{22}^2=\frac{G_v}{2G}. $$
+Substituindo na primeira das Equações de Gauss,
+\begin{align*}
+EK &= -\left(\frac{E_v}{2G}\right)_v-\left(\frac{G_u}{2G}\right)_u+\frac{E_uG_u}{4EG}-\frac{E_vG_v}{4G^2}+\frac{E_v^2}{4EG}-\frac{G_u^2}{4G^2}\\
+&= \left(-\frac{E_{vv}}{2G}+\frac{E_vG_v}{4G^2}+\frac{E_v^2}{4EG}\right)+\left(-\frac{G_{uu}}{2G}+\frac{G_u^2}{4G^2}+\frac{E_uG_u}{4EG}\right).
+\end{align*}
+Por outro lado,
+$$ \left(\frac{E_v}{\sqrt{EG}}\right)_v=\frac{E_{vv}}{\sqrt{EG}}-\frac{E_v(E_vG+EG_v)}{2(EG)^{3/2}}. $$
+Multiplicando por $-\frac12\sqrt{E/G}$, obtém-se o primeiro parêntese. Da mesma forma, $-\frac12\sqrt{E/G}\left(\frac{G_u}{\sqrt{EG}}\right)_u$ é o segundo. Dividindo tudo por $E$, chega-se à fórmula do enunciado.
+\end{proof}
 
 
 \begin{exem}[O Problema dos Mapas]
@@ -333,10 +354,18 @@ Construímos rigorosamente o cilindro circular reto partindo apenas das suas pro
 
 \section{Exercícios}
 
-\begin{exer}\label{exer:K_ortogonal}
-Seja $\sigma(u,v)$ uma parametrização com $F = 0$. Usando a primeira das Equações de Gauss, mostre que
-$$ K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right]. $$
-Use esta fórmula para calcular a curvatura Gaussiana da esfera de raio $r$, com a parametrização $\sigma(u,v) = (r\cos u\cos v, r\cos u \sen v, r\sen u)$.
+\begin{exer}
+Use a Proposição \ref{prop:K_ortogonal} para calcular a curvatura Gaussiana:
+\begin{enumerate}[a)]
+    \item da esfera de raio $r$, com $\sigma(u,v) = (r\cos u\cos v, r\cos u \sen v, r\sen u)$;
+    \item de uma superfície de revolução com geratriz parametrizada pelo comprimento de arco, em que $E=1$, $F=0$ e $G=x(u)^2$. Compare com o Exemplo \ref{exem:revolucao_K}.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Seja $\sigma$ uma parametrização com $E=G=\lambda(u,v)$ e $F=0$. Mostre que
+$$ K=-\frac{1}{2\lambda}\,\Delta(\ln\lambda), $$
+onde $\Delta h=h_{uu}+h_{vv}$ é o Laplaciano de $h$.
 \end{exer}
 
 % \section{Teoremas Fundamentais da Teoria de Superfícies}
