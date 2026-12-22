@@ -79,48 +79,7 @@ Dado um ponto $p \in S$ e um vetor tangente $w \in T_pS$ não nulo, existe $\var
 % \end{exem}
 
 \begin{exem}[O Cilindro]
-Considere o cilindro unitário parametrizado por $\sigma(u,v) = (\cos u, \sen u, v)$. A primeira forma fundamental é $\I = du^2 + dv^2$, intrinsecamente idêntica à do plano. Por conseguinte, os Símbolos de Christoffel também são todos nulos, e as equações diferenciais são novamente $u'' = 0$ e $v'' = 0$. 
-
-As soluções são retas no plano dos parâmetros: $u(t) = at + b$ e $v(t) = ct + d$. Mapeando estas retas do domínio de volta para a superfície no $\mathbb{R}^3$, obtemos $\gamma(t) = (\cos(at+b), \sen(at+b), ct+d)$. Dependendo dos valores das constantes de integração $a$ e $c$, estas curvas assumem três formas geométricas:
-\begin{itemize}
-    \item Retas verticais geratrizes (se $a=0$);
-    \item Círculos horizontais (se $c=0$);
-    \item Hélices circulares (se $a \neq 0$ e $c \neq 0$).
-\end{itemize}
-
-\begin{center}
-    \begin{tikzpicture}[scale=1]
-    \tdplotsetmaincoords{75}{135}
-    \begin{scope}[shift={(0,0)}, tdplot_main_coords, line width=0.6pt,>=stealth]
-        % Eixos do R^3
-        \draw[->] (-2,0,0) -- (2,0,0) node[anchor=north east]{$x$};
-        \draw[->] (0,-2,0) -- (0,2,0) node[anchor=west]{$y$};
-        \draw[->] (0,0,-2) -- (0,0,2) node[anchor=south]{$z$};
-
-        % O cone S
-        % Desenhamos elipses para as bordas superior e inferior da interseção
-        \draw[thick] (0,0,1.414) circle (1);
-        \draw[thick] (-.707, .707,-1.414) arc (135:-45:1);
-        \draw[dashed, thick] (-.707, .707,-1.414) arc (135:315:1);
-        % Linhas laterais do cone
-        %\draw[thick] (-1, 0, 1.414) -- (1, 0, -1.414);
-        \draw[thick] (.707, -.707, 1.414) -- (.707, -.707, -1.414);
-        \draw[thick] (-.707, .707, -1.414) -- (-.707, .707, 1.414);
-        \draw[red, thick] (1, 0, -1.414) -- (1, 0, 1.414);
-        \draw[green!70!black, thick] (0,0,0) circle (1);
-        \draw[blue,
-            samples=100, % Número de pontos para uma curva suave
-            domain={-pi:pi}
-        ] plot ({ 1*cos(\x r) }, { 1*sin(\x r) }, { pi/7*\x });
-        %\draw[] (.5, .886,  -1.414) -- (.5, .886, 1.414);
-        %\node[below] at (1,0,-1.5) {$\gamma$};
-        %\fill (.5, .886, 1) circle (1.5pt);% node[right] {\small$\sigma(u,v)$};
-        %\fill[red] (1,0, 1) circle (1.5pt);% node[right,black] {\small$\gamma(u)$};
-        %\draw (0,0,0) to (.5, .886, 0);
-        %\draw (.4,0,0) node[below] {$v$} arc (0:60:.4) ;
-    \end{scope}
-\end{tikzpicture}
-\end{center}
+Considere o cilindro unitário parametrizado por $\sigma(u,v) = (\cos u, \sen u, v)$. A sua primeira forma fundamental é $\I = du^2 + dv^2$, igual à do plano. Os Símbolos de Christoffel são, então, todos nulos, e as equações das geodésicas são $u'' = 0$ e $v'' = 0$, cujas soluções são as retas $u(t) = at + b$, $v(t) = ct + d$ no plano dos parâmetros. Levadas à superfície por $\sigma$, essas retas são as geratrizes, os círculos horizontais e as hélices do Exemplo \ref{exem:geodesicas_cilindro}.
 \end{exem}
 
 % \begin{exem}[A Esfera]
@@ -132,15 +91,7 @@ As soluções são retas no plano dos parâmetros: $u(t) = at + b$ e $v(t) = ct 
 % \end{exem}
 
 \begin{exem}[A esfera]
-Para determinar as geodésicas da esfera $S^2_R$ de raio $R$ centrada na origem, evitamos a integração do sistema não-linear de equações diferenciais utilizando a proposição geométrica das seções normais.
-
-Seja $\gamma$ a curva plana obtida pela interseção da esfera com um plano $\Pi$ que passa pela origem. Esta curva é, por definição geométrica, um \textbf{círculo máximo}\index{Círculo máximo}.
-
-Para qualquer ponto $p \in \gamma$, o vetor normal à esfera é puramente radial, sendo dado por $N(p) = \frac{1}{R}p$ (assumindo orientação exterior). Como o plano $\Pi$ passa obrigatoriamente pela origem e contém o ponto $p$, a reta que une a origem a $p$ está inteiramente contida em $\Pi$. Consequentemente, o vetor normal $N(p)$ pertence ao plano $\Pi$ em \textit{todos} os pontos da curva de interseção.
-
-Sendo $\Pi$ o plano suporte da curva $\gamma$ e contendo este o vetor normal à superfície em toda a sua extensão, a curva satisfaz a proposição anterior. Logo, todo círculo máximo é uma geodésica.
-
-Pelo Teorema de Existência e Unicidade, dado um ponto arbitrário $p \in S^2_R$ e uma direção tangente $w \in T_pS^2_R$, os vetores $p$ e $w$ definem unicamente um plano $\Pi$ passando pela origem. A interseção deste plano com a esfera gera o único círculo máximo que passa por $p$ com direção $w$. Portanto, os círculos máximos são todas as geodésicas da esfera.
+Vimos no Exemplo \ref{exem:circulos_maximos} que todo círculo máximo da esfera $S^2_R$ é uma geodésica. O Teorema de Existência e Unicidade mostra que não há outras. De fato, dados um ponto $p \in S^2_R$ e um vetor tangente não nulo $w \in T_pS^2_R$, os vetores $p$ e $w$ são linearmente independentes e geram um único plano $\Pi$ passando pela origem. O círculo máximo $\Pi\cap S^2_R$, percorrido com velocidade constante $\|w\|$, é uma geodésica que passa por $p$ com velocidade $w$; pela unicidade, é a única. Portanto, os círculos máximos são todas as geodésicas da esfera, sem que seja preciso resolver o sistema não linear de equações diferenciais.
 \end{exem}
 
 \begin{exem}[Semi-plano de Poincaré]\index{Semiplano de Poincaré}
@@ -250,7 +201,7 @@ Substituindo no sistema geral, as equações das geodésicas tornam-se:
     v'' + \frac{2x'(u)}{x(u)} u' v' &= 0 \label{eq:geo_rev_v}
 \end{align}
 
-A análise destas equações permite identificar imediatamente o comportamento geodésico das curvas coordenadas:
+Estas equações recuperam o que vimos no Exemplo \ref{exem:meridianos} sobre as curvas coordenadas:
 
 \begin{itemize}
     \item \textbf{Meridianos ($v = v_0$):} Como $v' = v'' = 0$, a equação (\ref{eq:geo_rev_v}) é satisfeita identicamente e a equação (\ref{eq:geo_rev_u}) reduz-se a $u'' = 0$, o que é naturalmente satisfeito uma vez que a geratriz está parametrizada pelo comprimento de arco. Assim, \emph{todos os meridianos são geodésicas}.
