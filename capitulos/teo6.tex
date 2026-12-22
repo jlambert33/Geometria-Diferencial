@@ -1,0 +1,195 @@
+\chapter{Superfícies completas: o Teorema de Hopf-Rinow}\label{ch:hopf_rinow}
+
+Dois pontos de uma superfície podem sempre ser ligados por um caminho de comprimento mínimo? Na Aula \ref{ch:minding}, vimos que sim, desde que os pontos estejam suficientemente próximos. Em geral, a resposta é não. No plano sem a origem, os pontos $(-1,0)$ e $(1,0)$ são ligados por curvas de comprimento tão próximo de $2$ quanto se queira, mas nenhuma tem comprimento $2$: a única candidata é o segmento entre eles, que passa pela origem.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5,>=stealth]
+    \foreach \h in {.25,.55,.9} \draw[maincolor] (-1.6,0) .. controls (-.6,\h) and (.6,\h) .. (1.6,0);
+    \draw[dashed,gray] (-1.6,0) -- (1.6,0);
+    \draw[fill=white] (0,0) circle (1.4pt) node[below] {$(0,0)$};
+    \fill (-1.6,0) circle (1.2pt) node[below] {$(-1,0)$};
+    \fill (1.6,0) circle (1.2pt) node[below] {$(1,0)$};
+\end{tikzpicture}
+
+\small No plano sem a origem, sempre há uma curva mais curta.
+\end{center}
+
+O que falha nesse exemplo é que há geodésicas interrompidas: a que parte de $(-1,0)$ em direção à origem não pode ser prolongada. O Teorema de Hopf-Rinow diz que, sem interrupções desse tipo, a resposta é sim.
+
+\section{Distância intrínseca}
+
+Nesta aula, $S$ é uma superfície conexa. Assim, dois pontos quaisquer de $S$ são ligados por uma curva regular por partes contida em $S$.
+
+\begin{defic}[Distância intrínseca]\index{Distância intrínseca}
+A \textbf{distância intrínseca} entre dois pontos $p$ e $q$ de $S$, denotada por $d(p,q)$, é o ínfimo dos comprimentos das curvas regulares por partes, contidas em $S$, que ligam $p$ a $q$. Se $p=q$, põe-se $d(p,p)=0$. Uma curva de $p$ a $q$ é \textbf{minimizante}\index{Curva!minimizante} se o seu comprimento é $d(p,q)$.
+\end{defic}
+
+A distância intrínseca é, em geral, maior que a distância em $\mathbb{R}^3$. Entre os polos de uma esfera de raio $R$, por exemplo, ela vale $\pi R$, e não $2R$. Como nenhuma curva é mais curta que o segmento de reta entre os seus extremos,
+\begin{equation}\label{eq:distancias}
+\|p-q\|\leq d(p,q).
+\end{equation}
+
+\begin{prop}\label{prop:distancia}
+Para $p,q,r\in S$:
+\begin{enumerate}[a)]
+    \item $d(p,q)=d(q,p)$, e $d(p,q)=0$ se, e somente se, $p=q$;
+    \item $d(p,r)\leq d(p,q)+d(q,r)$;
+    \item se $\exp_p$ é um difeomorfismo no disco de raio $\delta$ (Teorema \ref{teo:exponencial_difeo}) e $0<\rho<\delta$, então $\exp_p$ leva o círculo $\|w\|=\rho$ no conjunto dos pontos $q$ com $d(p,q)=\rho$, e leva o disco $\|w\|<\rho$ no conjunto dos pontos com $d(p,q)<\rho$.
+\end{enumerate}
+Em particular, para $p$ fixo, a função $q\mapsto d(p,q)$ é contínua.
+\end{prop}
+\begin{proof}
+Uma curva de $p$ a $q$ pode ser percorrida no sentido contrário, o que dá a simetria. Se $d(p,q)=0$, então $p=q$ por \eqref{eq:distancias}. Juntando uma curva de $p$ a $q$ com uma de $q$ a $r$, obtém-se uma curva de $p$ a $r$, e daí segue b).
+
+Para c), se $q=\exp_p(w)$ com $\|w\|<\delta$, a Proposição \ref{prop:geodesica_minimiza} dá $d(p,q)=\|w\|$. Se $q$ não está na imagem do disco de raio $\delta$, toda curva de $p$ a $q$ cruza todos os círculos geodésicos de centro $p$ e raio menor que $\delta$, e o seu comprimento é maior ou igual a $\delta$. Logo $d(p,q)\geq\delta>\rho$.
+
+Por b), $|d(p,q)-d(p,q')|\leq d(q,q')$. Por c), aplicada com centro em $q$, $d(q,q')\to0$ quando $q'\to q$. Isso prova a continuidade.
+\end{proof}
+
+Para a demonstração do teorema, é preciso saber que uma curva minimizante não pode ter bicos. A dificuldade é técnica: o raio $\delta$ do Teorema \ref{teo:exponencial_difeo} depende do ponto, e é necessário escolher um que sirva para todos os pontos próximos.
+
+\begin{lema}\label{lem:delta_uniforme}
+Todo ponto $x_0\in S$ tem uma vizinhança $W$ para a qual existe $\delta>0$ tal que, para todo $x\in W$, $\exp_x$ é um difeomorfismo do disco de raio $\delta$ de $T_xS$ sobre a sua imagem.
+\end{lema}
+\begin{proof}
+Seja $\sigma(u,v)$ uma parametrização em torno de $x_0$. Os vetores tangentes a $S$ perto de $x_0$ são descritos por quatro coordenadas: o ponto $\sigma(u,v)$ e as componentes $(a,b)$ de $w=a\sigma_u+b\sigma_v$. Considere
+\[ \Phi(x,w)=(x,\exp_x(w)), \]
+que é suave para $w$ pequeno, pois as soluções das equações das geodésicas dependem suavemente das condições iniciais. Em $(x_0,0)$, temos $\exp_x(0)=x$, e a derivada de $\exp_{x_0}$ em $0$ é a identidade. Nas coordenadas acima, a matriz jacobiana de $\Phi$ nesse ponto é
+\[ \begin{pmatrix} \Id & 0\\ \Id & \Id\end{pmatrix}, \]
+que é invertível. Pelo Teorema da Função Inversa, $\Phi$ é um difeomorfismo em uma vizinhança de $(x_0,0)$, que contém todos os pares $(x,w)$ com $x\in W$ e $\|w\|<\delta$, para alguma vizinhança $W$ de $x_0$ e algum $\delta>0$. Fixado $x\in W$, segue que $\exp_x$ é injetora no disco de raio $\delta$ e tem inversa suave.
+\end{proof}
+
+\begin{prop}\label{prop:minimizante_geodesica}
+Toda curva minimizante, parametrizada pelo comprimento de arco, é uma geodésica. Em particular, ela é regular em todos os pontos.
+\end{prop}
+\begin{proof}
+Seja $\alpha$ uma curva minimizante. Todo trecho de $\alpha$ também é minimizante: se houvesse um atalho entre dois dos seus pontos, ele encurtaria a curva toda. Seja $x_0=\alpha(t_0)$ um ponto interior, e sejam $W$ e $\delta$ como no Lema \ref{lem:delta_uniforme}. Escolha $\varepsilon<\delta/2$ tal que $y=\alpha(t_0-\varepsilon)\in W$. O trecho de $\alpha$ entre $y$ e $\alpha(t_0+\varepsilon)$ é minimizante e tem comprimento $2\varepsilon<\delta$. Logo $d(y,\alpha(t_0+\varepsilon))=2\varepsilon$, e o ponto $\alpha(t_0+\varepsilon)$ está na imagem por $\exp_y$ do disco de raio $\delta$. Pela Proposição \ref{prop:geodesica_minimiza}, esse trecho é uma geodésica radial que parte de $y$. Portanto, $\alpha$ é uma geodésica em torno de $t_0$.
+\end{proof}
+
+\section{Superfícies completas}
+
+\begin{defic}[Superfície completa]\index{Superfície!completa}
+Uma superfície $S$ é \textbf{completa} se toda geodésica $\gamma(t)$ de $S$ pode ser definida para todo $t\in\mathbb{R}$. Equivalentemente, $\exp_p$ está definida em todo o plano $T_pS$, para todo $p\in S$.
+\end{defic}
+
+\begin{exem}
+O plano, a esfera e o cilindro são completos, pois conhecemos todas as suas geodésicas: retas, círculos máximos e hélices (com as geratrizes e os círculos horizontais).
+
+Não são completos o plano sem um ponto, o cone sem o vértice, em que as geratrizes chegam ao vértice após um comprimento finito, e a pseudo-esfera do Exemplo \ref{exem:pseudoesfera_poincare}, cujos meridianos chegam ao bordo $s=0$.
+\end{exem}
+
+\begin{prop}\label{prop:fechada_completa}
+Se $S$ é um subconjunto fechado de $\mathbb{R}^3$, então $S$ é completa. Em particular, toda superfície compacta é completa.
+\end{prop}
+\begin{proof}
+Seja $\gamma$ uma geodésica com $\|\gamma'\|=1$, e suponha que ela só possa ser definida até um instante finito $b$, isto é, em um intervalo da forma $[0,b)$. Por \eqref{eq:distancias}, $\|\gamma(t)-\gamma(t')\|\leq|t-t'|$. Logo $\gamma(t)$ converge para um ponto $x_0\in\mathbb{R}^3$ quando $t\to b$, e $x_0\in S$ porque $S$ é fechada.
+
+Sejam $W$ e $\delta$ como no Lema \ref{lem:delta_uniforme}, em torno de $x_0$. Escolha $t_1<b$ com $\gamma(t_1)\in W$ e $b-t_1<\delta$. A geodésica que parte de $\gamma(t_1)$ com velocidade $\gamma'(t_1)$ está definida por um tempo $\delta$ e, pela unicidade, coincide com $\gamma$. Ela prolonga $\gamma$ além de $b$, uma contradição.
+\end{proof}
+
+Assim, são completos os gráficos $z=f(x,y)$ de funções suaves definidas em todo o plano e, mais geralmente, as superfícies $f(x,y,z)=c$, com $c$ valor regular de $f:\mathbb{R}^3\to\mathbb{R}$.
+
+\section{O Teorema de Hopf-Rinow}
+
+\begin{teo}[Teorema de Hopf-Rinow]\index{Teorema!de Hopf-Rinow}\label{teo:hopf_rinow}
+Seja $S$ uma superfície conexa e completa. Dados $p,q\in S$, existe uma geodésica minimizante de $p$ a $q$.
+\end{teo}
+
+A ideia da demonstração é escolher em $p$ a direção que mais aproxima de $q$ e seguir a geodésica nessa direção, sem nunca corrigir o rumo. A completude garante que ela não é interrompida, e o argumento mostra que ela chega a $q$.
+
+\begin{proof}
+Seja $r=d(p,q)$, com $p\neq q$.
+
+\medskip
+\noindent\textbf{Escolha da direção.} Seja $\delta$ como no Teorema \ref{teo:exponencial_difeo} e escolha $\rho$ com $0<\rho<\delta$ e $\rho<r$. Seja $C$ o círculo geodésico de centro $p$ e raio $\rho$. Como $C$ é compacto e a distância a $q$ é contínua, existe $x_0\in C$ em que $d(x,q)$, para $x\in C$, é mínima. Escreva $x_0=\exp_p(\rho w)$, com $\|w\|=1$, e seja
+\[ \gamma(s)=\exp_p(sw), \]
+que está definida para todo $s$ porque $S$ é completa. Mostraremos que $\gamma(r)=q$. Para isso, considere
+\begin{equation}\label{eq:hopf_rinow}
+d(\gamma(s),q)=r-s
+\end{equation}
+e seja $A$ o conjunto dos $s\in[\rho,r]$ para os quais \eqref{eq:hopf_rinow} vale. Ou seja, $s\in A$ quando, ao percorrer um comprimento $s$, a distância até $q$ diminuiu exatamente $s$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=stealth]
+    \draw[thick,maincolor] (0,0) .. controls (1,.75) and (2.6,1.05) .. (4,.8);
+    \draw[thick,maincolor,dashed] (4,.8) .. controls (5,.62) and (5.9,.35) .. (6.8,-.1);
+    \draw[accentcolor] (0,0) circle (.9);
+    \draw[accentcolor] (4,.8) circle (.65);
+    \fill (0,0) circle (1.4pt) node[below left] {$p$};
+    \fill (.75,.475) circle (1.4pt) node[above left=-1pt] {$x_0$};
+    \fill (4,.8) circle (1.4pt) node[below left=-1pt] {$\gamma(s_0)$};
+    \fill (4.637,.665) circle (1.4pt) node[above right=-1pt] {$y_0$};
+    \fill (6.8,-.1) circle (1.4pt) node[right] {$q$};
+    \node[accentcolor] at (-.85,.75) {$C$};
+    \node[accentcolor] at (3.45,1.5) {$C'$};
+    \node[maincolor] at (2.2,1.2) {$\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{$\rho\in A$.} Toda curva de $p$ a $q$ cruza $C$, pois $d(p,q)=r>\rho$. O trecho até o primeiro ponto de $C$ tem comprimento maior ou igual a $\rho$, e o restante, maior ou igual a $d(x_0,q)$, pela escolha de $x_0$. Tomando o ínfimo, $r\geq\rho+d(x_0,q)$. A desigualdade triangular dá $r\leq\rho+d(x_0,q)$. Logo $d(x_0,q)=r-\rho$, que é \eqref{eq:hopf_rinow} para $s=\rho$.
+
+\medskip
+\noindent\textbf{$r\in A$.} Os dois lados de \eqref{eq:hopf_rinow} são contínuos em $s$. Logo $A$ é fechado e tem um máximo $s_0$. Suponha, por absurdo, que $s_0<r$. Repita o argumento a partir de $\gamma(s_0)$: seja $C'$ um círculo geodésico de centro $\gamma(s_0)$ e raio $\rho'<r-s_0$ suficientemente pequeno, e seja $y_0\in C'$ um ponto em que a distância a $q$ é mínima. Como no passo anterior, com $\gamma(s_0)$ no lugar de $p$,
+\[ d(y_0,q)=d(\gamma(s_0),q)-\rho'=r-s_0-\rho'. \]
+Pela desigualdade triangular,
+\[ d(p,y_0)\geq d(p,q)-d(y_0,q)=s_0+\rho'. \]
+Por outro lado, a curva formada pelo trecho de $\gamma$ entre $p$ e $\gamma(s_0)$, seguido da geodésica radial de $\gamma(s_0)$ a $y_0$, tem comprimento $s_0+\rho'$. Ela é, portanto, minimizante e, pela Proposição \ref{prop:minimizante_geodesica}, é uma geodésica, sem bico em $\gamma(s_0)$. Pela unicidade, ela coincide com $\gamma$, e $y_0=\gamma(s_0+\rho')$. Assim,
+\[ d(\gamma(s_0+\rho'),q)=r-(s_0+\rho'), \]
+ou seja, $s_0+\rho'\in A$, o que contradiz a escolha de $s_0$.
+
+\medskip
+Logo $s_0=r$ e $d(\gamma(r),q)=0$, isto é, $\gamma(r)=q$. O trecho de $\gamma$ entre $p$ e $q$ tem comprimento $r=d(p,q)$ e é a geodésica procurada.
+\end{proof}
+
+A geodésica minimizante pode não ser única: na esfera, há infinitas entre dois pontos antípodas. A demonstração segue \cite{docarmo2010portuguese}, Seção 5-3.
+
+\begin{coro}
+Se $S$ é conexa e completa, então $\exp_p:T_pS\to S$ é sobrejetora, para todo $p\in S$.
+\end{coro}
+
+\begin{coro}\label{coro:completa_limitada}
+Seja $S$ uma superfície conexa e completa. Então $S$ é compacta se, e somente se, a distância intrínseca entre os seus pontos é limitada.
+\end{coro}
+\begin{proof}
+Fixe $p\in S$. Se $S$ é compacta, a função contínua $q\mapsto d(p,q)$ é limitada por uma constante $M$, e a distância entre dois pontos quaisquer é no máximo $2M$. Reciprocamente, se todas as distâncias são menores ou iguais a $M$, o Teorema de Hopf-Rinow mostra que todo ponto de $S$ é da forma $\exp_p(w)$ com $\|w\|\leq M$. Assim, $S$ é a imagem de um disco fechado, que é compacto, por uma aplicação contínua.
+\end{proof}
+
+\begin{obs}
+A recíproca do Teorema de Hopf-Rinow é falsa. Em um disco aberto do plano, dois pontos quaisquer são ligados por um segmento, que é uma geodésica minimizante, mas o disco não é completo.
+\end{obs}
+
+\section{Exercícios}
+
+\begin{exer}
+No cilindro $x^2+y^2=1$, calcule a distância intrínseca entre $(1,0,0)$ e $(-1,0,h)$, com $h\neq0$. Quantas geodésicas minimizantes ligam esses pontos? E quantas geodésicas, no total?
+\end{exer}
+
+\begin{exer}
+Seja $S$ o cone $z=\sqrt{x^2+y^2}$ sem o vértice, que não é uma superfície completa.
+\begin{enumerate}[a)]
+    \item Mostre que o cone, cortado ao longo de uma geratriz, é desenrolado sobre um setor circular de ângulo $\sqrt2\,\pi$.
+    \item Conclua que dois pontos quaisquer de $S$ são ligados por uma geodésica minimizante. \textit{Dica: corte o cone de modo que a separação angular entre os dois pontos, no setor, seja no máximo $\frac{\sqrt2}{2}\pi<\pi$.}
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Seja $f:S_1\to S_2$ uma isometria entre superfícies conexas.
+\begin{enumerate}[a)]
+    \item Mostre que $d(f(p),f(q))=d(p,q)$ para todos $p,q\in S_1$.
+    \item Mostre que $S_1$ é completa se, e somente se, $S_2$ é completa.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Uma superfície completa pode não ser fechada em $\mathbb{R}^3$. Considere a curva plana $\alpha(t)=(1+e^{-t})(\cos t,\sen t)$, $t\in\mathbb{R}$, e o cilindro generalizado
+\[ S=\{(x,y,z) : (x,y)=\alpha(t) \text{ para algum } t\in\mathbb{R},\ z\in\mathbb{R}\}. \]
+\begin{enumerate}[a)]
+    \item Mostre que $\alpha$ é injetora e que tem comprimento infinito nos dois sentidos.
+    \item Conclua que $S$ é isométrica ao plano e, portanto, completa.
+    \item Mostre que $S$ não é um subconjunto fechado de $\mathbb{R}^3$.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Seja $S$ uma superfície conexa, completa e não compacta, e seja $p\in S$. Mostre que existe uma geodésica $\gamma:[0,\infty)\to S$, com $\gamma(0)=p$ e $\|\gamma'\|=1$, tal que $d(p,\gamma(t))=t$ para todo $t\geq0$. \textit{Dica: tome pontos $q_n$ com $d(p,q_n)\to\infty$ e geodésicas minimizantes de $p$ a $q_n$, e considere as suas direções iniciais.}
+\end{exer}

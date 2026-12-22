@@ -90,20 +90,15 @@ para $0<\rho<\pi R$. O círculo geodésico de raio $\rho$ tem comprimento $2\pi 
 A primeira consequência do Lema de Gauss é que as geodésicas são, localmente, os caminhos mais curtos.
 
 \begin{prop}\label{prop:geodesica_minimiza}
-Seja $q=\exp_p(\rho_0w_\theta)$, com $0<\rho_0<\delta$. Toda curva regular por partes em $S$ que liga $p$ a $q$ tem comprimento maior ou igual a $\rho_0$, que é o comprimento da geodésica radial entre eles.
+Seja $q=\exp_p(\rho_0w_\theta)$, com $0<\rho_0<\delta$. Toda curva regular por partes em $S$ que liga $p$ a $q$ tem comprimento maior ou igual a $\rho_0$, que é o comprimento da geodésica radial entre eles. Além disso, se o comprimento é igual a $\rho_0$, a curva, parametrizada pelo comprimento de arco, é a geodésica radial.
 \end{prop}
 \begin{proof}
 Seja $\alpha$ uma curva de $p$ a $q$. Para chegar a $q$, ela tem de encontrar o círculo geodésico de raio $\rho_0$; seja $t_1$ o primeiro instante em que isso ocorre, e seja $t_0<t_1$ o último instante antes de $t_1$ em que $\alpha$ passa por $p$. Entre $t_0$ e $t_1$, a curva está na região das coordenadas polares e pode ser escrita como $\alpha(t)=\sigma(\rho(t),\theta(t))$, com $\rho(t)\to0$ quando $t\to t_0$ e $\rho(t_1)=\rho_0$. O comprimento desse trecho é
-\[ \int_{t_0}^{t_1}\sqrt{(\rho')^2+G\,(\theta')^2}\,dt\;\geq\;\int_{t_0}^{t_1}|\rho'|\,dt\;\geq\;\int_{t_0}^{t_1}\rho'\,dt=\rho_0. \qedhere \]
+\[ \int_{t_0}^{t_1}\sqrt{(\rho')^2+G\,(\theta')^2}\,dt\;\geq\;\int_{t_0}^{t_1}|\rho'|\,dt\;\geq\;\int_{t_0}^{t_1}\rho'\,dt=\rho_0. \]
+Se o comprimento de $\alpha$ é $\rho_0$, não sobra comprimento antes de $t_0$ nem depois de $t_1$, e as duas desigualdades são igualdades. Como $G>0$, isso significa que $\theta'=0$ e $\rho'\geq0$. Logo $\theta$ é constante, e $\alpha$ percorre a geodésica radial, sem voltar atrás.
 \end{proof}
 
-O resultado é local. Na esfera, um arco de círculo máximo com comprimento maior que $\pi R$ é uma geodésica, mas não é o caminho mais curto entre os seus extremos: o arco complementar é menor.
-
-\begin{obs}[O Teorema de Hopf-Rinow]\index{Teorema!de Hopf-Rinow}
-Dois pontos quaisquer de uma superfície conexa podem ser ligados por uma geodésica de comprimento mínimo? Nem sempre. No plano sem a origem, os pontos $(-1,0)$ e $(1,0)$ são ligados por curvas de comprimento tão próximo de $2$ quanto se queira, mas nenhuma tem comprimento $2$, pois o segmento entre eles passa pela origem. O que falha é que há geodésicas que não podem ser prolongadas indefinidamente.
-
-O \textbf{Teorema de Hopf-Rinow} afirma que este é o único obstáculo: se todas as geodésicas de uma superfície conexa $S$ estão definidas para todo $t\in\mathbb{R}$ (diz-se que $S$ é \textbf{completa}\index{Superfície!completa}), então dois pontos quaisquer de $S$ são ligados por uma geodésica de comprimento mínimo. Isso vale, em particular, para toda superfície compacta. A geodésica pode não ser única: na esfera, há infinitas entre dois pontos antípodas. A demonstração está em \cite{docarmo2010portuguese}, Seção 5-3.
-\end{obs}
+O resultado é local. Na esfera, um arco de círculo máximo com comprimento maior que $\pi R$ é uma geodésica, mas não é o caminho mais curto entre os seus extremos: o arco complementar é menor. A existência de caminhos mais curtos entre pontos distantes é o assunto da Aula \ref{ch:hopf_rinow}.
 
 \section{O Teorema de Minding}
 
@@ -117,6 +112,26 @@ Em coordenadas polares geodésicas,
 Basta usar a Proposição \ref{prop:K_ortogonal} com $E=1$. Como $G_\rho=2\sqrt G\,(\sqrt G)_\rho$,
 \[ K=-\frac{1}{2\sqrt G}\left(\frac{G_\rho}{\sqrt G}\right)_\rho=-\frac{1}{2\sqrt G}\left(2(\sqrt G)_\rho\right)_\rho=-\frac{(\sqrt G)_{\rho\rho}}{\sqrt G}. \qedhere \]
 \end{proof}
+
+A Proposição \ref{prop:K_polares} também mostra como a curvatura aparece no comprimento dos círculos. No plano, o círculo de raio $\rho$ tem comprimento $2\pi\rho$. Em uma superfície, a diferença entre esse valor e o comprimento do círculo geodésico de mesmo raio determina $K$.
+
+\begin{prop}[Fórmula de Bertrand-Puiseux]\index{Fórmula de Bertrand-Puiseux}\label{prop:bertrand_puiseux}
+Seja $L(\rho)$ o comprimento do círculo geodésico de centro $p$ e raio $\rho$. Então
+\[ K(p)=\lim_{\rho\to0}\frac{3}{\pi}\,\frac{2\pi\rho-L(\rho)}{\rho^3}. \]
+\end{prop}
+\begin{proof}
+Seja $y(\rho)=\sqrt{G(\rho,\theta)}$, com $\theta$ fixo. Pelo Lema de Gauss, $y$ é suave até $\rho=0$, com $y(0)=0$ e $y'(0)=1$. Pela Proposição \ref{prop:K_polares}, $y''=-Ky$, e derivando mais uma vez, $y'''=-K_\rho\,y-Ky'$. Logo
+\[ y''(0)=0 \qquad\text{e}\qquad y'''(0)=-K(p). \]
+Pela fórmula de Taylor,
+\[ \sqrt G=\rho-\frac{K(p)}{6}\rho^3+R(\rho,\theta), \qquad \lim_{\rho\to0}\frac{R(\rho,\theta)}{\rho^3}=0, \]
+e o limite é uniforme em $\theta$, pois as derivadas de $\sqrt G$ são contínuas em $(\rho,\theta)$ e $\theta$ varia em um intervalo compacto. Integrando ao longo do círculo,
+\[ L(\rho)=\int_0^{2\pi}\sqrt G\,d\theta=2\pi\rho-\frac{\pi K(p)}{3}\rho^3+\int_0^{2\pi}R\,d\theta, \]
+e basta isolar $K(p)$ e fazer $\rho\to0$.
+\end{proof}
+
+Se $K(p)>0$, os círculos pequenos em torno de $p$ são mais curtos que os do plano; se $K(p)<0$, são mais longos. Um ser bidimensional que habitasse a superfície poderia, assim, calcular a curvatura com uma corda e uma fita métrica: basta traçar um círculo e medir o seu comprimento. A fórmula dá também outra demonstração do Teorema Egregium, pois isometrias preservam geodésicas e comprimentos.
+
+Quando $K$ é constante, a mesma equação determina $\sqrt G$ por completo.
 
 \begin{lema}\label{lem:G_constante}
 Se $K$ é constante, então, em coordenadas polares geodésicas em torno de qualquer ponto,
@@ -216,3 +231,18 @@ Portanto, $\sigma(s,\varphi)\mapsto(\varphi,e^s)$ leva a pseudo-esfera, cortada 
 \small Meridianos (azul) e paralelos (laranja) da pseudo-esfera e as suas imagens no semiplano de Poincaré.
 \end{center}
 \end{exem}
+
+\section{Exercícios}
+
+\begin{exer}
+Verifique a fórmula de Bertrand-Puiseux na esfera de raio $R$, usando o comprimento $L(\rho)=2\pi R\sen(\rho/R)$ calculado no Exemplo \ref{exem:polares_plano_esfera}.
+\end{exer}
+
+\begin{exer}
+Seja $A(\rho)$ a área do disco geodésico de centro $p$ e raio $\rho$. Mostre que $A'(\rho)=L(\rho)$ e deduza a \textbf{fórmula de Diquet}\index{Fórmula de Diquet}:
+\[ K(p)=\lim_{\rho\to0}\frac{12}{\pi}\,\frac{\pi\rho^2-A(\rho)}{\rho^4}. \]
+\end{exer}
+
+\begin{exer}
+Seja $S$ uma superfície com $K$ constante. Mostre que os círculos geodésicos têm curvatura geodésica constante. \textit{Dica: mostre que, em coordenadas polares geodésicas, $|k_g|=\dfrac{(\sqrt G)_\rho}{\sqrt G}$ ao longo de $\rho=\text{const}$, para $\rho$ pequeno.}
+\end{exer}
