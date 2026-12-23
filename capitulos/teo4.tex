@@ -255,7 +255,15 @@ O teorema também vale para regiões com fronteira. Neste caso, entram na fórmu
 
 \section{Superfícies não orientáveis \texorpdfstring{\opcional}{★}}
 
-Toda superfície regular compacta em $\mathbb{R}^3$ é orientável. A faixa de Möbius (Exemplo \ref{exem:mobius}) não contradiz este fato, pois não é compacta. Mas existem superfícies compactas não orientáveis, que não cabem em $\mathbb{R}^3$ sem autointerseções. Para descrevê-las, usa-se a construção do toro: colar, dois a dois, os lados de um polígono.
+Toda superfície regular compacta em $\mathbb{R}^3$ é orientável. A faixa de Möbius (Exemplo \ref{exem:mobius}) não contradiz este fato, pois não é compacta. Para encontrar superfícies compactas não orientáveis, é preciso sair de $\mathbb{R}^3$.
+
+\begin{defic}[Superfície abstrata]\index{Superfície!abstrata}
+Uma \textbf{superfície abstrata} é um conjunto $S$ coberto pelas imagens de aplicações injetoras $\sigma_i:U_i\to S$, as parametrizações, definidas em abertos $U_i\subset\mathbb{R}^2$, cujas mudanças de parâmetros $\sigma_i^{-1}\circ\sigma_j$ são difeomorfismos suaves entre abertos de $\mathbb{R}^2$.
+\end{defic}
+
+Pede-se também que pontos distintos tenham vizinhanças disjuntas, para excluir casos patológicos. Toda superfície regular é uma superfície abstrata. A diferença é que, agora, os pontos não precisam estar em $\mathbb{R}^3$, e não há vetor normal. O produto interno em cada plano tangente também não vem de $\mathbb{R}^3$: ele é escolhido, dando funções $E$, $F$ e $G$ suaves, com $E>0$ e $EG-F^2>0$, compatíveis com as mudanças de parâmetros. É o que se faz no semiplano de Poincaré (Exemplo \ref{exem:poincare}). Tudo o que é intrínseco continua definido: comprimentos, ângulos, áreas, geodésicas e, pelo Teorema Egregium, a curvatura gaussiana. Já a Segunda Forma Fundamental e a curvatura média deixam de fazer sentido.
+
+Uma maneira de construir superfícies abstratas compactas é a que foi usada no toro: colar, dois a dois, os lados de um polígono.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.05,>=stealth]
@@ -306,10 +314,47 @@ Invertendo a seta de um dos lados do toro, obtém-se a \textbf{garrafa de Klein}
 
 A característica de Euler é calculada como no toro, com $F=2$ triângulos e $E=3$ arestas. Na garrafa de Klein, os quatro vértices se tornam um só, e $\chi(\mathbb{K})=1-3+2=0$. No plano projetivo, só os vértices opostos são identificados, e $\chi(\mathbb{P})=2-3+2=1$. O toro e a garrafa de Klein têm a mesma característica de Euler, mas não são homeomorfos, pois só o toro é orientável.
 
-\begin{center}
-\includegraphics[scale=.9]{Images/garrafa_klein.pdf}
+O plano projetivo também pode ser obtido de um hemisfério, colando cada ponto $p$ do equador com o seu oposto $-p$. As duas superfícies só podem ser desenhadas em $\mathbb{R}^3$ com autointerseções.
 
-\small A garrafa de Klein, desenhada em $\mathbb{R}^3$ com uma autointerseção: o gargalo atravessa a parede e se une ao fundo pelo lado de dentro.
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=stealth,line join=round,line cap=round]
+    \begin{scope}
+        \fill[maincolor!10,even odd rule] plot coordinates {(-0.794,-0.593) (-0.785,-0.453) (-0.764,-0.323) (-0.733,-0.192) (-0.671,-0.000) (-0.599,0.178) (-0.395,0.648) (-0.323,0.781) (-0.229,0.900) (-0.167,0.958) (-0.102,1.004) (-0.033,1.041) (0.048,1.072) (0.128,1.089) (0.215,1.093) (0.296,1.084) (0.375,1.064) (0.455,1.030) (0.526,0.986) (0.590,0.931) (0.645,0.868) (0.690,0.798) (0.726,0.724) (0.755,0.646) (0.775,0.566) (0.794,0.396) (0.785,0.232) (0.770,0.153) (0.718,-0.001) (0.644,-0.135) (0.545,-0.258) (0.331,-0.466) (0.338,-0.650) (0.326,-0.755) (0.302,-0.841) (0.280,-0.892) (0.246,-0.951) (0.217,-0.986) (0.162,-1.027) (0.114,-1.048) (-0.006,-1.076) (-0.135,-1.090) (-0.274,-1.092) (-0.409,-1.082) (-0.520,-1.062) (-0.596,-1.038) (-0.637,-1.015) (-0.672,-0.986) (-0.701,-0.951) (-0.735,-0.892) (-0.757,-0.841) (-0.781,-0.755) (-0.794,-0.593)} -- cycle plot coordinates {(0.030,0.647) (0.015,0.579) (0.014,0.543) (0.025,0.461) (0.038,0.417) (0.169,0.121) (0.257,-0.106) (0.318,-0.046) (0.388,0.040) (0.436,0.126) (0.455,0.174) (0.478,0.274) (0.484,0.389) (0.480,0.448) (0.458,0.556) (0.421,0.646) (0.371,0.712) (0.315,0.752) (0.244,0.773) (0.177,0.771) (0.117,0.747) (0.064,0.703) (0.030,0.647)} -- cycle;
+        \draw[maincolor!45,thin] plot coordinates {(0.292,-0.503) (0.135,-0.668) (0.076,-0.745) (0.043,-0.800) (0.028,-0.843) (0.026,-0.869) (0.044,-0.915) (0.073,-0.951) (0.021,-0.932) (-0.063,-0.918) (-0.256,-0.914) (-0.455,-0.937) (-0.533,-0.957) (-0.579,-0.982) (-0.419,-0.726) (-0.303,-0.582) (-0.142,-0.431) (0.228,-0.132)};
+        \draw[maincolor!45,thin] plot coordinates {(0.259,-0.127) (0.306,-0.305) (0.333,-0.481)};
+        \draw[maincolor!35,densely dashed] plot coordinates {(-0.767,-0.573) (-0.788,-0.594) (-0.794,-0.610)};
+        \draw[maincolor!45] plot coordinates {(-0.794,-0.610) (-0.787,-0.637) (-0.759,-0.663) (-0.697,-0.692) (-0.626,-0.713) (-0.440,-0.743) (-0.221,-0.752) (-0.003,-0.741) (0.180,-0.711) (0.249,-0.689) (0.300,-0.665) (0.334,-0.634) (0.338,-0.607)};
+        \draw[maincolor!35,densely dashed] plot coordinates {(0.338,-0.607) (0.326,-0.586) (0.299,-0.565) (0.194,-0.524) (0.035,-0.494) (-0.156,-0.479) (-0.356,-0.482) (-0.522,-0.498) (-0.672,-0.530) (-0.732,-0.553) (-0.767,-0.573)};
+        \draw[maincolor!45] plot coordinates {(0.098,1.081) (0.082,1.055) (0.075,1.009) (0.076,0.957) (0.087,0.895) (0.106,0.838) (0.129,0.794) (0.154,0.771) (0.175,0.771)};
+        \draw[maincolor!35,densely dashed] plot coordinates {(0.175,0.771) (0.192,0.794) (0.201,0.837) (0.200,0.894) (0.190,0.957) (0.171,1.014) (0.145,1.062) (0.121,1.084) (0.098,1.081)};
+        \draw[maincolor,thick] plot coordinates {(-0.146,0.974) (-0.031,1.042) (0.023,1.064) (0.102,1.085) (0.158,1.092) (0.242,1.091) (0.297,1.084) (0.377,1.063) (0.454,1.031) (0.503,1.002) (0.548,0.968) (0.609,0.910) (0.690,0.798) (0.726,0.724) (0.755,0.646) (0.788,0.482) (0.793,0.315) (0.770,0.152) (0.730,0.025) (0.671,-0.092) (0.580,-0.219) (0.476,-0.330) (0.292,-0.503)};
+        \draw[maincolor,thick] plot coordinates {(0.228,-0.132) (0.245,-0.117) (0.258,-0.105) (0.276,-0.089) (0.305,-0.060) (0.355,-0.004) (0.396,0.053) (0.429,0.111) (0.454,0.173) (0.472,0.239) (0.482,0.312) (0.484,0.389) (0.477,0.466) (0.458,0.556) (0.435,0.618) (0.397,0.682) (0.362,0.720) (0.314,0.753) (0.257,0.771) (0.199,0.774) (0.158,0.766) (0.118,0.747) (0.057,0.694) (0.023,0.627) (0.015,0.581) (0.014,0.529) (0.025,0.460) (0.043,0.405) (0.176,0.103) (0.223,-0.020) (0.245,-0.084) (0.252,-0.106) (0.259,-0.127)};
+        \draw[maincolor,thick] plot coordinates {(0.333,-0.481) (0.339,-0.603) (0.334,-0.703) (0.319,-0.789) (0.295,-0.862) (0.258,-0.932) (0.215,-0.988) (0.165,-1.026) (0.097,-1.054) (-0.045,-1.082) (-0.212,-1.093) (-0.381,-1.085) (-0.529,-1.060) (-0.616,-1.028) (-0.671,-0.988) (-0.726,-0.911) (-0.764,-0.823) (-0.781,-0.756) (-0.793,-0.666) (-0.788,-0.481) (-0.756,-0.282) (-0.693,-0.063) (-0.607,0.162) (-0.422,0.589) (-0.361,0.715) (-0.310,0.801) (-0.263,0.864) (-0.208,0.922) (-0.146,0.974)};
+        \draw[accentcolor,very thick] plot coordinates {(0.302,-0.493) (0.293,-0.497) (0.283,-0.496) (0.272,-0.491) (0.248,-0.469) (0.236,-0.451) (0.215,-0.406) (0.200,-0.351) (0.193,-0.292) (0.197,-0.208) (0.201,-0.184) (0.214,-0.149) (0.229,-0.132) (0.237,-0.132)};
+        \draw[accentcolor,thick,densely dashed] plot coordinates {(0.237,-0.132) (0.245,-0.136) (0.253,-0.145) (0.277,-0.199) (0.292,-0.250) (0.310,-0.335) (0.318,-0.390) (0.320,-0.437) (0.315,-0.473) (0.302,-0.493)};
+    \end{scope}
+    \begin{scope}[shift={(3.2,-.45)}]
+        \fill[maincolor!10] (-1,0) arc (180:0:1) arc (0:-180:1 and .32) -- cycle;
+        \draw[maincolor,thick] (-1,0) arc (180:0:1);
+        \draw[accentcolor,very thick] (-1,0) arc (180:360:1 and .32); \draw[accentcolor,thick,densely dashed] (1,0) arc (0:180:1 and .32);
+        \draw[accentcolor,very thick,->] (.02,-.32) -- (.07,-.32); \draw[accentcolor,very thick,->] (-.02,.32) -- (-.07,.32);
+        \fill (-.643,-.245) circle (1.5pt) node[below left,inner sep=1.5pt] {$p$}; \fill (.643,.245) circle (1.5pt) node[above left,inner sep=1.5pt] {$-p$};
+    \end{scope}
+    \begin{scope}[shift={(6.3,0)}]
+        \fill[maincolor!10,even odd rule] plot coordinates {(-0.949,0.039) (-0.947,0.142) (-0.938,0.219) (-0.901,0.367) (-0.828,0.520) (-0.770,0.602) (-0.702,0.677) (-0.582,0.773) (-0.496,0.824) (-0.398,0.869) (-0.241,0.915) (-0.132,0.933) (-0.021,0.941) (-0.007,0.222) (0.008,0.225) (0.021,0.941) (0.132,0.933) (0.294,0.903) (0.448,0.848) (0.542,0.798) (0.624,0.743) (0.737,0.641) (0.828,0.520) (0.901,0.367) (0.938,0.219) (0.950,0.091) (0.935,-0.094) (0.903,-0.228) (0.873,-0.311) (0.813,-0.435) (0.766,-0.511) (0.656,-0.648) (0.559,-0.737) (0.494,-0.786) (0.344,-0.868) (0.252,-0.903) (0.154,-0.927) (0.000,-0.941) (-0.154,-0.927) (-0.252,-0.903) (-0.344,-0.868) (-0.494,-0.786) (-0.559,-0.738) (-0.656,-0.648) (-0.766,-0.512) (-0.813,-0.435) (-0.873,-0.312) (-0.925,-0.144) (-0.943,-0.044) (-0.949,0.039)} -- cycle;
+        \draw[maincolor!35,densely dashed] plot coordinates {(0.898,-0.208) (0.887,-0.273)};
+        \draw[maincolor!45] plot coordinates {(0.887,-0.273) (0.864,-0.330) (0.829,-0.392) (0.745,-0.504) (0.632,-0.616) (0.524,-0.699) (0.402,-0.769) (0.271,-0.823) (0.133,-0.856) (-0.009,-0.867) (-0.150,-0.853) (-0.288,-0.817) (-0.418,-0.761) (-0.538,-0.689) (-0.645,-0.605) (-0.755,-0.493) (-0.836,-0.382) (-0.869,-0.320) (-0.890,-0.264)};
+        \draw[maincolor!35,densely dashed] plot coordinates {(-0.890,-0.264) (-0.898,-0.201) (-0.894,-0.175) (-0.877,-0.143) (-0.859,-0.127) (-0.822,-0.109) (-0.735,-0.095) (-0.619,-0.097) (-0.220,-0.129) (-0.009,-0.136) (0.202,-0.130) (0.606,-0.098) (0.745,-0.096) (0.815,-0.106) (0.864,-0.130) (0.892,-0.169) (0.898,-0.208)};
+        \draw[maincolor!45] plot coordinates {(0.708,0.652) (0.700,0.589) (0.673,0.492) (0.588,0.265) (0.498,0.082) (0.390,-0.093) (0.292,-0.211) (0.187,-0.299) (0.132,-0.329) (0.077,-0.349) (-0.007,-0.359) (-0.063,-0.353) (-0.118,-0.335) (-0.173,-0.307) (-0.227,-0.270) (-0.330,-0.170) (-0.424,-0.043) (-0.546,0.174) (-0.637,0.386) (-0.678,0.506) (-0.702,0.598) (-0.708,0.657) (-0.697,0.680)};
+        \draw[maincolor!35,densely dashed] plot coordinates {(-0.697,0.680) (-0.678,0.674) (-0.648,0.650) (-0.446,0.440) (-0.305,0.323) (-0.227,0.276) (-0.146,0.241) (-0.063,0.221) (-0.007,0.217) (0.049,0.220) (0.132,0.237) (0.187,0.257) (0.266,0.298) (0.342,0.350) (0.435,0.429) (0.664,0.665) (0.689,0.680) (0.700,0.679) (0.708,0.652)};
+        \draw[maincolor,thick] plot coordinates {(0.950,0.074) (0.939,-0.074) (0.909,-0.207) (0.863,-0.334) (0.796,-0.464) (0.715,-0.580) (0.619,-0.685) (0.505,-0.778) (0.385,-0.850) (0.266,-0.898) (0.132,-0.931) (-0.000,-0.941) (-0.132,-0.931) (-0.266,-0.898) (-0.385,-0.850) (-0.505,-0.778) (-0.610,-0.693) (-0.711,-0.586) (-0.796,-0.464) (-0.863,-0.334) (-0.916,-0.184) (-0.943,-0.039) (-0.950,0.094) (-0.937,0.230) (-0.899,0.373) (-0.849,0.485) (-0.773,0.600) (-0.679,0.699) (-0.570,0.782) (-0.447,0.849) (-0.312,0.898) (-0.150,0.932) (-0.002,0.941)};
+        \draw[maincolor,thick] plot coordinates {(0.002,0.941) (0.112,0.936) (0.205,0.923) (0.381,0.875) (0.463,0.841) (0.540,0.800) (0.613,0.752) (0.679,0.699) (0.740,0.639) (0.793,0.572) (0.840,0.500) (0.879,0.422) (0.911,0.338) (0.933,0.249) (0.947,0.154) (0.950,0.074)};
+        \draw[accentcolor,very thick] plot coordinates {(-0.000,0.941) (-0.000,0.074)};
+    \end{scope}
+    \node at (0,-1.5) {$\mathbb{K}$}; \node at (3.2,-1.5) {$\mathbb{P}$}; \node at (6.3,-1.5) {$\mathbb{P}$};
+\end{tikzpicture}
+
+\small À esquerda, a garrafa de Klein: o gargalo atravessa a parede e se une ao fundo pelo lado de dentro. No centro, o plano projetivo como um hemisfério com pontos opostos do equador colados. À direita, o plano projetivo em $\mathbb{R}^3$. As autointerseções estão destacadas.
 \end{center}
 
 Todas as superfícies compactas são obtidas a partir de poucas peças.
@@ -358,7 +403,7 @@ Toda superfície compacta e conexa é homeomorfa a exatamente uma das seguintes,
 
 Assim, a característica de Euler e a orientabilidade determinam a superfície. Por exemplo, $\mathbb{P}\#\mathbb{P}$ não é orientável e tem $\chi=1+1-2=0$. Logo, é a garrafa de Klein.
 
-O Teorema de Gauss-Bonnet também vale para estas superfícies, desde que se tenha nelas uma Primeira Forma Fundamental, mesmo sem uma superfície em $\mathbb{R}^3$. A curvatura gaussiana não depende da orientação, e a demonstração é a mesma. O quadrado, colado com a métrica do plano, dá um toro e uma garrafa de Klein com $K=0$, o que está de acordo com $\chi=0$. O plano projetivo também é obtido da esfera de raio $1$, identificando cada ponto com o seu antípoda. Ele tem $K=1$ e metade da área da esfera, e
+O Teorema de Gauss-Bonnet também vale para estas superfícies, desde que se escolha nelas uma Primeira Forma Fundamental. A curvatura gaussiana não depende da orientação, e a demonstração é a mesma. O quadrado, colado com a métrica do plano, dá um toro e uma garrafa de Klein com $K=0$, o que está de acordo com $\chi=0$. O plano projetivo, obtido do hemisfério de raio $1$, tem $K=1$ e área $2\pi$, e
 \[ \iint_{\mathbb{P}} K\,dA = 2\pi = 2\pi\chi(\mathbb{P}). \]
 
 \section{Exercícios}
