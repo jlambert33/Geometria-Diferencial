@@ -1,19 +1,19 @@
-\chapter{Tangentes e Diferenciais em Superfícies}
+\chapter{Tangentes e Diferenciais em Superfícies}\label{ch:tangentes}
 
-Nesta aula, formalizaremos a noção de linearização para superfícies. O objetivo é estabelecer o plano tangente como a melhor aproximação linear local de uma superfície e construir a ferramenta da diferencial para estudar o comportamento de funções e aplicações entre superfícies.
+No Cálculo, a derivada aproxima uma função por uma aplicação linear. Para fazer o mesmo em superfícies, é preciso primeiro ter um espaço vetorial em cada ponto: o plano tangente. A diferencial de uma aplicação entre superfícies é, então, uma transformação linear entre planos tangentes.
 
 \section{Vetores e Planos Tangentes}
 %A seguir, definiremos formalmente o que significa um vetor ser tangente a uma superfície e introduziremos o conceito de plano tangente.
 
 %Seja $S$ uma superfície regular. Uma curva regular em $S$ é uma curva regular $\gamma:I\subset \R \to \R^3$ com $\gamma(t)\in S$ para todo $t\in I$.
 
-Sabemos que a derivada de uma curva em $\mathbb{R}^3$ fornece um vetor tangente à sua trajetória. Estenderemos este conceito restringindo as curvas à superfície.
+Os vetores tangentes a uma superfície são os vetores tangentes às curvas contidas nela.
 
 \begin{defic}[Vetor Tangente]\index{Vetor!tangente}
 Seja $S$ uma superfície regular. Um \textbf{vetor tangente} a $S$ em um ponto $p \in S$ é o vetor velocidade $\gamma'(0)$ de alguma curva diferenciável $\gamma: (-\varepsilon, \varepsilon) \to S$ tal que $\gamma(0) = p$.
 \end{defic}
 
-Em princípio, um ponto em uma superfície é cruzado por infinitas curvas, o que nos fornece uma infinidade de vetores tangentes. Reuniremos todos esses vetores em um único conjunto.
+
 
 \begin{defic}[Plano tangente]\index{Plano!tangente}
 O \defsymbol{T_pS}{plano tangente a $S$ em $p$}\textbf{plano tangente} $T_pS$ a uma superfície $S$ no ponto $p \in S$ é o conjunto de todos os vetores tangentes a $S$ em $p$, ou seja,
@@ -39,13 +39,13 @@ O \defsymbol{T_pS}{plano tangente a $S$ em $p$}\textbf{plano tangente} $T_pS$ a 
 % Assim, $w\in T_pS$ se, se somente se, existe $\gamma:(-\varepsilon,\varepsilon)\to S$ com $\gamma(0)=p$ e $\gammap(0)=w$.
 % \end{obs}
 
-A definição acima é puramente geométrica, mas não deixa explícito se o conjunto $T_pS$ possui estrutura algébrica (por exemplo, não é óbvio que a soma de dois vetores tangentes resulte em outro vetor tangente). A utilização de uma parametrização regular resolve esta questão.
+Pela definição, não é evidente que $T_pS$ seja um plano, nem que a soma de dois vetores tangentes seja um vetor tangente. Uma parametrização mostra que sim.
 
 Seja $\sigma: U \to W$ uma parametrização regular em torno de um ponto $p = \sigma(u_0, v_0)$. Se $\gamma(t) = \sigma(u(t), v(t))$ é uma curva regular em $S$ com $\gamma(0) = p$, a regra da cadeia estabelece que:
 \begin{equation*}
 \gammap(0) = u'(0)\sigma_u(u_0, v_0) + v'(0)\sigma_v(u_0, v_0).
 \end{equation*}
-Como $u'(0)$ e $v'(0)$ são números reais arbitrários que dependem da curva escolhida no plano de parâmetros, a equação acima indica que qualquer vetor tangente é uma combinação linear dos vetores $\sigma_u$ e $\sigma_v$.
+Logo, todo vetor tangente é uma combinação linear de $\sigma_u$ e $\sigma_v$.
 
 % Para compreender a estrutura do plano tangente, é útil considerar uma parametrização regular. Seja $\sigma: U \to W$ uma parametrização regular de uma superfície regular $S$ em torno de um ponto $p = \sigma(u_0, v_0)$. Se $\gamma(t) = \sigma(u(t), v(t))$ é uma curva regular em $S$ tal que $\gamma(0) = p$, então seu vetor tangente $\gammap(0)$ pode ser expresso, pela regra da cadeia, como
 % \begin{equation*}
@@ -53,54 +53,33 @@ Como $u'(0)$ e $v'(0)$ são números reais arbitrários que dependem da curva es
 % \end{equation*}
 
 \begin{center}
-\begin{tikzpicture}[scale=1]
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$u$} ;
-
-        \draw[->, looseness=.7] (2,1) to[bend left] node[midway,above] {$\sigma$}(6,2);
-        
+\begin{tikzpicture}[scale=1,>=stealth,line width=0.6pt]
+    \tdplotsetmaincoords{60}{125}
+    \draw[->] (0,-0.4) -- (0,1.7) node[right] {$v$};
+    \draw[->] (-0.4,0) -- (2.4,0) node[above] {$u$};
+    \draw[maincolor,fill=maincolor,fill opacity=.2] (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle;
+    \node at (1.75,1.5) {$U$};
+    \draw[->,looseness=.7] (2,1.1) to[bend left] node[midway,above] {$\sigma$} (4.6,2);
+    \begin{scope}[shift={(7.4,1.2)}, scale=1.25, tdplot_main_coords]
+        \draw[maincolor,thick,fill=maincolor!10,looseness=.6] (2,-2,-0.3) to[bend left] (2,2,-0.3) node[below] {$S$} to[bend left] (-2,2,-0.3) to[bend right] (-2,-2,-0.3) to[bend right] (2,-2,-0.3) -- cycle;
+        \draw[maincolor!60,densely dashed] plot[smooth cycle,tension=.8] coordinates {(1.15,0) (.8,.95) (-.1,1.15) (-1,.8) (-1.1,-.2) (-.6,-1.05) (.5,-.95)};
+        \draw[accentcolor!70,fill=accentcolor,fill opacity=.1] (-1.45,-1.45) -- (-1.45,1.45) -- (1.45,1.45) -- (1.45,-1.45) -- cycle;
+        \node[accentcolor] at (.95,.95) {\small$p+T_pS$};
+        \draw[accentcolor,very thick] plot[smooth] coordinates {(.35,-1.05) (.09,-.52) (0,0) (.09,.52) (.35,1.05)};
+        \node at (.3,-1.2) {\small$\gamma$};
+        \draw[->,thick] (0,0) -- (0,.95) node[above right=-2pt] {\small$\gamma'(0)$};
+        \fill (0,0) circle (1.3pt) node[above left=-1pt] {\small$p$};
     \end{scope}
-    
-    \draw [fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-
-    %\node at (1.8,1.5) {$U$};
-    
-    \begin{scope}[shift={(1,.5)},rotate=45, scale=1]
-    \draw[thick,red] (0,0) arc (270:240:1);
-    \draw[thick,red] (0,0) arc (270:300:1);
-    \filldraw (0,0) circle (1pt) node[right] {\small $(u_0,v_0)$};
-    \end{scope}
-    %\filldraw (1,1) circle (1pt) node[right] {$(u_0,v_0)$};
-
-\begin{scope}[shift={(8,1.5)}, scale=1, tdplot_main_coords]
-    \draw[thick,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[above] {$S$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  %\draw [fill=red,opacity=1,fill opacity=0.5] (0,0,0) circle (1);
-  \begin{scope}[shift={(1.4,.9)}, scale=1.6, rotate=180]
-      \draw [dashed, fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  %\draw [fill=black!30] plot [smooth cycle] coordinates {  (-1,-.6)(-.6,.5)(1,1)(.5,-.4)};
-  \begin{scope}[rotate=0, scale=1.5]
-    \draw[thick, red] (0,0) arc (270:240:1) node[below] {$\gamma$};
-    \draw[thick, red] (0,0) arc (270:300:1);
-    %\filldraw (0,0) circle (1pt);% node[right] {$(u(t),v(t))$};
-    \draw[->,line width=0.6pt,>=stealth] (0,0) to (-.6,0);
-    \end{scope}
-    \filldraw (0,0,0) circle (1pt) node[above] {$p$};
-    \draw[fill=gray,opacity=1, fill opacity=0.25] (-1.6,-1.6,0) -- (-1.6,1.6,0) -- (1.6,1.6,0) -- (1.6,-1.6,0) -- cycle;
-  %\node at (-1,1.35) {\small$W\cap S$};
-\end{scope}
+    \draw[accentcolor,very thick] (.55,.2) to[out=70,in=225] (.95,.6) to[out=45,in=250] (1.2,1.05);
+    \fill (.95,.6) circle (1.3pt);
 \end{tikzpicture}
+
+\nopagebreak\small Uma curva em $U$, a curva $\gamma$ correspondente em $S$ e o seu vetor tangente $\gamma'(0)$, contido no plano tangente em $p$.
 \end{center}
 
  %Isso demonstra que $\gammap(0)$ é uma combinação linear dos vetores $\sigma_u$ e $\sigma_v$.
 
-O próximo resultado mostra que o conjunto $T_pS$ é, de fato, um subespaço vetorial bidimensional do $\mathbb{R}^3$.
+
 
 \begin{prop}\label{prop:geracao-plano-tangente}
 Seja $p \in S$ e $\sigma(u,v)$ uma parametrização regular com $\sigma(u_0, v_0) = p$. O conjunto $T_pS$ é um subespaço vetorial de $\mathbb{R}^3$ de dimensão dois, gerado pelos vetores $\sigma_u$ e $\sigma_v$ no ponto $(u_0, v_0)$. Ou seja, 
@@ -145,58 +124,32 @@ As \textbf{curvas de parâmetro}\index{Curva!de parâmetro} associadas a uma car
 % \end{defic}
 
 \begin{center}
-    \begin{tikzpicture}[scale=1]
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$u$} ;
-
-        \draw[->, looseness=.7] (2,1) to[bend left] node[midway,above] {$\sigma$}(6,2);
-        
+    \begin{tikzpicture}[scale=1,>=stealth,line width=0.6pt]
+    \tdplotsetmaincoords{60}{125}
+    \draw[->] (0,-0.4) -- (0,1.7) node[right] {$v$};
+    \draw[->] (-0.4,0) -- (2.4,0) node[above] {$u$};
+    \draw[maincolor,fill=maincolor,fill opacity=.2] (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle;
+    \node at (1.75,1.5) {$U$};
+    \draw[->,looseness=.7] (2,1.1) to[bend left] node[midway,above] {$\sigma$} (4.6,2);
+    \begin{scope}[shift={(7.4,1.2)}, scale=1.25, tdplot_main_coords]
+        \draw[maincolor,thick,fill=maincolor!10,looseness=.6] (2,-2,-0.3) to[bend left] (2,2,-0.3) node[below] {$S$} to[bend left] (-2,2,-0.3) to[bend right] (-2,-2,-0.3) to[bend right] (2,-2,-0.3) -- cycle;
+        \draw[maincolor,fill=maincolor,fill opacity=.15] plot[smooth cycle,tension=.8] coordinates {(1.15,0) (.8,.95) (-.1,1.15) (-1,.8) (-1.1,-.2) (-.6,-1.05) (.5,-.95)};
+        \draw[accentcolor,very thick] plot[smooth] coordinates {(.95,.12) (.5,.03) (0,0) (-.5,.03) (-.95,.12)};
+        \draw[maincolor,very thick] plot[smooth] coordinates {(.12,-.95) (.03,-.5) (0,0) (.03,.5) (.12,.95)};
+        \draw[->,thick] (0,0) -- (.8,-.02) node[left] {\small$\sigma_u$};
+        \draw[->,thick] (0,0) -- (-.02,.8) node[above right=-1pt] {\small$\sigma_v$};
+        \fill (0,0) circle (1.3pt) node[above=1pt] {\small$p$};
     \end{scope}
-    
-    \draw [fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-
-    %\node at (1.8,1.5) {$U$};
-    
-    \begin{scope}[shift={(1,.5)},rotate=0, scale=1]
-    \draw[thick,red] (-.4,0) to (.4,0);
-    \draw[thick,blue] (0,-.4) to (0,.4);
-    \filldraw (0,0) circle (1pt); %node[right] {\small $(u_0,v_0)$};
-    \end{scope}
-    %\filldraw (1,1) circle (1pt) node[right] {$(u_0,v_0)$};
-
-\begin{scope}[shift={(8,1.5)}, scale=1, tdplot_main_coords]
-    \draw[thick,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[above] {$S$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  %\draw [fill=red,opacity=1,fill opacity=0.5] (0,0,0) circle (1);
-  \begin{scope}[shift={(1.4,.9)}, scale=1.6, rotate=180]
-      \draw [fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  %\draw [fill=black!30] plot [smooth cycle] coordinates {  (-1,-.6)(-.6,.5)(1,1)(.5,-.4)};
-  \begin{scope}[rotate=00, scale=1.5]
-    \draw[thick, blue] (0,0) arc (270:240:1);
-    \draw[thick, blue] (0,0) arc (270:300:1);
-    %\filldraw (0,0) circle (1pt);% node[right] {$(u(t),v(t))$};
-    \draw[->,line width=0.6pt,>=stealth] (0,0) to (-.6,0) node[right] {\small$\sigma_v$};
-    \end{scope}
-    \begin{scope}[rotate=-60, scale=1.5]
-    \draw[thick, red] (0,0) arc (270:240:1);
-    \draw[thick, red] (0,0) arc (270:300:1);
-    %\filldraw (0,0) circle (1pt);% node[right] {$(u(t),v(t))$};
-    \draw[->,line width=0.6pt,>=stealth] (0,0) to (-.6,0) node[right] {\small$\sigma_u$};
-    \end{scope}
-    \filldraw (0,0,0) circle (1pt); % node[above] {$p$};
-  %\node at (-1,1.35) {\small$W$};
-\end{scope}
+    \draw[accentcolor,very thick] (.5,.55) -- (1.4,.55);
+    \draw[maincolor,very thick] (.95,.05) -- (.95,1.05);
+    \fill (.95,.55) circle (1.3pt);
 \end{tikzpicture}
+
+\nopagebreak\small As curvas de parâmetro que passam por $p$ e os seus vetores tangentes $\sigma_u$ e $\sigma_v$.
 \end{center}
 
 
-\begin{exem} Consideremos $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=1\}$, o cilindro  parametrizada por $\sigma(u,v) = (\cos u, \sen u, v)$. Os vetores tangentes às curvas coordenadas são
+\begin{exem} Consideremos $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=1\}$, o cilindro parametrizado por $\sigma(u,v) = (\cos u, \sen u, v)$. Os vetores tangentes às curvas coordenadas são
 \begin{align*}
 \sigma_u &= (-\sen u, \cos u, 0), \\
 \sigma_v &= (0, 0, 1).
@@ -212,9 +165,7 @@ As \textbf{curvas de parâmetro}\index{Curva!de parâmetro} associadas a uma car
 
 \section{Diferencial de Funções e Aplicações}
 
-Com a estrutura de espaço vetorial do plano tangente estabelecida, podemos generalizar o conceito de derivada direcional. A ideia central é que a linearização de uma função ou aplicação geométrica em um ponto $p$ deve ser uma transformação linear operando estritamente sobre os vetores tangentes em $p$.
-
-Iniciaremos com o caso de funções escalares. Como os valores da função pertencem a $\mathbb{R}$, e o espaço tangente a $\mathbb{R}$ em qualquer ponto é naturalmente isomorfo ao próprio $\mathbb{R}$, a diferencial atuará como um funcional linear.
+A diferencial de uma função em um ponto $p$ generaliza a derivada direcional: ela diz com que velocidade a função varia quando se sai de $p$ na direção de um vetor tangente.
 
 \begin{defic}[Diferencial de uma função] \index{Diferencial!de uma função}
 Seja $f: S \to \mathbb{R}$ uma função diferenciável sobre uma superfície regular $S$ e $p \in S$. A \textbf{diferencial} de $f$ em $p$, denotada por $\dif{f}{p}$, é a aplicação linear $\dif{f}{p}: T_pS \to \mathbb{R}$ definida da seguinte forma: para qualquer vetor tangente $w \in T_pS$, se escolhermos uma curva suave $\gamma: (-\varepsilon, \varepsilon) \to S$ com $\gamma(0) = p$ e $\gamma'(0) = w$, então
@@ -223,7 +174,7 @@ Seja $f: S \to \mathbb{R}$ uma função diferenciável sobre uma superfície reg
 \end{equation*}
 \end{defic}
 
-Para que esta definição seja consistente, é necessário garantir que a operação não dependa da curva particular escolhida para representar o vetor $w$, e que a aplicação resultante preserve a estrutura de espaço vetorial.
+Há muitas curvas com o mesmo vetor tangente $w$. É preciso mostrar que o resultado não depende da curva escolhida e que a aplicação é linear.
 
 \begin{prop}
 A diferencial $\dif{f}{p}: T_pS \to \mathbb{R}$ de uma função diferenciável $f: S \to \mathbb{R}$ não depende da escolha da curva $\gamma$ e é, de fato, uma transformação linear.
@@ -239,20 +190,18 @@ Calculando a diferencial através desta curva, obtemos:
 &= \frac{d}{dt}\bigg|_{t=0} (f \circ \sigma)(u(t), v(t)) \\
 &= \frac{\partial (f \circ \sigma)}{\partial u}(u_0,v_0) \cdot a + \frac{\partial (f \circ \sigma)}{\partial v}(u_0,v_0) \cdot b.
 \end{align*}
-A expressão final depende exclusivamente das componentes $a$ e $b$ do vetor $w$ e das derivadas parciais da representação local $f \circ \sigma$. Logo, o resultado independe da curva $\gamma$ escolhida. 
-
-A linearidade de $\dif{f}{p}$ decorre imediatamente da linearidade da expressão algébrica em relação às componentes $(a,b)$. Em notação vetorial,
-$$\dif{f}{p}(w) = \nabla (f \circ \sigma)(u_0,v_0) \cdot (a,b),$$ o que caracteriza uma transformação linear de $\mathbb{R}^2$ em $\mathbb{R}$.
+A expressão só depende das componentes $a$ e $b$ do vetor $w$, e não da curva $\gamma$. Além disso,
+$$\dif{f}{p}(w) = \nabla (f \circ \sigma)(u_0,v_0) \cdot (a,b),$$ que é linear em $(a,b)$ e, portanto, em $w$.
 \end{proof}
 
 \begin{exem}[Diferencial da Função Altura] 
 Considere uma superfície regular $S$ e a função altura $f: S \to \mathbb{R}$ dada por $f(x,y,z) = z$, que sabemos ser diferenciável. Para calcular a ação de $\dif{f}{p}$ num vetor tangente $w \in T_pS$, tome uma curva $\gamma(t) = (x(t), y(t), z(t))$ em $S$ com $\gamma(0) = p$ e $\gamma'(0) = w = (w_1, w_2, w_3)$.
 Como $(f \circ \gamma)(t) = z(t)$, aplicando a definição obtemos:
 \[ \dif{f}{p}(w) = z'(0) = w_3 = w \cdot (0,0,1). \]
-A diferencial atua extraindo simplesmente a componente vertical do vetor tangente.
+A diferencial da altura é a componente vertical do vetor tangente.
 \end{exem}
 
-A extensão deste conceito para aplicações entre duas superfícies é direta.
+Para aplicações entre duas superfícies, a definição é a mesma.
 
 \begin{defic}[Diferencial de uma aplicação] \index{Diferencial!de uma aplicação}
 Seja $f: S_1 \to S_2$ uma aplicação diferenciável entre superfícies regulares, e seja $p \in S_1$. A \defsymbol{df_p}{diferencial de $f$ em $p$}\textbf{diferencial} de $f$ em $p$ é a aplicação linear $\dif{f}{p}: T_pS_1 \to T_{f(p)}S_2$ definida por: para todo $w \in T_pS_1$, se $w = \gamma'(0)$ para alguma curva suave $\gamma$ em $S_1$ com $\gamma(0) = p$, então
@@ -277,7 +226,7 @@ onde as derivadas da carta $\tilde{\sigma}$ são avaliadas em $(\tilde{u}_0, \ti
 
 Ademais, ao adotarmos as bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$, a representação matricial de $\dif{f}{p}$ é exatamente a matriz Jacobiana da representação local em $(u_0, v_0)$:
 \[ [\dif{f}{p}] = \begin{pmatrix} \alpha_u & \alpha_v \\ \beta_u & \beta_v \end{pmatrix} = J(\tilde{\sigma}^{-1} \circ f \circ \sigma). \]
-Por ser representada de forma única por uma matriz atuando sobre as coordenadas de $w$, $\dif{f}{p}$ é uma transformação linear.
+Em particular, $\dif{f}{p}$ é linear.
 \end{proof}
 
 \begin{exem}[Diferencial da Projeção Ortogonal]\index{Projeção!ortogonal} 
@@ -291,7 +240,7 @@ df_p(w) &= (f \circ \gamma)'(0) \\
 &= \frac{d}{dt}\bigg|_{t=0} \big(x(t), y(t),0\big) \\
 &= (x'(0), y'(0),0) = (w_1, w_2,0) = F(w).
 \end{align*}
-A diferencial desta projeção ortogonal atua projetando os vetores tangentes no plano $xy$.
+Ou seja, a diferencial projeta os vetores tangentes no plano $xy$.
 \end{exem}
 
 % \begin{exem}[Diferencial da Projeção Ortogonal] 
@@ -308,7 +257,7 @@ A diferencial desta projeção ortogonal atua projetando os vetores tangentes no
 % Geometricamente, a diferencial remove a componente vertical ($b\sigma_v$).
 % \end{exem}
 
-A diferencial herda propriedades fundamentais do cálculo, permitindo operar com aplicações compostas e inversas.
+A diferencial tem as mesmas propriedades da derivada em relação a composições e inversas.
 
 \begin{prop}\label{prop:prop-fundamentais-diferencial}
 Temos as seguintes propriedades para a diferencial:
@@ -320,12 +269,12 @@ Temos as seguintes propriedades para a diferencial:
 \end{enumerate}
 \end{prop}
 \begin{proof}
-A afirmação (1) é direta da definição. Para (2), seja $w = \gamma'(0) \in T_pS_1$. A curva imagem por $f_1$ é $\gamma_2 = f_1 \circ \gamma$, cujo vetor tangente em $f_1(p)$ é $\dif{f_1}{p}(w)$. A composição final resulta na curva $\gamma_3 = f_2 \circ \gamma_2 = (f_2 \circ f_1) \circ \gamma$. O vetor tangente a esta curva em $p$ é, por um lado, $\dif{(f_2 \circ f_1)}{p}(w)$ e, pelo outro, $\dif{f_2}{f_1(p)}(\gamma_2'(0)) = \dif{f_2}{f_1(p)}(\dif{f_1}{p}(w))$, provando a igualdade.
+A afirmação (1) é direta da definição. Para (2), seja $w = \gamma'(0) \in T_pS_1$. A curva imagem por $f_1$ é $\gamma_2 = f_1 \circ \gamma$, cujo vetor tangente em $f_1(p)$ é $\dif{f_1}{p}(w)$. A composição final resulta na curva $\gamma_3 = f_2 \circ \gamma_2 = (f_2 \circ f_1) \circ \gamma$. O vetor tangente a esta curva em $t=0$ é, por um lado, $\dif{(f_2 \circ f_1)}{p}(w)$ e, pelo outro, $\dif{f_2}{f_1(p)}(\gamma_2'(0)) = \dif{f_2}{f_1(p)}(\dif{f_1}{p}(w))$, provando a igualdade.
 
 Para (3), seja $g = f^{-1}$. Como $g \circ f = \mathrm{Id}_{S_1}$ e $f \circ g = \mathrm{Id}_{S_2}$, aplicamos a Regra da Cadeia em ambas as composições para obter $\dif{g}{f(p)} \circ \dif{f}{p} = \mathrm{Id}_{T_pS_1}$ e $\dif{f}{p} \circ \dif{g}{f(p)} = \mathrm{Id}_{T_{f(p)}S_2}$, o que garante que $\dif{f}{p}$ é um isomorfismo linear com inversa $(\dif{f}{p})^{-1} = \dif{g}{f(p)}$.
 \end{proof}
 
-A propriedade (3) acima admite uma volta local de extrema importância, caracterizando o análogo do Teorema da Função Inversa para as variedades bidimensionais.
+A propriedade (3) tem uma recíproca local, que é o Teorema da Função Inversa para superfícies.
 
 \begin{prop}[Teorema da Função Inversa para Superfícies]\index{Teorema!da Função Inversa para Superfícies} \label{prop:difeo_local}
 Sejam $S$ e $\tilde{S}$ superfícies e $f: S \to \tilde{S}$ uma aplicação diferenciável. A aplicação $f$ é um difeomorfismo local\index{Difeomorfismo!local} em $p \in S$ se, e somente se, a transformação linear $\dif{f}{p}: T_p S \to T_{f(p)} \tilde{S}$ for invertível.

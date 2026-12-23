@@ -52,7 +52,7 @@ isto é, $4r^2(\alpha_1+\alpha_2+\alpha_3)=4\pi r^2+4A(T)$. Basta dividir por $4
     \end{scope}
 \end{tikzpicture}
 
-\small À esquerda, um biângulo de ângulo $\alpha$. À direita, o triângulo $T$, os três círculos máximos e, atrás, o triângulo antípoda $T'$.
+\nopagebreak\small À esquerda, um biângulo de ângulo $\alpha$. À direita, o triângulo $T$, os três círculos máximos e, atrás, o triângulo antípoda $T'$.
 \end{center}
 
 Na esfera de raio $r$, temos $K=1/r^2$, e $A(T)/r^2$ é a integral de $K$ sobre $T$. É nesta forma que o resultado se estende a qualquer superfície. A integral de uma função sobre uma região é definida da mesma forma que a área.
@@ -100,7 +100,7 @@ Quando $K$ é constante, a integral é $K$ vezes a área $A(T)$ do triângulo.
     }
 \end{tikzpicture}
 
-\small Soma dos ângulos internos de um triângulo geodésico, conforme o sinal de $K$.
+\nopagebreak\small Soma dos ângulos internos de um triângulo geodésico, conforme o sinal de $K$.
 \end{center}
 \end{exem}
 
@@ -158,7 +158,7 @@ Seja $S \subset \mathbb{R}^3$ uma superfície regular, compacta, conexa e orient
     \node at (9.800,-1.15) {$g=3$}; \node at (9.800,-1.65) {$\chi=-4$};
 \end{tikzpicture}
 
-\small Superfícies de gênero $0$, $1$, $2$ e $3$.
+\nopagebreak\small Superfícies de gênero $0$, $1$, $2$ e $3$.
 \end{center}
 
 \begin{exem}[Esfera, toro e bitoro]\label{exem:euler_superficies}
@@ -211,7 +211,7 @@ A característica de Euler das superfícies mais comuns pode ser calculada diret
     \end{scope}
 \end{tikzpicture}
 
-\small Cubo projetado na esfera e toro obtido de um retângulo. Lados com a mesma cor são colados no sentido das setas.
+\nopagebreak\small Cubo projetado na esfera e toro obtido de um retângulo. Lados com a mesma cor são colados no sentido das setas.
 \end{center}
 
 A decomposição da esfera pelo cubo e a do toro acima não são triangulações no sentido da definição: as faces do cubo são quadrados, e os dois triângulos do toro se intersectam em três arestas (a menor triangulação do toro tem $7$ vértices). Mesmo assim, $V - E + F$ dá a característica de Euler, pois a fórmula vale também para decomposições em polígonos desse tipo.
@@ -246,7 +246,7 @@ Falta fazer aparecer o número de arestas. Cada face tem três arestas, e cada a
     \node[accentcolor] at (-15:.72) {$2\pi$};
 \end{tikzpicture}
 
-\small Os ângulos em torno de um vértice da triangulação somam $2\pi$.
+\nopagebreak\small Os ângulos em torno de um vértice da triangulação somam $2\pi$.
 \end{center}
 
 A integral $\iint_S K\,dA$ é chamada de \textbf{curvatura total}\index{Curvatura!total} de $S$. Pelo teorema, ela só depende do gênero: vale $4\pi$ para toda superfície homeomorfa à esfera, $0$ para todo toro e $-4\pi$ para todo bitoro, qualquer que seja a sua forma no espaço. Em particular, um toro em $\mathbb{R}^3$ sempre tem pontos com $K>0$ (Teorema \ref{teo:compacta_curvatura}) e, por isso, também tem pontos com $K<0$.
@@ -255,7 +255,7 @@ O teorema também vale para regiões com fronteira. Neste caso, entram na fórmu
 
 \section{Superfícies não orientáveis \texorpdfstring{\opcional}{★}}
 
-Toda superfície regular compacta em $\mathbb{R}^3$ é orientável. A faixa de Möbius (Exemplo \ref{exem:mobius}) não contradiz este fato, pois não é compacta. Para encontrar superfícies compactas não orientáveis, é preciso sair de $\mathbb{R}^3$.
+Toda superfície regular compacta em $\mathbb{R}^3$ é orientável (Corolário \ref{cor:orientabilidade}). A faixa de Möbius (Exemplo \ref{exem:mobius}) não contradiz este fato, pois não é compacta. Para encontrar superfícies compactas não orientáveis, é preciso sair de $\mathbb{R}^3$.
 
 \begin{defic}[Superfície abstrata]\index{Superfície!abstrata}
 Uma \textbf{superfície abstrata} é um conjunto $S$ coberto pelas imagens de aplicações injetoras $\sigma_i:U_i\to S$, as parametrizações, definidas em abertos $U_i\subset\mathbb{R}^2$, cujas mudanças de parâmetros $\sigma_i^{-1}\circ\sigma_j$ são difeomorfismos suaves entre abertos de $\mathbb{R}^2$.
@@ -309,7 +309,7 @@ Uma maneira de construir superfícies abstratas compactas é a que foi usada no 
     \end{scope}
 \end{tikzpicture}
 
-\small Lados com a mesma cor são colados no sentido das setas. Vértices com a mesma marca se tornam um só. A faixa destacada se torna uma faixa de Möbius.
+\nopagebreak\small Lados com a mesma cor são colados no sentido das setas. Vértices com a mesma marca se tornam um só. A faixa destacada se torna uma faixa de Möbius.
 \end{center}
 
 Invertendo a seta de um dos lados do toro, obtém-se a \textbf{garrafa de Klein}\index{Garrafa de Klein} $\mathbb{K}$. Invertendo também a do outro par, obtém-se o \textbf{plano projetivo}\index{Plano!projetivo} $\mathbb{P}$. As duas contêm uma faixa de Möbius e, por isso, não são orientáveis.
@@ -356,7 +356,7 @@ O plano projetivo também pode ser obtido de um hemisfério, colando cada ponto 
     \node at (0,-1.5) {$\mathbb{K}$}; \node at (3.2,-1.5) {$\mathbb{P}$}; \node at (6.3,-1.5) {$\mathbb{P}$};
 \end{tikzpicture}
 
-\small À esquerda, a garrafa de Klein: o gargalo atravessa a parede e se une ao fundo pelo lado de dentro. No centro, o plano projetivo como um hemisfério com pontos opostos do equador colados. À direita, o plano projetivo em $\mathbb{R}^3$. As autointerseções estão destacadas.
+\nopagebreak\small À esquerda, a garrafa de Klein: o gargalo atravessa a parede e se une ao fundo pelo lado de dentro. No centro, o plano projetivo como um hemisfério com pontos opostos do equador colados. À direita, o plano projetivo em $\mathbb{R}^3$. As autointerseções estão destacadas.
 \end{center}
 
 Todas as superfícies compactas são obtidas a partir de poucas peças.
@@ -382,7 +382,7 @@ A \defsymbol{S_1\# S_2}{soma conexa}\textbf{soma conexa} $S_1\# S_2$ de duas sup
     \node at (6.775,-1.1) {$S_1\# S_2$};
 \end{tikzpicture}
 
-\small A soma conexa de dois toros é o bitoro.
+\nopagebreak\small A soma conexa de dois toros é o bitoro.
 \end{center}
 
 \begin{prop}\label{prop:euler_soma}
