@@ -47,7 +47,7 @@ Se o produto interno é preservado, temos que
 $$\langle df_{\gamma(t)}(\gamma'(t)), df_{\gamma(t)}(\gamma'(t)) \rangle_{f(\gamma(t))} = \langle \gamma'(t), \gamma'(t) \rangle_{\gamma(t)}$$
 para todo $t$, implicando $\ell_1 = \ell_2$.
 
-Reciprocamente, suponha que $\ell_1 = \ell_2$ para qualquer curva $\gamma$ e qualquer intervalo de integração. Fixado $p \in S_1$ e $w \in T_p S_1$, considere uma curva $\gamma: (-\epsilon, \epsilon) \to S_1$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$. A igualdade dos comprimentos no intervalo $[0, s] \subset (-\epsilon, \epsilon)$ fornece:
+Reciprocamente, suponha que $\ell_1 = \ell_2$ para qualquer curva $\gamma$ e qualquer intervalo de integração. Fixado $p \in S_1$ e $w \in T_p S_1$, considere uma curva $\gamma: (-\varepsilon, \varepsilon) \to S_1$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$. A igualdade dos comprimentos no intervalo $[0, s] \subset (-\varepsilon, \varepsilon)$ fornece:
 $$ \int_{0}^{s} \sqrt{\langle \gamma'(t), \gamma'(t) \rangle} \, dt = \int_{0}^{s} \sqrt{\langle df_{\gamma(t)}(\gamma'(t)), df_{\gamma(t)}(\gamma'(t)) \rangle} \, dt. $$
 
 Como os integrandos são funções contínuas da variável $t$, derivando a equação acima em relação a $s$ e avaliando em $s=0$ pelo Teorema Fundamental do Cálculo, obtemos:
@@ -208,7 +208,7 @@ Logo, a Primeira Forma Fundamental de $\sigma_1$ é: $$ \I_1 = E_1 du^2 + 2F_1 d
 Como as Primeiras Formas Fundamentais de $\sigma_1$ e $\sigma_2$ são proporcionais, temos que a Projeção Estereográfica é uma aplicação conforme.
 \end{exem}
 
-\section{Aplicação equirreal}
+\section{Aplicação equirreal \texorpdfstring{\opcional}{★}}
 O último tipo de transformação que preserva propriedades métricas intrínsecas é a aplicação equirreal, que preserva a área.
 Se $\sigma: U \to W$ é uma parametrização de $S$, a área $A_\sigma(R)$ correspondente a uma região $R \subset U$ é dada por:
 $$ A_\sigma(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv = \iint_R \sqrt{EG - F^2}\, du dv.$$

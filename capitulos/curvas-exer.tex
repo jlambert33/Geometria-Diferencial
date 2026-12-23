@@ -187,7 +187,7 @@ Prove que:
 \end{exer}
 
 \begin{exer}
-    Seja $\gamma : I \to \mathbb{R}^2$ uma curva plana p.p.c.a. Prove que se $\ksinal(s_0) > 0$, $s_0 \in I$, então existe uma vizinhança $I_0 = (s_0 - \epsilon, s_0 + \epsilon)$ de $s_0$ em $I$ tal que $\gamma(I_0)$ está contido no semiplano determinado pela reta tangente a $\gamma$ em $s_0$ no qual aponta o vetor $\Nsinal(s_0)$. É verdadeira a recíproca?
+    Seja $\gamma : I \to \mathbb{R}^2$ uma curva plana p.p.c.a. Prove que se $\ksinal(s_0) > 0$, $s_0 \in I$, então existe uma vizinhança $I_0 = (s_0 - \varepsilon, s_0 + \varepsilon)$ de $s_0$ em $I$ tal que $\gamma(I_0)$ está contido no semiplano determinado pela reta tangente a $\gamma$ em $s_0$ no qual aponta o vetor $\Nsinal(s_0)$. É verdadeira a recíproca?
 \end{exer}
 
 \begin{exer}
@@ -202,7 +202,7 @@ Mostre que a tangente em $t$ da evoluta de $\gamma$ é normal a $\gamma$ em $t$.
 \end{exer}
 
 \begin{exer}
-    Seja $\gamma(s)$, $s \in [0,\ell]$, uma curva plana simples e fechada, parametrizada pelo comprimento de arco. Suponha que a curvatura com sinal satisfaça $0 < \ksinal(s) \leq c$, onde $c$ é uma constante (assim, $\gamma$ ``curva menos'' do que um círculo de raio $1/c$). Prove que
+    Seja $\gamma(s)$, $s \in [0,\ell]$, uma curva plana simples e fechada, parametrizada por comprimento de arco. Suponha que a curvatura com sinal satisfaça $0 < \ksinal(s) \leq c$, onde $c$ é uma constante (assim, $\gamma$ ``curva menos'' do que um círculo de raio $1/c$). Prove que
         $$\text{comprimento de } \gamma \geq \frac{2\pi}{c}.$$
 \end{exer}
 \begin{exer}
@@ -213,12 +213,12 @@ $$
 v = T(s) \cos \theta + B(s) \sen \theta
 $$
 para todo $s\in I$, onde $\{T(s), N(s), B(s)\}$ é o Triedro de Frenet de $\gamma$ em $s$.\\ (\textit{Dica: Inicie derivando o produto $v\cdot T(s)$.})
-\item Prove que se $\gamma$ é uma hélice então $$\dfrac{\kappa}{\tau}= tg\ \theta = constante$$
+\item Prove que se $\gamma$ é uma hélice então $$\dfrac{\kappa}{\tau}= \tg \theta,$$ que é constante.
 \end{enumerate}
 \end{exer}
 
 \begin{exer}
-Seja $\gamma: [0, \ell] \to \mathbb{R}^2$ uma curva plana simples, fechada e convexa, parametrizada pelo comprimento de arco $s$, possuindo orientação positiva (sentido anti-horário). Seja $\Nsinal(s)$ o vetor normal unitário definido de modo que a base $\{\gamma'(s), \Nsinal(s)\}$ possua orientação positiva. 
+Seja $\gamma: [0, \ell] \to \mathbb{R}^2$ uma curva plana simples, fechada e convexa, parametrizada por comprimento de arco $s$, possuindo orientação positiva (sentido anti-horário). Seja $\Nsinal(s)$ o vetor normal unitário definido de modo que a base $\{\gamma'(s), \Nsinal(s)\}$ possua orientação positiva. 
 A \textbf{curva paralela}\index{Curva!paralela} de $\gamma$ a uma distância constante $r > 0$ é definida pela parametrização:
 \[ \gamma_r(s) = \gamma(s) - r \Nsinal(s), \quad s \in [0, \ell]. \]
 Mostre que:
@@ -250,4 +250,9 @@ Mostre que:
 % \end{exer}
 
 %\end{multicols*}
+
+\begin{exer}
+    Mostre que o limaçon $\gamma(t) = ((1+2\cos t)\cos t, (1+2\cos t)\sen t)$, para $t\in\R$, tem apenas dois vértices. Por que isto não contradiz o Teorema dos Quatro Vértices?
+\end{exer}
+
 \end{supplementaryexercises}

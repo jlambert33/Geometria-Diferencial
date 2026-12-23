@@ -135,28 +135,28 @@ Como $N$ é unitário, então $N(p)$ está restrito à esfera unitária $S^2$.
 \end{tikzpicture}
 \end{center}
 
-Por definição, a aplicação de Gauss é diferenciável. O diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonal a $N(p)$. Então, $T_{N(p)} S^2$ pode ser identificado com $T_p S$, e o diferencial $dN_p$ atua como uma transformação linear $dN_p: T_p S \to T_p S$.
+Por definição, a aplicação de Gauss é diferenciável. A diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $N(p)$. Então, $T_{N(p)} S^2$ pode ser identificado com $T_p S$, e a diferencial $dN_p$ atua como uma transformação linear $dN_p: T_p S \to T_p S$.
 
-\begin{defic}[Aplicação de Weingarten]\index{Aplicação!de Weingarten} A \textbf{aplicação de Weingarten} $\mathcal{W}_{p,S}$ de $S$ em $p$ é definido por
-$$\mathcal{W}_{p,S} = -dN_p.$$ \end{defic}
+\begin{defic}[Aplicação de Weingarten]\index{Aplicação!de Weingarten} A \textbf{aplicação de Weingarten} $\mathcal{W}_p$ de $S$ em $p$ é definida por
+$$\mathcal{W}_p = -dN_p.$$ \end{defic}
 
 A aplicação de Weingarten é uma transformação linear no espaço tangente $T_p S$. A partir dela, definimos a Segunda Forma Fundamental:
 \begin{defic}[Segunda Forma Fundamental] A \textbf{Segunda Forma Fundamental}\index{Forma Fundamental!Segunda} de $S$ em $p$ é a função $\II_p: T_p S\to \R$ definida por
-$$ \II_p(w) = \langle \mathcal{W}_{p, S}(w), w \rangle_p, $$
+$$ \II_p(w) = \langle \mathcal{W}_p(w), w \rangle_p, $$
 onde $\langle \cdot, \cdot \rangle_p$ representa o produto interno do espaço euclidiano restrito ao plano tangente. \end{defic}
 
 \begin{exem} Considere $P \subset \mathbb{R}^3$ um plano.
-Como um plano $P$ é uma superfície orientável, ao escolhermos uma orientação, o campo normal unitário (e seu mapa de Gauss) $N$ é um vetor constante em todos os pontos $p \in P$. Uma vez que $N$ é uma função constante, seu diferencial é necessariamente a aplicação nula. Pela definição da aplicação de Weingarten $\mathcal{W}_p = -dN_p \equiv 0$ e sua Segunda Forma Fundamental é $\II \equiv 0$.
+Como um plano $P$ é uma superfície orientável, ao escolhermos uma orientação, o campo normal unitário (a aplicação de Gauss) $N$ é um vetor constante em todos os pontos $p \in P$. Uma vez que $N$ é uma função constante, sua diferencial é necessariamente a aplicação nula. Pela definição da aplicação de Weingarten $\mathcal{W}_p = -dN_p \equiv 0$ e sua Segunda Forma Fundamental é $\II \equiv 0$.
 \end{exem}
 
 \begin{exem}\label{exem:II_esfera} Consideremos a esfera $S_r$ de raio $r$ centrada na origem.
-Tomemos a orientação externa canônica, de modo que o vetor normal unitário em um ponto $p \in S_r$ é $N(p) = p/r$. A aplicação de Gauss é, portanto, dado por $N(p) = p/r$.
-Para obter o diferencial da aplicação de Gauss $dN_p$, tomamos um vetor tangente $w \in T_p S_r$. Seja $\gamma(t)$ uma curva suave em $S_r$ tal que $\gamma(0) = p$ e $\gammap(0) = w$. Assim,
+Tomemos a orientação externa canônica, de modo que o vetor normal unitário em um ponto $p \in S_r$ é $N(p) = p/r$. A aplicação de Gauss é, portanto, dada por $N(p) = p/r$.
+Para obter a diferencial da aplicação de Gauss $dN_p$, tomamos um vetor tangente $w \in T_p S_r$. Seja $\gamma(t)$ uma curva suave em $S_r$ tal que $\gamma(0) = p$ e $\gammap(0) = w$. Assim,
 \begin{align*}
 dN_p(w) &= \left.\frac{d}{dt}\right|_{t=0} N(\gamma(t)) = \left.\frac{d}{dt}\right|_{t=0} \left( \frac{\gamma(t)}{r} \right) \\
 &= \frac{1}{r} \gammap(0) = \frac{w}{r}.   
 \end{align*}
-Dessa forma, o diferencial $dN_p$ age no plano tangente como a multiplicação por $1/r$.
+Dessa forma, a diferencial $dN_p$ age no plano tangente como a multiplicação por $1/r$.
 Logo,
 $$\mathcal{W}_p(w) = -dN_p(w) = -\frac{w}{r}. $$
 Por fim, temos a {Segunda Forma Fundamental} 
@@ -195,9 +195,9 @@ Assim,
 
 Logo,
 \begin{align*}
-    \II_p(w) &= \langle - (a N_u + b N_v), a \sigma_u + b \sigma_v\rangle \\
-    &= - \langle N_u, \sigma_u\rangle a^2 - \langle N_u, \sigma_v\rangle ab - \langle N_v, \sigma_u\rangle ab
-    -\langle N_v, \sigma_v\rangle b^2 \\
+    \II_p(w) &= - (a N_u + b N_v)\cdot( a \sigma_u + b \sigma_v) \\
+    &= - (N_u\cdot \sigma_u) a^2 - (N_u\cdot \sigma_v) ab - (N_v\cdot \sigma_u) ab
+    -(N_v\cdot \sigma_v) b^2 \\
     &= \langle N, \sigma_{uu}\rangle a^2 + 2 \langle N, \sigma_{uv}\rangle ab 
     +\langle N, \sigma_{vv}\rangle b^2.
 \end{align*}
@@ -251,9 +251,9 @@ A norma deste vetor é dada por:
 
 Logo, o vetor normal unitário é:
 \begin{align*}
-N &= \frac{\sigma_u \times \sigma_v}{\lVert \sigma_u \times \sigma_v \rVert} \\
+N &= \frac{\sigma_u \times \sigma_v}{\| \sigma_u \times \sigma_v \|} \\
 %&= \frac{(-x z' \cos v,\,-x z' \sin v,\,x x')}{x} \\
-&= (-z' \cos v,\,-z' \sin v,\,x').
+&= (-z' \cos v,\,-z' \sen v,\,x').
 \end{align*}
 
 % O vetor normal unitário é dado por
@@ -304,7 +304,7 @@ Considere o desvio $d(h)$, definido como a projeção ortogonal do vetor desloca
 Como $|\varepsilon(h) \cdot N|\leq \|\varepsilon(h)\|\|N\|=\|\varepsilon(h)\|$, então:
 %Reconhecendo a expressão da Segunda Forma Fundamental $I\!I_p(w)$ e dividindo por $h^2$:
 \begin{equation*}
-    \lim_{h \to 0} \frac{d(h)}{h^2} = \frac{1}{2} I\!I_p(w).
+    \lim_{h \to 0} \frac{d(h)}{h^2} = \frac{1}{2} \II_p(w).
 \end{equation*}
 
 %Este limite estabelece que, localmente, a superfície afasta-se de seu plano tangente de forma parabólica na direção $w$, e o coeficiente de proporcionalidade deste afastamento é exatamente metade do valor da Segunda Forma Fundamental nessa direção.
@@ -315,10 +315,10 @@ Como $|\varepsilon(h) \cdot N|\leq \|\varepsilon(h)\|\|N\|=\|\varepsilon(h)\|$, 
 A forma de uma superfície $S$ está ligada à geometria das curvas que nela residem. A curvatura normal é a ferramenta que quantifica o quanto a própria superfície obriga essas curvas a flexionarem-se na direção do seu vetor normal.
 
 Para compreender esta medida, consideremos uma curva regular $\gamma(t)$ contida na superfície $S$. Sendo $N$ o campo de vetores normais à superfície, o vetor velocidade $\gamma'(t)$ é sempre ortogonal a $N(\gamma(t))$. Derivando a identidade $ \gamma'(t) \cdot N(\gamma(t))  = 0$ em relação a $t$, obtemos:
-\[  \gamma''(t)\cdot  N  +  \gamma'(t)\cdot dN(\gamma'(t))  = 0. \]
+\[  \gamma''(t)\cdot  N  +  \gamma'(t)\cdot dN_{\gamma(t)}(\gamma'(t))  = 0. \]
 
 Reorganizando os termos, vemos que a componente normal da aceleração da curva é dada por:
-\[  \gamma''(t)\cdot N  = - dN(\gamma'(t))\cdot \gamma'(t). \]
+\[  \gamma''(t)\cdot N  = - dN_{\gamma(t)}(\gamma'(t))\cdot \gamma'(t). \]
 
 Esta equação nos diz que a projeção da aceleração da curva na direção normal da superfície depende unicamente do vetor velocidade $\gamma'(t)$ no ponto. Isto implica que todas as curvas que passam por um ponto $p \in S$ com a mesma velocidade partilham a mesma componente normal de aceleração. 
 
@@ -327,7 +327,7 @@ Como esta propriedade é intrínseca à direção e ao ponto (e não à curva es
 \begin{defic}[Curvatura Normal]\index{Curvatura!normal}
 Seja $w \in T_pS$ um vetor tangente unitário a uma superfície $S$ num ponto $p$. A \textbf{curvatura normal} de $S$ na direção de $w$, denotada por $k_n(w)$, é o valor assumido pela Segunda Forma Fundamental nessa direção:
 \[ k_n(w) = \II_p(w) = -\langle dN_p(w), w \rangle. \]
-De forma equivalente, se $\gamma(s)$ é qualquer curva na superfície parametrizada pelo comprimento de arco passando por $p$ com vetor tangente $\gamma'(0) = w$, a curvatura normal é exatamente a componente normal da sua aceleração:
+De forma equivalente, se $\gamma(s)$ é qualquer curva na superfície parametrizada por comprimento de arco passando por $p$ com vetor tangente $\gamma'(0) = w$, a curvatura normal é exatamente a componente normal da sua aceleração:
 \[ k_n(w) = \gamma''(0)\cdot N(p). \]
 \end{defic}
 
@@ -356,7 +356,7 @@ De forma equivalente, se $\gamma(s)$ é qualquer curva na superfície parametriz
 \end{tikzpicture}
 \end{center}
 
-Agora, considere uma curva $\gamma(s)$ parametrizada pelo comprimento de arco (p.p.c.a) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas fórmulas de Frenet como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal em $p$. Assim:
+Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas fórmulas de Frenet como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal em $p$. Assim:
 $$ k_n(w) = \gammap' \cdot N = \kappa N_\gamma \cdot N. $$
 
 Se $\theta$ for o ângulo entre o vetor normal da curva, $N_\gamma$, e o vetor normal da superfície, $N$, em $p$, então o produto escalar é $N_\gamma \cdot N = \cos\theta$. Isso nos leva à relação:

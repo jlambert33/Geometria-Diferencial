@@ -1,6 +1,6 @@
 \chapter{Curvatura e topologia: o Teorema de Gauss-Bonnet}
 
-O Teorema de Gauss-Bonnet relaciona a curvatura de uma superfície com a sua topologia. A curvatura Gaussiana $K$ é local e depende da Primeira Forma Fundamental. A característica de Euler $\chi(S)$ é um número inteiro que não muda quando a superfície é deformada. Para uma superfície compacta e orientável,
+O Teorema de Gauss-Bonnet relaciona a curvatura de uma superfície com a sua topologia. A curvatura gaussiana $K$ é local e depende da Primeira Forma Fundamental. A característica de Euler $\chi(S)$ é um número inteiro que não muda quando a superfície é deformada. Para uma superfície compacta e orientável,
 $$\iint_S K dA = 2\pi\chi(S).$$
 Ao deformar uma esfera, por exemplo, a curvatura muda de ponto a ponto, mas a sua integral continua igual a $4\pi$.
 
@@ -162,7 +162,7 @@ Se $\varphi_i(s)$ é uma determinação contínua do ângulo orientado que a tan
 
 \section{O Teorema de Gauss-Bonnet Local}
 
-Seja $R \subset S$ uma região simples, cuja fronteira $\partial R$ é percorrida por uma curva $\gamma(s)$ parametrizada pelo comprimento de arco e orientada positivamente.
+Seja $R \subset S$ uma região simples, cuja fronteira $\partial R$ é percorrida por uma curva $\gamma(s)$ parametrizada por comprimento de arco e orientada positivamente.
 
 % Seja $V(s)$ é o vetor conormal 
 
@@ -751,7 +751,7 @@ A hipótese de que a região é simples é necessária. No cilindro, em que $K=0
 \section{Exercícios}
 
 \begin{exer}
-No toro $\sigma(u,v)=((a+b\cos u)\cos v,(a+b\cos u)\sen v,b\sen u)$, com $a>b>0$, a curvatura Gaussiana é
+No toro $\sigma(u,v)=((a+b\cos u)\cos v,(a+b\cos u)\sen v,b\sen u)$, com $a>b>0$, a curvatura gaussiana é
 \[ K=\frac{\cos u}{b(a+b\cos u)}. \]
 Calcule diretamente $\iint_S K\,dA$ e compare com o Teorema de Gauss-Bonnet.
 \end{exer}
@@ -764,25 +764,3 @@ Seja $R$ a calota da esfera de raio $r$ limitada pelo paralelo de latitude $\phi
 Dois meridianos da esfera de raio $r$ fazem um ângulo $\alpha$ nos polos, com $0<\alpha<\pi$. Use o Teorema de Gauss-Bonnet para mostrar que a área do biângulo entre eles é $2\alpha r^2$.
 \end{exer}
 
-\begin{exer}
-Um \textbf{polígono geodésico}\index{Polígono geodésico} é uma região simples $P$ cuja fronteira é formada por $n$ arcos de geodésicas. Mostre que a soma dos seus ângulos internos é
-\[ (n-2)\pi+\iint_P K\,dA. \]
-Conclua que, em uma superfície com $K<0$, não existem retângulos, isto é, polígonos geodésicos com quatro ângulos retos.
-\end{exer}
-
-\begin{exer}
-Seja $S\subset\mathbb{R}^3$ uma superfície compacta, conexa e orientável com $K>0$ em todos os pontos.
-\begin{enumerate}[a)]
-    \item Mostre que $S$ é homeomorfa a uma esfera.
-    \item Mostre que duas geodésicas fechadas e simples de $S$ sempre se intersectam. \textit{Dica: se não se intersectassem, limitariam uma região homeomorfa a um cilindro, em que $\chi=0$.}
-\end{enumerate}
-\end{exer}
-
-\begin{exer}
-Considere uma triangulação de uma superfície compacta, com $V$ vértices, $E$ arestas e $F$ faces.
-\begin{enumerate}[a)]
-    \item Mostre que $E=3(V-\chi)$.
-    \item Explique por que $E\leq\frac{V(V-1)}{2}$.
-    \item Conclua que toda triangulação do toro tem pelo menos $7$ vértices.
-\end{enumerate}
-\end{exer}

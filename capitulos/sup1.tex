@@ -34,7 +34,7 @@ Dado um subconjunto $S \subset \mathbb{R}^3$ e um ponto $p \in S$, uma \textbf{v
 
 \item (Condição de regularidade)\index{Condição! de regularidade} 
 %Para todo $(u,v) \in U$, a aplicação diferencial $D_{(u,v)}\sigma$ é injetiva. Esta condição é chamada de regularidade e é equivalente a afirmar que 
-Para todo $(u,v) \in U$, os vetores $\sigma_u = \frac{\partial \sigma}{\partial u}$ e $\sigma_v = \frac{\partial \sigma}{\partial v}$ são linearmente independentes, ou seja, $\sigma_u \times \sigma_v \neq \mathbf{0}$. 
+Para todo $(u,v) \in U$, os vetores $\sigma_u = \frac{\partial \sigma}{\partial u}$ e $\sigma_v = \frac{\partial \sigma}{\partial v}$ são linearmente independentes, ou seja, $\sigma_u \times \sigma_v \neq 0$. 
 \end{enumerate}
 \end{defic}
 
@@ -683,8 +683,8 @@ Agora, calculamos o produto vetorial de $\tilde{\sigma}_{\tilde{u}}$ e $\tilde{\
 O termo escalar resultante $(u_{\tilde{u}}v_{\tilde{v}} - v_{\tilde{u}}u_{\tilde{v}})$ é precisamente o determinante da matriz Jacobiana do mapa de transição $\Phi$: 
 \[ \det(J(\Phi)) = \begin{vmatrix} u_{\tilde{u}} & u_{\tilde{v}} \\ v_{\tilde{u}} & v_{\tilde{v}} \end{vmatrix} \]
 
-Como $\Phi$ é um difeomorfismo, possui inversa $\Phi^{-1}$ suave. Pela regra da cadeia, $J(\Phi)J(\Phi^{-1}) = J(\Phi \circ \Phi^{-1}) = J(id) = \Id$ e, analogamente, $J(\Phi^{-1}\circ\Phi)=\Id$, o que implica que $J(\Phi)$ é uma matriz invertível e seu determinante é não nulo em todo o domínio $\tilde{U}$. Sendo $\sigma$ regular, sabemos que $\sigma_u \times \sigma_v \neq \mathbf{0}$. Portanto, o produto por um escalar não nulo garante que:
-\[ \tilde{\sigma}_{\tilde{u}} \times \tilde{\sigma}_{\tilde{v}} \neq \mathbf{0} \]
+Como $\Phi$ é um difeomorfismo, possui inversa $\Phi^{-1}$ suave. Pela regra da cadeia, $J(\Phi)J(\Phi^{-1}) = J(\Phi \circ \Phi^{-1}) = J(id) = \Id$ e, analogamente, $J(\Phi^{-1}\circ\Phi)=\Id$, o que implica que $J(\Phi)$ é uma matriz invertível e seu determinante é não nulo em todo o domínio $\tilde{U}$. Sendo $\sigma$ regular, sabemos que $\sigma_u \times \sigma_v \neq 0$. Portanto, o produto por um escalar não nulo garante que:
+\[ \tilde{\sigma}_{\tilde{u}} \times \tilde{\sigma}_{\tilde{v}} \neq 0 \]
 em todos os pontos, concluindo a prova.
 \end{proof}
 

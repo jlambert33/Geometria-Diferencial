@@ -1,12 +1,12 @@
 \chapter{Curvaturas gaussiana e média}
 
-A curvatura gaussiana e a curvatura média são as medidas fundamentais da curvatura de uma superfície. Elas são definidas diretamente a partir do Mapa de Weingarten, o que garante que quantifiquem a taxa de variação do vetor normal $N$ através do espaço tangente $T_p S$.
+A curvatura gaussiana e a curvatura média são as medidas fundamentais da curvatura de uma superfície. Elas são definidas diretamente a partir da aplicação de Weingarten, o que garante que quantifiquem a taxa de variação do vetor normal $N$ através do espaço tangente $T_p S$.
 
 % Para esta aula, utilizaremos $E, F, G$ para os coeficientes da Primeira Forma Fundamental ($\text{I}$) e $e, f, g$ para os coeficientes da Segunda Forma Fundamental ($\text{\II}$), onde: $$ \text{I} = E du^2 + 2F dudv + G dv^2 \quad \text{e} \quad \text{\II} = e du^2 + 2f dudv + g dv^2 $$
 
 % O Mapa de Weingarten $W_{p, S}: T_p S \to T_p S$ é uma transformação linear que descreve a taxa de variação do vetor normal unitário $N$.
 
-\begin{defic}[Curvaturas gaussiana e média]\index{Curvatura!gaussiana}\index{Curvatura!média} Seja $\mathcal{W}$ o mapa de Weingarten de uma superfície orientada $S$ em um ponto $p$. A \textbf{curvatura Gaussiana} $K$ e a \textbf{curvatura Média} $H$ de $S$ em $p$ são definidas por
+\begin{defic}[Curvaturas gaussiana e média]\index{Curvatura!gaussiana}\index{Curvatura!média} Seja $\mathcal{W}$ a aplicação de Weingarten de uma superfície orientada $S$ em um ponto $p$. A \textbf{curvatura gaussiana} $K$ e a \textbf{curvatura média} $H$ de $S$ em $p$ são definidas por
 \begin{align*} K &= \det(\mathcal{W}), \\
 H &= \frac{1}{2} \tr(\mathcal{W}).
 \end{align*} \end{defic}
@@ -16,7 +16,7 @@ $$
 \det (-\mathcal{W})=\det \mathcal{W} \quad \text{ e }\quad \tr(-\mathcal{W}) = -\tr\mathcal{W}.
 $$
 
-Assim, a curvatura Gaussiana $K$ é independente da escolha da orientação da superfície. A curvatura Média $H$, no entanto, muda de sinal se a orientação for revertida.
+Assim, a curvatura gaussiana $K$ é independente da escolha da orientação da superfície. A curvatura média $H$, no entanto, muda de sinal se a orientação for revertida.
 
 Para calcular $K$ e $H$ na prática, precisamos da representação matricial da aplicação de Weingarten $\mathcal W$ em relação à base local $\{\sigma_u, \sigma_v\}$ do plano tangente $T_p S$.
 Sejam $A_\I$ e $A_{\II}$ as matrizes que representam as Formas Fundamentais:
@@ -28,7 +28,7 @@ O determinante de $A_\I$ é $\det(A_\I) = EG - F^2$, e este valor é sempre posi
 A matriz da aplicação de Weingarten $\mathcal{W}$ em relação à base $\{\sigma_u, \sigma_v\}$ é dada por:
 $$\mathcal{W} = A_\I^{-1} A_{\II} =  \frac{1}{EG - F^2} \begin{pmatrix} e \cdot G - f \cdot F & f \cdot G - g \cdot F \\ f \cdot E - e \cdot F & g \cdot E - f \cdot F \end{pmatrix}$$
 \end{prop}
-\begin{proof} Seja $M$ a matriz do Mapa de Weingarten $\mathcal{W}$ em relação à base $\{\sigma_u, \sigma_v\}$:
+\begin{proof} Seja $M$ a matriz da aplicação de Weingarten $\mathcal{W}$ em relação à base $\{\sigma_u, \sigma_v\}$:
 $$ M = \begin{pmatrix} a & c \\ b & d \end{pmatrix}.$$
 
 Sabemos que:
@@ -54,7 +54,7 @@ A forma explícita é facilmente obtida a partir da inversa de $A_\I$.
 \end{proof}
 
 
-\begin{coro}\label{coro:gaussianamedia} A curvatura Gaussiana $K$ e a curvatura Média $H$ são dadas pelas seguintes fórmulas, em termos dos coeficientes das Formas Fundamentais: $$ K = \frac{eg - f^2}{EG - F^2} $$ $$ H = \frac{eG - 2fF + gE}{2(EG - F^2)} $$ \end{coro}
+\begin{coro}\label{coro:gaussianamedia} A curvatura gaussiana $K$ e a curvatura média $H$ são dadas pelas seguintes fórmulas, em termos dos coeficientes das Formas Fundamentais: $$ K = \frac{eg - f^2}{EG - F^2} $$ $$ H = \frac{eG - 2fF + gE}{2(EG - F^2)} $$ \end{coro}
 \begin{proof} O cálculo destas fórmulas é feito imediatamente a partir da matriz $\mathcal{W}$: 
 \begin{align*}
 K &= \det(\mathcal{W}) = \det(A_\I^{-1} A_{\II}) = \frac{\det(A_{\II})}{\det(A_\I)} = \frac{eg - f^2}{EG - F^2}, \\
@@ -63,7 +63,7 @@ H &= \frac{1}{2} \text{tr}(\mathcal{W}) = \frac{1}{2} \cdot \frac{(eG - fF) + (g
 
 \end{proof}
 
-\begin{exem}\label{exem:revolucao_K}  Considere uma superfície de revolução parametrizada por $$\sigma(u, v) = (x(u) \cos v, x(u) \sin v, z(u)),$$
+\begin{exem}\label{exem:revolucao_K}  Considere uma superfície de revolução parametrizada por $$\sigma(u, v) = (x(u) \cos v, x(u) \sen v, z(u)),$$
 onde $x(u) > 0$ e $(x')^2 + (z')^2 = 1$.
 Os coeficientes das formas fundamentais são: \begin{itemize} 
 \item Primeira Forma: $E=1$, $F=0$, $G=x^2$. Logo, $EG - F^2 = x^2$. 
@@ -78,7 +78,7 @@ Assim,
 &= -(x')^2 x'' - x'' (z')^2 \\
 &= -x'' (x'^2 + z'^2) = -x''
 \end{align*}
-Portanto, a curvatura Gaussiana é: $$ K = \frac{x (-x'')}{x^2} = - \frac{x''}{x}.$$ %Este resultado é notável, pois expressa $K$ em termos puramente da função $f$ da curva perfil, validando o resultado obtido no Exemplo 8.1.4 do Pressley.
+Portanto, a curvatura gaussiana é: $$ K = \frac{x (-x'')}{x^2} = - \frac{x''}{x}.$$ %Este resultado é notável, pois expressa $K$ em termos puramente da função $f$ da curva perfil, validando o resultado obtido no Exemplo 8.1.4 do Pressley.
 \end{exem}
 
 \begin{exem}[Esfera]
@@ -96,24 +96,24 @@ Logo,
 $$
 K = - \frac{{x''}}{x} = - \frac{- \frac{1}{r} \cos\left(\frac{u}{r}\right)}{r \cos\left(\frac{u}{r}\right)} = \frac{1}{r^2}.
 $$
-Este resultado mostra que a curvatura Gaussiana da esfera de raio $r$ é constante e inversamente proporcional ao quadrado do raio. Por exemplo, para a esfera unitária ($r=1$), $K=1$.
+Este resultado mostra que a curvatura gaussiana da esfera de raio $r$ é constante e inversamente proporcional ao quadrado do raio. Por exemplo, para a esfera unitária ($r=1$), $K=1$.
 \end{exem}
 
 
 \section{A interpretação geométrica de Gauss}
 
-Inicialmente, definimos a curvatura Gaussiana $K$ em um ponto $p$ da superfície $S$ como o determinante do Mapa de Weingarten $\mathcal{W}_p$. Contudo, Gauss descobriu uma forma de calcular $K$ utilizando a aplicação de Gauss $N$ diretamente, em vez de sua diferencial (a aplicação de Weingarten).
+Inicialmente, definimos a curvatura gaussiana $K$ em um ponto $p$ da superfície $S$ como o determinante da aplicação de Weingarten $\mathcal{W}_p$. Contudo, Gauss descobriu uma forma de calcular $K$ utilizando a aplicação de Gauss $N$ diretamente, em vez de sua diferencial (a aplicação de Weingarten).
 
 Lembrem-se de que a aplicação de Gauss $N: S \to S^2$ mapeia cada ponto $p \in S$ para o vetor normal unitário ${N}_p$ na esfera unitária $S^2$.
 
-A interpretação geométrica do módulo da curvatura Gaussiana $|K|$ em um ponto $p$ é dada pela taxa de variação da área de uma pequena região da superfície sob a ação da aplicação de Gauss, em comparação com a área da própria região na superfície.
+A interpretação geométrica do módulo da curvatura gaussiana $|K|$ em um ponto $p$ é dada pela taxa de variação da área de uma pequena região da superfície sob a ação da aplicação de Gauss, em comparação com a área da própria região na superfície.
 
 Esta interpretação geométrica é um precursor do \textit{Teorema Egregium de Gauss}, que será estudado em aulas futuras.
 
 %A interpretação geométrica da curvatura Gaussiana $K$, descoberta por Gauss, é um resultado fundamental que conecta a variação do campo normal de uma superfície com a própria curvatura, independentemente das derivadas da parametrização de segunda ordem, exceto indiretamente através de $K$.
 
 \begin{teo}
-Seja $S$ uma superfície orientada e $\sigma: U \to W\subset S$ um sistema de coordenadas, com $(u_0, v_0) \in U$. Seja $R_\delta$ um disco de centro $(u_0, v_0)$ e raio $\delta$ contido em $U$. Denotamos por $A_\sigma(R_\delta)$ a área da região $\sigma(R_\delta)$ na superfície e $A_N(R_\delta)$ a área da imagem dessa região sob a aplicação de Gauss $N$. Então, a curvatura Gaussiana $K$ no ponto $p = \sigma(u_0, v_0)$ satisfaz:
+Seja $S$ uma superfície orientada e $\sigma: U \to W\subset S$ um sistema de coordenadas, com $(u_0, v_0) \in U$. Seja $R_\delta$ um disco de centro $(u_0, v_0)$ e raio $\delta$ contido em $U$. Denotamos por $A_\sigma(R_\delta)$ a área da região $\sigma(R_\delta)$ na superfície e $A_N(R_\delta)$ a área da imagem dessa região sob a aplicação de Gauss $N$. Então, a curvatura gaussiana $K$ no ponto $p = \sigma(u_0, v_0)$ satisfaz:
 $$
 \lim_{\delta \to 0} \frac{A_N(R_\delta)}{A_\sigma(R_\delta)} = |K(p)|
 $$
@@ -176,16 +176,16 @@ Como $\varepsilon>0$ pode ser arbitrariamente pequeno, a razão das áreas deve 
 
 %Esta interpretação nos diz que o valor absoluto da curvatura Gaussiana $|K(p)|$ mede o quanto a aplicação de Gauss está distorcendo a área local na vizinhança de $p$. Se a superfície for ``muito curvada'' em $p$ (grande $|K|$), a vizinhança é ``espalhada'' para uma área grande na esfera $S^2$.
 
-\begin{exem}[Plano] Se $S$ é um plano, o vetor normal $N$ é constante. Logo, a imagem de qualquer região $R$ sob o Mapa de Gauss $N(R)$ é apenas um ponto na esfera $S^2$, e $A_N(R) = 0$. Consequentemente, $\frac{A_N}{A_\sigma} = 0$, o que confirma que $K=0$ para o plano.
+\begin{exem}[Plano] Se $S$ é um plano, o vetor normal $N$ é constante. Logo, a imagem de qualquer região $R$ sob a aplicação de Gauss $N(R)$ é apenas um ponto na esfera $S^2$, e $A_N(R) = 0$. Consequentemente, $\frac{A_N}{A_\sigma} = 0$, o que confirma que $K=0$ para o plano.
 \end{exem}
 
-\begin{exem}[Esfera Unitária] A curvatura Gaussiana da esfera de raio $r$ é $K = 1/r^2$. Para a esfera unitária ($r=1$), $K=1$. A aplicação de Gauss é, essencialmente, a aplicação identidade ou antípoda, mapeando uma região $R$ de $S^2$ para uma região $N(R)$ que possui a mesma área na esfera unitária. Assim, $A_N(R) = A_\sigma(R)$, ou seja, $|K|=1$.
+\begin{exem}[Esfera Unitária] A curvatura gaussiana da esfera de raio $r$ é $K = 1/r^2$. Para a esfera unitária ($r=1$), $K=1$. A aplicação de Gauss é, essencialmente, a aplicação identidade ou antípoda, mapeando uma região $R$ de $S^2$ para uma região $N(R)$ que possui a mesma área na esfera unitária. Assim, $A_N(R) = A_\sigma(R)$, ou seja, $|K|=1$.
 \end{exem}
 
 \section{Exercícios}
 
 \begin{exer}
-Mostre que as curvaturas Gaussiana e média da superfície $z = f(x,y)$, onde $f$ é uma função suave, são dadas por:
+Mostre que as curvaturas gaussiana e média da superfície $z = f(x,y)$, onde $f$ é uma função suave, são dadas por:
 \begin{align*}
 K &= \frac{f_{xx} f_{yy} - f_{xy}^2}{(1 + f_x^2 + f_y^2)^2}, \\
 H &= \frac{(1 + f_y^2)f_{xx} - 2 f_x f_y f_{xy} + (1 + f_x^2)f_{yy}}{2(1 + f_x^2 + f_y^2)^{3/2}}.

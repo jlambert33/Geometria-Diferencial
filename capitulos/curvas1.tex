@@ -19,7 +19,7 @@
     axis/.style={-{Stealth[length=2mm]}, black!60}
 }
 
-Podemos abordar o conceito de curvas de duas maneiras principais: como um conjunto de pontos definido por equações cartesianas (curvas de nível) ou como um caminho percorrido ao longo do tempo (curvas parametrizadas).
+Há duas maneiras de descrever uma curva: como um conjunto de pontos, dado por equações (curva de nível), ou como um caminho percorrido ao longo do tempo (curva parametrizada).
 %\section{Curvas de Nível}
 
 Uma curva pode ser descrita pela sua equação cartesiana $f(x, y) = c$, onde $f$ é uma função de $x$ e $y$, e $c$ é uma constante. Deste ponto de vista, uma curva é um conjunto de pontos:
@@ -27,7 +27,7 @@ Uma curva pode ser descrita pela sua equação cartesiana $f(x, y) = c$, onde $f
 
 Exemplos em $\mathbb{R}^2$ incluem: \begin{itemize} \item Uma linha reta: $y - 2x = 1$. \item Uma circunferência: $x^2 + y^2 = 1$. \item Uma parábola: $y - x^2 = 0$. \end{itemize}
 
-Em $\mathbb{R}^3$, para descrever curvas de nível, são necessárias duas equações, pois uma curva em $\mathbb{R}^3$ pode ser vista como a interseção de duas superfícies de nível: $f(x, y, z) = c_1$ e $g(x, y, z) = c_2$.
+Em $\mathbb{R}^3$, são necessárias duas equações, pois a curva é a interseção de duas superfícies de nível: $f(x, y, z) = c_1$ e $g(x, y, z) = c_2$.
 
 %\section{Curvas Parametrizadas}
 Outra forma de representar uma curva é como um caminho percorrido ao longo do tempo.
@@ -48,21 +48,21 @@ Quando a imagem de uma curva parametrizada está contida em uma curva de nível 
  %\begin{itemize} \item \textbf{Asteroide:} A curva parametrizada $\gamma(t) = (\cos^3 t, \sen^3 t)$ para $t \in \mathbb{R}$ possui a equação cartesiana $x^{2/3} + y^{2/3} = 1$. O vetor tangente desta curva anula-se nos pontos $( \pm 1, 0)$ e $(0, \pm 1)$, que correspondem às cúspides do asteroide. \end{itemize}
  
 %\section{Curvas Suaves e Vetor Tangente}
-Em Geometria Diferencial, estamos particularmente interessados em curvas que podem ser estudadas com ferramentas de cálculo.
+Para estudar curvas com as ferramentas do cálculo, é preciso poder derivá-las.
 
 \begin{defic}\index{Função!suave}
    Uma função $f: I \to \mathbb{R}$ é dita \textbf{suave} (ou infinitamente diferenciável) se todas as suas derivadas $\dfrac{d^n f}{dt^n}$ existem para todo $n \ge 1$ e para todo $t \in I$. 
 \end{defic}
 
-Sabe-se que se $f, g: I \to \mathbb{R}$ são suaves, então $f+g$, $f\cdot g$, $1/f$ (onde definido) e $f \circ g$ também são suaves.
+Se $f, g: I \to \mathbb{R}$ são suaves, então $f+g$, $f\cdot g$, $1/f$ (onde definido) e $f \circ g$ também são suaves.
 
 Uma função vetorial $\gamma(t) = (\gamma_1(t), \dots, \gamma_n(t))$ é dita \textbf{suave} se cada uma de suas funções componentes $\gamma_i(t)$ é suave.
 
 \begin{obs}
-    A partir de agora, todas as curvas parametrizadas estudadas neste material serão assumidas como suaves.
+    Daqui em diante, todas as curvas parametrizadas são suaves, a menos que se diga o contrário.
 \end{obs}
 
-Dada uma curva parametrizada $\gamma$, sua primeira derivada $\gamma'(t)$ é chamada de \textbf{vetor tangente}\index{Vetor!tangente} de $\gamma$ no ponto $\gamma(t)$. Podemos denotar $\frac{d\gamma}{dt}$ por $\gamma'(t)$ ou $\dot{\gamma}(t)$. Formalmente, o vetor tangente é definido como um limite:
+Dada uma curva parametrizada $\gamma$, sua primeira derivada $\gamma'(t)$ é chamada de \textbf{vetor tangente}\index{Vetor!tangente} de $\gamma$ no ponto $\gamma(t)$. Também se escreve $\frac{d\gamma}{dt}$ ou $\dot{\gamma}(t)$. Como toda derivada, ele é um limite:
 \[ \gamma'(t) = \lim_{h \to 0} \frac{\gamma(t+h) - \gamma(t)}{h}. \]
 
 \begin{center}
@@ -118,7 +118,7 @@ Geometricamente, uma reta tangente a uma curva $C$ em um ponto $p \in C$ é uma 
 %Vejamos alguns exemplos de curvas.
 
 \begin{exem}
-A curva $\gamma(t) = (t, |t|)$ não é suave em $t=0$ devido à função valor absoluto. Logo, não é diferenciável e não pode ter um vetor tangente bem definido neste ponto.
+A curva $\gamma(t) = (t, |t|)$ não é diferenciável em $t=0$, por causa do valor absoluto. Nesse ponto, ela não tem vetor tangente.
 \begin{center}
     \begin{tikzpicture}[scale=1.5]
         \tkzInit[xmin=-1.5, xmax=1, xstep=1, ymin=0,ymax=1]
@@ -130,7 +130,7 @@ A curva $\gamma(t) = (t, |t|)$ não é suave em $t=0$ devido à função valor a
     \end{center}
 \end{exem}
 \begin{exem}
-Considere a curva $\gamma(t) = (t^3, t^2)$. O vetor tangente é $\gamma'(t) = (3t^2, 2t)$. Em $t=0$, $\gamma'(0) = (0,0)$, o que significa que o vetor tangente é nulo. Este é um exemplo de \textbf{cúspide}\index{Cúspide}, onde a curva para momentaneamente (pois tem velocidade nula) e a direção da tangente não é bem definida.
+Considere a curva $\gamma(t) = (t^3, t^2)$. O vetor tangente é $\gamma'(t) = (3t^2, 2t)$. Em $t=0$, ele é nulo. A curva para por um instante e volta, formando um bico, chamado de \textbf{cúspide}\index{Cúspide}. Uma curva suave pode, portanto, ter bicos nos pontos em que a velocidade se anula.
 \begin{center}
     \begin{tikzpicture}[scale=1.5]
     \tkzInit[xmin=-1.5, xmax=1, xstep=1, ymin=0,ymax=1]
@@ -143,7 +143,7 @@ Considere a curva $\gamma(t) = (t^3, t^2)$. O vetor tangente é $\gamma'(t) = (3
 
 \end{exem}
 \begin{exem}
-Uma curva pode possuir autointerseção. Por exemplo, o vetor tangente de $\gamma(t) = (t^3 - 4t, t^2 - 4)$  na origem depende do instante $t$ em que a curva passa pelo ponto.
+Uma curva pode ter autointerseções. A curva $\gamma(t) = (t^3 - 4t, t^2 - 4)$ passa pela origem em $t=-2$ e em $t=2$, com vetores tangentes diferentes: $\gamma'(-2)=(8,-4)$ e $\gamma'(2)=(8,4)$. Por isso, o vetor tangente é associado ao instante $t$, e não ao ponto.
 
     \begin{center}
     \begin{tikzpicture}[scale=1]
@@ -160,7 +160,7 @@ Uma curva pode possuir autointerseção. Por exemplo, o vetor tangente de $\gamm
 
 \end{exem}
 \begin{exem}
-A \textbf{astroide}\index{Astroide} é a curva parametrizada dada por $\gamma(t) = (\cos^3 t, \sen^3 t)$ para $t \in \mathbb{R}$. Ela possui a equação cartesiana da forma $x^{2/3} + y^{2/3} = 1$. O vetor tangente desta curva anula-se nos pontos $( \pm 1, 0)$ e $(0, \pm 1)$, que correspondem às cúspides da astroide.
+A \textbf{astroide}\index{Astroide} é a curva parametrizada dada por $\gamma(t) = (\cos^3 t, \sen^3 t)$ para $t \in \mathbb{R}$. A sua equação cartesiana é $x^{2/3} + y^{2/3} = 1$. O vetor tangente se anula nos pontos $( \pm 1, 0)$ e $(0, \pm 1)$, que são as cúspides da astroide.
     \begin{center}
     \begin{tikzpicture}[scale=1.5]
     \tkzInit[xmin=-1.5, xmax=1, xstep=1, ymin=-1.5,ymax=1]
