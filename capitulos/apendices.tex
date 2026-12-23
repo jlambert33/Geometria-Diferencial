@@ -1,5 +1,3 @@
-\appendix
-
 % \chapter{Um breve estudo de Análise no \texorpdfstring{$\R^n$}{Rn}}
 % \label{sec:analise_rn}
 
@@ -232,7 +230,7 @@ Uma consequência é que a rotação de um vetor por $90^\circ$ no sentido anti-
 \section{Existência e unicidade da função ângulo}\label{ap:indice_de_rotacao}
 
 \begin{prop}[Proposição \ref{prop:funcao_angulo}]
-    Considere $\gamma:I\to\R^2$ uma curva p.p.c.a, $s_0\in I$ e $\varphi_0$ tal que $\gamma'(s_0)=(\cos\varphi_0,\sen\varphi_0)$. Então, existe única função $\varphi:I\to\R$ suave que satisfaz $$\gamma'(s)=(\cos\varphi(s),\sen\varphi(s)),$$
+    Considere $\gamma:I\to\R^2$ uma curva p.p.c.a., $s_0\in I$ e $\varphi_0$ tal que $\gamma'(s_0)=(\cos\varphi_0,\sen\varphi_0)$. Então, existe única função $\varphi:I\to\R$ suave que satisfaz $$\gamma'(s)=(\cos\varphi(s),\sen\varphi(s)),$$
     com  $\varphi(s_0)=\varphi_0$.
 \end{prop}
 \begin{proof}
@@ -333,7 +331,7 @@ Esta é uma EDO linear para a variável $G(s)$ no espaço $M_{3 \times 3}(\mathb
 A curva $\gamma$ é obtida por integração: $\gamma(s) = \int_{s_0}^s T(u) \, du$. Por construção, $\|\gamma'(s)\| = \|T(s)\| = 1$. As equações de Frenet-Serret são satisfeitas pela definição de $F'(s) = A(s)F(s)$, garantindo que a curvatura e a torção de $\gamma$ sejam $\kappa(s)$ e $\tau(s)$.
 
 \textbf{Unicidade:}
-Sejam $\gamma$ e $\tilde{\gamma}$ duas curvas parametrizadas pelo comprimento de arco com mesmas funções $\kappa$ e $\tau$. 
+Sejam $\gamma$ e $\tilde{\gamma}$ duas curvas parametrizadas por comprimento de arco com mesmas funções $\kappa$ e $\tau$. 
 Denote seus triedros de Frenet por $\{T(s),N(s),B(s)\}$ e $\{\tilde T(s),\tilde N(s),\tilde B(s)\}$.
 
 Fixemos $s_0 \in I$. Como $\{T(s_0), N(s_0), B(s_0)\}$ e $\{\tilde{T}(s_0), \tilde{N}(s_0), \tilde{B}(s_0)\}$ são bases ortonormais de $\mathbb{R}^3$ com orientação positiva, existe uma transformação linear ortogonal especial $\rho$ em torno da origem que leva $T(s_0), N(s_0)$ e $B(s_0)$ a $\tilde{T}(s_0), \tilde{N}(s_0)$ e $\tilde{B}(s_0)$, respectivamente. 
@@ -395,18 +393,18 @@ Seja $R \subset S$ uma região regular em uma superfície orientada $S$. Suponha
 \end{teo}
 
 \begin{proof}
-Seja $\mathcal{T} = \{T_1, \dots, T_F\}$ uma triangulação da região $R$ tal que cada triângulo geodésico $T_j$ esteja inteiramente contido em uma vizinhança coordenada onde o Teorema de Gauss-Bonnet Local seja aplicável. Denotemos por $E$ o número total de arestas e por $V$ o número total de vértices desta triangulação.
+Seja $\mathcal{T} = \{T_1, \dots, T_F\}$ uma triangulação da região $R$ tal que cada triângulo $T_j$ esteja inteiramente contido em uma vizinhança coordenada onde o Teorema de Gauss-Bonnet Local seja aplicável. Denotemos por $E$ o número total de arestas e por $V$ o número total de vértices desta triangulação.
 
 Para cada triângulo $T_j$, a sua fronteira $\partial T_j$ é orientada positivamente. Aplicando o teorema local a $T_j$ ($\chi(T_j) = 1$):
 \[ \int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA + \sum_{k=1}^{3} \theta_{jk} = 2\pi, \]
-onde $\theta_{jk}$ são os ângulos externos de $T_j$. Substituindo os ângulos externos pelos internos correspondentes, $\phi_{jk} = \pi - \theta_{jk}$, obtemos:
-\[ \int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA + 3\pi - \sum_{k=1}^{3} \phi_{jk} = 2\pi.\]
+onde $\theta_{jk}$ são os ângulos externos de $T_j$. Substituindo os ângulos externos pelos internos correspondentes, $\alpha_{jk} = \pi - \theta_{jk}$, obtemos:
+\[ \int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA + 3\pi - \sum_{k=1}^{3} \alpha_{jk} = 2\pi.\]
 
 Assim,
-\[\int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA - \sum_{k=1}^{3} \phi_{jk} = -\pi. \]
+\[\int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA - \sum_{k=1}^{3} \alpha_{jk} = -\pi. \]
 
 Somando esta equação sobre todos os $F$ triângulos da partição:
-\[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds + \sum_{j=1}^{F} \iint_{T_j} K \, dA - \sum_{j=1}^{F} \sum_{k=1}^{3} \phi_{jk} = -\pi F. \]
+\[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds + \sum_{j=1}^{F} \iint_{T_j} K \, dA - \sum_{j=1}^{F} \sum_{k=1}^{3} \alpha_{jk} = -\pi F. \]
 
 Analisemos os três termos do lado esquerdo:
 \begin{enumerate}
@@ -419,7 +417,7 @@ Analisemos os três termos do lado esquerdo:
     A soma de todos os ângulos internos convergentes num vértice interno é exatamente $2\pi$. 
     Para um vértice $v_i \in \partial R$, a soma dos ângulos internos depende da regularidade da curva de fronteira naquele ponto. Se $v_i$ for um vértice de $\partial R$ com ângulo externo $\theta_i$, a soma dos ângulos internos dos triângulos incidentes em $v_i$ é $\pi - \theta_i$. Se $v_i$ for um ponto regular de $\partial R$ inserido apenas por conveniência da triangulação, o ângulo externo é $\theta = 0$, e a soma dos ângulos internos é $\pi$. 
     Assim, a soma global dos ângulos é:
-    \[ \sum_{j=1}^{F} \sum_{k=1}^{3} \phi_{jk} = 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i. \]
+    \[ \sum_{j=1}^{F} \sum_{k=1}^{3} \alpha_{jk} = 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i. \]
 \end{enumerate}
 
 Substituindo estas avaliações na soma global:

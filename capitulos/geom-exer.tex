@@ -97,13 +97,13 @@ Prove que:
     Provar que a soma das curvaturas normais em um ponto $p\in S$, para qualquer par de direções ortogonais, é constante.
 \end{exer}
 
-\begin{exer}
+\begin{exer}\label{exer:assintotica}
     Uma curva $\gamma$ em $S$ é dita \textbf{assintótica}\index{Curva!assintótica} se sua curvatura normal é identicamente nula. 
 \begin{enumerate}[a)]
     \item Mostre que toda reta em uma superfície é uma curva assintótica.
     \item Mostre que uma curva $\gamma$ com curvatura positiva é assintótica se, e somente se, o vetor binormal $B$ de $\gamma$ é paralelo ao vetor normal da superfície $S$ em todos os pontos.
     \item Prove que as curvas assintóticas sobre a superfície
-    $$ \sigma(u,v) = (u \cos v, u \sin v, \ln u) $$
+    $$ \sigma(u,v) = (u \cos v, u \sen v, \ln u) $$
     são dadas por
     $$ \ln u = \pm(v + c),$$
     onde $c$ é uma constante arbitrária.
@@ -119,11 +119,11 @@ Prove que:
 % \end{exer}
 
 \begin{exer}
-Mostre que a imagem da aplicação de Gauss de um cone generalizado é uma {curva} em $S^2$, e deduza que o cone tem curvatura Gaussiana nula.
+Mostre que a imagem da aplicação de Gauss de um cone generalizado é uma {curva} em $S^2$, e deduza que o cone tem curvatura gaussiana nula.
 \end{exer}
 
 \begin{exer}
-    Seja $\gamma$ uma curva regular de uma superfície $S$ com curvatura Gaussiana $K>0$. Provar que a curvatura $\kappa$ de $\gamma$ em $p$ verifica:
+    Seja $\gamma$ uma curva regular de uma superfície $S$ com curvatura gaussiana $K>0$. Provar que a curvatura $\kappa$ de $\gamma$ em $p$ verifica:
 $$
 \kappa \geqslant \min(|k_{1}|,|k_{2}|)
 $$
@@ -131,7 +131,7 @@ onde $k_{1}$ e $k_{2}$ são as curvaturas principais de $S$ em $p$.
 \end{exer}
 
 \begin{exer}
-    Mostre que um ponto $p$ é umbílico se, e somente se, a curvatura Gaussiana $K$ e a curvatura Média $H$ satisfazem $H^{2} = K$.
+    Mostre que um ponto $p$ é umbílico se, e somente se, a curvatura gaussiana $K$ e a curvatura média $H$ satisfazem $H^{2} = K$.
 \end{exer}
 
 \begin{exer}
@@ -206,6 +206,46 @@ A \textbf{superfície de Scherk}\index{Superfície!Scherk} é um exemplo clássi
 \begin{enumerate}[a)]
     \item Calcule as derivadas parciais de primeira e segunda ordem da função $h(x,y)$ e determine os coeficientes da primeira e da segunda forma fundamental desta superfície.
     \item Demonstre analiticamente que a superfície de Scherk é uma superfície mínima, ou seja, que a sua curvatura média $H$ é identicamente nula em todo o domínio $U$.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}\label{exer:kg_qualquer_parametro}
+Seja $\gamma(t)$ uma curva regular em uma superfície orientada $S$, com parâmetro qualquer. Mostre que
+\[ k_g=\frac{\gamma''\cdot(N\times\gamma')}{\|\gamma'\|^3}. \]
+\end{exer}
+
+\begin{exer}
+Considere o cone $z=\sqrt{x^2+y^2}$, sem o vértice.
+\begin{enumerate}[a)]
+    \item Mostre que as geratrizes são geodésicas e que nenhum paralelo é uma geodésica.
+    \item Mostre que, no paralelo cujos pontos estão a uma distância $\ell$ do vértice, medida ao longo das geratrizes, vale $|k_g|=1/\ell$.
+    \item O cone, cortado ao longo de uma geratriz, pode ser desenrolado sobre um setor circular do plano. Em que curva se transforma o paralelo do item anterior? Compare a sua curvatura com $|k_g|$.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Sejam $\Pi$ um plano e $S$ uma superfície simétrica em relação a $\Pi$. Suponha que $\Pi$ não é o plano tangente a $S$ em nenhum ponto de $S\cap\Pi$.
+\begin{enumerate}[a)]
+    \item Mostre que, em cada ponto de $S\cap\Pi$, o vetor normal a $S$ está contido em $\Pi$. \textit{Dica: a reflexão em relação a $\Pi$ preserva o plano tangente nesses pontos.}
+    \item Conclua que uma curva regular contida em $S\cap\Pi$, percorrida com velocidade constante, é uma geodésica.
+    \item Encontre três geodésicas do elipsoide $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Seja $S$ um cilindro generalizado, isto é, uma superfície formada por retas paralelas a um vetor unitário $a$. Mostre que toda geodésica de $S$ faz um ângulo constante com $a$.
+\end{exer}
+
+\begin{exer}
+Mostre que uma geodésica é uma curva assintótica (Exercício \ref{exer:assintotica}) se, e somente se, é um segmento de reta.
+\end{exer}
+
+\begin{exer}
+Este exercício relaciona geodésicas e linhas de curvatura (Exercício \ref{exer:linha_curvatura}).
+\begin{enumerate}[a)]
+    \item Mostre que uma geodésica que também é uma linha de curvatura é uma curva plana. \textit{Dica: derive $\gamma'\times N$.}
+    \item Mostre que uma geodésica plana com curvatura $\kappa>0$ é uma linha de curvatura.
+    \item Dê exemplo de uma geodésica do cilindro que não é uma linha de curvatura.
 \end{enumerate}
 \end{exer}
 

@@ -9,7 +9,7 @@
 
 %Até este ponto, concentramos nosso estudo em propriedades \emph{locais} das superfícies. Ou seja, estudamos características que dependem apenas de uma pequena vizinhança de um ponto $p \in S$. Agora, exploraremos como certas hipóteses podem determinar a geometria \emph{global} de toda a superfície.
 
-Até aqui, quase todos os resultados foram \emph{locais}: descrevem a superfície perto de um ponto. Esta aula trata de um resultado \emph{global}. Localmente, há muitas superfícies com curvatura Gaussiana constante e positiva que não são pedaços de uma esfera. O Teorema de Liebmann mostra que, entre as superfícies compactas e conexas, só a esfera tem curvatura constante. Diz-se, por isso, que a esfera é \emph{rígida}: não é possível deformá-la sem alterar as distâncias medidas sobre ela.
+Até aqui, quase todos os resultados foram \emph{locais}: descrevem a superfície perto de um ponto. Esta aula trata de um resultado \emph{global}. Localmente, há muitas superfícies com curvatura gaussiana constante e positiva que não são pedaços de uma esfera. O Teorema de Liebmann mostra que, entre as superfícies compactas e conexas, só a esfera tem curvatura constante. Diz-se, por isso, que a esfera é \emph{rígida}: não é possível deformá-la sem alterar as distâncias medidas sobre ela.
 
 A demonstração tem duas partes. A primeira caracteriza a esfera pelas curvaturas principais: ela é a única superfície compacta e conexa em que $k_1=k_2$ em todos os pontos. A segunda mostra que, se $K$ é constante, então $k_1=k_2$.
 
@@ -19,7 +19,7 @@ A demonstração tem duas partes. A primeira caracteriza a esfera pelas curvatur
 Um ponto $p$ em uma superfície regular orientada $S \subset \mathbb{R}^3$ é dito \textbf{umbílico} se suas curvaturas principais $k_1$ e $k_2$ são iguais.
 \end{defic}
 
-Em um ponto umbílico, a curvatura normal é a mesma em todas as direções, e toda direção tangente é principal. O mapa de Weingarten é a multiplicação por um número:
+Em um ponto umbílico, a curvatura normal é a mesma em todas as direções, e toda direção tangente é principal. A aplicação de Weingarten é a multiplicação por um número:
 \[ \mathcal W_p(w) = k\, w, \qquad k = k_1 = k_2. \]
 
 \begin{defic}[Superfície totalmente umbílica]\index{Superfície!totalmente umbílica}
@@ -119,7 +119,7 @@ Considere a função contínua $f: S \to \mathbb{R}$, $f(p) = \|p\|^2$. Como $S$
 \small Em $m$, a superfície está dentro da esfera e tangente a ela. Por isso, curva-se pelo menos tanto quanto a esfera em todas as direções.
 \end{center}
 
-Seja $w\in T_mS$ unitário, e seja $\gamma(t)$ uma curva em $S$, parametrizada pelo comprimento de arco, com $\gamma(0) = m$ e $\gammap(0) = w$. A função $f\circ\gamma$ tem um máximo em $t=0$. Logo,
+Seja $w\in T_mS$ unitário, e seja $\gamma(t)$ uma curva em $S$, parametrizada por comprimento de arco, com $\gamma(0) = m$ e $\gammap(0) = w$. A função $f\circ\gamma$ tem um máximo em $t=0$. Logo,
 $$ (f\circ\gamma)'(0) = 0 \quad \text{e} \quad (f\circ\gamma)''(0) \le 0. $$
 
 Como $f\circ\gamma = \gamma \cdot \gamma$, a primeira derivada é $2\gammap \cdot \gamma$. Em $t=0$, isso dá $w \cdot m=0$. Como $w$ é arbitrário, $m$ é ortogonal a $T_mS$, e $N(m) = m/r$ é um vetor normal unitário em $m$.
@@ -166,7 +166,7 @@ $$ (k_1)_v = \frac{E_v}{2E}\,(k_2 - k_1), \qquad (k_2)_u = \frac{G_u}{2G}\,(k_1 
 Como $k_1$ tem um máximo local em $m$, a função $v \mapsto k_1(u_0, v)$ tem um máximo local em $v_0$, logo $(k_1)_v = 0$ e $(k_1)_{vv} \le 0$ em $m$. Analogamente, $(k_2)_u = 0$ e $(k_2)_{uu} \ge 0$ em $m$. Como $k_1 - k_2 \neq 0$, segue que $E_v = G_u = 0$ em $m$. Derivando as relações acima, em relação a $v$ e a $u$ respectivamente, e avaliando em $m$:
 $$ E_{vv} = -\frac{2E\,(k_1)_{vv}}{k_1 - k_2} \ge 0, \qquad G_{uu} = \frac{2G\,(k_2)_{uu}}{k_1 - k_2} \ge 0. $$
 
-Por fim, para uma parametrização com $F = 0$, a curvatura Gaussiana é dada por (Proposição \ref{prop:K_ortogonal})
+Por fim, para uma parametrização com $F = 0$, a curvatura gaussiana é dada por (Proposição \ref{prop:K_ortogonal})
 $$ K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right]. $$
 Em $m$, os termos que contêm $E_v$ ou $G_u$ se anulam, e resta
 $$ K(m) = -\frac{E_{vv} + G_{uu}}{2EG} \le 0. \qedhere $$
@@ -175,7 +175,7 @@ $$ K(m) = -\frac{E_{vv} + G_{uu}}{2EG} \le 0. \qedhere $$
 \section{O Teorema de Liebmann}
 
 \begin{teo}[Teorema de Liebmann]\index{Teorema!de Liebmann}
-Se $S$ é uma superfície compacta e conexa com curvatura Gaussiana $K$ constante, então $S$ é uma esfera de raio $1/\sqrt{K}$.
+Se $S$ é uma superfície compacta e conexa com curvatura gaussiana $K$ constante, então $S$ é uma esfera de raio $1/\sqrt{K}$.
 \end{teo}
 
 \begin{proof}
@@ -228,15 +228,7 @@ As hipóteses são necessárias. O cilindro tem $K$ constante e não é compacto
 \section{Exercícios}
 
 \begin{exer}
-Seja $S$ uma superfície compacta contida em uma bola de raio $r$. Mostre que existe um ponto de $S$ com $K\geq 1/r^2$. Conclua que uma superfície compacta em que $K\leq 1$ não cabe em uma bola de raio menor que $1$.
-\end{exer}
-
-\begin{exer}
 Mostre que não existem superfícies mínimas ($H=0$) compactas em $\mathbb{R}^3$.
-\end{exer}
-
-\begin{exer}
-Suponha que uma superfície de revolução corta o seu eixo de rotação em um ponto $p$ e é regular em $p$. Mostre que $p$ é um ponto umbílico. \textit{Dica: as rotações em torno do eixo preservam a superfície e fixam $p$.}
 \end{exer}
 
 \begin{exer}
@@ -252,6 +244,3 @@ Considere a superfície de revolução com $x(u)=c\cos u$, $0<c<1$, apresentada 
 Seja $f:S_r\to S$ uma isometria entre a esfera de raio $r$ e uma superfície $S\subset\mathbb{R}^3$. Mostre que $S$ é uma esfera de raio $r$. Este é o significado preciso da rigidez da esfera.
 \end{exer}
 
-\begin{exer}
-Seja $S$ uma superfície compacta e conexa com $K>0$, e sejam $k_1\geq k_2>0$ as suas curvaturas principais. Mostre que, se $k_1$ é constante, então $S$ é uma esfera. \textit{Dica: aplique o Lema de Hilbert em um ponto em que $k_2$ é mínima.}
-\end{exer}

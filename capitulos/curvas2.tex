@@ -3,9 +3,9 @@
 
 %Lembrem-se de que o \textbf{comprimento (ou norma)} de um vetor $\mathbf{v} = (v_1, v_2, \ldots, v_n) \in \mathbb{R}^n$ é dado por $\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + \ldots + v_n^2}$.
 
-Nosso objetivo, agora, é encontrar o comprimento de uma curva parametrizada. Imagine uma curva $\gamma: I \to \mathbb{R}^n$, onde $I$ é um intervalo na reta real. Como poderíamos medir seu comprimento? A ideia intuitiva é aproximar a curva por pequenos segmentos de reta.
+Como medir o comprimento de uma curva $\gamma: I \to \mathbb{R}^n$? A ideia é aproximá-la por pequenos segmentos de reta, cujos comprimentos são conhecidos.
 
-Suponha que dividimos o intervalo de parametrização $[t_0, t]$ em $k$ pequenos subintervalos, com pontos $t_0, t_1, \ldots, t_k = t$, de modo que $t_{i+1} - t_{i} = \Delta t$.
+Divida o intervalo $[t_0, t]$ em $k$ subintervalos, com pontos $t_0, t_1, \ldots, t_k = t$, de modo que $t_{i+1} - t_{i} = \Delta t$.
 
 \begin{center}
     \begin{tikzpicture}[scale=2]
@@ -43,10 +43,10 @@ O comprimento de cada pequeno segmento de reta que conecta $\gamma(t_{i})$ a $\g
 Pela aproximação da Fórmula de Taylor, temos que $\gamma(t_{i+1}) - \gamma(t_{i})\cong\gammap(t_{i})\Delta t$ e, assim, o comprimento de cada segmento é aproximadamente $\|\gammap(t_i)\| \Delta t$.
 Somando os comprimentos desses segmentos ao longo da curva, obtemos uma aproximação para o comprimento total da curva de $t_0$ a $t$:
 $$\sum_{i=0}^{k-1} \|\gamma(t_{i+1}) - \gamma(t_i)\| \cong \sum_{i=0}^{k-1} \|\gammap(t_i)\| \Delta t.$$
-Ao tomar o limite quando $\Delta t \to 0$ (ou $k \to \infty$), esta soma de Riemann nos leva à definição formal do comprimento de arco.
+Esta é uma soma de Riemann. O seu limite, quando $\Delta t \to 0$, é a integral que define o comprimento de arco.
 
 \begin{defic}[Comprimento de arco]\index{Comprimento de arco}
-    O \textbf{comprimento de arco} da curva $\gamma: I \to \mathbb{R}^n$ de um ponto $t_0 \in I$ até um ponto $t \in I$ é dado por:
+    O \defsymbol{s(t)}{comprimento de arco}\textbf{comprimento de arco} da curva $\gamma: I \to \mathbb{R}^n$ de um ponto $t_0 \in I$ até um ponto $t \in I$ é dado por:
 $$ s(t) = \int_{t_0}^{t} \|\gammap(u)\| du.$$
 onde $\gammap(u)$ é o vetor tangente à curva no ponto $\gamma(u)$
 \end{defic}
@@ -71,7 +71,7 @@ $$
 s'(t) = \dfrac{d}{dt}\int_{t_0}^t \|\gammap(u)\| du = \|\gammap(t)\|.
 $$
 
-Veja que pensando em $\gamma(t)$ como objeto em movimento, $s'(t)$ é sua velocidade no instante $t$.
+Se $\gamma(t)$ é a posição de um objeto em movimento, $s'(t)$ é a sua velocidade escalar no instante $t$.
 
 \begin{exem}[Reta Parametrizada]
     Considere a curva $\gamma(t) = at + b$, que representa uma reta.
@@ -94,28 +94,28 @@ Veja que pensando em $\gamma(t)$ como objeto em movimento, $s'(t)$ é sua veloci
 
 %Um tipo especial de parametrização, muito útil em Geometria Diferencial, é a parametrização por comprimento de arco.
 
-\begin{defic}[Curva p.p.c.a]\index{Curva!p.p.c.a}\index{Curva!de velocidade unitária|see{Curva p.p.c.a}}
-    Dada uma curva parametrizada $\gamma(t)$, dizemos que $\gamma(t)$ é \textbf{parametrizada por comprimento de arco} (\textbf{p.p.c.a}) ou tem \textbf{velocidade unitária} se $\|\gammap(t)\| = 1$ para todo $t \in I$.
+\begin{defic}[Curva p.p.c.a]\index{Curva!p.p.c.a.}\index{Curva!de velocidade unitária|see{Curva p.p.c.a.}}
+    Dada uma curva parametrizada $\gamma(t)$, dizemos que $\gamma(t)$ é \textbf{parametrizada por comprimento de arco} (\textbf{p.p.c.a.}) ou tem \textbf{velocidade unitária} se $\|\gammap(t)\| = 1$ para todo $t \in I$.
 \end{defic}
 
-Se uma curva é p.p.c.a, então 
+Se uma curva é p.p.c.a., então 
 $$s(t) = \int_{t_0}^{t} 1\, du = t - t_0.$$
 
-Isso significa que o parâmetro $t$ em si mede o comprimento da curva a partir de $t_0$. Para simplificar, muitas vezes denotamos o parâmetro de uma curva p.p.c.a por $s$ (de comprimento de arco), de modo que $\gamma(s)$ indica que $s$ é o comprimento de arco percorrido.
+Ou seja, o próprio parâmetro mede o comprimento percorrido. Por isso, ele costuma ser denotado por $s$.
 
 \begin{obs}
-    Se uma curva $\gamma(s)$ é p.p.c.a, então $\|\gammap(s)\| = 1$. Pela Proposição \ref{prop:vet_unit}, aplicando $v(s) = \gammap(s)$, temos que $\gammap'(s) \cdot \gammap(s) = 0$. Isso significa que o vetor aceleração $\gammap'(s)$ e o vetor tangente $\gammap(s)$ são {perpendiculares}. Esta é uma propriedade importante das curvas p.p.c.a.
+    Se uma curva $\gamma(s)$ é p.p.c.a., então $\|\gammap(s)\| = 1$. Pela Proposição \ref{prop:vet_unit}, aplicando $v(s) = \gammap(s)$, temos que $\gammap'(s) \cdot \gammap(s) = 0$. Portanto, em uma curva p.p.c.a., a aceleração é sempre perpendicular ao vetor tangente. Este fato será usado muitas vezes.
 \end{obs}
 
 \begin{exem}
-    Uma reta $\gamma(t) = at + b$ é p.p.c.a se $ \|a\| = 1 $.
+    Uma reta $\gamma(t) = at + b$ é p.p.c.a. se $ \|a\| = 1 $.
 \end{exem}
 
 \begin{exem}
-    Um círculo de raio $r$ admite a parametrização $\gamma(t) = (r \cos t, r \sen t)$. No entanto, esta parametrização é p.p.c.a apenas quando $r=1$. Outra parametrização é
+    Um círculo de raio $r$ admite a parametrização $\gamma(t) = (r \cos t, r \sen t)$. No entanto, esta parametrização é p.p.c.a. apenas quando $r=1$. Outra parametrização é
     $$\tilde\gamma(t) = \left(r \cos\left(\frac{t}{r}\right), r \sen\left(\frac{t}{r}\right)\right).$$
 
-    Esta parametrização é p.p.c.a pois $\tilde\gamma'(t) = (-\sen(t/r), \cos(t/r))$, então $\|\tilde\gamma'(t)\| = 1$. Veremos adiante que estas parametrizações estão relacionadas.
+    Esta parametrização é p.p.c.a. pois $\tilde\gamma'(t) = (-\sen(t/r), \cos(t/r))$, então $\|\tilde\gamma'(t)\| = 1$. A relação entre as duas parametrizações é o assunto da próxima seção.
 \end{exem}
 
 %\section{Propriedades de Derivadas e Vetores Unitários}
@@ -135,15 +135,15 @@ Isso significa que o parâmetro $t$ em si mede o comprimento da curva a partir d
 
 \section{Reparametrização}
 
-Como vimos com a parábola $y=x^2$, uma mesma curva de nível pode ter várias parametrizações diferentes. A reparametrização nos ajuda a entender a relação entre elas. Além disso, por simplicidade, é desejável saber quando uma curva possui uma parametrização por comprimento de arco.
+Uma mesma curva de nível pode ter várias parametrizações, como a parábola $y=x^2$ da aula anterior. Esta seção descreve a relação entre elas e responde a uma pergunta: quando uma curva pode ser parametrizada por comprimento de arco?
 
 \begin{defic}[Reparametrização]\index{Reparametrização}
-    Uma curva parametrizada $\tilde{\gamma}: \tilde{I} \to \mathbb{R}^n$ é uma \textbf{reparametrização} de uma curva parametrizada $\gamma: I \to \mathbb{R}^n$ se existe um mapa $\phi: \tilde{I} \to I$ suave e bijetivo tal que sua inversa $\phi^{-1}$ é suave e $\tilde{\gamma}(\tilde{t}) = \gamma(\phi(\tilde{t}))$ para todo $\tilde{t} \in \tilde{I}$.
+    Uma curva parametrizada $\tilde{\gamma}: \tilde{I} \to \mathbb{R}^n$ é uma \defsymbol{\phi}{reparametrização de uma curva}\textbf{reparametrização} de uma curva parametrizada $\gamma: I \to \mathbb{R}^n$ se existe um mapa $\phi: \tilde{I} \to I$ suave e bijetivo tal que sua inversa $\phi^{-1}$ é suave e $\tilde{\gamma}(\tilde{t}) = \gamma(\phi(\tilde{t}))$ para todo $\tilde{t} \in \tilde{I}$.
 \end{defic}
 
 Aplicando a regra da cadeia à identidade da composição $\phi^{-1}(\phi(\tilde{t})) = \tilde{t}$, obtemos:
 $$(\phi^{-1})'(\phi(\tilde{t})) \cdot \phi'(\tilde{t}) = 1. $$
-Como o produto destas derivadas é identicamente igual a $1$, conclui-se que nenhum dos fatores pode ser nulo. Logo, $\phi'(\tilde{t}) \neq 0$ para todo $\tilde{t} \in \tilde{I}$, o que justifica a validade algébrica da relação:
+Logo, nenhum dos fatores é nulo. Em particular, $\phi'(\tilde{t}) \neq 0$ para todo $\tilde{t} \in \tilde{I}$, e
 $$ \phi'(\tilde t) = \frac{1}{(\phi^{-1})'(\phi(\tilde t))}. $$
 
 \begin{exem}
@@ -174,7 +174,7 @@ A regularidade de uma curva é preservada sob reparametrização.
 Toda reparametrização de uma curva regular é regular.
 \end{prop}
 \begin{proof}
-Seja $\tilde{\gamma}: \tilde{I} \to \mathbb{R}^n$ uma reparametrização de $\gamma: I \to \mathbb{R}^n$, dada por $\tilde{\gamma}(\tilde{t}) = \gamma(\phi(\tilde{t}))$. Pela regra da cadeia, $\tilde{\gamma}'(\tilde{t}) = \gammap(\phi(\tilde{t})) \cdot \phi'(\tilde{t})$. Como $\gamma$ é regular, $\gammap(t) \neq \vec{0}$ para todo $t \in I$. Temos que $\phi'(\tilde{t}) \neq 0$ para todo $\tilde{t} \in \tilde{I}$ e, portanto, $\tilde{\gamma}'(\tilde{t})$ é o produto de um vetor não nulo por um escalar não nulo, o que implica que $\tilde{\gamma}'(\tilde{t}) \neq \vec{0}$ para todo $\tilde{t} \in \tilde{I}$. Logo, $\tilde{\gamma}$ é regular.
+Seja $\tilde{\gamma}: \tilde{I} \to \mathbb{R}^n$ uma reparametrização de $\gamma: I \to \mathbb{R}^n$, dada por $\tilde{\gamma}(\tilde{t}) = \gamma(\phi(\tilde{t}))$. Pela regra da cadeia, $\tilde{\gamma}'(\tilde{t}) = \gammap(\phi(\tilde{t})) \cdot \phi'(\tilde{t})$. Como $\gamma$ é regular, $\gammap(t) \neq 0$ para todo $t \in I$. Temos que $\phi'(\tilde{t}) \neq 0$ para todo $\tilde{t} \in \tilde{I}$ e, portanto, $\tilde{\gamma}'(\tilde{t})$ é o produto de um vetor não nulo por um escalar não nulo, o que implica que $\tilde{\gamma}'(\tilde{t}) \neq 0$ para todo $\tilde{t} \in \tilde{I}$. Logo, $\tilde{\gamma}$ é regular.
 \end{proof}
 
 %Uma questão natural é: quais curvas podem ser parametrizadas por comprimento de arco? A resposta é que toda curva regular possui uma reparametrização por comprimento de arco.
@@ -182,7 +182,7 @@ Seja $\tilde{\gamma}: \tilde{I} \to \mathbb{R}^n$ uma reparametrização de $\ga
     Se $\gamma(t)$ é uma curva regular, então a função $s(t)$ de comprimento de arco é suave.
 \end{prop}
 \begin{proof}
-    Suponha que $\gamma: I \to \mathbb{R}^n$ é regular. Isso implica que $\gammap(t) \neq \vec{0}$ para todo $t \in I$. Pelo Teorema Fundamental do Cálculo, $s'(t) = \|\gammap(t)\|$. Como $\gamma$ é suave, seus componentes $\gamma_i(t)$ são suaves. A norma $ \|\gammap(t)\| = \sqrt{\sum (\gammap_i(t))^2} $ é suave porque a função $\sqrt{x}$ é suave para $x>0$ e o argumento $ \sum (\gammap_i(t))^2 $ é sempre positivo (pois $\gamma$ é regular) e suave. Portanto, $s'(t)$ é suave, o que implica que $s(t)$ é suave.
+    Suponha que $\gamma: I \to \mathbb{R}^n$ é regular. Isso implica que $\gammap(t) \neq 0$ para todo $t \in I$. Pelo Teorema Fundamental do Cálculo, $s'(t) = \|\gammap(t)\|$. Como $\gamma$ é suave, seus componentes $\gamma_i(t)$ são suaves. A norma $ \|\gammap(t)\| = \sqrt{\sum (\gammap_i(t))^2} $ é suave porque a função $\sqrt{x}$ é suave para $x>0$ e o argumento $ \sum (\gammap_i(t))^2 $ é sempre positivo (pois $\gamma$ é regular) e suave. Portanto, $s'(t)$ é suave, o que implica que $s(t)$ é suave.
 \end{proof}
 
 \begin{prop}
@@ -214,10 +214,10 @@ $$ \tilde{\gamma}'(\tilde{t}) = \gamma'(\phi(\tilde{t})) \phi'(\tilde{t}) = \gam
  Tomando a norma:
  $$ \|\tilde{\gamma}'(\tilde t)\| = \|\gammap(\phi(\tilde t))\| \cdot \left| \frac{1}{\|\gammap(\phi(\tilde t))\|} \right| = 1.$$
  
- Portanto, $\tilde{\gamma}(\tilde t)$ é uma reparametrização p.p.c.a de $\gamma$.
+ Portanto, $\tilde{\gamma}(\tilde t)$ é uma reparametrização p.p.c.a. de $\gamma$.
 \end{proof}
 
-Embora toda curva regular possua uma reparametrização por comprimento de arco, é importante notar que encontrá-la explicitamente pode ser uma tarefa muito difícil ou mesmo impossível em termos de funções elementares.
+Toda curva regular tem uma reparametrização por comprimento de arco, mas nem sempre é possível escrevê-la com funções elementares.
 
 % \begin{exem}
 %     Considere a parametrização $\gamma(t) = (t, t^2)$ para a parábola $y=x^2$. A derivada é $\gammap(t) = (1, 2t)$ e sua norma é $\|\gammap(t)\| = \sqrt{1^2 + (2t)^2} = \sqrt{1 + 4t^2}$. Como $\sqrt{1+4t^2} > 0$ para todo $t \in \mathbb{R}$, a curva é regular. Portanto, a parábola pode ser reparametrizada por comprimento de arco. A função comprimento de arco é $s(t) = \int_{t_0}^{t} \sqrt{1 + 4u^2} du$. A integral $\int \sqrt{1+4u^2} du$ é conhecida, mas sua inversa $t(s)$ não é fácil de expressar em termos de funções elementares, o que torna a parametrização $\gamma(s)$ explicitamente complicada.
@@ -233,9 +233,9 @@ Embora toda curva regular possua uma reparametrização por comprimento de arco,
              &= \frac{1}{4} \ln\left(2t + \sqrt{1+4t^2}\right) + \frac{1}{2} t \sqrt{1+4t^2}.
     \end{align*}
     
-    A expressão de $s(t)$ é uma equação que combina uma componente algébrica com uma logarítmica. Assim, não é possível isolar a variável $t$ analiticamente para obter a inversa $t(s)$ em termos de composições finitas de funções elementares. Este fato ilustra que a reparametrização por comprimento de arco, embora teoricamente garantida, é frequentemente inviável do ponto de vista operacional exato.
+    A inversa $t(s)$ existe, mas não há uma fórmula para ela com funções elementares. Por isso, na prática, trabalha-se com fórmulas que valem para um parâmetro qualquer, como as das próximas aulas.
     
-    Por outro lado, considere a parametrização $\gamma(t) = (t^2, t^4)$ para a região $x \ge 0$ da mesma parábola $y=x^2$. Sua derivada é $\gammap(t) = (2t, 4t^3)$. Neste caso, $\gammap(0) = (0, 0)$, caracterizando a origem como um ponto singular. Portanto, esta parametrização específica não é regular em $t=0$ e não admite reparametrização por comprimento de arco a partir da origem, evidenciando que a regularidade é uma propriedade da parametrização escolhida e não estritamente do traço da curva.
+    Por outro lado, considere a parametrização $\gamma(t) = (t^2, t^4)$ para a região $x \ge 0$ da mesma parábola $y=x^2$. Sua derivada é $\gammap(t) = (2t, 4t^3)$. Neste caso, $\gammap(0) = (0, 0)$, e a origem é um ponto singular. Esta parametrização não é regular e, portanto, não admite reparametrização por comprimento de arco. A regularidade é uma propriedade da parametrização, e não do traço da curva.
 \end{exem}
 
 \section{Exercícios}

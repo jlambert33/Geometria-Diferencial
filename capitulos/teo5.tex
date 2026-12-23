@@ -1,19 +1,19 @@
 \chapter{Curvatura constante: o Teorema de Minding}\label{ch:minding}
 
-O Teorema Egregium afirma que superfícies localmente isométricas têm a mesma curvatura Gaussiana. Nesta aula, estudamos a recíproca. Usamos as geodésicas que partem de um ponto para construir coordenadas nas quais a curvatura determina a métrica, e provamos o Teorema de Minding: superfícies com a mesma curvatura Gaussiana constante são localmente isométricas.
+O Teorema Egregium afirma que superfícies localmente isométricas têm a mesma curvatura gaussiana. Nesta aula, estudamos a recíproca. Usamos as geodésicas que partem de um ponto para construir coordenadas nas quais a curvatura determina a métrica, e provamos o Teorema de Minding: superfícies com a mesma curvatura gaussiana constante são localmente isométricas. Esta aula usa a Aula \ref{ch:teorema_egregium} e as equações das geodésicas (Aula \ref{ch:geodesicas}).
 
 \section{Coordenadas polares geodésicas}\label{sec:polares_geodesicas}
 
 No plano, as coordenadas polares descrevem um ponto pela distância até a origem e pela direção da reta que os liga. Em uma superfície, as geodésicas que partem de um ponto $p$ fazem o papel das retas. O resultado é uma parametrização na qual a Primeira Forma Fundamental fica muito simples: $E=1$, $F=0$, e só resta a função $G$.
 
-Fixe $p\in S$ e, para cada $w\in T_pS$ não nulo, seja $\gamma_w$ a geodésica com $\gamma_w(0)=p$ e $\gamma_w'(0)=w$. Se $\lambda>0$, a curva $t\mapsto\gamma_w(\lambda t)$ também é uma geodésica (Observação \ref{obs:geodesica_reparametrizacao}), passa por $p$ em $t=0$ e tem ali velocidade $\lambda w$. Pela unicidade (Teorema \ref{teo:geodesica_unicidade}),
+Fixe $p\in S$ e, para cada $w\in T_pS$ não nulo, seja $\gamma_w$ a geodésica com $\gamma_w(0)=p$ e $\gamma_w'(0)=w$. Se $\lambda>0$, a curva $t\mapsto\gamma_w(\lambda t)$ também é uma geodésica (veja a \hyperref[obs:geodesica_reparametrizacao]{observação} na Aula \ref{ch:geodesicas_extrinseca}), passa por $p$ em $t=0$ e tem ali velocidade $\lambda w$. Pela unicidade (Teorema \ref{teo:geodesica_unicidade}),
 \begin{equation}\label{eq:homogeneidade_geodesica}
 \gamma_{\lambda w}(t)=\gamma_w(\lambda t).
 \end{equation}
 Em particular, se $\|w\|$ é pequeno, $\gamma_w$ está definida até $t=1$.
 
 \begin{defic}[Aplicação exponencial]\index{Aplicação!exponencial}
-A \textbf{aplicação exponencial} em $p$ é dada por $\exp_p(w)=\gamma_w(1)$ e $\exp_p(0)=p$, para $w\in T_pS$ com $\|w\|$ suficientemente pequeno.
+A \defsymbol{\exp_p}{aplicação exponencial}\textbf{aplicação exponencial} em $p$ é dada por $\exp_p(w)=\gamma_w(1)$ e $\exp_p(0)=p$, para $w\in T_pS$ com $\|w\|$ suficientemente pequeno.
 \end{defic}
 
 Se $\|w\|=1$, a equação \eqref{eq:homogeneidade_geodesica} dá $\exp_p(\rho w)=\gamma_w(\rho)$. Ou seja, para chegar a $\exp_p(\rho w)$, parte-se de $p$ na direção $w$ e percorre-se uma distância $\rho$ ao longo da geodésica.
@@ -90,7 +90,7 @@ para $0<\rho<\pi R$. O círculo geodésico de raio $\rho$ tem comprimento $2\pi 
 A primeira consequência do Lema de Gauss é que as geodésicas são, localmente, os caminhos mais curtos.
 
 \begin{prop}\label{prop:geodesica_minimiza}
-Seja $q=\exp_p(\rho_0w_\theta)$, com $0<\rho_0<\delta$. Toda curva regular por partes em $S$ que liga $p$ a $q$ tem comprimento maior ou igual a $\rho_0$, que é o comprimento da geodésica radial entre eles. Além disso, se o comprimento é igual a $\rho_0$, a curva, parametrizada pelo comprimento de arco, é a geodésica radial.
+Seja $q=\exp_p(\rho_0w_\theta)$, com $0<\rho_0<\delta$. Toda curva regular por partes em $S$ que liga $p$ a $q$ tem comprimento maior ou igual a $\rho_0$, que é o comprimento da geodésica radial entre eles. Além disso, se o comprimento é igual a $\rho_0$, a curva, parametrizada por comprimento de arco, é a geodésica radial.
 \end{prop}
 \begin{proof}
 Seja $\alpha$ uma curva de $p$ a $q$. Para chegar a $q$, ela tem de encontrar o círculo geodésico de raio $\rho_0$; seja $t_1$ o primeiro instante em que isso ocorre, e seja $t_0<t_1$ o último instante antes de $t_1$ em que $\alpha$ passa por $p$. Entre $t_0$ e $t_1$, a curva está na região das coordenadas polares e pode ser escrita como $\alpha(t)=\sigma(\rho(t),\theta(t))$, com $\rho(t)\to0$ quando $t\to t_0$ e $\rho(t_1)=\rho_0$. O comprimento desse trecho é
@@ -165,7 +165,7 @@ Esta é uma equação linear com coeficientes constantes, e as funções do enun
 O ponto essencial do lema é que $G$ depende só do valor de $K$ e de $\rho$: não depende da superfície, nem do ponto $p$, nem da direção $\theta$.
 
 \begin{teo}[Teorema de Minding]\index{Teorema!de Minding}\label{teo:minding}
-Sejam $S_1$ e $S_2$ superfícies com a mesma curvatura Gaussiana constante $K$. Dados $p_1\in S_1$ e $p_2\in S_2$, existem abertos $V_1\ni p_1$ e $V_2\ni p_2$ e uma isometria $f:V_1\to V_2$ com $f(p_1)=p_2$.
+Sejam $S_1$ e $S_2$ superfícies com a mesma curvatura gaussiana constante $K$. Dados $p_1\in S_1$ e $p_2\in S_2$, existem abertos $V_1\ni p_1$ e $V_2\ni p_2$ e uma isometria $f:V_1\to V_2$ com $f(p_1)=p_2$.
 \end{teo}
 \begin{proof}
 Escolha bases ortonormais $\{e_1,e_2\}$ de $T_{p_1}S_1$ e $\{\tilde e_1,\tilde e_2\}$ de $T_{p_2}S_2$, e seja $A:T_{p_1}S_1\to T_{p_2}S_2$ a transformação linear com $A(e_i)=\tilde e_i$. Seja $\delta>0$ para o qual o Teorema \ref{teo:exponencial_difeo} vale nos dois pontos, e sejam $V_1$ e $V_2$ as imagens dos discos de raio $\delta$ por $\exp_{p_1}$ e $\exp_{p_2}$. Defina
@@ -196,10 +196,10 @@ Na métrica do semiplano de Poincaré (Exemplo \ref{exem:poincare}), $E=G=1/v^2$
 a mesma curvatura da pseudo-esfera. O semiplano não foi apresentado como uma superfície de $\mathbb{R}^3$, mas as geodésicas e a curvatura só dependem de $E$, $F$ e $G$. É de se esperar, então, que ele seja localmente isométrico à pseudo-esfera. Neste caso, a isometria pode ser escrita explicitamente.
 
 A pseudo-esfera, gerada pela rotação da tractriz, pode ser parametrizada por
-\[ \sigma(s,\varphi)=(e^{-s}\cos\varphi,\;e^{-s}\sen\varphi,\;z(s)), \quad z'(s)=\sqrt{1-e^{-2s}}, \quad s>0. \]
-A geratriz está parametrizada pelo comprimento de arco, e a sua primeira forma fundamental é $\I=ds^2+e^{-2s}d\varphi^2$. Faça $u=\varphi$ e $v=e^s$. Então $dv=v\,ds$ e
-\[ \frac{du^2+dv^2}{v^2}=\frac{d\varphi^2}{e^{2s}}+ds^2=\I. \]
-Portanto, $\sigma(s,\varphi)\mapsto(\varphi,e^s)$ leva a pseudo-esfera, cortada ao longo de um meridiano, isometricamente sobre a faixa $0<u<2\pi$, $v>1$ do semiplano de Poincaré. Os meridianos correspondem às semirretas verticais, e as demais geodésicas da pseudo-esfera correspondem a arcos de semicircunferências com centro no eixo $u$.
+\[ \sigma(s,\theta)=(e^{-s}\cos\theta,\;e^{-s}\sen\theta,\;z(s)), \quad z'(s)=\sqrt{1-e^{-2s}}, \quad s>0. \]
+A geratriz está parametrizada por comprimento de arco, e a sua primeira forma fundamental é $\I=ds^2+e^{-2s}d\theta^2$. Faça $u=\theta$ e $v=e^s$. Então $dv=v\,ds$ e
+\[ \frac{du^2+dv^2}{v^2}=\frac{d\theta^2}{e^{2s}}+ds^2=\I. \]
+Portanto, $\sigma(s,\theta)\mapsto(\theta,e^s)$ leva a pseudo-esfera, cortada ao longo de um meridiano, isometricamente sobre a faixa $0<u<2\pi$, $v>1$ do semiplano de Poincaré. Os meridianos correspondem às semirretas verticais, e as demais geodésicas da pseudo-esfera correspondem a arcos de semicircunferências com centro no eixo $u$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15,>=stealth]

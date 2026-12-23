@@ -1,34 +1,31 @@
 \chapter{Curvas planas e curvatura com sinal}
 
-O objetivo desta aula é quantificar o quanto uma curva contida no plano se desvia de uma reta. Diferentemente do espaço tridimensional, o plano $\mathbb{R}^2$ possui uma orientação natural fixa. Isso nos permite não apenas medir a intensidade com que uma curva se dobra, mas também distinguir algebricamente se ela vira para a ``esquerda'' ou para a ``direita''.
+A curvatura mede o quanto uma curva se desvia de uma reta. No plano, há uma informação a mais: é possível dizer se a curva vira para a esquerda ou para a direita. Por isso, a curvatura de uma curva plana tem um sinal.
 
 \section{O Referencial Móvel Planar}
 \index{Referencial móvel!planar}
 
-Seja $\gamma: I \to \mathbb{R}^2$ uma curva plana parametrizada pelo comprimento de arco (p.p.c.a.). A velocidade da curva em cada ponto define o \textbf{vetor tangente unitário}\index{Vetor!tangente unitário}:
+Seja $\gamma: I \to \mathbb{R}^2$ uma curva plana parametrizada por comprimento de arco (p.p.c.a.). A velocidade da curva em cada ponto define o \textbf{vetor tangente unitário}\index{Vetor!tangente unitário}:
 \[ T(s) = \gamma'(s). \]
 
-Como estamos no plano, existe uma única maneira (a menos de sinal) de escolher um vetor ortogonal a $T(s)$ para formar uma base. Definimos o \textbf{vetor normal com sinal}\index{Vetor!normal com sinal} $\Nsinal(s)$ como a rotação de $T(s)$ em $90^\circ$ no sentido anti-horário. Se $T(s) = (x(s), y(s))$, então:
+Como estamos no plano, existe uma única maneira (a menos de sinal) de escolher um vetor ortogonal a $T(s)$ para formar uma base. Definimos o \defsymbol{\Nsinal(s)}{vetor normal com sinal de uma curva plana}\textbf{vetor normal com sinal}\index{Vetor!normal com sinal} $\Nsinal(s)$ como a rotação de $T(s)$ em $90^\circ$ no sentido anti-horário. Se $T(s) = (x(s), y(s))$, então:
 \[\Nsinal(s) = (-y(s), x(s)). \]
 
 O conjunto $\{T(s), \Nsinal(s)\}$ forma uma base ortonormal com orientação positiva em cada ponto da curva, denominado referencial móvel planar.
 
 \section{Curvatura com Sinal}
 
-Como a curva está parametrizada pelo comprimento de arco, a norma do vetor tangente é constante e igual a 1. Consequentemente, o produto interno $T(s) 
-\cdot T(s) = 1$ é constante. 
-
-Derivando esta identidade em relação a $s$, obtemos $ T'(s)\cdot T(s)  = 0$. Isso mostra que a aceleração $T'(s) = \gamma''(s)$ é sempre ortogonal à velocidade. Sendo $\Nsinal(s)$ o único vetor ortogonal a $T(s)$ na base, $T'(s)$ deve ser um múltiplo escalar de $\Nsinal(s)$.
+Como a curva é p.p.c.a., $T(s)\cdot T(s) = 1$. Derivando, $ T'(s)\cdot T(s)  = 0$: a aceleração $T'(s) = \gamma''(s)$ é ortogonal a $T(s)$. No plano, isso significa que ela é um múltiplo de $\Nsinal(s)$.
 
 \begin{defic}[Curvatura com sinal]\index{Curvatura!com sinal}
-A \textbf{curvatura com sinal} $\ksinal(s)$ de uma curva p.p.c.a. $\gamma$ no ponto $\gamma(s)$ é o escalar definido pela relação:
+A \defsymbol{\ksinal(s)}{curvatura com sinal de uma curva plana}\textbf{curvatura com sinal} $\ksinal(s)$ de uma curva p.p.c.a. $\gamma$ no ponto $\gamma(s)$ é o escalar definido pela relação:
 \[ \gamma''(s) = \ksinal(s) \Nsinal(s). \]
 \end{defic}
-A curvatura com sinal pode ser calculada como $\kappa_s(s)=\gamma''(s)\cdot N_s(s)$. O sinal de $\ksinal(s)$ carrega a informação geométrica da concavidade:
+Fazendo o produto escalar com $\Nsinal(s)$, obtém-se $\ksinal(s)=\gamma''(s)\cdot \Nsinal(s)$. O sinal de $\ksinal(s)$ indica para que lado a curva vira:
 \begin{itemize}
     \item Se $\ksinal(s) > 0$, a aceleração aponta na mesma direção de $\Nsinal(s)$, indicando que a curva está virando para a esquerda em relação ao sentido de percurso.
     \item Se $\ksinal(s) < 0$, a aceleração aponta na direção oposta, e a curva vira para a direita.
-    \item Se $\ksinal(s) = 0$, a aceleração é nula e a curva aproxima-se instantaneamente de uma reta.
+    \item Se $\ksinal(s) = 0$, a aceleração é nula nesse instante, e a curva não vira para nenhum dos lados.
 \end{itemize}
 
 \begin{center}
@@ -85,7 +82,7 @@ A aceleração é:
 \[ \gamma''(s) = \left(-\frac{1}{r}\cos(s/r), -\frac{1}{r}\sen(s/r)\right) = \frac{1}{r} \Nsinal(s). \]
 Logo, $\ksinal(s) = 1/r$. %A curvatura é constante, positiva e inversamente proporcional ao raio.
 
-A curvatura de um círculo é o inverso do seu raio, o que faz sentido: círculos menores se curvam mais (maior $\kappa$), enquanto círculos maiores se curvam menos (menor $\kappa$).
+A curvatura de um círculo é o inverso do seu raio: círculos menores se curvam mais.
 \begin{center}
 \begin{tikzpicture}
     \tkzInit[xmin=-1.5, xmax=1.5, xstep=1, ymin=-1.5,ymax=1.5]
@@ -102,7 +99,7 @@ A curvatura de um círculo é o inverso do seu raio, o que faz sentido: círculo
 %\subsection{Interpretação Geométrica}
 \newpage
 \begin{obs}
-Podemos interpretar geometricamente a curvatura com sinal como o desvio da curva em relação à reta tangente, analisando a posição de um ponto vizinho $\gamma(s+h)$.
+A curvatura com sinal mede o desvio da curva em relação à reta tangente. Para ver isso, considere um ponto vizinho $\gamma(s+h)$.
 \begin{center}
     \begin{tikzpicture}[rotate=20, scale=.8]
     \draw[curve={.6}{.6}, 
@@ -148,7 +145,7 @@ Dividindo por $h^2$ e tomando o limite quando $h \to 0$:
     \lim_{h \to 0} \frac{d(h)}{h^2} = \frac{1}{2}\ksinal(s).
 \end{equation*}
 
-Este limite estabelece que, localmente, a curva afasta-se de sua reta tangente de forma parabólica, e o coeficiente de proporcionalidade principal deste afastamento orientado é exatamente $\frac{1}{2}\ksinal(s)$.
+Ou seja, perto de $\gamma(s)$, a curva se afasta da reta tangente como a parábola $y=\frac{1}{2}\ksinal(s)\,x^2$.
 \end{obs}
 
 
@@ -376,12 +373,12 @@ Este limite estabelece que, localmente, a curva afasta-se de sua reta tangente d
 %     \end{center}
 % \end{exem}
 
-Podemos descrever de maneira simples a variação das derivadas dos vetores tangente e normal com sinal associados à curva plana.
+As derivadas de $T$ e $\Nsinal$ têm uma expressão simples na própria base $\{T,\Nsinal\}$.
 
 %No estudo de curvas planas, é útil associar a cada ponto da curva um referencial ortonormal móvel, o que nos permite descrever a geometria da curva de forma intrínseca.
 
 \begin{prop}[Equações de Frenet-Serret para curvas planas]\index{Equações de Frenet-Serret!curvas planas}
-Seja $\gamma: I \to \mathbb{R}^2$ uma curva plana regular parametrizada pelo comprimento de arco $s$. A curva satisfaz o seguinte sistema de equações:
+Seja $\gamma: I \to \mathbb{R}^2$ uma curva plana regular parametrizada por comprimento de arco $s$. A curva satisfaz o seguinte sistema de equações:
 \begin{align*}
     T'(s) &= \ksinal(s) \Nsinal(s), \\
     \Nsinal'(s) &= -\ksinal(s) T(s).
@@ -399,7 +396,7 @@ $T'(s) = \gamma'' = \ksinal(s)\Nsinal(s).$
 
 Para analisar a derivada do vetor normal com sinal, lembramos que $\Nsinal$ é unitário, ou seja, a derivada $\Nsinal'(s)$ é ortogonal a $\Nsinal(s)$. Sendo assim, $\Nsinal'(s)$ é um múltiplo do vetor tangente:
 \[ \Nsinal'(s) = a(s) T(s), \]
-onde $a(s)$ é uma função escalar a ser determinada. Para descobrir $a(s)$, utilizamos o fato de que os vetores da base são ortogonais em qualquer ponto da curva:
+onde $a(s)$ é uma função escalar a ser determinada. Para calculá-la, usamos que os vetores da base são ortogonais:
 \[ T(s)\cdot \Nsinal(s) = 0. \]
 Derivando essa identidade em relação a $s$, temos:
 \[ T'(s) \cdot \Nsinal(s) + T(s)\cdot \Nsinal'(s) = 0. \]
@@ -410,9 +407,7 @@ Logo, a equação se simplifica para:
 Portanto, concluímos que $\Nsinal'(s) = -\ksinal(s) T(s)$.
 \end{proof}
 
-A definição da curvatura com sinal depende de a curva estar parametrizada por comprimento de arco. Na prática computacional, é mais simples utilizar uma fórmula que dependa apenas de um parâmetro arbitrário $t$.
-
-É importante salientar que escrevemos $\ksinal(t)=\ksinal(s(t))$, ou seja, a curvatura da curva no ponto correspondente ao comprimento de arco $s(t)$. O mesmo se aplica ao vetor normal com sinal $\Nsinal(t) = \Nsinal(s(t))$.
+A definição da curvatura com sinal usa a parametrização por comprimento de arco, que nem sempre é fácil de obter. A fórmula a seguir vale para um parâmetro $t$ qualquer. Nela, $\ksinal(t)$ é a curvatura no ponto $\gamma(t)$, isto é, $\ksinal(t)=\ksinal(s(t))$. Da mesma forma, $\Nsinal(t) = \Nsinal(s(t))$.
 
 \begin{prop}
 Seja $\gamma: I \to \R^2$ uma curva plana regular parametrizada por um parâmetro arbitrário $t$, com $\gamma(t) = (x(t), y(t))$. A curvatura com sinal avaliada em $t$ é dada por:
@@ -489,10 +484,10 @@ Substituindo o determinante e a velocidade na fórmula da curvatura, obtemos:
 
 \section{Função ângulo}
 
-A curvatura com sinal possui uma interpretação simples quando analisamos a taxa de variação da rotação do vetor tangente com relação a uma direção fixa.
+Outra maneira de entender a curvatura com sinal é medir o ângulo que o vetor tangente faz com uma direção fixa. A curvatura é a velocidade com que esse ângulo varia.
 
 \begin{defic}[Função ângulo]
-    A \textbf{função ângulo}\index{Função!ângulo} de uma curva p.p.c.a $\gamma(s)$ em $\mathbb{R}^2$ é uma função $\varphi:I\to\R$ suave dada por
+    A \defsymbol{\varphi(s)}{função ângulo de uma curva plana}\textbf{função ângulo}\index{Função!ângulo} de uma curva p.p.c.a. $\gamma(s)$ em $\mathbb{R}^2$ é uma função $\varphi:I\to\R$ suave dada por
     $$\gamma'(s)=(\cos\varphi(s),\sen\varphi(s)),$$
     com condição $\varphi(s_0)=\varphi_0$.
 \end{defic}
@@ -529,7 +524,7 @@ A curvatura com sinal possui uma interpretação simples quando analisamos a tax
 \end{center}
 
 \begin{prop}\label{prop:funcao_angulo}
-    Considere $\gamma:I\to\R^2$ uma curva p.p.c.a, $s_0\in I$ e $\varphi_0$ tal que $\gamma'(s_0)=(\cos\varphi_0,\sen\varphi_0)$. Então, existe única função $\varphi:I\to\R$ suave que satisfaz $$\gamma'(s)=(\cos\varphi(s),\sen\varphi(s)),$$
+    Considere $\gamma:I\to\R^2$ uma curva p.p.c.a., $s_0\in I$ e $\varphi_0$ tal que $\gamma'(s_0)=(\cos\varphi_0,\sen\varphi_0)$. Então, existe única função $\varphi:I\to\R$ suave que satisfaz $$\gamma'(s)=(\cos\varphi(s),\sen\varphi(s)),$$
     com  $\varphi(s_0)=\varphi_0$.
 \end{prop}
 \begin{proof}
@@ -538,7 +533,7 @@ A curvatura com sinal possui uma interpretação simples quando analisamos a tax
 
 \newpage
 \begin{prop}\label{prop:curvatura_com_sinal}
-Se $\gamma(s)$ é uma curva p.p.c.a e $\varphi(s)$ é a sua função ângulo, então a curvatura com sinal $\ksinal$ é dada por:
+Se $\gamma(s)$ é uma curva p.p.c.a. e $\varphi(s)$ é a sua função ângulo, então a curvatura com sinal $\ksinal$ é dada por:
 \begin{equation*}
     \ksinal = \frac{d\varphi}{ds}.
 \end{equation*}
@@ -569,7 +564,7 @@ Portanto, $\ksinal = \frac{d\varphi}{ds}$.
 %     Uma \textbf{isometria direta}\index{Isometria direta} (ou \textbf{movimento rígido}\index{Movimento rígido|see{Isometria direta}}) é uma transformação $M:\mathbb{R}^2\to\R^2$ obtida pela composição $M=T_a\circ R_\theta$, onde  $R_\theta:\R^2\to\R^2$ é a rotação anti-horária por um ângulo $\theta\in \R$ e $T_a:\R^2\to\R^2$ uma translação por $a\in \R^2$. Uma isometria direta preserva distâncias e orientação.
 % \end{defic}
 
-O próximo teorema estabelece que a curvatura com sinal $\kappa_s(s)$ caracteriza uma curva parametrizada pelo comprimento de arco de maneira única, a menos de uma transformação que preserve a geometria euclidiana e a orientação do plano.
+O próximo teorema diz que a curvatura com sinal determina a curva, a menos da sua posição no plano. Mudar a posição significa aplicar um movimento rígido.
 \begin{defic}[Movimento rígido] Um \textbf{movimento rígido}\index{Movimento rígido} (ou \textbf{isometria direta}\index{Isometria direta}) de $\mathbb{R}^n$ é uma aplicação afim $M: \mathbb{R}^n \to \mathbb{R}^n$ da forma
 $$ M(v) = \rho(v) + p, $$
 onde $p \in \mathbb{R}^n$ é um vetor de translação e $\rho: \mathbb{R}^n \to \mathbb{R}^n$ é uma transformação linear ortogonal especial, ou seja, $\rho^T = \rho^{-1}$ e $\det(\rho) = 1$.\end{defic}
@@ -577,23 +572,21 @@ onde $p \in \mathbb{R}^n$ é um vetor de translação e $\rho: \mathbb{R}^n \to 
 No caso  $\mathbb{R}^2$, toda transformação $\rho$ é uma rotação anti-horária $\rho_\theta$ por um ângulo $\theta \in \mathbb{R}$, cuja matriz na base canônica é dada por:
 $$ [\rho_\theta] = \begin{pmatrix} \cos \theta & -\sen \theta \\ \sen \theta & \cos \theta \end{pmatrix}. $$
 
-Como a rotação anti-horária tem determinante 1, ela deve preservar a orientação de uma base aplicada a ela.
+Como o determinante é $1$, a rotação preserva a orientação das bases.
 
 \begin{teo}[Teorema Fundamental das Curvas Planas]\index{Teorema Fundamental das Curvas! Planas}
-Seja $\kappa: (\alpha, \beta) \to \mathbb{R}$ uma função suave. Então, existe uma curva p.p.c.a $\gamma: (\alpha, \beta) \to \mathbb{R}^2$ cuja curvatura com sinal é $\kappa$.
+Seja $k: (\alpha, \beta) \to \mathbb{R}$ uma função suave. Então, existe uma curva p.p.c.a. $\gamma: (\alpha, \beta) \to \mathbb{R}^2$ cuja curvatura com sinal é $k$.
 
-Além disso, se $\tilde{\gamma}: (\alpha, \beta) \to \mathbb{R}^2$ é outra curva p.p.c.a cuja curvatura com sinal é $\kappa$, então existe um movimento rígido $M: \mathbb{R}^2 \to \mathbb{R}^2$ tal que $\tilde{\gamma}(s) = M(\gamma(s))$ para todo $s \in (\alpha, \beta)$.
+Além disso, se $\tilde{\gamma}: (\alpha, \beta) \to \mathbb{R}^2$ é outra curva p.p.c.a. cuja curvatura com sinal é $k$, então existe um movimento rígido $M: \mathbb{R}^2 \to \mathbb{R}^2$ tal que $\tilde{\gamma}(s) = M(\gamma(s))$ para todo $s \in (\alpha, \beta)$.
 \end{teo}
 
 \begin{proof}
 %\textbf{Existência:}
-Para provar a existência, podemos construir explicitamente a curva. Fixe $s_0 \in (\alpha, \beta)$ e defina a função do ângulo de rotação $\varphi(s)$ como:
+\textbf{Existência.} A curva pode ser construída explicitamente. Fixe $s_0 \in (\alpha, \beta)$ e defina
 \begin{equation*}
-    \varphi(s) = \int_{s_0}^s \kappa(u) du.
+    \varphi(s) = \int_{s_0}^s k(u) du
 \end{equation*}
-%com a condição inicial $\varphi(s_0) = \varphi_0$.
-
-Agora, definimos a curva $\gamma(s)$ como:
+e
 \begin{equation*}
     \gamma(s) = \left( \int_{s_0}^s \cos(\varphi(t)) dt, \int_{s_0}^s \sen(\varphi(t)) dt \right).
 \end{equation*}
@@ -602,18 +595,18 @@ Agora, definimos a curva $\gamma(s)$ como:
 A derivada de $\gamma(s)$ é $\gamma'(s) = (\cos(\varphi(s)), \sen(\varphi(s)))$.
 Esta curva é unitária pois $\|\gamma'(s)\| = \sqrt{\cos^2(\varphi(s)) + \sen^2(\varphi(s))} = 1$.
 A curvatura com sinal de $\gamma(s)$ é 
-$$\ksinal = \frac{d\varphi}{ds} = \frac{d}{ds}\left(\int_{s_0}^s \kappa(u) du\right) = \kappa(s).$$
+$$\ksinal = \frac{d\varphi}{ds} = \frac{d}{ds}\left(\int_{s_0}^s k(u) du\right) = k(s).$$
 
-Assim, a curva $\gamma(s)$ construída tem a curvatura com sinal desejada.
+
 
 %\textbf{Unicidade:}
-Suponha que $\tilde{\gamma}(s)$ seja outra curva p.p.c.a com a mesma curvatura com sinal $\kappa(s)$.
+\textbf{Unicidade.} Seja $\tilde{\gamma}(s)$ outra curva p.p.c.a. com a mesma curvatura com sinal $k(s)$.
 Seja $\tilde{\varphi}(s)$ a função ângulo de $\tilde{\gamma}(s)$. Então, $\tilde\gamma'(s) = (\cos \tilde\varphi(s), \sen \tilde\varphi(s))$, implicando que
 $$
 \tilde\gamma(s) = \left(\int_{s_0}^s\cos \tilde\varphi(u) du, \int_{s_0}^s\sen \tilde\varphi(u) du\right) + p.
 $$
 
-Além disso, $\dfrac{d\tilde{\varphi}}{ds} = \kappa(s)$.
+Além disso, $\dfrac{d\tilde{\varphi}}{ds} = k(s)$.
 Isso implica que $\tilde{\varphi}(s) = \varphi(s) + \theta$ para alguma constante $\theta$.
 Assim, podemos reescrever as integrais:
 
@@ -691,5 +684,5 @@ Estas integrais são conhecidas como as integrais de Fresnel e a curva resultant
 \end{exer}
 
 \begin{exer}
-    Utilize a demonstração do Teorema Fundamental das Curvas Planas para obter a parametrização por comprimento de arco $\gamma(s)$ da curva cuja curvatura com sinal é constante e igual a $\ksinal(s) = \kappa > 0$, sujeita às condições iniciais $\gamma(0) = (0, -1/\kappa)$ e $\gamma'(0) = (1, 0)$. Verifique que se trata da circunferência de raio $1/\kappa$ centrada na origem.
+    Utilize a demonstração do Teorema Fundamental das Curvas Planas para obter a parametrização por comprimento de arco $\gamma(s)$ da curva cuja curvatura com sinal é constante e igual a $\ksinal(s) = k > 0$, sujeita às condições iniciais $\gamma(0) = (0, -1/k)$ e $\gamma'(0) = (1, 0)$. Verifique que se trata da circunferência de raio $1/k$ centrada na origem.
 \end{exer}

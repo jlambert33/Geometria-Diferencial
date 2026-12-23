@@ -121,7 +121,7 @@
 \label{ch:teorema_egregium}
 
 
-A curvatura Gaussiana foi definida pelo mapa de Weingarten $\mathcal{W}$, calculado a partir das duas formas fundamentais. A Segunda Forma Fundamental depende do vetor normal $N$ e, portanto, de como a superfície está no espaço. À primeira vista, a curvatura $K$ é uma medida \emph{extrínseca}.
+A curvatura gaussiana foi definida pela aplicação de Weingarten $\mathcal{W}$, calculada a partir das duas formas fundamentais. A Segunda Forma Fundamental depende do vetor normal $N$ e, portanto, de como a superfície está no espaço. À primeira vista, a curvatura $K$ é uma medida \emph{extrínseca}.
 
 Imagine, porém, um habitante bidimensional da superfície, que só consegue medir comprimentos e ângulos \emph{sobre} ela. Ele conhece $E$, $F$ e $G$, mas não tem acesso ao vetor $N$. É possível para ele calcular $K$? Gauss mostrou que sim, e chamou o resultado de \textit{Theorema Egregium}, teorema notável.
 
@@ -139,7 +139,7 @@ As segundas derivadas parciais de $\sigma$ são escritas como
     \sigma_{vu} &= \Gamma_{21}^1 \sigma_u + \Gamma_{21}^2 \sigma_v + f N, \\
     \sigma_{vv} &= \Gamma_{22}^1 \sigma_u + \Gamma_{22}^2 \sigma_v + g N,
 \end{align*}
-onde $e, f, g$ são os coeficientes da Segunda Forma Fundamental. Os coeficientes $\Gamma_{ij}^k$ (para $i, j, k \in \{1, 2\}$) são chamados \textbf{Símbolos de Christoffel} da parametrização.
+onde $e, f, g$ são os coeficientes da Segunda Forma Fundamental. Os coeficientes $\Gamma_{ij}^k$ (para $i, j, k \in \{1, 2\}$) são chamados \defsymbol{\Gamma_{ij}^k}{símbolos de Christoffel}\textbf{Símbolos de Christoffel} da parametrização.
 \end{defic}
 
 As componentes na direção de $N$ são $e$, $f$ e $g$ pela própria definição desses coeficientes. Como $\sigma_{uv}=\sigma_{vu}$, os símbolos são simétricos nos índices inferiores:
@@ -226,14 +226,14 @@ que é a primeira equação de Gauss.
 Não é preciso memorizar essas fórmulas. O que importa é o que aconteceu na última conta: a combinação de $e$, $f$ e $g$ que apareceu é exatamente $eg-f^2$, e a curvatura $K$ ficou escrita só com os símbolos de Christoffel.
 
 \begin{teo}[Teorema Egregium de Gauss]\index{Teorema!Egregium de Gauss}
-A curvatura Gaussiana $K$ é \textit{intrínseca}: depende apenas dos coeficientes $E$, $F$, $G$ da Primeira Forma Fundamental e das suas derivadas.
+A curvatura gaussiana $K$ é \textit{intrínseca}: depende apenas dos coeficientes $E$, $F$, $G$ da Primeira Forma Fundamental e das suas derivadas.
 \end{teo}
 \begin{proof}
 Pela primeira Equação de Gauss, e como $E>0$, a curvatura $K$ é uma função de $E$, dos símbolos $\Gamma_{ij}^k$ e das suas derivadas. Pela Proposição \ref{prop:christoffel_intrinseco}, os símbolos são funções de $E$, $F$, $G$ e das suas derivadas.
 \end{proof}
 
 \begin{coro}
-Se duas superfícies $S_1$ e $S_2$ são localmente isométricas, então têm a mesma curvatura Gaussiana em pontos correspondentes. 
+Se duas superfícies $S_1$ e $S_2$ são localmente isométricas, então têm a mesma curvatura gaussiana em pontos correspondentes. 
 \end{coro}
 
 Quando as curvas coordenadas são ortogonais, a Equação de Gauss se reduz a uma fórmula que pode ser usada diretamente.
@@ -257,7 +257,7 @@ Multiplicando por $-\frac12\sqrt{E/G}$, obtém-se o primeiro parêntese. Da mesm
 
 
 \begin{exem}[Cilindro e plano]
-O cilindro é localmente isométrico ao plano: basta desenrolá-lo. Pelo Teorema Egregium, a sua curvatura Gaussiana é a do plano, $K=0$, embora o cilindro seja curvo no espaço. As curvaturas principais do cilindro e do plano são diferentes, mas o produto delas é o mesmo.
+O cilindro é localmente isométrico ao plano: basta desenrolá-lo. Pelo Teorema Egregium, a sua curvatura gaussiana é a do plano, $K=0$, embora o cilindro seja curvo no espaço. As curvaturas principais do cilindro e do plano são diferentes, mas o produto delas é o mesmo.
 
 \begin{center}
 \begin{tikzpicture}[scale=1,>=stealth]
@@ -328,10 +328,10 @@ o mesmo valor do Exemplo \ref{exem:revolucao_K}, agora sem usar a Segunda Forma 
 \end{exem}
 
 
-A igualdade das curvaturas Gaussianas é uma condição \textit{necessária} para a existência de uma isometria local, mas não é \textit{suficiente}.
+A igualdade das curvaturas gaussianas é uma condição \textit{necessária} para a existência de uma isometria local, mas não é \textit{suficiente}.
 
 \begin{exem}[Mesma curvatura, sem isometria]\label{exem:mesma_curvatura}
-Considere o helicoide $\sigma(u,v) = (u \cos v, u \sen v, v)$ e a superfície de revolução $\tilde{\sigma}(u,v) = (u \cos v, u \sen v, \ln u)$, $u>0$. Ambas têm a mesma curvatura Gaussiana:
+Considere o helicoide $\sigma(u,v) = (u \cos v, u \sen v, v)$ e a superfície de revolução $\tilde{\sigma}(u,v) = (u \cos v, u \sen v, \ln u)$, $u>0$. Ambas têm a mesma curvatura gaussiana:
 \[ K = \tilde{K} = -\frac{1}{(1+u^2)^2}. \]
 
 \begin{center}
@@ -355,9 +355,9 @@ No entanto, as suas Primeiras Formas Fundamentais são:
 \[ \I = du^2 + (1+u^2)dv^2, \quad \tilde{\I} = \left(1 + \frac{1}{u^2}\right)du^2 + u^2 dv^2. \]
 Assim, a correspondência $\sigma(u,v)\mapsto\tilde\sigma(u,v)$ preserva a curvatura gaussiana, mas não é uma isometria. De fato, não existe isometria local entre um aberto do helicoide em torno de um ponto com $u_0>0$ e um aberto da segunda superfície.
 
-Para ver isso, suponha que $\phi$ seja uma tal isometria. Pelo Teorema Egregium, $\tilde K\circ\phi = K$. Como $K$ e $\tilde K$ são dadas pela mesma função de $u$, estritamente monótona para $u>0$, $\phi$ leva cada curva $u=c$ do helicoide na curva $u=c$ da outra superfície. As curvas $v=\text{const}$ são ortogonais às curvas $u=\text{const}$ nas duas superfícies ($F=\tilde F=0$). Como $\phi$ preserva ângulos, ela leva o arco de $v=v_0$ entre $u=a$ e $u=b$ ($0<a<b$) em um arco de uma curva $v=\text{const}$ entre $u=a$ e $u=b$. Mas esses arcos têm comprimentos diferentes. De fato, o arco $u\mapsto\sigma(u,v_0)$, $u\in[a,b]$, tem vetor tangente $\sigma_u$ e $\|\sigma_u\| = \sqrt{E}$; o mesmo vale para $\tilde\sigma$, com $\|\tilde\sigma_u\|=\sqrt{\tilde E}$. Como $E$ e $\tilde E$ não dependem de $v$, os comprimentos são:
+Para ver isso, suponha que $f$ seja uma tal isometria. Pelo Teorema Egregium, $\tilde K\circ f = K$. Como $K$ e $\tilde K$ são dadas pela mesma função de $u$, estritamente monótona para $u>0$, $f$ leva cada curva $u=c$ do helicoide na curva $u=c$ da outra superfície. As curvas $v=\text{const}$ são ortogonais às curvas $u=\text{const}$ nas duas superfícies ($F=\tilde F=0$). Como $f$ preserva ângulos, ela leva o arco de $v=v_0$ entre $u=a$ e $u=b$ ($0<a<b$) em um arco de uma curva $v=\text{const}$ entre $u=a$ e $u=b$. Mas esses arcos têm comprimentos diferentes. De fato, o arco $u\mapsto\sigma(u,v_0)$, $u\in[a,b]$, tem vetor tangente $\sigma_u$ e $\|\sigma_u\| = \sqrt{E}$; o mesmo vale para $\tilde\sigma$, com $\|\tilde\sigma_u\|=\sqrt{\tilde E}$. Como $E$ e $\tilde E$ não dependem de $v$, os comprimentos são:
 \[ \int_a^b \sqrt{E}\,du = b-a \quad\text{e}\quad \int_a^b \sqrt{\tilde E}\,du = \int_a^b\sqrt{1+\frac{1}{u^2}}\,du > b-a, \]
-o que contradiz o fato de $\phi$ preservar comprimentos.
+o que contradiz o fato de $f$ preservar comprimentos.
 \end{exem}
 
 \section{Teoremas Fundamentais da Teoria de Superfícies}
@@ -386,7 +386,7 @@ Que superfícies têm essas formas?
 
 \noindent\textbf{1. Verificação das Condições de Compatibilidade:}
 Temos $E=1>0$ e $EG-F^2=1>0$. Como $E,F,G$ são constantes, todos os símbolos de Christoffel são nulos.
-A curvatura Gaussiana é:
+A curvatura gaussiana é:
 \[ K = \frac{eg - f^2}{EG - F^2} = 0. \]
 
 Os dois lados das Equações de Gauss são, então, nulos. O mesmo ocorre com as Equações de Codazzi-Mainardi, pois $e$, $f$ e $g$ são constantes:
@@ -442,7 +442,7 @@ A superfície procurada é o cilindro circular reto de raio $1$.
 \section{Exercícios}
 
 \begin{exer}
-Use a Proposição \ref{prop:K_ortogonal} para calcular a curvatura Gaussiana:
+Use a Proposição \ref{prop:K_ortogonal} para calcular a curvatura gaussiana:
 \begin{enumerate}[a)]
     \item da esfera de raio $r$, com $\sigma(u,v) = (r\cos u\cos v, r\cos u \sen v, r\sen u)$;
     \item do helicoide e da superfície $\tilde\sigma$ do Exemplo \ref{exem:mesma_curvatura}.

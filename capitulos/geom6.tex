@@ -1,6 +1,6 @@
 \chapter{Curvaturas Principais}
 
-Nas aulas anteriores, definimos a curvatura normal $k_n(w) = \II_p(w)$ para um vetor tangente unitário $w \in T_pS$. Vimos que $k_n(w)$ quantifica como a superfície se curva na direção $w$. Uma questão fundamental é identificar as direções em $T_pS$ onde esta curvatura atinge seus valores máximo e mínimo. Esse problema nos leva diretamente ao estudo das propriedades algébricas do Mapa de Weingarten, $\mathcal{W}_p$, que, como veremos, é um operador linear auto-adjunto. Os autovalores deste operador corresponderão a essas curvaturas extremas.
+Nas aulas anteriores, definimos a curvatura normal $k_n(w) = \II_p(w)$ para um vetor tangente unitário $w \in T_pS$. Vimos que $k_n(w)$ quantifica como a superfície se curva na direção $w$. Uma questão fundamental é identificar as direções em $T_pS$ onde esta curvatura atinge seus valores máximo e mínimo. Esse problema nos leva diretamente ao estudo das propriedades algébricas da aplicação de Weingarten, $\mathcal{W}_p$, que, como veremos, é um operador linear auto-adjunto. Os autovalores deste operador corresponderão a essas curvaturas extremas.
 
 \begin{prop}
 A aplicação de Weingarten $\mathcal{W}_p: T_pS \to T_pS$ é um operador linear auto-adjunto em relação à Primeira Forma Fundamental, ou seja, para todos $v, w \in T_pS$, vale:
@@ -25,30 +25,30 @@ Aplicando este teorema ao nosso caso, como $T_pS$ é um espaço vetorial real de
 
 \begin{defic}[Curvaturas Principais e Vetores Principais]
 \index{Curvatura!principal}\index{Vetor!principal}
-Seja $\mathcal W: T_pS \to T_pS$ a aplicação de Weingarten em um ponto $p \in S$. Os autovalores de $\mathcal{W}$, $k_1$ e $k_2$ são chamados de \textbf{curvaturas principais} de $S$ em $p$. Os autovetores associados, $t_1$ e $t_2$, são chamados de \textbf{vetores principais}.
+Seja $\mathcal W: T_pS \to T_pS$ a aplicação de Weingarten em um ponto $p \in S$. Os autovalores de $\mathcal{W}$, $k_1$ e $k_2$ são chamados de \defsymbol{k_1, k_2}{curvaturas principais}\textbf{curvaturas principais} de $S$ em $p$. Os autovetores associados, $t_1$ e $t_2$, são chamados de \defsymbol{t_1, t_2}{vetores principais}\textbf{vetores principais}.
 \end{defic}
 
 Se as curvaturas principais $k_1$ e $k_2$ são distintas ($k_1 \neq k_2$), os vetores principais $t_1$ e $t_2$ são necessariamente ortogonais. Mesmo que sejam iguais, podemos sempre encontrar uma base ortonormal de vetores principais.
 
 \begin{prop}
-As curvaturas Gaussiana $K$ e média $H$ estão diretamente relacionadas às curvaturas principais $k_1$ e $k_2$ da seguinte forma:
+As curvaturas gaussiana $K$ e média $H$ estão diretamente relacionadas às curvaturas principais $k_1$ e $k_2$ da seguinte forma:
 \begin{equation*}
 K = k_1 k_2 \quad \text{ e } \quad H = \frac{1}{2}(k_1 + k_2).
 \end{equation*}
 \end{prop}
 \begin{proof}
-Basta notar que, ao escolhermos a base ortonormal de vetores principais $\{t_1, t_2\}$, a matriz de $\mathcal W$ nesta base é diagonal. A curvatura Gaussiana é dada por:
-$$ K = \det(W) = k_1 k_2.$$
-A curvatura Média é dada por:
+Basta notar que, ao escolhermos a base ortonormal de vetores principais $\{t_1, t_2\}$, a matriz de $\mathcal W$ nesta base é diagonal. A curvatura gaussiana é dada por:
+$$ K = \det(\mathcal W) = k_1 k_2.$$
+A curvatura média é dada por:
 \begin{equation*}
-H = \frac{1}{2}\mathrm{tr}(W) = \frac{1}{2}(k_1 + k_2). \qedhere
+H = \frac{1}{2}\tr(\mathcal W) = \frac{1}{2}(k_1 + k_2). \qedhere
 \end{equation*}
 \end{proof}
 
 O Teorema de Euler estabelece como a curvatura normal em qualquer direção está relacionada às curvaturas principais.
 
 \begin{teo}[Teorema de Euler]\index{Teorema!de Euler}
-Seja $S$ uma superfície orientada e $k_1, k_2$ suas curvaturas principais nos vetores principais ortogonais $t_1$ e $t_2$. A curvatura normal $k_n(\gammap)$ de uma curva $\gamma$ p.p.c.a que passa por $p$ é dada por:
+Seja $S$ uma superfície orientada e $k_1, k_2$ suas curvaturas principais nos vetores principais ortogonais $t_1$ e $t_2$. A curvatura normal $k_n(\gammap)$ de uma curva $\gamma$ p.p.c.a. que passa por $p$ é dada por:
 $$ k_n = k_1 \cos^2 \theta + k_2 \sen^2 \theta,$$
 onde $\theta$ é o ângulo (orientado) entre o vetor principal $t_1$ e $\gammap$.
 \end{teo}
@@ -59,7 +59,7 @@ A curvatura normal $k_n(\gammap)$ é dada pela Segunda Forma Fundamental avaliad
 $$ k_n = \II_p(\gammap) = \langle \mathcal W(\gammap), \gammap \rangle.$$
 Substituindo $\gammap$:
 \begin{align*} k_n &= \langle \mathcal W(\cos \theta\cdot t_1 + \sen \theta\cdot t_2), \cos \theta\cdot t_1 + \sen \theta\cdot t_2 \rangle \\ &= \langle \cos \theta\cdot \mathcal W(t_1) + \sen \theta \cdot \mathcal W(t_2), \cos \theta \cdot t_1 + \sen \theta \cdot t_2 \rangle \end{align*}
-Como $t_1$ e $t_2$ são autovetores, temos $W(t_1) = k_1 t_1$ e $W(t_2) = k_2 t_2$:
+Como $t_1$ e $t_2$ são autovetores, temos $\mathcal W(t_1) = k_1 t_1$ e $\mathcal W(t_2) = k_2 t_2$:
 $$ k_n = \langle k_1 \cos \theta \cdot t_1 + k_2\sen \theta \cdot t_2, \cos \theta\cdot t_1 + \sen \theta\cdot t_2 \rangle $$
 Usando as propriedades de ortonormalidade da base:
 $$ k_n = k_1 \cos^2 \theta + k_2 \sen^2 \theta.$$
@@ -130,7 +130,7 @@ As raízes e, portanto, as curvaturas principais são $k_1 = 0$ e $k_2 = 1$. Des
 
 \section{Classificação de pontos na superfície}
 
-A curvatura Gaussiana $K$ nos permite classificar os pontos de uma superfície.
+A curvatura gaussiana $K$ nos permite classificar os pontos de uma superfície.
 
 \begin{defic}[Classificação de pontos]\index{Classificação de pontos na superfície}
     Um ponto $p$ de uma superfície $S$ é chamado:

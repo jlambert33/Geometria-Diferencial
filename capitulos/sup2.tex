@@ -44,7 +44,7 @@ f^{-1}(c) = \{(x,y,z)\in \R^3 \mid f(x, y, z) = c \}.
 A questão natural que surge é: quando uma superfície de nível define uma superfície regular? Isto acontecerá quando $c$ for um valor regular de $f$.
 
 \begin{defic}[Valor regular]\index{Valor regular}
-    Seja $f: V\to \R$ uma função suave definida no aberto $V\subset \R^3$. Dizemos que $c$ é \textbf{valor regular de $f$} se para cada $p\in f^{-1}(c)$ tem-se que o gradiente $\nabla f(p)\neq \mathbf{0}$.
+    Seja $f: V\to \R$ uma função suave definida no aberto $V\subset \R^3$. Dizemos que $c$ é \textbf{valor regular de $f$} se para cada $p\in f^{-1}(c)$ tem-se que o gradiente $\nabla f(p)\neq 0$.
 \end{defic}
 
 Para mostrar que uma superfície de nível é regular, precisaremos do Teorema da Função Inversa.
@@ -170,8 +170,8 @@ Vamos verificar as três condições para que $\sigma$ seja uma parametrização
 
 \item \textit{$\sigma$ é um homeomorfismo}: A parametrização $\sigma$ é injetiva pois a curva geratriz $\gamma$ é injetiva e o domínio do ângulo $v$ tem comprimento menor que $2\pi$. Resta ver que $\sigma^{-1}(x,y,z) = (u(x,y,z), v(x,y,z))$ é contínua. Como $I$ é um intervalo e $x(t)\neq 0$, podemos supor $x(t)>0$ (caso contrário, trocamos $x(t)$ por $-x(t)$, o que gera a mesma superfície). Se $\sigma(u,v)=(x,y,z)$, então $x(u) = \sqrt{x^2+y^2}$ e, portanto, $\gamma(u) = \bigl(\sqrt{x^2+y^2},0,z\bigr)$. Como $\gamma: I \to \gamma(I)$ é um homeomorfismo,
     $$ u(x,y,z) = \gamma^{-1}\bigl(\sqrt{x^2+y^2},\,0,\,z\bigr) $$
-    é contínua. Para o ângulo, escrevendo $r=\sqrt{x^2+y^2}$, temos $\cos v = x/r$ e $\sen v = y/r$. As identidades $\tg\frac{v}{2} = \frac{\sen v}{1+\cos v}$ e $\mathrm{cotg}\frac{v}{2} = \frac{\sen v}{1-\cos v}$ fornecem
-    $$ v = 2\,\mathrm{arc}\tg\frac{y}{x+r} \ \text{ em } \tilde U \qquad\text{e}\qquad v = \pi - 2\,\mathrm{arc}\tg\frac{y}{-x+r} \ \text{ em } U, $$
+    é contínua. Para o ângulo, escrevendo $r=\sqrt{x^2+y^2}$, temos $\cos v = x/r$ e $\sen v = y/r$. As identidades $\tg\frac{v}{2} = \frac{\sen v}{1+\cos v}$ e $\cotg \frac{v}{2} = \frac{\sen v}{1-\cos v}$ fornecem
+    $$ v = 2\,\arctg\frac{y}{x+r} \ \text{ em } \tilde U \qquad\text{e}\qquad v = \pi - 2\,\arctg\frac{y}{-x+r} \ \text{ em } U, $$
     pois em $\tilde U$ temos $v\in(-\pi,\pi)$ e $x+r>0$, enquanto em $U$ temos $v\in(0,2\pi)$ e $-x+r>0$. Em ambos os casos, $v$ é contínua.
     
 \item \textit{$\sigma$ é regular}: Calculando as derivadas parciais de $\sigma$: 
@@ -320,7 +320,7 @@ A geratriz é $\gamma(u) = (a, 0, u)$ e o eixo de rotação é o eixo $z$.
 
 Como podemos ver, a construção de superfícies de revolução nos permite gerar uma vasta gama de exemplos, desde os mais simples como planos e cilindros, até superfícies com propriedades muito específicas que serão vistas nas próximas aulas.
 
-\section{Superfícies Regradas}
+\section{Superfícies Regradas \texorpdfstring{\opcional}{★}}
 
 Esta classe de superfícies é construída a partir de uma ideia geométrica bastante simples: a união de uma família de retas.
 

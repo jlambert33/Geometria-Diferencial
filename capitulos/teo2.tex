@@ -1,6 +1,6 @@
 \chapter{Geodésicas: a relação de Clairaut}\label{ch:geodesicas}
 
-Na Aula \ref{ch:geodesicas_extrinseca}, as geodésicas foram definidas por uma condição extrínseca, $\gamma''\parallel N$. Com os símbolos de Christoffel (Aula~\ref{ch:teorema_egregium}), essa condição se torna um sistema de equações diferenciais que só depende da Primeira Forma Fundamental. Por isso, as geodésicas são intrínsecas e preservadas por isometrias. Em superfícies de revolução, essas equações se resumem a uma lei de conservação, a relação de Clairaut, que descreve o comportamento das geodésicas sem que seja preciso resolvê-las.
+Na Aula \ref{ch:geodesicas_extrinseca}, as geodésicas foram definidas por uma condição extrínseca, $\gamma''\parallel N$. Com os símbolos de Christoffel (Aula~\ref{ch:teorema_egregium}), essa condição se torna um sistema de equações diferenciais que só depende da Primeira Forma Fundamental. Por isso, as geodésicas são intrínsecas e preservadas por isometrias. Em superfícies de revolução, essas equações se resumem a uma lei de conservação, a relação de Clairaut, que descreve o comportamento das geodésicas sem que seja preciso resolvê-las. Esta aula usa as Aulas \ref{ch:geodesicas_extrinseca} e \ref{ch:teorema_egregium}.
 
 \section{As equações diferenciais das geodésicas}
 
@@ -89,7 +89,7 @@ Considere o cilindro unitário parametrizado por $\sigma(u,v) = (\cos u, \sen u,
 % \end{exem}
 
 \begin{exem}[A esfera]
-Vimos no Exemplo \ref{exem:circulos_maximos} que todo círculo máximo da esfera $S^2_R$ é uma geodésica. O Teorema de Existência e Unicidade mostra que não há outras. De fato, dados um ponto $p \in S^2_R$ e um vetor tangente não nulo $w \in T_pS^2_R$, os vetores $p$ e $w$ são linearmente independentes e geram um único plano $\Pi$ passando pela origem. O círculo máximo $\Pi\cap S^2_R$, percorrido com velocidade constante $\|w\|$, é uma geodésica que passa por $p$ com velocidade $w$; pela unicidade, é a única. Portanto, os círculos máximos são todas as geodésicas da esfera. Não foi preciso resolver o sistema de equações.
+Vimos no Exemplo \ref{exem:circulos_maximos} que todo círculo máximo da esfera $S_R$ é uma geodésica. O Teorema de Existência e Unicidade mostra que não há outras. De fato, dados um ponto $p \in S_R$ e um vetor tangente não nulo $w \in T_pS_R$, os vetores $p$ e $w$ são linearmente independentes e geram um único plano $\Pi$ passando pela origem. O círculo máximo $\Pi\cap S_R$, percorrido com velocidade constante $\|w\|$, é uma geodésica que passa por $p$ com velocidade $w$; pela unicidade, é a única. Portanto, os círculos máximos são todas as geodésicas da esfera. Não foi preciso resolver o sistema de equações.
 \end{exem}
 
 \begin{exem}[Semiplano de Poincaré \opcional]\label{exem:poincare}\index{Semiplano de Poincaré}
@@ -237,7 +237,7 @@ Estas equações recuperam o que vimos no Exemplo \ref{exem:meridianos} sobre as
 \end{tikzpicture}
 \end{center}
 
-Agora suponha que a geodésica está parametrizada pelo comprimento de arco. A equação (\ref{eq:geo_rev_v}) diz que uma certa quantidade é constante:
+Agora suponha que a geodésica está parametrizada por comprimento de arco. A equação (\ref{eq:geo_rev_v}) diz que uma certa quantidade é constante:
 \[ (x^2 v')' = x^2 v'' + 2x x' u' v' = x^2 \left( v'' + \frac{2x'}{x} u' v' \right) = 0. \]
 Logo $x^2 v' = c$ ao longo da geodésica. Para interpretar essa constante, seja $\beta$ o ângulo entre a geodésica e o meridiano que passa pelo mesmo ponto. O vetor unitário na direção do paralelo é $\sigma_v/x$, e
 \[ \sen \beta = \gamma'\cdot \frac{\sigma_v}{x} = \frac{1}{x} ( \sigma_u u' + \sigma_v v')\cdot \sigma_v = \frac{1}{x}\, x^2 v' = x v'. \]
@@ -312,7 +312,7 @@ Um ponto e uma direção determinam $c$ e, portanto, o tipo da geodésica que pa
 \section{Exercícios}
 
 \begin{exer}
-Na esfera de raio $1$, considere um círculo máximo cuja latitude máxima é $\phi_0$. Mostre que a sua constante de Clairaut é $\pm\cos\phi_0$. Em que ponto a rota mais curta entre duas cidades de mesma latitude, no hemisfério norte, fica mais próxima do polo?
+Na esfera de raio $1$, considere um círculo máximo cuja latitude máxima é $u_0$. Mostre que a sua constante de Clairaut é $\pm\cos u_0$. Em que ponto a rota mais curta entre duas cidades de mesma latitude, no hemisfério norte, fica mais próxima do polo?
 \end{exer}
 
 \begin{exer}
@@ -320,35 +320,10 @@ Uma \textbf{loxodromia}\index{Loxodromia} é uma curva que corta todos os meridi
 \end{exer}
 
 \begin{exer}
-Uma geodésica do toro parte de um ponto do equador externo e faz um ângulo $\beta_0\in[0,\frac{\pi}{2}]$ com o meridiano. Para quais valores de $\beta_0$ ela alcança o equador interno? Para quais fica presa na parte externa do toro?
-\end{exer}
-
-\begin{exer}
 Considere o hiperboloide de uma folha $x^2+y^2-z^2=1$.
 \begin{enumerate}[a)]
     \item Qual é o único paralelo que é uma geodésica?
     \item Descreva o comportamento das geodésicas com $|c|<1$, $|c|=1$ e $|c|>1$, em que $c$ é a constante de Clairaut.
-\end{enumerate}
-\end{exer}
-
-\begin{exer}
-Seja $\gamma$ uma geodésica do cone $z=\sqrt{x^2+y^2}$, $z>0$, que não é uma geratriz. Mostre que a menor distância de $\gamma$ ao eixo é $|c|$, em que $c$ é a constante de Clairaut, e que $\gamma$ se afasta indefinidamente do vértice nos dois sentidos. \textit{Dica: desenrole o cone.}
-\end{exer}
-
-\begin{exer}
-A relação de Clairaut tem uma recíproca. Seja $\gamma(s)=\sigma(u(s),v(s))$ uma curva em uma superfície de revolução, parametrizada pelo comprimento de arco, ao longo da qual $x\sen\beta$ é constante.
-\begin{enumerate}[a)]
-    \item Suponha que $u'$ não é identicamente nula em nenhum intervalo. Mostre que $\gamma$ é uma geodésica. \textit{Dica: derive $(u')^2+x^2(v')^2=1$.}
-    \item Mostre, com um exemplo, que a hipótese do item anterior é necessária.
-\end{enumerate}
-\end{exer}
-
-\begin{exer}
-No semiplano de Poincaré (Exemplo \ref{exem:poincare}):
-\begin{enumerate}[a)]
-    \item encontre a geodésica que passa por $(0,1)$ e $(1,1)$;
-    \item mostre que o comprimento do segmento vertical entre $(0,\varepsilon)$ e $(0,1)$ é $-\ln\varepsilon$, e conclua que o eixo $u$ está a uma distância infinita;
-    \item mostre que as translações $(u,v)\mapsto(u+a,v)$ e as homotetias $(u,v)\mapsto(\lambda u,\lambda v)$, com $\lambda>0$, são isometrias.
 \end{enumerate}
 \end{exer}
 

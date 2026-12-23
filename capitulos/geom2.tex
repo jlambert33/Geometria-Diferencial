@@ -47,7 +47,7 @@ Se o produto interno é preservado, temos que
 $$\langle df_{\gamma(t)}(\gamma'(t)), df_{\gamma(t)}(\gamma'(t)) \rangle_{f(\gamma(t))} = \langle \gamma'(t), \gamma'(t) \rangle_{\gamma(t)}$$
 para todo $t$, implicando $\ell_1 = \ell_2$.
 
-Reciprocamente, suponha que $\ell_1 = \ell_2$ para qualquer curva $\gamma$ e qualquer intervalo de integração. Fixado $p \in S_1$ e $w \in T_p S_1$, considere uma curva $\gamma: (-\epsilon, \epsilon) \to S_1$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$. A igualdade dos comprimentos no intervalo $[0, s] \subset (-\epsilon, \epsilon)$ fornece:
+Reciprocamente, suponha que $\ell_1 = \ell_2$ para qualquer curva $\gamma$ e qualquer intervalo de integração. Fixado $p \in S_1$ e $w \in T_p S_1$, considere uma curva $\gamma: (-\varepsilon, \varepsilon) \to S_1$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$. A igualdade dos comprimentos no intervalo $[0, s] \subset (-\varepsilon, \varepsilon)$ fornece:
 $$ \int_{0}^{s} \sqrt{\langle \gamma'(t), \gamma'(t) \rangle} \, dt = \int_{0}^{s} \sqrt{\langle df_{\gamma(t)}(\gamma'(t)), df_{\gamma(t)}(\gamma'(t)) \rangle} \, dt. $$
 
 Como os integrandos são funções contínuas da variável $t$, derivando a equação acima em relação a $s$ e avaliando em $s=0$ pelo Teorema Fundamental do Cálculo, obtemos:
@@ -208,7 +208,7 @@ Logo, a Primeira Forma Fundamental de $\sigma_1$ é: $$ \I_1 = E_1 du^2 + 2F_1 d
 Como as Primeiras Formas Fundamentais de $\sigma_1$ e $\sigma_2$ são proporcionais, temos que a Projeção Estereográfica é uma aplicação conforme.
 \end{exem}
 
-\section{Aplicação equirreal}
+\section{Aplicação equirreal \texorpdfstring{\opcional}{★}}
 O último tipo de transformação que preserva propriedades métricas intrínsecas é a aplicação equirreal, que preserva a área.
 Se $\sigma: U \to W$ é uma parametrização de $S$, a área $A_\sigma(R)$ correspondente a uma região $R \subset U$ é dada por:
 $$ A_\sigma(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv = \iint_R \sqrt{EG - F^2}\, du dv.$$
@@ -250,7 +250,7 @@ Mostre que a parametrização $\sigma$ é conforme, isto é, $E=G$ e $F=0$.
 \end{exer}
 
 \begin{exer}
-Considere a esfera $S_1$ parametrizada por $$\sigma_1(u,v) = (\cos u \cos v, \sen u \cos v, \sen v)$$ e o cilindro $S_2$ definido por $x^2 + y^2 = 1$. Sejam $p, q \in S_1$ os polos norte e sul da esfera, respectivamente. Defina a projeção de Arquimedes $f: S_1 \setminus \{p,q\} \to S_2$ dada pela extensão radial em relação ao eixo $z$, cuja expressão é:
+Considere a esfera $S_1$ parametrizada por $$\sigma_1(u,v) = (\cos u \cos v, \cos u \sen v, \sen u)$$ e o cilindro $S_2$ definido por $x^2 + y^2 = 1$. Sejam $p, q \in S_1$ os polos norte e sul da esfera, respectivamente. Defina a projeção de Arquimedes $f: S_1 \setminus \{p,q\} \to S_2$ dada pela extensão radial em relação ao eixo $z$, cuja expressão é:
 $$f(x,y,z) = \left(\frac{x}{\sqrt{x^2+y^2}}, \frac{y}{\sqrt{x^2+y^2}}, z\right).$$
 Seja ${\sigma}_2 = f \circ \sigma_1$ a parametrização induzida por $f$ no cilindro $S_2$. Calcule os coeficientes da primeira forma fundamental para $\sigma_1$ ($E_1, F_1, G_1$) e para ${\sigma}_2$ ($E_2, F_2, G_2$). A partir disso, prove que $f$ é uma aplicação equirreal, verificando a identidade $ E_1 G_1 - F_1^2 = E_2 G_2 - F_2^2$.
 \begin{center}

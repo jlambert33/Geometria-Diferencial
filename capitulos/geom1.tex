@@ -10,7 +10,7 @@ $$\langle w_1,w_2\rangle_p = w_1\cdot w_2,$$
 com $w_1,w_2\in T_pS$.
 
 \begin{defic}[Primeira Forma Fundamental]\label{def:primeira_forma_fundamental}\index{Forma Fundamental!Primeira}
-Seja $S$ uma superfície regular e $p \in S$. A \textbf{Primeira Forma Fundamental} de $S$ em $p$ é a forma quadrática $\I_p:T_pS\to \R$ definida por
+Seja $S$ uma superfície regular e $p \in S$. A \defsymbol{\I_p}{Primeira Forma Fundamental}\textbf{Primeira Forma Fundamental} de $S$ em $p$ é a forma quadrática $\I_p:T_pS\to \R$ definida por
 $$\I_p(w) = \langle w, w \rangle_{p} = \|w \|^2$$ %A função $\I_p$ é uma forma quadrática no contexto de Álgebra Linear. 
 \end{defic}
 
@@ -20,7 +20,7 @@ Seja $\sigma: U \to W\subset S$ uma parametrização regular tal que $p = \sigma
 
 Aplicando a bilinearidade e simetria da primeira forma, temos que 
 $$\I_p(w) = \langle w, w \rangle=  a^2 \langle \sigma_u, \sigma_u \rangle + 2 ab \langle\sigma_u, \sigma_v \rangle + b^2 \langle \sigma_v, \sigma_v \rangle.$$
-\begin{defic} \label{def:coeficientes_EFG} Os \textbf{coeficientes da Primeira Forma Fundamental}\index{Coeficientes da Primeira Forma Fundamental} $E(u,v), F(u,v), G(u,v)$ para a parametrização $\sigma(u, v)$ são definidos como: \begin{itemize} \item $E = \langle \sigma_u, \sigma_u \rangle_p = \|\sigma_u\|^2$;
+\begin{defic} \label{def:coeficientes_EFG} Os \defsymbol{E, F, G}{coeficientes da Primeira Forma Fundamental}\textbf{coeficientes da Primeira Forma Fundamental}\index{Coeficientes da Primeira Forma Fundamental} $E(u,v), F(u,v), G(u,v)$ para a parametrização $\sigma(u, v)$ são definidos como: \begin{itemize} \item $E = \langle \sigma_u, \sigma_u \rangle_p = \|\sigma_u\|^2$;
 \item $F = \langle \sigma_u, \sigma_v \rangle_p$;
 \item $G = \langle \sigma_v, \sigma_v \rangle_p = \|\sigma_v\|^2$.
 \end{itemize}
@@ -75,7 +75,7 @@ Calculamos os coeficientes:
 A Primeira Forma Fundamental é:
 $$I = du^2 + dv^2.$$
 \end{exem}
-\begin{exem} Um cilindro generalizado pode ser parametrizado por $\sigma(u, v) = \gamma(u) + v a$, onde $\gamma$ é uma curva plana p.p.c.a e $a$ é um vetor unitário e constante, ortogonal a $\gamma'$.
+\begin{exem} Um cilindro generalizado pode ser parametrizado por $\sigma(u, v) = \gamma(u) + v a$, onde $\gamma$ é uma curva plana p.p.c.a. e $a$ é um vetor unitário e constante, ortogonal a $\gamma'$.
 As derivadas são $\sigma_u = \gamma'$ e $\sigma_v = a$. Os coeficientes são:
 \begin{align*}
     E &= \|\gamma'\|^2 = 1, \\
@@ -167,7 +167,7 @@ No espaço ambiente $\mathbb{R}^3$, a imagem desta pequena região, $\sigma(R)$,
 
 Isto motiva a seguinte definição de área:
 %A área total $A_{\sigma}(R)$ da região $\sigma(R)$ é, portanto, obtida integrando esta norma sobre a região $R$ no domínio de parâmetros $U$.
-\begin{defic}\index{Area@Área} A \textbf{área} $A_{\sigma}(R)$ da parte $\sigma(R)$ de uma superfície parametrizada $\sigma: U \to W\subset S$ correspondente a uma região $R \subseteq U$ é: \[ A_{\sigma}(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv.\] \end{defic}
+\begin{defic}\index{Area@Área} A \defsymbol{A_\sigma(R)}{área da região $\sigma(R)$}\textbf{área} $A_{\sigma}(R)$ da parte $\sigma(R)$ de uma superfície parametrizada $\sigma: U \to W\subset S$ correspondente a uma região $R \subseteq U$ é: \[ A_{\sigma}(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv.\] \end{defic}
 
 % A área $A_\sigma(R)$ de uma região $\sigma(R)$ da superfície, onde $R$ é um subconjunto do domínio de parametrização $U$, é definida através da integral do elemento de área infinitesimal, que é a norma do produto vetorial dos vetores tangentes: 
 % \[ A_\sigma(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv. \]

@@ -21,7 +21,7 @@ O que falha nesse exemplo é que há geodésicas interrompidas: a que parte de $
 Nesta aula, $S$ é uma superfície conexa. Assim, dois pontos quaisquer de $S$ são ligados por uma curva regular por partes contida em $S$.
 
 \begin{defic}[Distância intrínseca]\index{Distância intrínseca}
-A \textbf{distância intrínseca} entre dois pontos $p$ e $q$ de $S$, denotada por $d(p,q)$, é o ínfimo dos comprimentos das curvas regulares por partes, contidas em $S$, que ligam $p$ a $q$. Se $p=q$, põe-se $d(p,p)=0$. Uma curva de $p$ a $q$ é \textbf{minimizante}\index{Curva!minimizante} se o seu comprimento é $d(p,q)$.
+A \defsymbol{d(p,q)}{distância intrínseca}\textbf{distância intrínseca} entre dois pontos $p$ e $q$ de $S$, denotada por $d(p,q)$, é o ínfimo dos comprimentos das curvas regulares por partes, contidas em $S$, que ligam $p$ a $q$. Se $p=q$, põe-se $d(p,p)=0$. Uma curva de $p$ a $q$ é \textbf{minimizante}\index{Curva!minimizante} se o seu comprimento é $d(p,q)$.
 \end{defic}
 
 A distância intrínseca é, em geral, maior que a distância em $\mathbb{R}^3$. Entre os polos de uma esfera de raio $R$, por exemplo, ela vale $\pi R$, e não $2R$. Como nenhuma curva é mais curta que o segmento de reta entre os seus extremos,
@@ -60,7 +60,7 @@ que é invertível. Pelo Teorema da Função Inversa, $\Phi$ é um difeomorfismo
 \end{proof}
 
 \begin{prop}\label{prop:minimizante_geodesica}
-Toda curva minimizante, parametrizada pelo comprimento de arco, é uma geodésica. Em particular, ela é regular em todos os pontos.
+Toda curva minimizante, parametrizada por comprimento de arco, é uma geodésica. Em particular, ela é regular em todos os pontos.
 \end{prop}
 \begin{proof}
 Seja $\alpha$ uma curva minimizante. Todo trecho de $\alpha$ também é minimizante: se houvesse um atalho entre dois dos seus pontos, ele encurtaria a curva toda. Seja $x_0=\alpha(t_0)$ um ponto interior, e sejam $W$ e $\delta$ como no Lema \ref{lem:delta_uniforme}. Escolha $\varepsilon<\delta/2$ tal que $y=\alpha(t_0-\varepsilon)\in W$. O trecho de $\alpha$ entre $y$ e $\alpha(t_0+\varepsilon)$ é minimizante e tem comprimento $2\varepsilon<\delta$. Logo $d(y,\alpha(t_0+\varepsilon))=2\varepsilon$, e o ponto $\alpha(t_0+\varepsilon)$ está na imagem por $\exp_y$ do disco de raio $\delta$. Pela Proposição \ref{prop:geodesica_minimiza}, esse trecho é uma geodésica radial que parte de $y$. Portanto, $\alpha$ é uma geodésica em torno de $t_0$.
@@ -180,16 +180,3 @@ Seja $f:S_1\to S_2$ uma isometria entre superfícies conexas.
 \end{enumerate}
 \end{exer}
 
-\begin{exer}
-Uma superfície completa pode não ser fechada em $\mathbb{R}^3$. Considere a curva plana $\alpha(t)=(1+e^{-t})(\cos t,\sen t)$, $t\in\mathbb{R}$, e o cilindro generalizado
-\[ S=\{(x,y,z) : (x,y)=\alpha(t) \text{ para algum } t\in\mathbb{R},\ z\in\mathbb{R}\}. \]
-\begin{enumerate}[a)]
-    \item Mostre que $\alpha$ é injetora e que tem comprimento infinito nos dois sentidos.
-    \item Conclua que $S$ é isométrica ao plano e, portanto, completa.
-    \item Mostre que $S$ não é um subconjunto fechado de $\mathbb{R}^3$.
-\end{enumerate}
-\end{exer}
-
-\begin{exer}
-Seja $S$ uma superfície conexa, completa e não compacta, e seja $p\in S$. Mostre que existe uma geodésica $\gamma:[0,\infty)\to S$, com $\gamma(0)=p$ e $\|\gamma'\|=1$, tal que $d(p,\gamma(t))=t$ para todo $t\geq0$. \textit{Dica: tome pontos $q_n$ com $d(p,q_n)\to\infty$ e geodésicas minimizantes de $p$ a $q_n$, e considere as suas direções iniciais.}
-\end{exer}
