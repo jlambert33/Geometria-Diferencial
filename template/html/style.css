@@ -37,7 +37,7 @@ img, svg { max-width: 100%; height: auto; }
 .ltx_theorem_exampleT > .ltx_title_theorem::before { content: "\25A0"; color: var(--acc); font-size: .6em; vertical-align: .25em; margin-right: .45em; }
 .ltx_theorem_exerciseT { border-top: 1px solid var(--cor); border-radius: 0; }
 .ltx_theorem_obs { background: var(--caixa); border: 1px solid var(--linha2); }
-.ltx_theorem .ltx_title_theorem { font-family: var(--sans); font-size: .94em; color: var(--cor); }
+.ltx_theorem .ltx_title_theorem { font-family: var(--sans); font-size: 1em; color: var(--cor); }   /* same size as the text (the sans label looked smaller next to Charis) */
 .ltx_proof { margin: .8em 0 1.4em; }   /* room below the ∎ when it falls on a line of its own */
 @media (max-width: 40rem) {
   html { font-size: 106%; }
@@ -188,7 +188,7 @@ details.sumario[open] > .ltx_TOC { display: block; position: fixed; left: .5rem;
     background: var(--fundo); border-right: 1px solid var(--linha); border-bottom: 0; }
   .ltx_page_navbar::before { display: none; }
   .ltx_page_navbar > a { display: block; font-size: 0; margin: 0 .4rem 1.1rem; }
-  .ltx_page_navbar > a::before { font-size: 1.25rem; }
+  .ltx_page_navbar > a::before { font-size: 1.25rem; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }   /* a long book title wraps instead of being cut off */
   .ltx_page_navbar > a::after { content: var(--az-sidebar); white-space: pre-line; display: block; margin-top: .2rem; font-size: .8rem; line-height: 1.45; font-weight: 400; color: var(--muted); }
   details.sumario > summary { display: none; }
   details.sumario::details-content { content-visibility: visible; display: contents; }
@@ -722,6 +722,8 @@ html[data-tema="escuro"] .cfg-acao.perigo { color: #ff8a80; }
 .lp-corpo { font-size: .86rem; }
 .lp-corpo .ltx_theorem, .lp-corpo table.ltx_equation, .lp-corpo table.ltx_equationgroup, .lp-corpo .ltx_p { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .lp-corpo table.ltx_equation, .lp-corpo table.ltx_equationgroup { display: block; }
+/* bibliography entries in previews: the number sits before the text, not in the margin (it was cut off at the left edge) */
+.previa-corpo .ltx_bibitem .ltx_tag, .lp-corpo .ltx_bibitem .ltx_tag { margin-left: 0; width: auto; margin-right: .45em; }
 .lp-rot[hidden] { display: none; }
 /* button with an open popover highlighted (phone) */
 .fbtn.ativo { background: var(--atual); border-color: var(--acc); color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
@@ -1028,10 +1030,10 @@ html[data-tema="escuro"] .ladgrade .capa-lad polygon.q, html[data-tema="escuro"]
 
 /* Icons of the remark themes: Font Awesome Free 5 (https://fontawesome.com), CC BY 4.0. */
 /* ===================== the PDF's visual identity (boxes, labels, exercises, code) ===================== */
-@font-face { font-family: "Fira Web"; src: url(fonts/FiraSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Fira Web"; src: url(fonts/FiraSans-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Fira Web"; src: url(fonts/FiraSans-Bold.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
-:root { --sans: "Fira Web", system-ui, -apple-system, "Segoe UI", sans-serif; }
+@font-face { font-family: "Sans Web"; src: url(fonts/SourceSans3-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: "Sans Web"; src: url(fonts/SourceSans3-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: "Sans Web"; src: url(fonts/SourceSans3-Bold.woff2) format("woff2"); font-weight: 700 900; font-display: swap; size-adjust: 104%; }
+:root { --sans: "Sans Web", system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 /* lecture title as in the PDF: big number in the accent, a rule, the label in small capitals and the title */
 .ltx_title_chapter .ltx_tag_chapter:has(.cap-num) { display: contents; opacity: 1; }  /* full colour: the label needs 4.5:1 contrast */
@@ -1093,3 +1095,42 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 .cap-num { grid-row: 1 / span 2; align-self: center; font-size: 2.4em; line-height: .82; color: var(--acc); padding-right: .125em; }
 .cap-rot { grid-column: 2; align-self: end; padding: .1em 0 0 .55em; border-left: 1.5px solid var(--cor); font-size: .42em; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ltx_title_chapter .cap-tit { grid-column: 2; padding: 0 0 .1em .55em; border-left: 1.5px solid var(--cor); }
+
+/* ---- share and the "more" menu (phone) ---- */
+.fbtn-mais { display: none; }
+@media (max-width: 63.99rem) {
+  .fbtn-mais { display: inline-flex; }
+  .ferramentas.tem-mais .fbtn-share, .ferramentas.tem-mais .fbtn-conta { display: none; }
+  /* top bar in a tint of the secondary color; buttons without a circle */
+  .ltx_page_navbar::before { background: color-mix(in srgb, var(--cor) 10%, var(--vidro)); }
+  .ltx_page_navbar .fbtn, .ltx_page_navbar details.sumario > summary { background: transparent; border-color: transparent; }
+  .ltx_page_navbar .fbtn.ativo { background: var(--atual); border-color: var(--acc); }
+  .ltx_page_navbar details.sumario[open] > summary { background: var(--atual); border-color: var(--acc); color: var(--cor); }   /* open menu: marked like the other buttons */
+}
+.mais-pop { width: auto; min-width: 14rem; padding: .35rem; }
+.mais-pop button { display: flex; width: 100%; gap: .7rem; align-items: center; border: 0; background: none; color: var(--texto);
+  padding: .65rem .7rem; border-radius: 8px; font: 500 .95rem var(--sans); text-align: left; cursor: pointer; }
+.mais-pop button:hover, .mais-pop button:focus-visible { background: var(--hover); }
+.mais-pop svg { color: var(--cor); flex: none; }
+/* an inline formula wider than the text scrolls sideways in its own strip (app.js) */
+.mat-rola { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle;
+  scrollbar-width: thin; scrollbar-color: var(--linha2) transparent; }
+@media (pointer: coarse) { .mat-rola { scrollbar-width: none; } .mat-rola::-webkit-scrollbar { display: none; } }
+/* ∬, ∭ with a subscript (build.py): in display the integrand comes under the wide sign, as in TeX; inline it stays after the subscript */
+math[display="block"] msub.int-curto { margin-right: -.35em; }
+math[display="block"] msub.int-longo, math msub.int-curto { margin-right: -.1em; }
+/* a zoomed figure scrolls inside its own strip: the flex boxes LaTeXML puts around it must not grow with it */
+figure.ltx_figure, .ltx_flex_figure, .ltx_flex_cell { min-width: 0; }
+.ltx_flex_figure, .ltx_flex_cell { max-width: 100%; }
+
+/* ---- minipage and \parbox: the width comes in pt from the PDF page; never wider than the text ---- */
+.ltx_minipage, .ltx_parbox { max-width: 100%; box-sizing: border-box; }
+/* small print in a minipage (the caption of a portrait) keeps close lines */
+.ltx_minipage > .ltx_p:has(> .ltx_text[style*="font-size"]:only-child) { line-height: 1.4; }
+/* a box that opens with two columns (a portrait and its text): title on its own line, space between the columns */
+.ltx_theorem:has(> .ltx_title + .ltx_para > .ltx_minipage:first-child) > .ltx_title { display: block; margin-bottom: .4rem; }
+.ltx_para > .ltx_minipage:first-child:has(+ .ltx_minipage) { margin-right: 1.2rem; }
+@media (max-width: 40rem) {   /* phone: one column, the narrow one centered above the text */
+  .ltx_para > .ltx_minipage:first-child:has(+ .ltx_minipage) { display: block; margin: 0 auto .6rem; text-align: center; }
+  .ltx_para > .ltx_minipage + .ltx_minipage { display: block; width: auto !important; }
+}

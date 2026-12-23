@@ -105,12 +105,31 @@ def read_main():
     main = (ROOT / "main.tex").read_text(encoding="utf-8")
     pre, rest = main.split(r"\begin{document}", 1)
     body = rest.split(r"\end{document}", 1)[0]
-    items = []  # ("part", title) | ("file", path) | ("appendix",) | ("front",) | ("bib",) | ("index",)
-    for line in strip_comments(body).split("\n"):
+    items = []  # ("part", title) | ("partintro", text) | ("file", path) | ("appendix",) | ("front",) | ("bib",) | ("index",)
+    body = strip_comments(body)
+    intros = []   # \partintro{...} may span several lines: it becomes one line "\partintro{<n>}"
+    pos = 0
+    while True:
+        i = body.find("\\partintro{", pos)
+        if i < 0:
+            break
+        j, depth = i + len("\\partintro{"), 1
+        while j < len(body) and depth:
+            depth += {"{": 1, "}": -1}.get(body[j], 0)
+            j += 1
+        intros.append(body[i + len("\\partintro{"):j - 1].strip())
+        marca = "\n\\partintro{%d}\n" % (len(intros) - 1)
+        body = body[:i] + marca + body[j:]
+        pos = i + len(marca)
+    for line in body.split("\n"):
         s = line.strip()
         m = re.match(r"\\part\*?\{(.*)\}$", s)
         if m:
             items.append(("part", m.group(1)))
+            continue
+        m = re.match(r"\\partintro\{(\d+)\}$", s)
+        if m:
+            items.append(("partintro", intros[int(m.group(1))]))
             continue
         if s == r"\appendix":
             items.append(("appendix",))
@@ -121,7 +140,7 @@ def read_main():
         if s == r"\printsymbols":   # the list of symbols (\defsymbol): a page of the site
             items.append(("symbols",))
             continue
-        if s == r"\printhints":     # an unnumbered chapter only in the PDF: the site shows the hints under each exercise
+        if re.match(r"\\printhints(\[.*\])?$", s):     # an unnumbered chapter only in the PDF: the site shows the hints under each exercise
             continue
         m = re.match(r"\\(?:include|input)\{(.+?)\}", s)
         if not m:
@@ -273,7 +292,8 @@ def ajusta_arvore(m, alt):
                 # and the integrand comes closer, so the two don't look apart
                 filhos[1].set("style", "margin-left:.1em")
                 curto = len("".join(filhos[1].itertext()).replace("\u02dc", "").replace("\u0303", "")) <= 2
-                el.set("style", "margin-right:" + ("-.35em" if curto else "-.1em"))   # a long subscript keeps its room
+                # a long subscript keeps its room; inline the sign is small and the integrand stays after the subscript (style.css)
+                el.set("class", "int-curto" if curto else "int-longo")
         # --- {}_{…} attached to the next symbol (LaTeXML reads R^{\mu}{}_{\nu} , as a prescript of the comma)
         if tag == "mmultiscripts" and filhos and filhos[0].tag == "mo":
             k = [i for i, x in enumerate(filhos) if x.tag == "mprescripts"]
@@ -675,6 +695,19 @@ def exercicio_palavra():
     """True with \\renewcommand{\\exerciselabel}{word} in config.tex: "Exercise 2.1." (default: only the number)."""
     m = re.search(r"\\renewcommand\{\\exerciselabel\}\{(\w+)\}", ler_config())
     return bool(m and m.group(1) == "word")
+
+
+def esconde_respostas():
+    """True with \\renewcommand{\\exerciseanswers}{hide} in config.tex: answers stay out of the site."""
+    m = re.search(r"\\renewcommand\{\\exerciseanswers\}\{(\w+)\}", ler_config())
+    return bool(m and m.group(1) == "hide")
+
+
+def tira_respostas(text):
+    """Removes \\begin{answer}...\\end{answer} from a chapter (option \\exerciseanswers{hide})."""
+    if not esconde_respostas():
+        return text
+    return re.sub(r"[ \t]*\\begin\{answer\}.*?\\end\{answer\}[ \t]*\n?", "", text, flags=re.S)
 
 
 def rotulo_exercicio(site):
@@ -1093,6 +1126,17 @@ def notacoes_da_pagina(h, arq):
     return h
 
 
+def codifica_verbatim(text):
+    """LaTeXML drops the characters outside ASCII inside verbatim and \\verb (the accents of a comment, of a
+    text to copy): they travel as azuXXXXzua and come back in pos_processar."""
+    cod = lambda m: "".join(c if ord(c) < 128 else "azu%04Xzua" % ord(c) for c in m.group(0))
+    return re.sub(r"\\begin\{verbatim\}.*?\\end\{verbatim\}|\\verb(.).*?\1", cod, text, flags=re.S)
+
+
+def decodifica_verbatim(h):
+    return re.sub(r"azu([0-9A-F]{4,6})zua", lambda m: chr(int(m.group(1), 16)), h)
+
+
 def pos_processar(site):
     """Document language, collapsible table of contents, primes in MathML and the site script (app.js)."""
     cfg, tm = ler_site(), termos()
@@ -1102,13 +1146,16 @@ def pos_processar(site):
     SOLTOS = apendices_soltos()
     DIREITOS = direitos(capa_textos()[3])
     for f in sorted(site.glob("*.html")):
-        h = f.read_text(encoding="utf-8")
+        h = decodifica_verbatim(f.read_text(encoding="utf-8"))
         h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
         tipo = ("cap" if re.match(r"(Ch|A)\d", f.name) else "capx" if f.name.startswith("Chx") else "parte" if f.name.startswith("Pt")
                 else "capa" if f.name == "index.html" else "outro")
         if "data-tipo=" not in h:
             h = h.replace(f'<html lang="{lang}">', f'<html lang="{lang}" data-tipo="{tipo}">', 1)
         h = re.sub(r' title="In [^"]*"', "", h)  # English link tooltips ("In …")
+        # the card that leads back to the cover says just "Home", not the book title and subtitle
+        h = re.sub(r'(<a href="(?:\./|index\.html)"[^>]*rel="prev"[^>]*>).*?(</a>)',
+                   lambda m: m.group(1) + '<span class="ltx_text ltx_ref_title">' + T('Home') + '</span>' + m.group(2), h, flags=re.S)
         if 'class="sumario"' not in h:
             h = re.sub(r'(<nav class="ltx_TOC">.*?</nav>)',
                        r'<details class="sumario"><summary>' + tm.get("termcontents", "Contents") + r'</summary>\1</details>', h, count=1, flags=re.S)
@@ -1342,7 +1389,7 @@ def gerar_busca(site):
         if f.name in ("index.html", "idx.html") or f.name.startswith("Pt"):
             continue
         h = sem_camadas(f.read_text(encoding="utf-8"))
-        m = re.search(r'<div class="ltx_page_content">(.*)</div>\s*<footer', h, re.S)
+        m = re.search(r'<div class="ltx_page_content"[^>]*>(.*)</div>\s*<footer', h, re.S)
         corpo = m.group(1) if m else h
         def _tex(k):
             return " " + tex_texto(_html.unescape(k.group(1))) + " "
@@ -1611,7 +1658,9 @@ def gerar_privacidade(site):
     corpo = re.sub(r"<h1>(.*?)</h1>", r'<h1 class="ltx_title ltx_title_document">\1</h1>', corpo, count=1)
     corpo = corpo.replace('class="sub"', 'class="priv-sub"')
     h = re.sub(r"<title>.*?</title>", "<title>" + T('Privacy policy') + " ‣ " + html.escape(front_matter()[0]) + "</title>", base, count=1, flags=re.S)
-    h = re.sub(r'(<div class="ltx_page_content">).*(</div>\s*<footer)', lambda m: m.group(1) + '<article class="ltx_document privacidade">' + corpo + "</article>" + m.group(2), h, count=1, flags=re.S)
+    h, n = re.subn(r'(<div class="ltx_page_content"[^>]*>).*(</div>\s*<footer)', lambda m: m.group(1) + '<article class="ltx_document privacidade">' + corpo + "</article>" + m.group(2), h, count=1, flags=re.S)
+    if not n:
+        sys.exit("ERROR: privacy page: the layout of " + modelo + " has no page content to replace")
     h = re.sub(r'(<footer class="ltx_page_footer">)\s*<div class="ltx_align_center">.*?</div>', r"\1", h, count=1, flags=re.S)   # no previous/next
     # in the menu, the page the layout came from becomes a link again
     h = re.sub(r'<li class="ltx_tocentry ([^"]*?) ?ltx_ref_self"><span class="ltx_ref ltx_ref_self">(.*?)</span></li>',
@@ -1963,16 +2012,17 @@ def sumario_completo(site):
         raiz_ordem = [(tp, href) for tp, href in raiz_ordem if href not in apendices]
         pos = next((i + 1 for i, (tp, _) in enumerate(raiz_ordem) if tp == "bibliography"),
                    next((i for i, (tp, _) in enumerate(raiz_ordem) if tp == "index"), len(raiz_ordem)))
-        raiz_ordem[pos:pos] = [("chapter", a) for a in apendices]
+        raiz_ordem[pos:pos] = [("apendices", "")]   # one entry, "Appendices", that opens the list (app.js), like a part
     # the list of symbols (\printsymbols, after the bibliography in main.tex) is not inside the last part either
     simbolos = sorted(f.name for f in site.glob("*.html") if 'class="notacoes"' in f.read_text(encoding="utf-8"))
     if simbolos:
         raiz_ordem = [(tp, href) for tp, href in raiz_ordem if href not in simbolos]
         pos = next((i + 1 for i, (tp, _) in enumerate(raiz_ordem) if tp == "bibliography"),
-                   next((i for i, (tp, h) in enumerate(raiz_ordem) if h in apendices or tp == "index"), len(raiz_ordem)))
+                   next((i for i, (tp, h) in enumerate(raiz_ordem) if tp in ("apendices", "index")), len(raiz_ordem)))
         raiz_ordem[pos:pos] = [("chapter", s) for s in simbolos]
     # what is already at the top level (Bibliography, Index, appendices, symbols) is not repeated inside the last part
-    no_topo = {href for tp, href in raiz_ordem if tp != "part"}
+    no_topo = {href for tp, href in raiz_ordem if tp != "part"} | set(apendices)
+    nome_apx = termos().get("termappendices") or T("Appendices")
     for k in filhos_parte:
         filhos_parte[k] = [c for c in filhos_parte[k] if c not in no_topo]
     for nome, (h, m) in paginas.items():
@@ -1981,6 +2031,10 @@ def sumario_completo(site):
             if tp == "part":
                 caps = "".join(entrada(c, "chapter", nome, ramo(c, nome)) for c in filhos_parte.get(href, []))
                 partes.append(entrada(href, "part", nome, f'<ol class="ltx_toclist ltx_toclist_part">{caps}</ol>' if caps else ""))
+            elif tp == "apendices":   # no page of its own: the title only opens and closes the list
+                caps = "".join(entrada(c, "chapter", nome, ramo(c, nome)) for c in apendices)
+                partes.append(f'<li class="ltx_tocentry ltx_tocentry_part toc-apendices"><span class="ltx_ref toc-grupo">{html.escape(nome_apx)}</span>'
+                              f'<ol class="ltx_toclist ltx_toclist_part">{caps}</ol></li>')
             else:
                 partes.append(entrada(href, tp, nome, ramo(href, nome) if tp == "chapter" else ""))
         novo = m.group(1) + '<ol class="ltx_toclist">' + "".join(partes) + "</ol>" + m.group(3)
@@ -2282,6 +2336,110 @@ def vitrine(site):
             return
 
 
+TEMAS_PADRAO = {"remark", "question", "warning", "tip", "history", "application"}
+_COR_CSS = {"maincolor": "var(--cor)", "accentcolor": "var(--acc)", "examplecolor": "var(--linha2)",
+            "black": "var(--texto)", "white": "var(--bg)"}
+
+
+def _argumentos(texto, i, n):
+    """The next n arguments in braces of texto, from position i (balanced braces); None if missing."""
+    args = []
+    for _ in range(n):
+        while i < len(texto) and texto[i] in " \t\n":
+            i += 1
+        if i >= len(texto) or texto[i] != "{":
+            return None
+        nivel, j = 0, i
+        while j < len(texto):
+            if texto[j] == "\\":
+                j += 2
+                continue
+            nivel += {"{": 1, "}": -1}.get(texto[j], 0)
+            if nivel == 0:
+                break
+            j += 1
+        args.append(texto[i + 1:j])
+        i = j + 1
+    return args
+
+
+def temas_livro():
+    """New remark themes of the book: \\remarktheme{key}{bar}{fill}{title color}{icon}{title} in config.tex,
+    preamble.tex or macros.tex. Only new keys made of letters; another look for a built-in theme stays PDF only."""
+    temas = []
+    for nome in ("config.tex", "preamble.tex", "macros.tex"):
+        f = ROOT / nome
+        if not f.is_file():
+            continue
+        s = strip_comments(f.read_text(encoding="utf-8"))
+        for m in re.finditer(r"\\remarktheme(?![A-Za-z])", s):
+            a = _argumentos(s, m.end(), 6)
+            if a and re.fullmatch(r"[A-Za-z]+", a[0].strip()) and a[0].strip() not in TEMAS_PADRAO \
+                    and a[0].strip() not in [t[0] for t in temas]:
+                temas.append([x.strip() for x in a])
+    return temas
+
+
+def cor_css(expr):
+    """A color of a theme, as xcolor writes it (maincolor, accentcolor!45, maincolor!5, black!35), in CSS with
+    the site's palette variables; None for colors the site does not know (the box keeps the grey default)."""
+    partes = [p.strip() for p in expr.split("!")]
+    base = _COR_CSS.get(partes[0])
+    if base is None or len(partes) > 3:
+        return None
+    if len(partes) == 1:
+        return base
+    try:
+        pct = float(partes[1])
+    except ValueError:
+        return None
+    outra = _COR_CSS.get(partes[2]) if len(partes) == 3 else "var(--bg)"
+    return None if outra is None else f"color-mix(in srgb, {base} {pct:g}%, {outra})"
+
+
+def icone_tema(chave, icone):
+    """The icon of a theme (\\faRobot, or any command that draws it) compiled by real LaTeX and turned into SVG,
+    as a data URL for a CSS mask; None if there is no icon or it does not compile."""
+    import base64
+    if not icone:
+        return None
+    pasta = FIGS / "temas"
+    pasta.mkdir(parents=True, exist_ok=True)
+    tex = pasta / f"tema-{chave}.tex"
+    tex.write_text("\\documentclass[border=0pt]{standalone}\n\\usepackage{xcolor}\n\\usepackage{fontawesome5}\n"
+                   "\\begin{document}\n" + icone + "\n\\end{document}\n", encoding="utf-8")
+    run(["pdflatex", "-interaction=nonstopmode", tex.name], pasta, check=False)
+    pdf, svg = tex.with_suffix(".pdf"), tex.with_suffix(".svg")
+    if not pdf.is_file():
+        print(f"warning: the icon of the remark theme {chave} did not compile; the website shows it without an icon")
+        return None
+    run(["pdftocairo", "-svg", pdf.name, svg.name], pasta, check=False)
+    if not svg.is_file():
+        return None
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.read_bytes()).decode("ascii")
+
+
+def temas_web(temas):
+    """For the website: the LaTeXML definitions and the CSS (bar, fill, title color, icon) of the book's themes."""
+    defs, css = [], []
+    for chave, barra, fundo, titulo, icone, nome in temas:
+        defs.append("\\newtheorem*{obs%s}{\\az@rmtitle}\\def\\az@rm@%s{{obs%s}{%s}}" % (chave, chave, chave, nome))
+        sel = ".ltx_theorem_obs" + chave
+        b, f, t = cor_css(barra), cor_css(fundo), cor_css(titulo)
+        regra = (f"border-left-color: {b} !important; " if b else "") + (f"background: {f} !important; " if f else "")
+        if regra:
+            css.append(f"{sel} {{ {regra}}}")
+        if t:
+            css.append(f"{sel} > .ltx_title_theorem {{ color: {t} !important; }}")
+        url = icone_tema(chave, icone)
+        if url:
+            css.append(f'{sel} > .ltx_title_theorem::before {{ -webkit-mask-image: url("{url}"); mask-image: url("{url}"); }}')
+        else:   # no icon: no empty square before the title
+            css.append(f"{sel} > .ltx_title_theorem::before {{ display: none; }}")
+    tex = ("\n\\makeatletter\n" + "\n".join(defs) + "\n\\makeatother\n") if defs else ""
+    return tex, ("\n/* remark themes of the book (\\remarktheme) */\n" + "\n".join(css) + "\n") if css else ""
+
+
 def env_names(env):
     """The template environment plus the author's aliases (\\newenvironment{x}{\\begin{env}}... in macros.tex)."""
     src = strip_comments((ROOT / "macros.tex").read_text(encoding="utf-8")) if (ROOT / "macros.tex").exists() else ""
@@ -2312,18 +2470,25 @@ def main():
     # ---- 1. build the inputs of the two documents ---------------------------------
     counter = [0]
     figs_body, web_body = [], []
+    intro_parte = ""
     n_exem = n_exer = 0
     for it in items:
         kind = it[0]
-        if kind == "part":
+        if kind == "partintro":   # text of the next part page: only on the website (the PDF prints it with \\partintro)
+            intro_parte = it[1]
+        elif kind == "part":
             figs_body.append(f"\\part{{{it[1]}}}")
             web_body.append(f"\\part{{{it[1]}}}")
+            if intro_parte:
+                web_body.append(intro_parte)
+                intro_parte = ""
         elif kind == "appendix":
             figs_body.append(r"\appendix")
             web_body.append(r"\appendix")
         elif kind == "file":
             name = it[1]
             f_txt, w_txt = process_chapter(name, counter)
+            w_txt = codifica_verbatim(tira_respostas(w_txt))
             n_exem += sum(w_txt.count("\\begin{%s}" % e) for e in env_names("example"))
             n_exer += sum(w_txt.count("\\begin{%s}" % e) for e in env_names("exercise"))
             for base, txt in ((FIGS, f_txt), (WEB, w_txt)):
@@ -2416,11 +2581,13 @@ def main():
     preface_w = (preface.replace(r"\total{totalexamples}", str(n_exem))
                       .replace(r"\total{totalexercises}", str(n_exer)))
     head = (HTML / "preamble.tex").read_text(encoding="utf-8")
+    temas_tex, temas_css = temas_web(temas_livro())
+    head += temas_tex
     web_doc = (
         head
         + f"\n\\title{{{title}\\\\ \\large {sub}}}\n\\author{{{author}}}\n\\date{{{T('Version of {data}', data=data)}}}\n"
         + "\\begin{document}\n\\maketitle\n"
-        + preface_w + "\n"
+        + codifica_verbatim(preface_w) + "\n"
         + web_text
         + "\n\\end{document}\n"
     )
@@ -2431,7 +2598,7 @@ def main():
         "AssignMapping('BACKMATTER_ELEMENT', 'ltx:index' => 'ltx:chapter');\n1;\n", encoding="utf-8")
     web_doc = web_doc.replace("\\begin{document}", "\\usepackage{azindex}\n\\begin{document}", 1)
     (WEB / "web.tex").write_text(web_doc, encoding="utf-8")
-    (WEB / "style.css").write_text(css_vars(author) + (HTML / "style.css").read_text(encoding="utf-8") + css_paleta(),
+    (WEB / "style.css").write_text(css_vars(author) + (HTML / "style.css").read_text(encoding="utf-8") + css_paleta() + temas_css,
                                    encoding="utf-8")
     lang = (MODELO / "languages" / f"{idioma_doc()}.tex").read_text(encoding="utf-8")
     if livro():  # \booktype{book}: chapters are "Chapter", as in template/preamble.tex
