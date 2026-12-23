@@ -352,34 +352,27 @@ Como cada componente é suave no disco $U$ e constitui o gráfico de uma funçã
 É possível construir um atlas com apenas duas cartas, usando a \textbf{projeção estereográfica}\index{Projeção!estereográfica}. A projeção a partir do polo norte $N=(0,0,1)$ define uma parametrização regular $\sigma_N$ entre o plano $\mathbb{R}^2$ e $S^2 - \{(0,0,1)\}$. Adicionando uma segunda projeção $\sigma_S$, a partir do polo sul, cobrimos toda a esfera.
 
 \begin{center}
-\begin{tikzpicture}[scale=1.5]
-    \tdplotsetmaincoords{75}{135}
-    \begin{scope}[tdplot_main_coords, line width=0.6pt,>=stealth]
-        \draw[accentcolor!50,fill=accentcolor,fill opacity=.07] (-1.7,-1.9,0) -- (2.1,-1.9,0) -- (2.1,2.5,0) -- (-1.7,2.5,0) -- cycle;
-        \node[accentcolor] at (1.75,-1.45,0) {\small$z=0$};
-        \fill[maincolor!10,domain=0:360,samples=60] plot ({cos(\x)*cos(-45)},{cos(\x)*sin(-45)},{sin(\x)}) -- cycle;
-        \draw[->,gray] (-1.5,0,0) -- (2.5,0,0) node[anchor=north east,black]{$x$};
-        \draw[->,gray] (0,-1.6,0) -- (0,2.9,0) node[anchor=west,black]{$y$};
-        \draw[->,gray] (0,0,-1.2) -- (0,0,1.5) node[anchor=south,black]{$z$};
-        \draw[maincolor!45,densely dashed] (-.707,.707,0) arc (135:315:1);
-        \draw[maincolor!70] (-.707,.707,0) arc (135:-45:1);
-        \draw[maincolor,thick,domain=0:360,samples=60] plot ({cos(\x)*cos(-45)},{cos(\x)*sin(-45)},{sin(\x)}) -- cycle;
-
-        \coordinate (p) at ({cos(45)*cos(70)},{cos(45)*sin(70)},{sin(45)});
-        \coordinate (q) at ({cos(45)*cos(70)/(1-sin(45))},{cos(45)*sin(70)/(1-sin(45))},0);
-        \coordinate (p1) at ({cos(-30)*cos(10)},{cos(-30)*sin(10)},{sin(-30)});
-        \coordinate (q1) at ({cos(-30)*cos(10)/(1-sin(-30))},{cos(-30)*sin(10)/(1-sin(-30))},0);
-
-        \draw[accentcolor!70,densely dashed] (0,0,1) -- (p);
-        \draw[accentcolor,thick] (p) -- (q);
-        \draw[accentcolor!70,densely dashed] (0,0,1) -- (p1);
-
-        \fill (p) circle (1pt) node[right] {\small$p$};
-        \fill (q) circle (1pt) node[below] {\small$\pi_N(p)$};
-        \fill (p1) circle (1pt) node[right] {\small$p'$};
-        \fill (q1) circle (1pt) node[right] {\small$\pi_N(p')$};
-        \fill (0,0,1) circle (1.3pt) node[above left] {$N$};
-    \end{scope}
+\begin{tikzpicture}[scale=1.75,line width=0.6pt,line join=round]
+    % parte da esfera abaixo do plano
+    \fill[maincolor!10] (0,0) circle (1);
+    \draw[maincolor!55,densely dashed] (-1,0) arc (180:360:1);
+    \draw[accentcolor!60,densely dashed] (-0.606,-0.632) -- (-0.426,-0.166);
+    \fill[maincolor!60] (-0.606,-0.632) circle (.9pt) node[left,black] {\small$p'$};
+    % plano z=0
+    \draw[accentcolor!60,fill=accentcolor,fill opacity=.12] (-2.75,-.8) -- (1.95,-.8) -- (2.75,.8) -- (-1.95,.8) -- cycle;
+    \node[accentcolor] at (-2.2,-.63) {\small$z=0$};
+    % parte acima do plano
+    \fill[maincolor!14] (-1,0) arc (180:0:1) arc (0:-180:1 and .35) -- cycle;
+    \draw[maincolor!45,densely dashed] (1,0) arc (0:180:1 and .35);
+    \draw[maincolor] (-1,0) arc (180:360:1 and .35);
+    \draw[maincolor,thick] (-1,0) arc (180:0:1);
+    \draw[accentcolor!80,densely dashed] (0.000,0.937) -- (-0.426,-0.166);
+    \draw[accentcolor!80,densely dashed] (0.000,0.937) -- (0.561,0.292);
+    \draw[accentcolor,thick] (0.561,0.292) -- (1.232,-0.479);
+    \fill (-0.426,-0.166) circle (.9pt) node[right] {\small$\pi_N(p')$};
+    \fill (0.561,0.292) circle (.9pt) node[right] {\small$p$};
+    \fill (1.232,-0.479) circle (.9pt) node[right] {\small$\pi_N(p)$};
+    \fill (0.000,0.937) circle (1.1pt) node[above] {$N$};
 \end{tikzpicture}
 
 \nopagebreak\small Projeção estereográfica a partir do polo norte: cada ponto da esfera é levado ao ponto em que a reta por $N$ corta o plano $z=0$.
