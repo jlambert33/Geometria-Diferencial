@@ -61,6 +61,24 @@ Uma função vetorial $\gamma(t) = (\gamma_1(t), \dots, \gamma_n(t))$ é dita \t
     Daqui em diante, todas as curvas parametrizadas são suaves, a menos que se diga o contrário.
 \end{obs}
 
+\begin{remark}[history]
+\par\nopagebreak\smallskip\nopagebreak
+\noindent\begin{minipage}[t]{.27\linewidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[line join=round]
+    \draw[maincolor!45] (0,0) rectangle (2.5,2.5);
+    \draw[thick,maincolor] plot coordinates {(0.139,0.139) (0.139,0.417) (0.139,0.694) (0.417,0.694) (0.417,0.417) (0.417,0.139) (0.694,0.139) (0.694,0.417) (0.694,0.694) (0.694,0.972) (0.694,1.250) (0.694,1.528) (0.417,1.528) (0.417,1.250) (0.417,0.972) (0.139,0.972) (0.139,1.250) (0.139,1.528) (0.139,1.806) (0.139,2.083) (0.139,2.361) (0.417,2.361) (0.417,2.083) (0.417,1.806) (0.694,1.806) (0.694,2.083) (0.694,2.361) (0.972,2.361) (0.972,2.083) (0.972,1.806) (1.250,1.806) (1.250,2.083) (1.250,2.361) (1.528,2.361) (1.528,2.083) (1.528,1.806) (1.528,1.528) (1.528,1.250) (1.528,0.972) (1.250,0.972) (1.250,1.250) (1.250,1.528) (0.972,1.528) (0.972,1.250) (0.972,0.972) (0.972,0.694) (0.972,0.417) (0.972,0.139) (1.250,0.139) (1.250,0.417) (1.250,0.694) (1.528,0.694) (1.528,0.417) (1.528,0.139) (1.806,0.139) (1.806,0.417) (1.806,0.694) (2.083,0.694) (2.083,0.417) (2.083,0.139) (2.361,0.139) (2.361,0.417) (2.361,0.694) (2.361,0.972) (2.361,1.250) (2.361,1.528) (2.083,1.528) (2.083,1.250) (2.083,0.972) (1.806,0.972) (1.806,1.250) (1.806,1.528) (1.806,1.806) (1.806,2.083) (1.806,2.361) (2.083,2.361) (2.083,2.083) (2.083,1.806) (2.361,1.806) (2.361,2.083) (2.361,2.361)};
+\end{tikzpicture}
+
+\vspace{4pt}\footnotesize Uma etapa da construção de Peano.
+\end{minipage}\hfill
+\begin{minipage}[t]{.69\linewidth}
+\vspace{0pt}
+Por que exigir que as curvas sejam suaves? Em 1887, Camille Jordan definiu uma curva como a imagem de um intervalo por uma aplicação contínua. Três anos depois, Giuseppe Peano mostrou que essa definição admite objetos inesperados: construiu uma aplicação contínua de um intervalo que passa por \emph{todos} os pontos de um quadrado \cite{peano1890,sagan1994}. A sua curva é o limite de poligonais como a da figura. Com uma curva suave, isso não acontece: a sua imagem tem sempre área zero.
+\end{minipage}
+\end{remark}
+
+
 Dada uma curva parametrizada $\gamma$, sua primeira derivada $\gamma'(t)$ é chamada de \defsymbol{\gamma'(t)}{vetor tangente à curva $\gamma$}\textbf{vetor tangente}\index{Vetor!tangente} de $\gamma$ no ponto $\gamma(t)$. Também se escreve $\frac{d\gamma}{dt}$ ou $\dot{\gamma}(t)$. Como toda derivada, ele é um limite:
 \[ \gamma'(t) = \lim_{h \to 0} \frac{\gamma(t+h) - \gamma(t)}{h}. \]
 
