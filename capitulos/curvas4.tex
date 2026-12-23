@@ -39,19 +39,16 @@ B(s) = T(s) \times N(s).
 
 Com essa definição, os vetores $T(s)$, $N(s)$ e $B(s)$ formam um referencial ortonormal direto em cada ponto da curva, conhecido como \textbf{triedro de Frenet}\index{Triedro de Frenet} ou referencial de Frenet-Serret.
 \begin{center}
-    \tdplotsetmaincoords{70}{30}
-\begin{tikzpicture}[tdplot_main_coords, scale=2.5]
-    %\tkzInit[xmin=-10, xmax=10, xstep=1, ymin=-10,ymax=10]
-
-        \draw[domain=-pi/4:pi/4, curve={.3}{.3},
-    ] plot ({ 2*cos(\x r) }, { 2*sin(\x r) }, {0.2*\x });
-
-    \node[dot] at (2,0,0) {};
-    \draw[vec] (2,0,0) to (1,0,0) node[below] {$N$};
-    \draw[vec] (2,0,0) to (2,1,.2) node[right] {$T$};
-    \draw[vec] (2,0,0) to (2,-.2,1) node[right] {$B$};;
-    
+\begin{tikzpicture}[scale=1.35,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[accentcolor!60,fill=accentcolor,fill opacity=.1] (0.566,-1.608) -- (2.569,-0.525) -- (1.172,0.193) -- (-0.831,-0.890) -- cycle;
+    \draw[maincolor,very thick] plot coordinates {(-1.125,-1.203) (-0.956,-1.223) (-0.768,-1.234) (-0.566,-1.234) (-0.388,-1.225) (-0.168,-1.202) (0.018,-1.174) (0.240,-1.128) (0.422,-1.081) (0.598,-1.025) (0.767,-0.960) (0.925,-0.888) (1.070,-0.809) (1.201,-0.724) (1.315,-0.632) (1.412,-0.536) (1.476,-0.455) (1.538,-0.352) (1.572,-0.268) (1.596,-0.161) (1.600,-0.075) (1.589,0.011) (1.557,0.118) (1.504,0.222) (1.430,0.323) (1.357,0.402) (1.250,0.495) (1.125,0.584) (0.986,0.665) (0.864,0.726) (0.702,0.795) (0.531,0.856) (0.352,0.909)};
+    \draw[->,thick] (0.993,-0.853) -- (1.841,-0.395) node[below right] {$T$};
+    \draw[->,thick] (0.993,-0.853) -- (0.310,-0.502) node[above] {$N$};
+    \draw[->,accentcolor,very thick] (0.993,-0.853) -- (0.834,0.084) node[above] {$B$};
+    \fill (0.993,-0.853) circle (1.4pt) node[below] {$\gamma(s)$};
 \end{tikzpicture}
+
+\nopagebreak\small O triedro de Frenet. $T$ e $N$ geram o plano destacado, e $B$ é ortogonal a ele.
 \end{center}
 
 Isso significa que:
@@ -182,27 +179,18 @@ A primeira fórmula, $\gamma' = vT$, segue do fato de que $\gamma'$ e $T$ são a
 A componente tangente, $v'T$, vem da variação do módulo da velocidade. A componente normal, $\kappa v^2 N$, vem da mudança de direção. É por causa dela que, em um carro, uma curva é sentida mesmo com velocidade constante.
 
 \begin{center}
-    \begin{tikzpicture}[scale=1.4]
-    \begin{scope}
-        \draw[curve={.3}{.3},
-        decoration={
-            markings,
-            mark=at position 0.5 with {
-                % Desenha o vetor tangente
-                \draw[vec] (0,0) to (1,0) node[below] {$T$};
-                \draw[vec] (0,0) to (2.3,0) node[below] {$v'T$};
-                \draw[vec] (0,0) to (3,0) node[right] {$\gamma'=vT$};
-                \draw[vec] (0,0) to (0,1) node[left] {$N$};
-                \draw[vec] (0,0) to (0,1.7) node[left] {$\kappa v^2 N$};
-                \draw[vec] (0,0) to (2.3,1.7) node[above] {$\gamma''$};
-                \draw[dashed, thin] (0,1.7) -- (2.3,1.7) -- (2.3,0);
-                \draw (0,0) node[below] {$\gamma(s)$};
-            },
-        },
-        postaction={decorate}
-    ] (0,0) .. controls (.5,0) and (2,0) .. (2.5,1.5);
-    \end{scope}
+    \begin{tikzpicture}[scale=1.25,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,very thick] plot coordinates {(-1.465,0.200) (-1.384,0.149) (-1.278,0.092) (-1.168,0.043) (-1.055,0.001) (-0.940,-0.032) (-0.822,-0.057) (-0.703,-0.074) (-0.583,-0.082) (-0.463,-0.082) (-0.343,-0.073) (-0.224,-0.056) (-0.106,-0.031) (0.009,0.003) (0.122,0.045) (0.231,0.095) (0.337,0.152) (0.439,0.216) (0.535,0.288) (0.626,0.366) (0.712,0.451) (0.791,0.541) (0.864,0.637) (0.930,0.738) (0.988,0.843) (1.039,0.952) (1.082,1.064) (1.117,1.179) (1.144,1.296) (1.163,1.415) (1.173,1.535) (1.174,1.655) (1.167,1.775)};
+    \draw[maincolor!45,densely dashed] (1.094,0.355) -- (0.630,1.782) -- (-0.464,1.427);
+    \draw[->,thick] (0.000,0.000) -- (2.378,0.773) node[right] {$\gamma'=vT$};
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.094,0.355);
+    \node[below right] at (0.808,0.263) {$v'T$};
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (-0.464,1.427) node[left] {$\kappa v^2N$};
+    \draw[->,accentcolor,very thick] (0.000,0.000) -- (0.630,1.782) node[above] {$\gamma''$};
+    \fill (0.000,0.000) circle (1.4pt) node[below left] {$\gamma(t)$};
 \end{tikzpicture}
+
+\nopagebreak\small As componentes tangente e normal da aceleração.
 \end{center}
 
 %Para realizar cálculos práticos, precisamos de fórmulas que expressem o aparato de Frenet diretamente em termos de $\gamma$ e suas derivadas.

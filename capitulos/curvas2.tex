@@ -8,35 +8,19 @@ Como medir o comprimento de uma curva $\gamma: I \to \mathbb{R}^n$? A ideia é a
 Divida o intervalo $[t_0, t]$ em $k$ subintervalos, com pontos $t_0, t_1, \ldots, t_k = t$, de modo que $t_{i+1} - t_{i} = \Delta t$.
 
 \begin{center}
-    \begin{tikzpicture}[scale=2]
-    \clip (-0.1, -0.1) rectangle (5.1, 1.4);
-    \draw[curve={.2}{.83}, name path=mycurve] (0,0) .. controls (2,2.5) and (3,-1) .. (5,1);
-% 2. POSICIONAR OS PONTOS r(t) e r(t+h)
-% Usamos uma decoração em um caminho invisível ('\path') para criar
-% coordenadas nos pontos que queremos, sem desenhar nada.
-% 'rt' ficará em 20% do caminho e 'rth' em 40%.
-    \path[
-        decoration={
-            markings,
-            mark=at position 0.1 with {\coordinate (t0);},
-            mark=at position 0.26 with {\coordinate (t1);},
-            mark=at position 0.42 with {\coordinate (t2);},
-            mark=at position 0.58 with {\coordinate (t3);},
-            mark=at position 0.74 with {\coordinate (t4);},
-            mark=at position 0.90 with {\coordinate (t5);}
-        },
-        postaction={decorate}
-    ] (0,0) .. controls (2,2.5) and (3,-1) .. (5,1);
-
-    \node[dot, label=above:{$\gamma(t_0)$}] at (t0) {};
-    \node[dot, label=above:{$\gamma(t_1)$}] at (t1) {};
-    \node[dot, label=above:{$\cdots$}] at (t2) {};
-    \node[dot, label=above:{$\gamma(t_i)$}] at (t3) {};
-    \node[dot, label=above:{$\cdots$}] at (t4) {};
-    \node[dot, label=above:{$\gamma(t_k)$}] at (t5) {};
-
-    \draw[blue] (t0) -- (t1) -- (t2) -- (t3) -- (t4) -- (t5);
+    \begin{tikzpicture}[scale=1.25,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,very thick] plot coordinates {(-0.600,-0.789) (-0.519,-0.741) (-0.399,-0.660) (-0.278,-0.569) (-0.157,-0.468) (0.084,-0.246) (0.688,0.346) (0.889,0.524) (1.050,0.650) (1.171,0.732) (1.252,0.780) (1.413,0.860) (1.533,0.904) (1.614,0.926) (1.694,0.940) (1.775,0.948) (1.855,0.950) (1.936,0.944) (2.016,0.932) (2.137,0.901) (2.218,0.872) (2.338,0.818) (2.419,0.774) (2.540,0.698) (2.701,0.579) (2.902,0.409) (3.103,0.220) (3.626,-0.295) (3.787,-0.443) (3.908,-0.546) (4.069,-0.669) (4.190,-0.749) (4.351,-0.836) (4.472,-0.887) (4.552,-0.912) (4.633,-0.931) (4.713,-0.944) (4.794,-0.950) (4.874,-0.949) (4.955,-0.941) (5.035,-0.926) (5.116,-0.905) (5.277,-0.843) (5.438,-0.758) (5.599,-0.651) (5.800,-0.491)};
+    \draw[accentcolor,thick] plot coordinates {(-0.100,-0.417) (0.817,0.462) (1.733,0.945) (2.650,0.619) (3.567,-0.238) (4.483,-0.891) (5.400,-0.780)};
+    \fill (-0.100,-0.417) circle (1.4pt) node[above left] {$\gamma(t_0)$};
+    \fill (0.817,0.462) circle (1.4pt) node[above left] {$\gamma(t_1)$};
+    \fill (1.733,0.945) circle (1.4pt) node[above] {$\cdots$};
+    \fill (2.650,0.619) circle (1.4pt) node[above right] {$\gamma(t_i)$};
+    \fill (3.567,-0.238) circle (1.4pt) node[below left] {$\gamma(t_{i+1})$};
+    \fill (4.483,-0.891) circle (1.4pt) node[below] {$\cdots$};
+    \fill (5.400,-0.780) circle (1.4pt) node[below right] {$\gamma(t_k)$};
 \end{tikzpicture}
+
+\nopagebreak\small A curva é aproximada por segmentos entre os pontos $\gamma(t_i)$.
 \end{center}
 
 O comprimento de cada pequeno segmento de reta que conecta $\gamma(t_{i})$ a $\gamma(t_{i+1})$ é $\|\gamma(t_{i+1}) - \gamma(t_{i})\|$.
@@ -234,6 +218,36 @@ Toda curva regular tem uma reparametrização por comprimento de arco, mas nem s
     \end{align*}
     
     A inversa $t(s)$ existe, mas não há uma fórmula para ela com funções elementares. Por isso, na prática, trabalha-se com fórmulas que valem para um parâmetro qualquer, como as das próximas aulas.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,very thick] plot coordinates {(-1.296,2.333) (-1.134,1.785) (-0.971,1.310) (-0.893,1.108) (-0.809,0.909) (-0.731,0.742) (-0.653,0.592) (-0.568,0.449) (-0.490,0.334) (-0.413,0.236) (-0.328,0.149) (-0.250,0.087) (-0.166,0.038) (-0.088,0.011) (-0.003,0.000) (0.075,0.008) (0.159,0.035) (0.244,0.082) (0.322,0.144) (0.406,0.229) (0.484,0.325) (0.568,0.449) (0.646,0.580) (0.731,0.742) (0.809,0.909) (0.893,1.108) (0.971,1.310) (1.134,1.785) (1.296,2.333)};
+    \fill[accentcolor] (-1.296,2.333) circle (1.4pt);
+    \fill[accentcolor] (-0.972,1.312) circle (1.4pt);
+    \fill[accentcolor] (-0.648,0.583) circle (1.4pt);
+    \fill[accentcolor] (-0.324,0.146) circle (1.4pt);
+    \fill[accentcolor] (0.000,0.000) circle (1.4pt);
+    \fill[accentcolor] (0.324,0.146) circle (1.4pt);
+    \fill[accentcolor] (0.648,0.583) circle (1.4pt);
+    \fill[accentcolor] (0.972,1.312) circle (1.4pt);
+    \fill[accentcolor] (1.296,2.333) circle (1.4pt);
+    \node[] at (0.000,-0.500) {\small intervalos iguais de $t$};
+    \draw[maincolor,very thick] plot coordinates {(3.904,2.333) (4.066,1.785) (4.229,1.310) (4.307,1.108) (4.391,0.909) (4.469,0.742) (4.547,0.592) (4.632,0.449) (4.710,0.334) (4.787,0.236) (4.872,0.149) (4.950,0.087) (5.034,0.038) (5.112,0.011) (5.197,0.000) (5.281,0.009) (5.359,0.035) (5.437,0.078) (5.522,0.144) (5.600,0.222) (5.684,0.325) (5.762,0.439) (5.846,0.580) (5.924,0.729) (6.009,0.909) (6.093,1.108) (6.171,1.310) (6.334,1.785) (6.496,2.333)};
+    \fill[accentcolor] (3.904,2.333) circle (1.4pt);
+    \fill[accentcolor] (4.104,1.667) circle (1.4pt);
+    \fill[accentcolor] (4.345,1.016) circle (1.4pt);
+    \fill[accentcolor] (4.664,0.399) circle (1.4pt);
+    \fill[accentcolor] (5.200,0.000) circle (1.4pt);
+    \fill[accentcolor] (5.736,0.399) circle (1.4pt);
+    \fill[accentcolor] (6.055,1.016) circle (1.4pt);
+    \fill[accentcolor] (6.296,1.667) circle (1.4pt);
+    \fill[accentcolor] (6.496,2.333) circle (1.4pt);
+    \node[] at (5.200,-0.500) {\small intervalos iguais de $s$};
+\end{tikzpicture}
+
+\nopagebreak\small A mesma parábola, percorrida com $t$ e com $s$. Em intervalos iguais de $t$, os pontos se afastam à medida que a velocidade cresce. Em intervalos iguais de $s$, os comprimentos dos arcos são iguais.
+\end{center}
+
     
     Por outro lado, considere a parametrização $\gamma(t) = (t^2, t^4)$ para a região $x \ge 0$ da mesma parábola $y=x^2$. Sua derivada é $\gammap(t) = (2t, 4t^3)$. Neste caso, $\gammap(0) = (0, 0)$, e a origem é um ponto singular. Esta parametrização não é regular e, portanto, não admite reparametrização por comprimento de arco. A regularidade é uma propriedade da parametrização, e não do traço da curva.
 \end{exem}
