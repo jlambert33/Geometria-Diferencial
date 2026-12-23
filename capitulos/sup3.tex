@@ -73,73 +73,84 @@ Dizemos que $f$ é \textbf{diferenciável em $S_1$} se for diferenciável em tod
 \end{defic}
 
 \begin{center}
-    \begin{tikzpicture}[scale=0.8]
-    \tdplotsetmaincoords{70}{125}
-    \begin{scope}
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$u$} ;
-
-        \draw[->] (1,1.7) to node[midway,left] {$\sigma_1$}(1,3);
-        \draw[->] (3,.7) to node[midway,above] {$\sigma_2^{-1}\circ f\circ\sigma_1$} (6,.7);
-        \draw[->] (3.5,3.7) to node[midway,above] {$f$} (5.5,3.7);
-    \end{scope}
-
-    \draw[maincolor,fill=maincolor,fill opacity=.2]
-    (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle;
-    \node at (1.8,1.5) {$U_1$};
-    \end{scope}
-    
-    \begin{scope}[shift={(6.5,0)}]
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$\tilde v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$\tilde u$} ;
-
-        \draw[->] (1,1.7) to node[midway,left] {$\sigma_2$}(1,3);
-    \end{scope}
-
-
-    \begin{scope}[shift={(1,1.5)}, rotate=230]
-        \draw[maincolor,fill=maincolor,fill opacity=.2]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-    \end{scope}
-
-    \node at (1.4,1.5) {$U_2$};
-    
-    \end{scope}
-
-\begin{scope}[shift={(1,4)}, scale=.8, tdplot_main_coords]
-    \draw[maincolor,thick,fill=maincolor!10,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[right] {$S_1$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  \begin{scope}[shift={(1.2,.7)}, scale=1.3, rotate=200]
-      \draw[maincolor,fill=maincolor,fill opacity=.2]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-
-  \filldraw (-.1,-.1,0) circle (1pt) node[left=-1pt] {\small$p$};
-  \node at (-.1,1.45) {\small$W_1$};
-\end{scope}
-
-\tdplotsetmaincoords{70}{100}
-
-\begin{scope}[shift={(7.5,4)}, scale=.8, tdplot_main_coords]
-    \draw[maincolor,thick,fill=maincolor!10,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[below] {$S_2$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  \begin{scope}[shift={(-1.2,-.2)}, scale=1.3, rotate=0]
-      \draw[maincolor,fill=maincolor,fill opacity=.2]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  \filldraw (-.4,.15,0) circle (1pt) node[right=-1pt] {\small$f(p)$};
-  \node at (.3,-.95) {\small$W_2$};
-\end{scope}
+    \begin{tikzpicture}[>=stealth,line width=0.6pt,line join=round,scale=.9]
+    \draw[->] (-1.05,-1.00) -- (1.40,-1.00) node[below] {$u$};
+    \draw[->] (-0.80,-1.25) -- (-0.80,1.15) node[left] {$v$};
+    \draw[accentcolor,semithick,fill=accentcolor,fill opacity=.13] plot coordinates {(1.043,0.000) (0.992,0.113) (0.921,0.209) (0.840,0.289) (0.718,0.382) (0.463,0.557) (0.346,0.625) (0.212,0.674) (0.115,0.687) (0.065,0.687) (-0.035,0.673) (-0.083,0.659) (-0.177,0.618) (-0.304,0.531) (-0.414,0.420) (-0.506,0.289) (-0.556,0.191) (-0.593,0.084) (-0.605,0.028) (-0.613,-0.086) (-0.597,-0.201) (-0.579,-0.256) (-0.523,-0.357) (-0.445,-0.441) (-0.399,-0.475) (-0.298,-0.525) (-0.245,-0.541) (-0.140,-0.558) (-0.041,-0.560) (0.171,-0.550) (0.249,-0.556) (0.480,-0.592) (0.592,-0.596) (0.711,-0.579) (0.828,-0.535) (0.882,-0.503) (0.931,-0.463) (0.974,-0.417) (1.010,-0.365) (1.038,-0.309) (1.057,-0.249) (1.066,-0.186) (1.067,-0.123) (1.059,-0.061) (1.043,-0.000)} -- cycle;
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.400,-0.474) (-0.400,0.435)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.160,-0.555) (-0.160,0.627)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.521,-0.360) (1.013,-0.360)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.080,-0.552) (0.080,0.687)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.610,-0.120) (1.067,-0.120)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.320,-0.568) (0.320,0.637)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.582,0.120) (0.987,0.120)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.560,-0.596) (0.560,0.491)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.459,0.360) (0.749,0.360)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.800,-0.548) (0.800,0.322)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.208,0.600) (0.394,0.600)};
+    \draw[accentcolor!80,very thin] plot coordinates {(1.040,-0.301) (1.040,0.009)};
+    \draw[->] (5.35,-1.10) -- (8.00,-1.10) node[below] {$\tilde u$};
+    \draw[->] (5.60,-1.35) -- (5.60,1.20) node[left] {$\tilde v$};
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.12] plot coordinates {(7.644,0.000) (7.600,0.128) (7.572,0.187) (7.505,0.297) (7.396,0.441) (7.166,0.708) (7.028,0.845) (6.917,0.930) (6.789,1.001) (6.718,1.028) (6.645,1.047) (6.569,1.058) (6.491,1.061) (6.414,1.054) (6.339,1.037) (6.265,1.011) (6.196,0.976) (6.132,0.932) (6.074,0.882) (6.022,0.824) (5.977,0.762) (5.910,0.627) (5.886,0.557) (5.857,0.417) (5.845,0.216) (5.854,0.030) (5.871,-0.148) (5.890,-0.266) (5.918,-0.386) (5.960,-0.506) (5.988,-0.565) (6.059,-0.676) (6.101,-0.728) (6.201,-0.819) (6.257,-0.858) (6.380,-0.919) (6.445,-0.942) (6.579,-0.971) (6.717,-0.978) (6.855,-0.968) (6.991,-0.939) (7.123,-0.895) (7.249,-0.834) (7.367,-0.755) (7.472,-0.658) (7.518,-0.603) (7.594,-0.481) (7.622,-0.416) (7.644,-0.348) (7.665,-0.207) (7.665,-0.137) (7.644,-0.000)} -- cycle;
+    \draw[accentcolor,semithick,fill=accentcolor,fill opacity=.13] plot coordinates {(7.152,-0.357) (7.155,-0.285) (7.138,-0.174) (7.015,0.238) (6.990,0.293) (6.958,0.344) (6.917,0.387) (6.867,0.421) (6.811,0.442) (6.718,0.450) (6.653,0.442) (6.553,0.410) (6.452,0.357) (6.386,0.309) (6.297,0.218) (6.250,0.148) (6.219,0.073) (6.207,-0.001) (6.216,-0.068) (6.227,-0.098) (6.263,-0.150) (6.336,-0.205) (6.530,-0.295) (6.673,-0.402) (6.738,-0.442) (6.813,-0.477) (6.892,-0.500) (6.970,-0.509) (7.007,-0.506) (7.069,-0.486) (7.095,-0.468) (7.132,-0.420) (7.152,-0.357)} -- cycle;
+    \draw[accentcolor!80,very thin] plot coordinates {(6.227,-0.097) (6.397,0.170) (6.492,0.298) (6.599,0.427)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.326,-0.199) (6.419,-0.036) (6.531,0.131) (6.655,0.292) (6.792,0.446)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.207,-0.003) (6.408,-0.094) (6.608,-0.204) (6.817,-0.336) (7.043,-0.497)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.457,-0.259) (6.552,-0.091) (6.667,0.080) (6.787,0.231) (6.923,0.381)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.259,0.163) (6.456,0.062) (6.671,-0.070) (6.899,-0.232) (7.133,-0.419)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.588,-0.337) (6.672,-0.183) (6.770,-0.031) (6.880,0.113) (7.008,0.255)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.375,0.300) (6.550,0.195) (6.744,0.060) (6.948,-0.100) (7.155,-0.280)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.719,-0.431) (6.790,-0.294) (6.871,-0.162) (6.963,-0.035) (7.061,0.081)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.538,0.404) (6.675,0.307) (6.813,0.197) (7.107,-0.064)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.873,-0.495) (6.980,-0.298) (7.120,-0.105)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.759,0.450) (7.026,0.205)};
+    \draw[accentcolor!80,very thin] plot coordinates {(7.073,-0.484) (7.152,-0.352)};
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-1.896,2.888) (-1.802,2.913) (-1.613,2.945) (-1.519,2.953) (-1.330,2.953) (-1.236,2.946) (-1.047,2.917) (-0.858,2.870) (-0.669,2.807) (-0.386,2.682) (-0.197,2.582) (-0.009,2.470) (0.180,2.346) (0.369,2.212) (0.558,2.069) (0.841,1.841) (0.991,2.179) (1.192,2.581) (1.393,2.928) (1.594,3.221) (1.694,3.346) (1.794,3.458) (1.945,3.600) (2.096,3.711) (2.196,3.767) (2.296,3.810) (1.919,4.110) (1.541,4.378) (1.352,4.496) (1.164,4.603) (0.880,4.738) (0.692,4.809) (0.503,4.865) (0.314,4.903) (0.220,4.915) (0.031,4.925) (-0.063,4.922) (-0.252,4.901) (-0.347,4.882) (-0.441,4.857) (-0.642,4.684) (-0.842,4.479) (-1.093,4.178) (-1.294,3.903) (-1.495,3.596) (-1.696,3.258) (-1.896,2.888)} -- cycle;
+    \draw[accentcolor,semithick,fill=accentcolor,fill opacity=.13] plot coordinates {(0.945,3.631) (0.952,3.729) (0.946,3.778) (0.919,3.870) (0.859,3.991) (0.715,4.205) (0.649,4.287) (0.562,4.364) (0.447,4.426) (0.357,4.454) (0.209,4.472) (0.055,4.460) (-0.095,4.424) (-0.241,4.367) (-0.378,4.289) (-0.497,4.192) (-0.558,4.119) (-0.581,4.081) (-0.608,4.004) (-0.606,3.929) (-0.595,3.895) (-0.552,3.832) (-0.486,3.780) (-0.362,3.723) (-0.084,3.642) (-0.018,3.609) (0.169,3.490) (0.267,3.438) (0.380,3.394) (0.441,3.379) (0.566,3.366) (0.628,3.370) (0.688,3.381) (0.744,3.399) (0.795,3.425) (0.840,3.457) (0.878,3.495) (0.908,3.537) (0.930,3.583) (0.945,3.631)} -- cycle;
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.552,3.833) (-0.342,4.141) (-0.126,4.414)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.379,3.730) (-0.247,3.934) (-0.106,4.133) (0.035,4.311) (0.176,4.471)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.606,3.927) (-0.455,3.908) (-0.300,3.877) (-0.146,3.834) (0.031,3.773) (0.208,3.699) (0.384,3.612) (0.561,3.516) (0.749,3.402)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.165,3.669) (-0.023,3.889) (0.129,4.102) (0.270,4.277) (0.417,4.437)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.571,4.097) (-0.408,4.083) (-0.232,4.052) (-0.055,4.007) (0.122,3.947) (0.298,3.875) (0.497,3.779) (0.696,3.670) (0.909,3.539)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.039,3.574) (0.177,3.790) (0.318,3.990) (0.459,4.168) (0.605,4.330)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.434,4.248) (-0.273,4.232) (-0.097,4.200) (0.058,4.159) (0.234,4.100) (0.411,4.027) (0.587,3.943) (0.764,3.848) (0.951,3.737)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.238,3.452) (0.365,3.656) (0.494,3.843) (0.623,4.012) (0.748,4.157)};
+    \draw[accentcolor!80,very thin] plot coordinates {(-0.213,4.379) (0.038,4.334) (0.303,4.255) (0.568,4.146) (0.854,3.998)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.473,3.374) (0.671,3.680) (0.881,3.952)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.121,4.468) (0.371,4.396) (0.653,4.283)};
+    \draw[accentcolor!80,very thin] plot coordinates {(0.800,3.429) (0.946,3.638)};
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(4.564,3.375) (4.836,3.128) (5.017,2.981) (5.199,2.846) (5.471,2.669) (5.652,2.567) (5.833,2.479) (6.015,2.403) (6.196,2.341) (6.468,2.272) (6.649,2.243) (6.830,2.227) (7.012,2.223) (7.193,2.234) (7.363,2.563) (7.590,2.953) (7.760,3.207) (7.873,3.358) (7.986,3.495) (8.156,3.673) (8.269,3.774) (8.383,3.860) (8.496,3.931) (8.609,3.989) (8.723,4.031) (8.836,4.060) (8.655,4.050) (8.473,4.053) (8.201,4.082) (8.020,4.118) (7.839,4.167) (7.657,4.229) (7.476,4.305) (7.295,4.393) (7.113,4.495) (6.841,4.672) (6.570,4.879) (6.388,5.033) (6.207,5.201) (6.037,5.153) (5.924,5.103) (5.810,5.039) (5.640,4.915) (5.527,4.814) (5.414,4.699) (5.244,4.499) (5.131,4.348) (5.017,4.182) (4.791,3.807) (4.564,3.375)} -- cycle;
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.12] plot coordinates {(7.501,3.532) (7.519,3.572) (7.538,3.645) (7.540,3.709) (7.531,3.767) (7.490,3.897) (7.458,3.976) (7.426,4.031) (7.377,4.090) (7.306,4.151) (7.208,4.216) (7.016,4.314) (6.790,4.398) (6.636,4.435) (6.562,4.446) (6.424,4.448) (6.305,4.426) (6.206,4.382) (6.163,4.355) (6.089,4.291) (6.027,4.221) (5.971,4.146) (5.872,3.976) (5.817,3.822) (5.797,3.704) (5.798,3.576) (5.822,3.446) (5.870,3.321) (5.941,3.209) (6.032,3.116) (6.138,3.045) (6.256,2.996) (6.383,2.969) (6.516,2.963) (6.654,2.978) (6.795,3.011) (6.866,3.035) (7.006,3.097) (7.140,3.174) (7.316,3.309) (7.408,3.401) (7.446,3.447) (7.501,3.532)} -- cycle;
+    \draw[accentcolor,semithick,fill=accentcolor,fill opacity=.13] plot coordinates {(6.894,3.384) (6.935,3.433) (6.980,3.511) (7.093,3.781) (7.102,3.816) (7.101,3.850) (7.089,3.883) (7.065,3.914) (7.006,3.955) (6.894,3.999) (6.756,4.031) (6.639,4.046) (6.515,4.048) (6.435,4.039) (6.331,4.004) (6.282,3.968) (6.265,3.946) (6.247,3.899) (6.246,3.874) (6.258,3.824) (6.298,3.756) (6.388,3.648) (6.480,3.473) (6.543,3.395) (6.628,3.335) (6.692,3.314) (6.724,3.310) (6.756,3.312) (6.816,3.329) (6.894,3.384)} -- cycle;
+    \draw[accentcolor!80,very thin] plot coordinates {(6.247,3.899) (6.388,3.940) (6.533,3.972) (6.841,4.013)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.277,3.786) (6.443,3.845) (6.611,3.889) (6.800,3.925) (7.014,3.950)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.281,3.967) (6.403,3.815) (6.514,3.660) (6.621,3.495) (6.727,3.311)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.357,3.687) (6.512,3.749) (6.685,3.803) (6.881,3.846) (7.091,3.878)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.413,4.034) (6.533,3.877) (6.645,3.710) (6.752,3.528) (6.845,3.345)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.426,3.578) (6.566,3.644) (6.729,3.704) (6.898,3.751) (7.096,3.792)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.584,4.049) (6.682,3.910) (6.775,3.761) (6.857,3.609) (6.937,3.437)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.488,3.462) (6.608,3.527) (6.746,3.588) (6.891,3.640) (7.050,3.684)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.777,4.027) (6.900,3.822) (7.011,3.587)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.584,3.362) (6.780,3.470) (7.000,3.559)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.988,3.964) (7.086,3.761)};
+    \draw[accentcolor!80,very thin] plot coordinates {(6.760,3.313) (6.897,3.388)};
+    \fill (0.420,0.100) circle (1.3pt);
+    \fill (6.847,-0.034) circle (1.3pt);
+    \fill (0.441,3.997) circle (1.3pt) node[above right=-2pt] {\small$p$};
+    \fill (6.807,3.680) circle (1.3pt) node[above right=-2pt] {\small$f(p)$};
+    \node[] at (1.050,0.750) {$U_1$};
+    \node[] at (7.750,0.850) {$U_2$};
+    \node[] at (0.260,2.995) {\small$W_1$};
+    \node[] at (5.391,4.029) {\small$W_2$};
+    \node[right] at (2.296,3.810) {$S_1$};
+    \node[right] at (8.836,4.060) {$S_2$};
+    \draw[->] (.2,1.2) -- node[left] {$\sigma_1$} (.2,2.45);
+    \draw[->] (6.7,1.3) -- node[right] {$\sigma_2$} (6.7,2.45);
+    \draw[->] (2.95,3.7) -- node[above] {$f$} (4.6,3.7);
+    \draw[->] (1.9,0) -- node[above] {$\sigma_2^{-1}\circ f\circ\sigma_1$} (5.1,0);
 \end{tikzpicture}
 
-\nopagebreak\small A aplicação $f$ é diferenciável quando a sua expressão em coordenadas, $\sigma_2^{-1}\circ f\circ\sigma_1$, é suave.
+\nopagebreak\small A aplicação $f$ é diferenciável quando a sua expressão em coordenadas, $\sigma_2^{-1}\circ f\circ\sigma_1$, é suave. A malha de $U_1$ mostra a ação de $f$.
 \end{center}
 
 Assim como no caso de funções reais, a Proposição \ref{prop:mudanca_parametros} garante que esta definição independe da escolha das parametrizações $\sigma_1$ e $\sigma_2$. Dela também segue que a composição de aplicações diferenciáveis é diferenciável, como no Cálculo.
