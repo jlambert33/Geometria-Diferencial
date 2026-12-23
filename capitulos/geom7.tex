@@ -1,6 +1,6 @@
 \chapter{Curvatura geodésica e geodésicas}\label{ch:geodesicas_extrinseca}
 
-Nesta aula, introduzimos a curvatura geodésica e o conceito de geodésica, que generaliza a noção de ``linha reta'' para o ambiente de uma superfície. Usamos apenas o que já vimos sobre a Segunda Forma Fundamental: a descrição das geodésicas por equações diferenciais, e a sua invariância por isometrias, ficam para a Parte IV. Em $\mathbb{R}^3$, uma reta caracteriza-se por ter aceleração nula. Em uma superfície, a ``melhor aproximação'' de uma reta será uma curva cuja aceleração não possui componente tangencial à própria superfície, ou seja, toda a sua aceleração atua na direção normal.
+Uma reta, percorrida com velocidade constante, tem aceleração nula. Em uma superfície curva, isso em geral não é possível: a curva precisa acompanhar a superfície. O mais perto disso é uma curva cuja aceleração não tem componente tangente à superfície. Essas curvas são as \emph{geodésicas}, que fazem em uma superfície o papel das retas no plano. Nesta aula, usamos apenas o que já vimos sobre a Segunda Forma Fundamental. A descrição das geodésicas por equações diferenciais e a sua invariância por isometrias ficam para a Parte IV.
 
 % \section{Definição Geométrica}
 
@@ -23,16 +23,16 @@ Nesta aula, introduzimos a curvatura geodésica e o conceito de geodésica, que 
 
 \section{Curvatura Geodésica}
 
-Vimos que a curvatura normal $k_n$ mede a forma como a superfície obriga uma curva a dobrar-se no espaço $\mathbb{R}^3$ na direção do vetor normal $N$. Contudo, uma curva pode ter uma informação de curvatura tangente à superfície. Esta flexão lateral, perceptível por um ser bidimensional que habite estritamente a superfície, é quantificada pela curvatura geodésica.
+A curvatura normal $k_n$ mede o quanto a curva se dobra na direção de $N$, obrigada pela superfície. Mas a curva também pode virar para os lados, sem sair da superfície. Quem mede essa parte é a curvatura geodésica.
 
-Para estudar este fenômeno, abandonamos temporariamente o referencial de Frenet clássico e construímos um referencial adaptado à superfície, conhecido como \textbf{Referencial de Darboux}\index{Referencial!de Darboux}.
+Em vez do triedro de Frenet, usamos um referencial adaptado à superfície, o \textbf{Referencial de Darboux}\index{Referencial!de Darboux}.
 
 Seja $\gamma(s)$ uma curva regular parametrizada por comprimento de arco contida em uma superfície orientada $S$. Em cada ponto $p = \gamma(s)$, consideramos o vetor tangente unitário $T(s) = \gamma'(s)$ e o vetor normal à superfície $N(s) = N(\gamma(s))$. Para completar a base ortonormal com orientação positiva, definimos o \defsymbol{V(s)}{vetor normal tangente, do referencial de Darboux}\textbf{vetor normal tangente} como:
 \[ V(s) = N(s) \times T(s). \]
 
-O vetor $V(s)$ é, por construção, tangente à superfície e ortogonal à curva. A base ortonormal ordenada $\{T(s), V(s), N(s)\}$ é o \textbf{referencial de Darboux} ao longo de $\gamma$.
+O vetor $V(s)$ é tangente à superfície e ortogonal à curva. A base ortonormal ordenada $\{T(s), V(s), N(s)\}$ é o \textbf{referencial de Darboux} ao longo de $\gamma$.
 
-Como a curva é parametrizada por comprimento de arco, a sua aceleração $\gamma''(s)$ é sempre ortogonal à velocidade $T(s)$. Isto significa que o vetor aceleração vive inteiramente no plano gerado por $V(s)$ e $N(s)$. Podemos, portanto, decompor $\gamma''(s)$ de forma única como uma combinação linear destes dois vetores:
+Como a curva é parametrizada por comprimento de arco, a sua aceleração $\gamma''(s)$ é sempre ortogonal à velocidade $T(s)$. Logo, ela está no plano gerado por $V(s)$ e $N(s)$:
 \[ \gamma''(s) = c_1 V(s) + c_2 N(s). \]
 
 O coeficiente da direção normal $N(s)$ é, como já vimos, a curvatura normal $k_n = \gamma''(s)\cdot N(s)$. O coeficiente da direção $V(s)$ define uma nova curvatura.
@@ -41,42 +41,45 @@ O coeficiente da direção normal $N(s)$ é, como já vimos, a curvatura normal 
 A componente tangencial da aceleração de uma curva $\gamma(s)$ parametrizada por comprimento de arco, dada pelo produto interno na direção de $V$, é denominada \defsymbol{k_g}{curvatura geodésica}\textbf{curvatura geodésica} $k_g$:
 \[ k_g =  \gamma''(s)\cdot V(s) = \gamma''(s)\cdot( N(s) \times \gamma'(s)). \]
 
-A equação de decomposição da aceleração no referencial de Darboux escreve-se, então, como:
+Assim, no referencial de Darboux,
 \[ \gamma''(s) = k_g V(s) + k_n N(s). \]
 \end{defic}
 
 Pode-se mostrar que a curvatura geodésica $k_g$ é um \textit{invariante intrínseco}: a menos do sinal, que depende da orientação, ela pode ser calculada apenas com os coeficientes da Primeira Forma Fundamental e suas derivadas. Já a curvatura normal $k_n$ é \textit{extrínseca}. 
 
 \begin{center}
-    \begin{tikzpicture}[x={(170:1cm)},y={(55:.7cm)},z={(90:1cm)},>=stealth]
-  \draw[fill=gray,opacity=1, fill opacity=0.25] (2,-2,0) -- (2,2,0) -- (-2,2,0) -- (-2,-2,0) -- cycle;
-  \draw[looseness=.5] (2.5,-2.5,.8)
-  to[bend right] (2.5,2.5,.8)
-  to[bend right] coordinate[pos=0.45] (mp) (-2.5,2.5,.8) node[above left] {$S$}
-  to[bend left] (-2.5,-2.5,.8)
-  to[bend left] coordinate[pos=0.6] (mm) (2.5,-2.5,.8)
-  -- cycle;
-  \draw[thick,looseness=1.36] (mm)  to[bend right] (mp);
-  % \path[looseness=.2] (mm) to[bend left]
-  % node[pos=.2,pin={[pin distance=1cm,pin edge={solid,<-}]below right:$\gamma$}] {} (0,0,0);
-  \draw (0,0,0) node[below] {$\gamma$};
-  \draw[->] (0,0,0) -- (3,0,0) node[left] {$V$};
-  \draw[->] (0,0,0) -- (0,3,0) node[midway, right] {$T$};
-  \draw[->] (0,0,0) -- (0,0,3) node[right] {$N$};
-  %\draw[dotted] (0,0,2) -- (1,0,2) -- (1,0,0);
-  \draw[dashed] (0,0,2) -- (1,0,2) -- (1,0,0);
-  \draw[->] (0,0,0) -- coordinate[pos=.3] (psi) (1,0,2) node[midway, left] {$\gamma''$};
-  \node[right] at (0,0,1.6) {$k_n$};
-  \node[above] at (.7,0,-.6) {$k_g$};
-  \draw (0,0,.8) to[out=170,in=55] node[above] {$\theta$} (psi);
+\begin{tikzpicture}[scale=1.45,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-2.391,0.545) (-2.235,0.415) (-2.080,0.294) (-1.924,0.183) (-1.769,0.082) (-1.536,-0.050) (-1.380,-0.127) (-1.225,-0.193) (-1.069,-0.250) (-0.914,-0.296) (-0.758,-0.333) (-0.603,-0.360) (-0.448,-0.378) (-0.292,-0.385) (-0.137,-0.382) (0.019,-0.370) (0.174,-0.348) (0.330,-0.316) (0.485,-0.274) (0.641,-0.222) (0.730,-0.224) (0.820,-0.218) (0.910,-0.204) (1.000,-0.183) (1.089,-0.154) (1.179,-0.118) (1.269,-0.075) (1.358,-0.023) (1.448,0.035) (1.583,0.138) (1.717,0.257) (1.852,0.393) (1.987,0.546) (2.121,0.716) (2.256,0.903) (2.391,1.107) (2.157,1.033) (2.002,0.996) (1.769,0.959) (1.613,0.946) (1.458,0.944) (1.225,0.959) (1.069,0.981) (0.914,1.013) (0.681,1.079) (0.525,1.136) (0.370,1.202) (0.137,1.320) (-0.097,1.460) (-0.252,1.566) (-0.485,1.743) (-0.641,1.874) (-0.730,1.736) (-0.865,1.543) (-0.955,1.424) (-1.089,1.260) (-1.179,1.160) (-1.314,1.024) (-1.448,0.905) (-1.538,0.835) (-1.673,0.744) (-1.762,0.693) (-1.852,0.649) (-1.987,0.598) (-2.076,0.573) (-2.166,0.555) (-2.301,0.543) (-2.391,0.545)} -- cycle;
+    \draw[maincolor,thick] plot coordinates {(-0.932,1.270) (-0.889,0.981) (-0.862,0.854) (-0.830,0.737) (-0.794,0.630) (-0.754,0.532) (-0.710,0.442) (-0.661,0.361) (-0.609,0.287) (-0.552,0.221) (-0.491,0.161) (-0.415,0.100) (-0.345,0.055) (-0.258,0.010) (-0.179,-0.022) (-0.082,-0.052) (0.021,-0.074) (0.129,-0.088) (0.244,-0.094) (0.364,-0.092) (0.489,-0.080) (0.601,-0.063) (0.737,-0.034) (0.859,-0.002) (0.984,0.039) (1.113,0.087) (1.247,0.145) (1.385,0.212) (1.648,0.360) (1.798,0.457) (1.926,0.547)};
+    \filldraw[accentcolor!60,fill=accentcolor,fill opacity=.1] (-1.216,-0.025) -- (0.819,-0.540) -- (2.143,0.373) -- (0.108,0.888) -- cycle;
+    \draw[->,thick] (-0.075,-0.054) -- (0.964,-0.317);
+    \node[below right=-1pt] at (0.964,-0.317) {$T$};
+    \draw[->,thick] (-0.075,-0.054) -- (-0.041,1.543);
+    \node[above] at (-0.041,1.543) {$N$};
+    \draw[->,thick] (-0.075,-0.054) -- (0.924,0.634);
+    \node[right] at (0.924,0.634) {$V$};
+    \draw[maincolor!45,densely dashed] (-0.062,0.553) -- (0.747,1.110) -- (0.734,0.503);
+    \draw[maincolor,line width=1.8pt] (-0.075,-0.054) -- (-0.062,0.553);
+    \node[left] at (-0.067,0.310) {$k_n$};
+    \draw[maincolor,line width=1.8pt] (-0.075,-0.054) -- (0.734,0.503);
+    \node[below right=-3pt] at (0.572,0.392) {$k_g$};
+    \draw[->,accentcolor,very thick] (-0.075,-0.054) -- (0.747,1.110);
+    \node[above left=-1pt] at (0.747,1.110) {$\gamma''$};
+    \draw[accentcolor] plot coordinates {(-0.061,0.603) (-0.016,0.629) (0.027,0.644) (0.089,0.646) (0.128,0.634) (0.179,0.597) (0.209,0.559) (0.234,0.512) (0.263,0.425)};
+    \node[] at (0.214,0.877) {$\theta$};
+    \fill (-0.075,-0.054) circle (1.4pt) node[below] {$p$};
+    \node[above right] at (-0.945,1.082) {$\gamma$};
+    \node[right] at (2.391,1.107) {$S$};
 \end{tikzpicture}
+
+\nopagebreak\small A aceleração $\gamma''$ tem componente $k_n$ na direção de $N$ e componente $k_g$ na direção de $V$. O plano destacado é o plano tangente.
 \end{center}
 
-No referencial de Frenet, sabemos que $\|\gamma''(s)\| = \kappa$, onde $\kappa \ge 0$ é a curvatura da curva como um objeto do $\mathbb{R}^3$. Ao calcularmos o quadrado da norma do vetor aceleração através do referencial de Darboux, obtemos:
+Sabemos que $\|\gamma''(s)\| = \kappa$, a curvatura de $\gamma$ como curva em $\mathbb{R}^3$. Como $V$ e $N$ são unitários e ortogonais,
 \[ \kappa^2 =\|\gamma''(s)\|^2 = \|k_g V + k_n N\|^2 = k_g^2 \|V\|^2 + k_n^2 \|N\|^2 = k_g^2 + k_n^2. \]
 
 \begin{teo}[Teorema de Pitágoras das Curvaturas]
-A curvatura total $\kappa$ de uma curva numa superfície está relacionada com a sua curvatura geodésica $k_g$ e a sua curvatura normal $k_n$ pela equação:
+A curvatura $\kappa$ de uma curva em uma superfície, a sua curvatura geodésica $k_g$ e a sua curvatura normal $k_n$ satisfazem
 \[ \kappa^2 = k_g^2 + k_n^2. \]
 \end{teo}
 
@@ -85,15 +88,15 @@ A curvatura total $\kappa$ de uma curva numa superfície está relacionada com a
 % \end{obs}
 
 \begin{exem}[Paralelos de uma Esfera]\label{exem:paralelos_esfera}
-Considere a esfera $S_R$ de raio $R$ centrada na origem, com vetor normal apontando para o exterior $N(p) = p/R$. Vamos analisar um paralelo de latitude $u$ (medida em relação ao equador, com $u \in (-\pi/2, \pi/2)$).
+Considere a esfera $S_R$ de raio $R$ centrada na origem, com o vetor normal para fora $N(p) = p/R$. Vamos analisar um paralelo de latitude $u$ (medida em relação ao equador, com $u \in (-\pi/2, \pi/2)$).
 
-O paralelo é um círculo euclidiano contido num plano horizontal, cujo raio é $r = R \cos u$. Como é um círculo, a sua curvatura total como curva do $\mathbb{R}^3$ é constante e igual ao inverso do seu raio: $\kappa = \frac{1}{R \cos u}$. O seu vetor normal principal $N_\gamma$ aponta para o centro deste círculo menor (no eixo $z$).
+O paralelo é um círculo de raio $r = R \cos u$ em um plano horizontal. A sua curvatura como curva de $\mathbb{R}^3$ é o inverso do raio: $\kappa = \frac{1}{R \cos u}$. O seu vetor normal principal $N_\gamma$ aponta para o centro deste círculo menor (no eixo $z$).
 
-O vetor $N_\gamma$ é horizontal e aponta para o eixo, enquanto $N = p/R$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $N_\gamma$ e $N$ é $\theta = \pi - u$. Pelo Teorema de Meusnier, a curvatura normal deste paralelo é:
+O vetor $N_\gamma$ é horizontal e aponta para o eixo, enquanto $N = p/R$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $N_\gamma$ e $N$ é $\theta = \pi - u$. Logo, a curvatura normal deste paralelo é:
 \[ k_n = \kappa \cos \theta = \left( \frac{1}{R \cos u} \right) (-\cos u) = -\frac{1}{R}. \]
-(Como esperado: com $N(p) = p/R$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/R$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/R$ em qualquer direção.)
+(Como esperado, pois, com $N(p) = p/R$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/R$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/R$ em qualquer direção.)
 
-Para descobrir o quanto este paralelo se curva \textit{intrinsecamente} sobre a esfera, utilizamos a relação $\kappa^2 = k_g^2 + k_n^2$:
+Para obter a curvatura geodésica, usamos a relação $\kappa^2 = k_g^2 + k_n^2$:
 \begin{align*}
     k_g^2 &= \kappa^2 - k_n^2 \\
     k_g^2 &= \left( \frac{1}{R \cos u} \right)^2 - \left( \frac{1}{R} \right)^2 \\
@@ -101,16 +104,16 @@ Para descobrir o quanto este paralelo se curva \textit{intrinsecamente} sobre a 
 \end{align*}
 Portanto, a curvatura geodésica do paralelo é $|k_g| = \frac{|\tg u|}{R}$. 
 
-Note que no equador ($u = 0$), obtemos $k_g = 0$. À medida que nos aproximamos dos polos ($u \to \pi/2$), o paralelo torna-se cada vez mais ``apertado'' sobre a superfície, e a sua curvatura geodésica tende para o infinito.
+No equador ($u = 0$), obtemos $k_g = 0$. Perto dos polos ($u \to \pm\pi/2$), os paralelos são cada vez menores, e $|k_g|$ tende a infinito.
 \end{exem}
 
 \section{Geodésica}
 
 \begin{defic}[Geodésica]\index{Geodésica}
-Uma curva regular $\gamma: I \to S$ é uma \textbf{geodésica} se, em todo o ponto $t \in I$, o seu vetor aceleração $\gamma''(t)$ for normal à superfície, ou seja, paralelo ao vetor normal $N(\gamma(t))$. Quando $\gamma$ está parametrizada por comprimento de arco, isto equivale a ter curvatura geodésica identicamente nula ($k_g=0$).
+Uma curva regular $\gamma: I \to S$ é uma \textbf{geodésica} se, em todo $t \in I$, o seu vetor aceleração $\gamma''(t)$ for normal à superfície, ou seja, paralelo ao vetor normal $N(\gamma(t))$. Quando $\gamma$ está parametrizada por comprimento de arco, isto equivale a ter curvatura geodésica identicamente nula ($k_g=0$).
 \end{defic}
 
-Uma consequência imediata e fundamental desta geometria é que as geodésicas são percorridas naturalmente com velocidade constante.
+As geodésicas são percorridas com velocidade constante.
 
 \begin{prop}
 Se $\gamma: I \to S$ é uma geodésica, então a sua velocidade escalar $v(t)=\|\gamma'(t)\|$ é constante.
@@ -118,10 +121,10 @@ Se $\gamma: I \to S$ é uma geodésica, então a sua velocidade escalar $v(t)=\|
 \begin{proof}
 Vamos derivar o quadrado da velocidade em relação ao parâmetro $t$:
 \[ \frac{d}{dt} \|\gamma'(t)\|^2 = \frac{d}{dt} (\gamma'(t)\cdot \gamma'(t))  = 2 \gamma''(t)\cdot \gamma'(t)=0, \]
-pois $\gamma''(t)$ e $\gamma'(t)$ são ortogonais. Conclui-se que $\|\gamma'(t)\|^2$ é constante, o que implica que a velocidade escalar $\|\gamma'(t)\|$ também o é.
+pois $\gamma''(t)$ e $\gamma'(t)$ são ortogonais. Logo, $\|\gamma'(t)\|$ é constante.
 \end{proof}
 
-Devido a este resultado, assumiremos frequentemente que as geodésicas estão parametrizadas por comprimento de arco $s$ (ou por um múltiplo constante deste).
+Por isso, em geral supomos que as geodésicas estão parametrizadas por comprimento de arco $s$ (ou por um múltiplo constante deste).
 
 \begin{obs}[Reparametrizações]\label{obs:geodesica_reparametrizacao}
 Ser uma geodésica depende da parametrização, e não só do traço da curva. Se $\gamma$ é uma geodésica e $\tilde\gamma(t)=\gamma(\phi(t))$, então
@@ -132,23 +135,19 @@ Já a condição $k_g=0$ só depende do traço. Quando se diz que uma curva é u
 \end{obs}
 
 \begin{prop}
-Toda a reta contida numa superfície $S$ é uma geodésica de $S$.
+Toda reta contida em uma superfície $S$, percorrida com velocidade constante, é uma geodésica de $S$.
 \end{prop}
 \begin{proof}
-Seja $\gamma: I \to S$ uma reta contida na superfície. Podemos parametrizá-la pelo comprimento de arco como $\gamma(s) = p + s v$, onde $p \in S$ é um ponto inicial e $v \in \mathbb{R}^3$ é um vetor diretor unitário. 
-
-Derivando em relação a $s$, obtemos o vetor velocidade $\gamma'(s) = v$ e o vetor aceleração $\gamma''(s) = 0$. Como o vetor nulo tem projeção zero em qualquer direção, a componente tangencial da aceleração é identicamente nula em todos os pontos. Portanto, a reta $\gamma$ satisfaz a definição de geodésica.
+A reta é dada por $\gamma(t) = p + t v$, com $p \in S$ e $v\neq0$. Então $\gamma''(t) = 0$, e a componente tangencial da aceleração é nula.
 \end{proof}
 
 \begin{prop}\label{prop:geodesica_plana}
-Seja $\gamma$ uma curva plana contida numa superfície $S$. Se o plano suporte de $\gamma$ for ortogonal ao plano tangente de $S$ em todos os pontos de $\gamma$ (ou seja, se o plano contiver o vetor normal $N$ da superfície em toda a curva), então $\gamma$, percorrida com velocidade constante, é uma geodésica.
+Seja $\gamma$ uma curva plana contida em uma superfície $S$. Se o plano que contém $\gamma$ também contém o vetor normal $N$ da superfície em todos os pontos de $\gamma$, então $\gamma$, percorrida com velocidade constante, é uma geodésica.
 \end{prop}
 \begin{proof}
-Seja $\Pi$ o plano que contém a curva $\gamma(s)$, parametrizada por comprimento de arco. Como o movimento da curva está restrito a $\Pi$, tanto o seu vetor tangente unitário $T(s) = \gamma'(s)$ quanto o seu vetor aceleração $\gamma''(s)$ pertencem ao plano $\Pi$. 
+Seja $\Pi$ o plano que contém a curva $\gamma(s)$, parametrizada por comprimento de arco. Os vetores $\gamma'(s)$ e $\gamma''(s)$ são paralelos a $\Pi$ e, por hipótese, $N(\gamma(s))$ também é.
 
-Por hipótese, o plano $\Pi$ é ortogonal à superfície em cada ponto $\gamma(s)$. Isto significa que a reta normal à superfície está contida no plano, ou seja, o vetor normal da superfície $N(\gamma(s)) \in \Pi$.
-
-Sabemos da cinemática básica que a aceleração $\gamma''(s)$ é ortogonal à velocidade $\gamma'(s)$. Como estamos dentro de um plano bidimensional ($\Pi$), existe apenas uma direção ortogonal a $\gamma'(s)$. Dado que tanto $\gamma''(s)$ quanto $N(\gamma(s))$ são ortogonais a $\gamma'(s)$ e ambos estão no plano $\Pi$, eles têm obrigatoriamente de ser colineares. Logo, $\gamma''(s)$ é paralelo a $N(\gamma(s))$ em todos os pontos, provando que a curva plana $\gamma$ é uma geodésica de $S$.
+Como $\gamma$ é p.p.c.a., $\gamma''(s)$ é ortogonal a $\gamma'(s)$. O vetor $N(\gamma(s))$ também é ortogonal a $\gamma'(s)$. Em um plano, só há uma direção ortogonal a um vetor não nulo. Logo, $\gamma''(s)$ é paralelo a $N(\gamma(s))$ em todos os pontos, e $\gamma$ é uma geodésica de $S$.
 \end{proof}
 
 \section{Exemplos}
@@ -211,37 +210,29 @@ Logo $\gamma''\parallel N$ se, e somente se, $\theta''=0$ e $h''=0$, isto é, $\
 \end{itemize}
 
 \begin{center}
-    \begin{tikzpicture}[scale=1]
-    \tdplotsetmaincoords{75}{135}
-    \begin{scope}[shift={(0,0)}, tdplot_main_coords, line width=0.6pt,>=stealth]
-        % Eixos do R^3
-        \draw[->] (-2,0,0) -- (2,0,0) node[anchor=north east]{$x$};
-        \draw[->] (0,-2,0) -- (0,2,0) node[anchor=west]{$y$};
-        \draw[->] (0,0,-2) -- (0,0,2) node[anchor=south]{$z$};
-
-        % O cone S
-        % Desenhamos elipses para as bordas superior e inferior da interseção
-        \draw[thick] (0,0,1.414) circle (1);
-        \draw[thick] (-.707, .707,-1.414) arc (135:-45:1);
-        \draw[dashed, thick] (-.707, .707,-1.414) arc (135:315:1);
-        % Linhas laterais do cone
-        %\draw[thick] (-1, 0, 1.414) -- (1, 0, -1.414);
-        \draw[thick] (.707, -.707, 1.414) -- (.707, -.707, -1.414);
-        \draw[thick] (-.707, .707, -1.414) -- (-.707, .707, 1.414);
-        \draw[red, thick] (1, 0, -1.414) -- (1, 0, 1.414);
-        \draw[green!70!black, thick] (0,0,0) circle (1);
-        \draw[blue,
-            samples=100, % Número de pontos para uma curva suave
-            domain={-pi:pi}
-        ] plot ({ 1*cos(\x r) }, { 1*sin(\x r) }, { pi/7*\x });
-        %\draw[] (.5, .886,  -1.414) -- (.5, .886, 1.414);
-        %\node[below] at (1,0,-1.5) {$\gamma$};
-        %\fill (.5, .886, 1) circle (1.5pt);% node[right] {\small$\sigma(u,v)$};
-        %\fill[red] (1,0, 1) circle (1.5pt);% node[right,black] {\small$\gamma(u)$};
-        %\draw (0,0,0) to (.5, .886, 0);
-        %\draw (.4,0,0) node[below] {$v$} arc (0:60:.4) ;
-    \end{scope}
+\begin{tikzpicture}[scale=1.35,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \fill[maincolor!8,even odd rule] plot coordinates {(-1.001,-1.541) (-0.998,1.560) (-0.986,1.585) (-0.939,1.634) (-0.861,1.679) (-0.754,1.720) (-0.623,1.755) (-0.471,1.782) (-0.303,1.802) (-0.126,1.812) (0.056,1.814) (0.236,1.807) (0.408,1.791) (0.639,1.751) (0.768,1.716) (0.872,1.674) (0.946,1.628) (0.990,1.579) (0.999,1.554) (1.000,1.529) (1.000,-1.547) (0.978,-1.598) (0.922,-1.646) (0.837,-1.690) (0.784,-1.710) (0.658,-1.747) (0.511,-1.776) (0.346,-1.798) (0.171,-1.811) (-0.102,-1.813) (-0.366,-1.796) (-0.529,-1.773) (-0.674,-1.743) (-0.797,-1.706) (-0.893,-1.663) (-0.960,-1.616) (-0.982,-1.592)} -- cycle;
+    \draw[->,gray] (-1.589,0.233) -- (1.589,-0.233) node[below,black] {$x$};
+    \draw[->,gray] (-1.174,-0.608) -- (1.174,0.608) node[right,black] {$y$};
+    \draw[->,gray] (0.000,-2.067) -- (0.000,2.067) node[above,black] {$z$};
+    \draw[maincolor,thick] plot coordinates {(0.883,1.409) (0.929,1.436) (0.964,1.465) (0.988,1.495) (0.999,1.525) (0.998,1.555) (0.985,1.585) (0.960,1.615) (0.918,1.648) (0.868,1.675) (0.799,1.704) (0.648,1.748) (0.466,1.782) (0.261,1.804) (0.044,1.813) (-0.191,1.809) (-0.401,1.790) (-0.592,1.760) (-0.754,1.719) (-0.830,1.692) (-0.887,1.666) (-0.932,1.638) (-0.966,1.609) (-0.989,1.579) (-1.000,1.545) (-0.999,1.523) (-0.989,1.497) (-0.953,1.455) (-0.894,1.415) (-0.804,1.374) (-0.689,1.338) (-0.554,1.309) (-0.417,1.287) (-0.254,1.271) (-0.099,1.264) (0.074,1.263) (0.245,1.271) (0.408,1.286) (0.547,1.307) (0.683,1.337) (0.798,1.372) (0.883,1.409)};
+    \draw[maincolor,thick] plot coordinates {(0.883,-1.667) (0.929,-1.640) (0.964,-1.611) (0.988,-1.581) (0.998,-1.556)};
+    \draw[maincolor!40,thin,densely dashed] plot coordinates {(0.998,-1.556) (1.000,-1.529) (0.990,-1.499) (0.969,-1.469) (0.941,-1.445) (0.852,-1.394) (0.728,-1.349) (0.573,-1.312) (0.395,-1.285) (0.200,-1.268) (-0.003,-1.262) (-0.222,-1.269) (-0.416,-1.287) (-0.592,-1.316) (-0.743,-1.354) (-0.864,-1.399) (-0.948,-1.450) (-0.974,-1.475) (-0.993,-1.505) (-1.000,-1.536) (-0.996,-1.562)};
+    \draw[maincolor,thick] plot coordinates {(-0.996,-1.562) (-0.970,-1.604) (-0.914,-1.650) (-0.840,-1.688) (-0.744,-1.722) (-0.630,-1.752) (-0.500,-1.777) (-0.358,-1.795) (-0.208,-1.808) (-0.036,-1.813) (0.121,-1.812) (0.275,-1.803) (0.423,-1.788) (0.573,-1.764) (0.694,-1.736) (0.798,-1.704) (0.883,-1.667)};
+    \draw[maincolor,thick] (-1.000,-1.538) -- (-1.000,1.538);
+    \draw[maincolor,thick] (1.000,-1.538) -- (1.000,1.538);
+    \draw[maincolor!70,line width=1.3pt] plot coordinates {(0.682,-1.740) (0.682,1.336)};
+    \draw[maincolor,line width=1.3pt] plot coordinates {(0.883,-0.129) (0.929,-0.102) (0.960,-0.077) (0.985,-0.048) (0.998,-0.017)};
+    \draw[maincolor!50,thin,densely dashed] plot coordinates {(0.998,-0.017) (1.000,0.009) (0.990,0.039) (0.969,0.069) (0.941,0.093) (0.852,0.144) (0.728,0.189) (0.573,0.226) (0.395,0.253) (0.200,0.270) (-0.003,0.276) (-0.207,0.270) (-0.401,0.252) (-0.579,0.225) (-0.743,0.184) (-0.864,0.139) (-0.948,0.088) (-0.977,0.058) (-0.993,0.033) (-1.000,0.002) (-0.996,-0.024)};
+    \draw[maincolor,line width=1.3pt] plot coordinates {(-0.996,-0.024) (-0.970,-0.066) (-0.914,-0.112) (-0.840,-0.150) (-0.744,-0.184) (-0.630,-0.214) (-0.500,-0.239) (-0.358,-0.257) (-0.208,-0.270) (-0.036,-0.275) (0.121,-0.274) (0.275,-0.265) (0.423,-0.250) (0.560,-0.228) (0.694,-0.198) (0.798,-0.166) (0.883,-0.129)};
+    \draw[accentcolor,very thick] plot coordinates {(-0.578,-1.750) (-0.278,-1.716) (0.015,-1.661) (0.287,-1.589) (0.416,-1.545) (0.521,-1.503) (0.634,-1.451) (0.721,-1.402) (0.797,-1.351) (0.863,-1.298) (0.917,-1.243) (0.958,-1.186) (0.985,-1.128) (0.998,-1.069)};
+    \draw[accentcolor!50,thin,densely dashed] plot coordinates {(0.998,-1.069) (0.997,-1.001) (0.971,-0.923) (0.929,-0.856) (0.859,-0.782) (0.768,-0.712) (0.658,-0.646) (0.531,-0.585) (0.391,-0.530) (0.223,-0.475) (0.027,-0.425) (-0.170,-0.385) (-0.378,-0.354) (-0.601,-0.332) (-0.796,-0.324) (-0.951,-0.332) (-0.993,-0.341) (-1.000,-0.346) (-0.997,-0.352)};
+    \draw[accentcolor,very thick] plot coordinates {(-0.997,-0.352) (-0.967,-0.361) (-0.915,-0.367) (-0.757,-0.370) (-0.566,-0.360) (-0.376,-0.341) (-0.186,-0.312) (-0.010,-0.278) (0.167,-0.235) (0.339,-0.183) (0.482,-0.130) (0.599,-0.079) (0.717,-0.015) (0.806,0.044) (0.889,0.116) (0.944,0.182) (0.980,0.249) (0.998,0.317)};
+    \draw[accentcolor!50,thin,densely dashed] plot coordinates {(0.998,0.317) (0.997,0.386) (0.972,0.464) (0.931,0.531) (0.862,0.605) (0.771,0.675) (0.662,0.741) (0.536,0.802) (0.396,0.858) (0.228,0.912) (0.032,0.963) (-0.165,1.003) (-0.373,1.035) (-0.596,1.057) (-0.793,1.065) (-0.949,1.058) (-0.993,1.048) (-1.000,1.043) (-0.997,1.038)};
+    \draw[accentcolor,very thick] plot coordinates {(-0.997,1.038) (-0.958,1.027) (-0.882,1.020) (-0.678,1.022) (-0.452,1.040) (-0.211,1.073) (0.005,1.115) (0.220,1.169) (0.407,1.230) (0.578,1.301)};
 \end{tikzpicture}
+
+\nopagebreak\small As geodésicas do cilindro: geratrizes, círculos horizontais e hélices (em laranja).
 \end{center}
 
 Dois pontos do cilindro que não estão no mesmo círculo horizontal são ligados por infinitas geodésicas: basta que a hélice dê mais voltas antes de chegar ao segundo ponto. No plano, ao contrário, há um único segmento de reta entre dois pontos.

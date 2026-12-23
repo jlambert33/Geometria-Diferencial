@@ -1,6 +1,6 @@
 \chapter{Curvaturas gaussiana e média}
 
-A curvatura gaussiana e a curvatura média são as medidas fundamentais da curvatura de uma superfície. Elas são definidas diretamente a partir da aplicação de Weingarten, o que garante que quantifiquem a taxa de variação do vetor normal $N$ através do espaço tangente $T_p S$.
+A curvatura normal depende da direção. Nesta aula, resumimos a curvatura da superfície em cada ponto em dois números, obtidos da aplicação de Weingarten: o seu determinante e a metade do seu traço.
 
 % Para esta aula, utilizaremos $E, F, G$ para os coeficientes da Primeira Forma Fundamental ($\text{I}$) e $e, f, g$ para os coeficientes da Segunda Forma Fundamental ($\text{\II}$), onde: $$ \text{I} = E du^2 + 2F dudv + G dv^2 \quad \text{e} \quad \text{\II} = e du^2 + 2f dudv + g dv^2 $$
 
@@ -18,7 +18,7 @@ $$
 
 Assim, a curvatura gaussiana $K$ é independente da escolha da orientação da superfície. A curvatura média $H$, no entanto, muda de sinal se a orientação for revertida.
 
-Para calcular $K$ e $H$ na prática, precisamos da representação matricial da aplicação de Weingarten $\mathcal W$ em relação à base local $\{\sigma_u, \sigma_v\}$ do plano tangente $T_p S$.
+Para calcular $K$ e $H$, precisamos da matriz da aplicação de Weingarten $\mathcal W$ em relação à base $\{\sigma_u, \sigma_v\}$ do plano tangente $T_p S$.
 Sejam $A_\I$ e $A_{\II}$\defsymbol{A_\I,\ A_{\II}}{matrizes das formas fundamentais}{} as matrizes que representam as Formas Fundamentais:
 $$ A_\I = \begin{pmatrix} E & F \\ F & G \end{pmatrix} \quad \text{e} \quad A_{\II} = \begin{pmatrix} e & f \\ f & g \end{pmatrix}. $$
 
@@ -48,14 +48,14 @@ $$ \begin{pmatrix} e & f \\ f & g \end{pmatrix} = \begin{pmatrix} E & F \\ F & G
 
 Ou seja, $A_{\II} = A_\I M$. Como a superfície é regular, $EG - F^2 > 0$, então $A_\I$ é invertível. Multiplicando à esquerda por $A_\I^{-1}$, isolamos a matriz da aplicação de Weingarten: $$ M = A_\I^{-1} A_{\II}.$$
 
-A forma explícita é facilmente obtida a partir da inversa de $A_\I$.
+A forma explícita segue da fórmula da inversa de $A_\I$.
 % Para obter a expressão explícita solicitada, calculamos $A_\I^{-1}$: $$ A_\I^{-1} = \frac{1}{\det(A_\I)} \begin{pmatrix} G & -F \\ -F & E \end{pmatrix} = \frac{1}{EG - F^2} \begin{pmatrix} G & -F \\ -F & E \end{pmatrix} $$ 
 % Multiplicando $A_\I^{-1}$ por $A_{\II}$: \begin{align*} \mathcal{W} &= A_\I^{-1} A_{\II} \ &= \frac{1}{EG - F^2} \begin{pmatrix} G & -F \ -F & E \end{pmatrix} \begin{pmatrix} e & f \ f & g \end{pmatrix} \ &= \frac{1}{EG - F^2} \begin{pmatrix} G e - F f & G f - F g \ -F e + E f & -F f + E g \end{pmatrix} \end{align*} Reorganizando os termos: $$ \mathcal{W} = \frac{1}{EG - F^2} \begin{pmatrix} e G - f F & f G - g F \ f E - e F & g E - f F \end{pmatrix} $$ Isso completa a demonstração da proposição. 
 \end{proof}
 
 
 \begin{coro}\label{coro:gaussianamedia} A curvatura gaussiana $K$ e a curvatura média $H$ são dadas pelas seguintes fórmulas, em termos dos coeficientes das Formas Fundamentais: $$ K = \frac{eg - f^2}{EG - F^2} $$ $$ H = \frac{eG - 2fF + gE}{2(EG - F^2)} $$ \end{coro}
-\begin{proof} O cálculo destas fórmulas é feito imediatamente a partir da matriz $\mathcal{W}$: 
+\begin{proof} Pela proposição anterior, 
 \begin{align*}
 K &= \det(\mathcal{W}) = \det(A_\I^{-1} A_{\II}) = \frac{\det(A_{\II})}{\det(A_\I)} = \frac{eg - f^2}{EG - F^2}, \\
 H &= \frac{1}{2} \text{tr}(\mathcal{W}) = \frac{1}{2} \cdot \frac{(eG - fF) + (gE - fF)}{EG - F^2} = \frac{eG - 2fF + gE}{2(EG - F^2)}.
@@ -96,19 +96,44 @@ Logo,
 $$
 K = - \frac{{x''}}{x} = - \frac{- \frac{1}{r} \cos\left(\frac{u}{r}\right)}{r \cos\left(\frac{u}{r}\right)} = \frac{1}{r^2}.
 $$
-Este resultado mostra que a curvatura gaussiana da esfera de raio $r$ é constante e inversamente proporcional ao quadrado do raio. Por exemplo, para a esfera unitária ($r=1$), $K=1$.
+A curvatura gaussiana da esfera é constante e diminui quando o raio aumenta: quanto maior a esfera, mais ela se parece com um plano perto de cada ponto.
 \end{exem}
 
 
 \section{A interpretação geométrica de Gauss}
 
-Inicialmente, definimos a curvatura gaussiana $K$ em um ponto $p$ da superfície $S$ como o determinante da aplicação de Weingarten $\mathcal{W}_p$. Contudo, Gauss descobriu uma forma de calcular $K$ utilizando a aplicação de Gauss $N$ diretamente, em vez de sua diferencial (a aplicação de Weingarten).
+Gauss interpretou a curvatura gaussiana como uma razão entre áreas. A aplicação de Gauss leva uma pequena região da superfície, em torno de $p$, a uma região da esfera $S^2$. Se a superfície é muito curva, os vetores normais variam muito, e a imagem é grande. Se ela é quase plana, a imagem é pequena. O número $|K(p)|$ é o limite da razão entre as duas áreas.
 
-Lembrem-se de que a aplicação de Gauss $N: S \to S^2$ mapeia cada ponto $p \in S$ para o vetor normal unitário ${N}_p$ na esfera unitária $S^2$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-2.164,-0.746) (-2.019,-0.721) (-1.802,-0.699) (-1.657,-0.695) (-1.512,-0.699) (-1.295,-0.722) (-1.150,-0.748) (-1.005,-0.782) (-0.787,-0.850) (-0.570,-0.936) (-0.425,-1.005) (-0.280,-1.082) (-0.063,-1.213) (0.082,-1.311) (0.299,-1.475) (0.444,-1.594) (0.662,-1.790) (0.854,-1.398) (1.047,-1.048) (1.201,-0.797) (1.393,-0.521) (1.470,-0.422) (1.586,-0.286) (1.702,-0.164) (1.779,-0.092) (1.856,-0.025) (1.971,0.061) (2.048,0.111) (2.164,0.173) (1.947,0.368) (1.802,0.488) (1.657,0.599) (1.512,0.701) (1.295,0.839) (1.150,0.920) (1.005,0.993) (0.787,1.086) (0.570,1.160) (0.425,1.199) (0.208,1.241) (0.063,1.258) (-0.154,1.268) (-0.299,1.264) (-0.517,1.242) (-0.662,1.217) (-0.816,1.131) (-0.893,1.078) (-1.008,0.986) (-1.085,0.917) (-1.201,0.800) (-1.278,0.714) (-1.393,0.573) (-1.586,0.305) (-1.779,-0.004) (-1.971,-0.355) (-2.164,-0.746)} -- cycle;
+    \draw[maincolor,thick,fill=maincolor!30] plot coordinates {(0.827,-0.013) (0.835,0.042) (0.835,0.097) (0.829,0.152) (0.799,0.256) (0.778,0.304) (0.732,0.391) (0.594,0.596) (0.498,0.714) (0.437,0.769) (0.402,0.794) (0.321,0.839) (0.275,0.858) (0.175,0.887) (0.121,0.896) (0.010,0.905) (-0.047,0.904) (-0.161,0.893) (-0.328,0.857) (-0.490,0.799) (-0.642,0.718) (-0.734,0.652) (-0.775,0.616) (-0.842,0.537) (-0.868,0.496) (-0.886,0.453) (-0.897,0.411) (-0.901,0.369) (-0.896,0.329) (-0.883,0.290) (-0.863,0.254) (-0.835,0.221) (-0.762,0.164) (-0.719,0.141) (-0.624,0.105) (-0.394,0.047) (-0.316,0.021) (-0.242,-0.013) (-0.035,-0.142) (0.074,-0.200) (0.200,-0.250) (0.267,-0.268) (0.337,-0.281) (0.407,-0.287) (0.476,-0.286) (0.542,-0.277) (0.604,-0.259) (0.661,-0.234) (0.711,-0.201) (0.753,-0.161) (0.786,-0.116) (0.811,-0.066) (0.827,-0.013)} -- cycle;
+    \draw[maincolor,thick,fill=maincolor!10] (5.700,0.100) circle (1.25);
+    \draw[maincolor!50,thin] plot coordinates {(6.804,-0.308) (6.869,-0.208) (6.915,-0.104) (6.942,0.004) (6.950,0.113)};
+    \draw[maincolor!40,thin,densely dashed] plot coordinates {(6.950,0.113) (6.942,0.195) (6.920,0.289) (6.889,0.369) (6.847,0.445) (6.795,0.519) (6.733,0.589) (6.662,0.654) (6.569,0.724) (6.464,0.787) (6.368,0.834) (6.265,0.875) (6.157,0.908) (6.027,0.938) (5.911,0.956) (5.774,0.967) (5.656,0.968) (5.519,0.959) (5.403,0.944) (5.290,0.920) (5.181,0.890) (5.076,0.852) (4.960,0.800) (4.868,0.748) (4.771,0.681) (4.696,0.617) (4.630,0.549) (4.574,0.477) (4.521,0.389) (4.483,0.297) (4.461,0.216) (4.450,0.121) (4.453,0.039)};
+    \draw[maincolor!50,thin] plot coordinates {(4.453,0.039) (4.464,-0.029) (4.482,-0.096) (4.508,-0.162) (4.542,-0.226) (4.582,-0.289) (4.630,-0.348) (4.684,-0.406) (4.757,-0.470) (4.824,-0.520) (4.897,-0.566) (5.057,-0.645) (5.144,-0.678) (5.252,-0.711) (5.440,-0.749) (5.635,-0.767) (5.753,-0.768) (5.852,-0.762) (6.044,-0.735) (6.228,-0.687) (6.400,-0.620) (6.479,-0.579) (6.553,-0.535) (6.623,-0.486) (6.686,-0.434) (6.754,-0.367) (6.804,-0.308)};
+    \draw[accentcolor,thick,fill=accentcolor,fill opacity=.2] plot coordinates {(6.121,0.776) (6.121,0.821) (6.100,0.890) (6.063,0.952) (6.010,1.020) (5.943,1.093) (5.893,1.134) (5.828,1.169) (5.777,1.187) (5.722,1.199) (5.637,1.205) (5.553,1.199) (5.475,1.182) (5.402,1.156) (5.338,1.122) (5.287,1.078) (5.259,1.029) (5.257,0.996) (5.269,0.963) (5.295,0.933) (5.333,0.908) (5.403,0.878) (5.585,0.822) (5.747,0.736) (5.840,0.698) (5.940,0.677) (6.001,0.677) (6.028,0.683) (6.053,0.691) (6.092,0.718) (6.105,0.735) (6.121,0.776)} -- cycle;
+    \draw[->,accentcolor,thick] (0.816,0.205) -- (1.078,0.696);
+    \draw[accentcolor!60,thin] (5.700,0.100) -- (6.109,0.868);
+    \draw[->,accentcolor,thick] (0.175,0.887) -- (0.206,1.587);
+    \draw[accentcolor!60,thin] (5.700,0.100) -- (5.750,1.194);
+    \draw[->,accentcolor,thick] (-0.897,0.411) -- (-1.182,0.995);
+    \draw[accentcolor!60,thin] (5.700,0.100) -- (5.256,1.012);
+    \draw[->,accentcolor,thick] (-0.126,-0.084) -- (-0.146,0.349);
+    \draw[accentcolor!60,thin] (5.700,0.100) -- (5.669,0.778);
+    \fill (5.700,0.100) circle (1.4pt);
+    \fill (0.000,0.432) circle (1.4pt) node[right] {$p$};
+    \node[] at (-0.805,-0.352) {\small$\sigma(R_\delta)$};
+    \node[above] at (5.700,1.350) {\small$N(\sigma(R_\delta))$};
+    \node[right] at (2.164,0.173) {$S$};
+    \node[right] at (6.950,-0.500) {$S^2$};
+    \draw[->,thick] (2.600,0.400) -- (3.900,0.400);
+    \node[above] at (3.250,0.400) {$N$};
+\end{tikzpicture}
 
-A interpretação geométrica do módulo da curvatura gaussiana $|K|$ em um ponto $p$ é dada pela taxa de variação da área de uma pequena região da superfície sob a ação da aplicação de Gauss, em comparação com a área da própria região na superfície.
+\nopagebreak\small Uma região $\sigma(R_\delta)$ em torno de $p$ e a sua imagem pela aplicação de Gauss.
+\end{center}
 
-Esta interpretação geométrica é um precursor do \textit{Teorema Egregium de Gauss}, que será estudado em aulas futuras.
 
 %A interpretação geométrica da curvatura Gaussiana $K$, descoberta por Gauss, é um resultado fundamental que conecta a variação do campo normal de uma superfície com a própria curvatura, independentemente das derivadas da parametrização de segunda ordem, exceto indiretamente através de $K$.
 
@@ -131,11 +156,9 @@ A_N(R_\delta) = \iint_{R_\delta} \| {N}_u \times {N}_v \| \, dudv
 $$
 Esta integral é a área da imagem $N(\sigma(R_\delta))$ quando $N\circ\sigma$ é injetiva em $R_\delta$, o que vale para $\delta$ pequeno se $K(p)\neq 0$. Se $K(p)=0$, isso pode falhar, mas a integral é sempre maior ou igual à área da imagem, e a conta abaixo continua valendo.
 
-Precisamos estabelecer uma relação entre o elemento de área na superfície e o elemento de área induzido pela aplicação normal, que envolve a curvatura gaussiana $K$.
-
-Lembre-se de que se a matriz 
+Vamos relacionar $N_u\times N_v$ com $\sigma_u\times\sigma_v$. Lembre que, se a matriz 
 $$M = \begin{pmatrix} a & c \\ b & d \end{pmatrix}$$
-representa a matriz da aplicação de Weingarten $\mathcal{W}_p$, então as derivadas do vetor normal, $N_u$ e $N_v$, são dadas por:
+representa a aplicação de Weingarten $\mathcal{W}_p$, então as derivadas do vetor normal, $N_u$ e $N_v$, são dadas por:
 $$
 N_u = -(a\sigma_u + b\sigma_v) \quad \text{e} \quad N_v = -(c\sigma_u + d\sigma_v).
 $$
@@ -179,7 +202,7 @@ Como $\varepsilon>0$ pode ser arbitrariamente pequeno, a razão das áreas deve 
 \begin{exem}[Plano] Se $S$ é um plano, o vetor normal $N$ é constante. Logo, a imagem de qualquer região $R$ sob a aplicação de Gauss $N(R)$ é apenas um ponto na esfera $S^2$, e $A_N(R) = 0$. Consequentemente, $\frac{A_N}{A_\sigma} = 0$, o que confirma que $K=0$ para o plano.
 \end{exem}
 
-\begin{exem}[Esfera Unitária] A curvatura gaussiana da esfera de raio $r$ é $K = 1/r^2$. Para a esfera unitária ($r=1$), $K=1$. A aplicação de Gauss é, essencialmente, a aplicação identidade ou antípoda, mapeando uma região $R$ de $S^2$ para uma região $N(R)$ que possui a mesma área na esfera unitária. Assim, $A_N(R) = A_\sigma(R)$, ou seja, $|K|=1$.
+\begin{exem}[Esfera Unitária] A curvatura gaussiana da esfera de raio $r$ é $K = 1/r^2$. Para a esfera unitária, $K=1$. Neste caso, a aplicação de Gauss é a identidade ou a aplicação antípoda, conforme a orientação, e as duas preservam áreas. Assim, $A_N(R) = A_\sigma(R)$, o que confirma que $|K|=1$.
 \end{exem}
 
 \section{Exercícios}

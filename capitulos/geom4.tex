@@ -1,8 +1,8 @@
 \chapter{Segunda Forma Fundamental}
 
-Nosso objetivo é estudar a curvatura de uma superfície regular, ou seja, buscamos entender o quão rapidamente a superfície em um ponto $p$ se afasta de seu plano tangente $T_p S$. Em essência, a Segunda Forma Fundamental nos dará informações sobre a curvatura da superfície em relação ao espaço ambiente $\mathbb{R}^3$ (caráter extrínseco). Diferentemente da Primeira Forma Fundamental, que se ocupa de propriedades intrínsecas como comprimentos e ângulos, a Segunda Forma Fundamental descreve como a superfície se ``dobra'' ou varia no espaço.
+O plano e o cilindro têm a mesma Primeira Forma Fundamental, mas o cilindro é curvo no espaço. Para medir isso, estudamos como a superfície se afasta do seu plano tangente $T_pS$ perto de um ponto $p$ ou, o que dá no mesmo, como o vetor normal varia. A Segunda Forma Fundamental guarda essa informação. Ela é \textbf{extrínseca}: depende de como a superfície está em $\mathbb{R}^3$.
 
-O estudo de curvatura necessita de uma escolha consistente de campo de vetores normais unitários. Assim, iremos considerar apenas superfícies regulares orientadas.
+Precisamos escolher um campo de vetores normais unitários. Por isso, consideramos apenas superfícies regulares orientadas.
 
 Seja $N:S\to \R^3$ um campo de vetores diferenciável normal unitário de $S$ e suponha que $\sigma:U\to W\subset S$ é uma parametrização em $p\in S$ compatível com
 $N$, ou seja,
@@ -15,127 +15,44 @@ $$
 
 %O vetor normal unitário $N$ varia ao longo da superfície $S$. O quão rápido $N$ varia reflete o quão "curvada" é a superfície.
 
-Como $N$ é unitário, então $N(p)$ está restrito à esfera unitária $S^2$.
+Como $N(p)$ é unitário, ele pode ser visto como um ponto da esfera unitária $S^2$.
 
 \begin{defic}[Aplicação de Gauss]\index{Aplicação!de Gauss} A aplicação $N: S \to S^2$ de uma superfície orientada $S$ é chamada de \textbf{aplicação de Gauss}.
 %é a função que associa a cada ponto $p \in S$ ao vetor normal unitário $N(p)$ na esfera unitária $S^2$.
 \end{defic}
 
 \begin{center}
-\pgfmathdeclarefunction{sphereX}{2}{%
-    % #1  - longitude
-    % #1  - latitude
-    \pgfmathparse{cos(#2) * cos(#1)}%
-}
-\pgfmathdeclarefunction{sphereY}{2}{%
-    \pgfmathparse{cos(#2) * sin(#1)}%
-}
-\pgfmathdeclarefunction{sphereZ}{2}{%
-    \pgfmathparse{sin(#2)}%
-}
-\pgfmathdeclarefunction{stereographicprojection}{2}{%
-    \pgfmathparse{#1 / (1 - #2)}%
-}
-\pgfmathsetmacro{\azimuth}{100}
-\pgfmathsetmacro{\elevation}{30}
-\pgfmathsetmacro{\longitude}{60}
-\pgfmathsetmacro{\latitude}{30}
-
-\begin{tikzpicture}[scale=1]  
-
-\begin{scope}[shift={(1,4)}, scale=.8, tdplot_main_coords]
-    \draw[thick,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[right] {$S$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-
-  \draw[-stealth] (0,0,0) to (0,0,1.2);
-
-  \draw[-stealth] (0,.4,0) to (0,.6,1.3);
-
-  \draw[-stealth] (0,-.4,0) to (0,-.6,1.3);
-
-  %\draw [fill=black!30] plot [smooth cycle] coordinates {  (-1,-.6)(-.6,.5)(1,1)(.5,-.4)};
-  %\filldraw (0,0,0) circle (1pt) node[left] {$p$};
-\end{scope}
-
-\begin{scope}[->,line width=0.6pt,>=stealth]
- \draw[->] (3.5,4) to node[midway,above] {$N$} (5.5,4);
-\end{scope}
-
-\pgfmathsetmacro{\scale}{1.3}
-\tdplotsetmaincoords{90-\elevation}{\azimuth}
-
-\begin{scope}[shift={(7,4)}, tdplot_main_coords]
-        \begin{scope}
-            % clip and blank out sphere
-            \clip[
-                tdplot_screen_coords
-                ,postaction = {
-                    %tdplot_screen_coords
-                    ,fill
-                    ,white
-                }
-            ] (0,0) circle [radius = {1*\scale}];
-
-            % outer circle
-            \draw[tdplot_screen_coords, very thick]
-                (0,0) circle [radius = {1*\scale}];
-            \draw[densely dashed, thick]
-                (\azimuth:1*\scale) arc [
-                    start angle = {\azimuth}
-                    ,end angle = {\azimuth+180}
-                    ,radius = {1*\scale}
-                ];
-            \draw[thick] (\azimuth:1*\scale) arc [
-                    start angle = {\azimuth}
-                    ,end angle = {\azimuth-180}
-                    ,radius = {1*\scale}
-                ];
-                % origin
-                \coordinate (O) at (0,0);
-                % point on sphere
-                \coordinate (P) at 
-                    (
-                        {sphereX(\longitude,90)*\scale}
-                        ,{sphereY(\longitude,90)*\scale}
-                        ,{sphereZ(\longitude,90)*\scale}
-                    );
-
-                \coordinate (P1) at 
-                    (
-                        {sphereX(\longitude,80)*\scale}
-                        ,{sphereY(\longitude,80)*\scale}
-                        ,{sphereZ(\longitude,80)*\scale}
-                    );
-
-                \coordinate (P2) at 
-                    (
-                        {sphereX(\longitude,100)*\scale}
-                        ,{sphereY(\longitude,100)*\scale}
-                        ,{sphereZ(\longitude,100)*\scale}
-                    );
-        \end{scope}
-        % points
-        \pgfmathsetmacro{\pointradius}{0.025*\scale}
-        \begin{scope}[tdplot_screen_coords]
-            \fill 
-                (O) circle[radius = \pointradius];
-            %\fill 
-            %    (P) circle[radius = \pointradius]
-                %node[above right]{$\scriptstyle N(p)$};
-
-            \draw[-stealth] (O) to (P);
-            \draw[-stealth] (O) to (P1);
-            \draw[-stealth] (O) to (P2);
-        \end{scope}
-\end{scope}
+\begin{tikzpicture}[scale=1.05,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-2.164,-0.708) (-1.947,-0.684) (-1.802,-0.678) (-1.657,-0.679) (-1.439,-0.695) (-1.295,-0.716) (-1.077,-0.761) (-0.860,-0.824) (-0.715,-0.876) (-0.570,-0.935) (-0.353,-1.038) (-0.135,-1.159) (0.010,-1.250) (0.154,-1.348) (0.372,-1.509) (0.662,-1.752) (0.854,-1.377) (1.047,-1.038) (1.239,-0.736) (1.432,-0.469) (1.625,-0.240) (1.740,-0.119) (1.817,-0.046) (1.894,0.021) (2.010,0.111) (2.164,0.211) (1.947,0.396) (1.802,0.509) (1.657,0.615) (1.512,0.713) (1.295,0.846) (1.150,0.924) (1.005,0.995) (0.787,1.087) (0.570,1.162) (0.425,1.202) (0.208,1.247) (0.063,1.268) (-0.154,1.284) (-0.299,1.285) (-0.517,1.272) (-0.662,1.254) (-0.816,1.155) (-0.931,1.065) (-1.008,0.997) (-1.124,0.886) (-1.201,0.804) (-1.393,0.574) (-1.586,0.308) (-1.779,0.005) (-1.971,-0.333) (-2.164,-0.708)} -- cycle;
+    \draw[maincolor,thick] plot coordinates {(-1.309,0.290) (-1.138,0.331) (-0.980,0.362) (-0.809,0.388) (-0.651,0.404) (-0.493,0.413) (-0.322,0.415) (-0.164,0.409) (-0.007,0.396) (0.164,0.374) (0.322,0.346) (0.493,0.308) (0.651,0.266) (0.809,0.216) (0.980,0.154) (1.151,0.083) (1.309,0.011)};
+    \draw[maincolor,thick,fill=maincolor!10] (5.600,0.100) circle (1.15);
+    \draw[maincolor!50,thin] plot coordinates {(6.615,-0.275) (6.675,-0.183) (6.718,-0.087) (6.743,0.012) (6.750,0.112)};
+    \draw[maincolor!40,thin,densely dashed] plot coordinates {(6.750,0.112) (6.741,0.200) (6.722,0.274) (6.694,0.347) (6.655,0.418) (6.598,0.496) (6.540,0.560) (6.462,0.629) (6.386,0.683) (6.303,0.732) (6.214,0.775) (6.104,0.818) (6.004,0.848) (5.900,0.871) (5.776,0.889) (5.668,0.897) (5.542,0.898) (5.416,0.889) (5.310,0.873) (5.206,0.850) (5.089,0.816) (4.979,0.772) (4.891,0.729) (4.808,0.679) (4.733,0.625) (4.655,0.556) (4.598,0.492) (4.549,0.424) (4.510,0.354) (4.476,0.269) (4.458,0.195) (4.450,0.119) (4.453,0.044)};
+    \draw[maincolor!50,thin] plot coordinates {(4.453,0.044) (4.463,-0.019) (4.480,-0.080) (4.504,-0.141) (4.534,-0.200) (4.572,-0.258) (4.625,-0.323) (4.676,-0.375) (4.732,-0.424) (4.861,-0.512) (4.933,-0.551) (5.024,-0.592) (5.188,-0.646) (5.361,-0.681) (5.541,-0.698) (5.721,-0.694) (5.899,-0.671) (6.003,-0.648) (6.086,-0.624) (6.244,-0.562) (6.385,-0.484) (6.461,-0.430) (6.518,-0.381) (6.570,-0.329) (6.615,-0.275)};
+    \draw[maincolor,thick] plot coordinates {(5.086,0.919) (5.205,0.939) (5.332,0.947) (5.464,0.943) (5.597,0.928) (5.730,0.900) (5.863,0.861) (5.990,0.812) (6.114,0.751)};
+    \draw[->,maincolor,very thick] (-1.100,0.339) -- (-1.468,1.027);
+    \fill (-1.100,0.339) circle (1.4pt);
+    \draw[->,maincolor,very thick] (5.600,0.100) -- (5.154,0.932);
+    \draw[->,accentcolor,very thick] (0.000,0.396) -- (0.000,1.079);
+    \fill (0.000,0.396) circle (1.4pt);
+    \draw[->,accentcolor,very thick] (5.600,0.100) -- (5.600,0.927);
+    \draw[->,maincolor!55,very thick] (1.100,0.105) -- (1.468,0.672);
+    \fill (1.100,0.105) circle (1.4pt);
+    \draw[->,maincolor!55,very thick] (5.600,0.100) -- (6.046,0.786);
+    \fill (5.600,0.100) circle (1.4pt);
+    \node[below] at (0.000,0.396) {$p$};
+    \node[right] at (0.000,0.971) {$N(p)$};
+    \node[above] at (5.600,1.250) {$N(p)$};
+    \node[right] at (2.164,0.211) {$S$};
+    \node[right] at (6.750,-0.500) {$S^2$};
+    \draw[->,thick] (2.600,0.400) -- (3.900,0.400);
+    \node[above] at (3.250,0.400) {$N$};
 \end{tikzpicture}
+
+\nopagebreak\small A aplicação de Gauss leva cada ponto da superfície ao vetor normal unitário, com origem no centro da esfera.
 \end{center}
 
-Por definição, a aplicação de Gauss é diferenciável. A diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $N(p)$. Então, $T_{N(p)} S^2$ pode ser identificado com $T_p S$, e a diferencial $dN_p$ atua como uma transformação linear $dN_p: T_p S \to T_p S$.
+Por definição, a aplicação de Gauss é diferenciável. A diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $N(p)$. Como os dois têm dimensão $2$, eles são iguais, e a diferencial é uma transformação linear $dN_p: T_p S \to T_p S$.
 
 \begin{defic}[Aplicação de Weingarten]\index{Aplicação!de Weingarten} A \defsymbol{\mathcal{W}_p}{aplicação de Weingarten}\textbf{aplicação de Weingarten} $\mathcal{W}_p$ de $S$ em $p$ é definida por
 $$\mathcal{W}_p = -dN_p.$$ \end{defic}
@@ -150,7 +67,7 @@ Como um plano $P$ é uma superfície orientável, ao escolhermos uma orientaçã
 \end{exem}
 
 \begin{exem}\label{exem:II_esfera} Consideremos a esfera $S_r$ de raio $r$ centrada na origem.
-Tomemos a orientação externa canônica, de modo que o vetor normal unitário em um ponto $p \in S_r$ é $N(p) = p/r$. A aplicação de Gauss é, portanto, dada por $N(p) = p/r$.
+Tomemos o vetor normal para fora, $N(p) = p/r$.
 Para obter a diferencial da aplicação de Gauss $dN_p$, tomamos um vetor tangente $w \in T_p S_r$. Seja $\gamma(t)$ uma curva suave em $S_r$ tal que $\gamma(0) = p$ e $\gammap(0) = w$. Assim,
 \begin{align*}
 dN_p(w) &= \left.\frac{d}{dt}\right|_{t=0} N(\gamma(t)) = \left.\frac{d}{dt}\right|_{t=0} \left( \frac{\gamma(t)}{r} \right) \\
@@ -159,14 +76,12 @@ dN_p(w) &= \left.\frac{d}{dt}\right|_{t=0} N(\gamma(t)) = \left.\frac{d}{dt}\rig
 Dessa forma, a diferencial $dN_p$ age no plano tangente como a multiplicação por $1/r$.
 Logo,
 $$\mathcal{W}_p(w) = -dN_p(w) = -\frac{w}{r}. $$
-Por fim, temos a {Segunda Forma Fundamental} 
+Por fim, temos a Segunda Forma Fundamental 
 $$ \II(w) = \left\langle -\frac{w}{r}, w \right\rangle = -\frac{\|w\|^2}{r}.$$
 \end{exem}
 
 
-Vejamos como descrever a Segunda Forma Fundamental localmente, ou seja, em termos de uma parametrização $\sigma:U\to W\subset S$, onde $p = \sigma(u_0,v_0)$.
-
-Para expressar a aplicação de Weingarten e a Segunda Forma Fundamental em coordenadas locais $\{\sigma_u, \sigma_v\}$, precisamos primeiro entender como as derivadas do campo normal $N$ se relacionam com as segundas derivadas da parametrização $\sigma$.
+Vejamos como descrever a Segunda Forma Fundamental em termos de uma parametrização $\sigma:U\to W\subset S$, com $p = \sigma(u_0,v_0)$. Para isso, relacionamos as derivadas de $N$ com as segundas derivadas de $\sigma$.
 
 \begin{lema}\label{lem:segundaforma} Seja $N(u, v)$ o vetor normal unitário de $\sigma(u, v)$. Então: \begin{align*}
 N \cdot \sigma_{uu} &= -N_u \cdot \sigma_u, \\
@@ -282,7 +197,7 @@ g &= \sigma_{vv} \cdot N = x z'. \end{align*} Portanto, a Segunda Forma Fundamen
 % \end{obs}
 
 \begin{obs}
-Podemos interpretar geometricamente a Segunda Forma Fundamental como o desvio da superfície em relação ao seu plano tangente, analisando a posição de um ponto vizinho de $\sigma(u, v)$.
+A Segunda Forma Fundamental mede o quanto a superfície se afasta do seu plano tangente.
 
 Sejam $(a,b)\in\mathbb{R}^2$ e $w = a \sigma_u+b\sigma_v \in T_pS$, onde $p=\sigma(u,v)$. Pela fórmula de Taylor para funções de duas variáveis:
 \begin{align*}
@@ -311,48 +226,46 @@ Como $|\varepsilon(h) \cdot N|\leq \|\varepsilon(h)\|\|N\|=\|\varepsilon(h)\|$, 
 
 \section{Curvatura Normal}
 
-A forma de uma superfície $S$ está ligada à geometria das curvas que nela residem. A curvatura normal é a ferramenta que quantifica o quanto a própria superfície obriga essas curvas a flexionarem-se na direção do seu vetor normal.
+Uma curva contida em uma superfície curva é obrigada a se curvar junto com ela. A curvatura normal mede essa parte da curvatura da curva, que vem da superfície.
 
-Para compreender esta medida, consideremos uma curva regular $\gamma(t)$ contida na superfície $S$. Sendo $N$ o campo de vetores normais à superfície, o vetor velocidade $\gamma'(t)$ é sempre ortogonal a $N(\gamma(t))$. Derivando a identidade $ \gamma'(t) \cdot N(\gamma(t))  = 0$ em relação a $t$, obtemos:
+Seja $\gamma(t)$ uma curva regular contida em $S$. O vetor velocidade $\gamma'(t)$ é sempre ortogonal a $N(\gamma(t))$. Derivando a identidade $ \gamma'(t) \cdot N(\gamma(t))  = 0$ em relação a $t$, obtemos:
 \[  \gamma''(t)\cdot  N  +  \gamma'(t)\cdot dN_{\gamma(t)}(\gamma'(t))  = 0. \]
 
-Reorganizando os termos, vemos que a componente normal da aceleração da curva é dada por:
+Logo, a componente normal da aceleração é
 \[  \gamma''(t)\cdot N  = - dN_{\gamma(t)}(\gamma'(t))\cdot \gamma'(t). \]
 
-Esta equação nos diz que a projeção da aceleração da curva na direção normal da superfície depende unicamente do vetor velocidade $\gamma'(t)$ no ponto. Isto implica que todas as curvas que passam por um ponto $p \in S$ com a mesma velocidade partilham a mesma componente normal de aceleração. 
+O lado direito só depende do ponto e do vetor velocidade. Portanto, todas as curvas de $S$ que passam por $p$ com a mesma velocidade têm a mesma componente normal da aceleração. 
 
-Como esta propriedade é intrínseca à direção e ao ponto (e não à curva específica), podemos utilizá-la para definir formalmente a curvatura da própria superfície.
+Como esse número não depende da curva escolhida, ele define uma curvatura da própria superfície em cada direção.
 
 \begin{defic}[Curvatura Normal]\index{Curvatura!normal}
-Seja $w \in T_pS$ um vetor tangente unitário a uma superfície $S$ num ponto $p$. A \defsymbol{k_n(w)}{curvatura normal na direção $w$}\textbf{curvatura normal} de $S$ na direção de $w$, denotada por $k_n(w)$, é o valor assumido pela Segunda Forma Fundamental nessa direção:
+Seja $w \in T_pS$ um vetor tangente unitário a uma superfície $S$ em um ponto $p$. A \defsymbol{k_n(w)}{curvatura normal na direção $w$}\textbf{curvatura normal} de $S$ na direção de $w$, denotada por $k_n(w)$, é o valor da Segunda Forma Fundamental nessa direção:
 \[ k_n(w) = \II_p(w) = -\langle dN_p(w), w \rangle. \]
-De forma equivalente, se $\gamma(s)$ é qualquer curva na superfície parametrizada por comprimento de arco passando por $p$ com vetor tangente $\gamma'(0) = w$, a curvatura normal é exatamente a componente normal da sua aceleração:
+De forma equivalente, se $\gamma(s)$ é qualquer curva p.p.c.a. em $S$ com $\gamma(0)=p$ e $\gamma'(0) = w$, a curvatura normal é a componente normal da sua aceleração:
 \[ k_n(w) = \gamma''(0)\cdot N(p). \]
 \end{defic}
 
 \begin{center}
-\begin{tikzpicture}[x={(170:1cm)},y={(55:.7cm)},z={(90:1cm)},>=stealth]
-  %\draw[fill=gray,opacity=1, fill opacity=0.25] (2,-2,0) -- (2,2,0) -- (-2,2,0) -- (-2,-2,0) -- cycle;
-  \draw[looseness=.5] (2.5,-2.5,.8)
-  to[bend right] (2.5,2.5,.8)
-  to[bend right] coordinate[pos=0.45] (mp) (-2.5,2.5,.8) node[above left] {$S$}
-  to[bend left] (-2.5,-2.5,.8)
-  to[bend left] coordinate[pos=0.6] (mm) (2.5,-2.5,.8)
-  -- cycle;
-  \draw[thick,looseness=1.36] (mm)  to[bend right] (mp);
-  % \path[looseness=.2] (mm) to[bend left]
-  % node[pos=.2,pin={[pin distance=1cm,pin edge={solid,<-}]below right:$\gamma$}] {} (0,0,0);
-  \draw (0,0,0) node[below] {$\gamma$};
-  %\draw[->] (0,0,0) -- (3,0,0) node[left] {$N\times\gamma'$};
-  \draw[->] (0,0,0) -- (0,3,0) node[midway, right] {$\gamma'$};
-  \draw[->] (0,0,0) -- (0,0,3) node[right] {$N$};
-  %\draw[dotted] (0,0,2) -- (1,0,2) -- (1,0,0);
-  \draw[dashed] (0,0,2) -- (1,0,2);
-  \draw[->] (0,0,0) -- coordinate[pos=.3] (psi) (1,0,2) node[midway, left] {$\gamma''$};
-  \node[right] at (0,0,1.4) {$k_n$};
-  %\node[above] at (.5,0,0) {$\kappa_g$};
-  \draw (0,0,.8) to[out=170,in=55] node[above] {$\theta$} (psi);
+\begin{tikzpicture}[scale=1.45,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-2.391,0.545) (-2.235,0.415) (-2.080,0.294) (-1.924,0.183) (-1.769,0.082) (-1.536,-0.050) (-1.380,-0.127) (-1.225,-0.193) (-1.069,-0.250) (-0.914,-0.296) (-0.758,-0.333) (-0.603,-0.360) (-0.448,-0.378) (-0.292,-0.385) (-0.137,-0.382) (0.019,-0.370) (0.174,-0.348) (0.330,-0.316) (0.485,-0.274) (0.641,-0.222) (0.730,-0.224) (0.820,-0.218) (0.910,-0.204) (1.000,-0.183) (1.089,-0.154) (1.179,-0.118) (1.269,-0.075) (1.358,-0.023) (1.448,0.035) (1.583,0.138) (1.717,0.257) (1.852,0.393) (1.987,0.546) (2.121,0.716) (2.256,0.903) (2.391,1.107) (2.157,1.033) (2.002,0.996) (1.769,0.959) (1.613,0.946) (1.458,0.944) (1.225,0.959) (1.069,0.981) (0.914,1.013) (0.681,1.079) (0.525,1.136) (0.370,1.202) (0.137,1.320) (-0.097,1.460) (-0.252,1.566) (-0.485,1.743) (-0.641,1.874) (-0.730,1.736) (-0.865,1.543) (-0.955,1.424) (-1.089,1.260) (-1.179,1.160) (-1.314,1.024) (-1.448,0.905) (-1.538,0.835) (-1.673,0.744) (-1.762,0.693) (-1.852,0.649) (-1.987,0.598) (-2.076,0.573) (-2.166,0.555) (-2.301,0.543) (-2.391,0.545)} -- cycle;
+    \draw[maincolor,thick] plot coordinates {(-0.932,1.270) (-0.889,0.981) (-0.862,0.854) (-0.830,0.737) (-0.794,0.630) (-0.754,0.532) (-0.710,0.442) (-0.661,0.361) (-0.609,0.287) (-0.552,0.221) (-0.491,0.161) (-0.415,0.100) (-0.345,0.055) (-0.258,0.010) (-0.179,-0.022) (-0.082,-0.052) (0.021,-0.074) (0.129,-0.088) (0.244,-0.094) (0.364,-0.092) (0.489,-0.080) (0.601,-0.063) (0.737,-0.034) (0.859,-0.002) (0.984,0.039) (1.113,0.087) (1.247,0.145) (1.385,0.212) (1.648,0.360) (1.798,0.457) (1.926,0.547)};
+    \draw[->,thick] (-0.075,-0.054) -- (0.964,-0.317);
+    \node[below right=-1pt] at (0.964,-0.317) {$\gamma'$};
+    \draw[->,thick] (-0.075,-0.054) -- (-0.041,1.543);
+    \node[above] at (-0.041,1.543) {$N$};
+    \draw[maincolor!45,densely dashed] (-0.062,0.553) -- (0.747,1.110);
+    \draw[maincolor,line width=1.8pt] (-0.075,-0.054) -- (-0.062,0.553);
+    \node[left] at (-0.067,0.310) {$k_n$};
+    \draw[->,accentcolor,very thick] (-0.075,-0.054) -- (0.747,1.110);
+    \node[above left=-1pt] at (0.747,1.110) {$\gamma''$};
+    \draw[accentcolor] plot coordinates {(-0.061,0.603) (-0.016,0.629) (0.027,0.644) (0.089,0.646) (0.128,0.634) (0.179,0.597) (0.209,0.559) (0.234,0.512) (0.263,0.425)};
+    \node[] at (0.214,0.877) {$\theta$};
+    \fill (-0.075,-0.054) circle (1.4pt) node[below] {$p$};
+    \node[above right] at (-0.945,1.082) {$\gamma$};
+    \node[right] at (2.391,1.107) {$S$};
 \end{tikzpicture}
+
+\nopagebreak\small Para uma curva p.p.c.a., a curvatura normal $k_n$ é a componente de $\gamma''$ na direção de $N$.
 \end{center}
 
 Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas fórmulas de Frenet como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal\defsymbol{N_\gamma}{normal principal de uma curva $\gamma$ em uma superfície}{} em $p$. Assim:
@@ -361,50 +274,39 @@ $$ k_n(w) = \gammap' \cdot N = \kappa N_\gamma \cdot N. $$
 Se $\theta$ for o ângulo entre o vetor normal da curva, $N_\gamma$, e o vetor normal da superfície, $N$, em $p$, então o produto escalar é $N_\gamma \cdot N = \cos\theta$. Isso nos leva à relação:
 $$ k_n(w) = \kappa \cos\theta. $$
 
-Note que a curvatura normal não depende do sentido do vetor diretor. Se tomarmos a direção oposta $-w$, a bilinearidade garante que:
+A curvatura normal não muda se trocarmos $w$ por $-w$:
 \[ k_n(-w) = \II_p(-w) = -\langle dN_p(-w), -w \rangle = -\langle dN_p(w), w \rangle = k_n(w).\]
 
-O valor resultante depende apenas da \textit{reta tangente} em $p$, ou seja, da direção geométrica não orientada. Isto nos leva ao seguinte teorema:
+Logo, ela depende apenas da \textit{reta tangente} em $p$. Isto prova o seguinte teorema:
 
 \begin{teo}[Teorema de Meusnier]\index{Teorema!de Meusnier}
 Todas as curvas parametrizadas por comprimento de arco em uma superfície $S$ que passam por um dado ponto $p$ e possuem a mesma reta tangente nesse ponto, têm a mesma curvatura normal em $p$.
 \end{teo}
 
 
-Para visualizar o significado de $k_n(w)$, podemos intersectar a superfície com um plano específico.
+Para visualizar $k_n(w)$, cortamos a superfície por um plano.
 
 \begin{defic}[Seção Normal]\index{Seção normal}
 Dada uma direção tangente unitária $w \in T_pS$, a \textbf{seção normal} é a curva plana formada pela interseção da superfície $S$ com o plano que contém o ponto $p$ e é gerado pelos vetores $w$ e $N(p)$.
 \end{defic}
 
 \begin{center}
-    \begin{tikzpicture}[scale=0.8, x={(170:1cm)},y={(55:.7cm)},z={(90:1cm)},>=stealth]
-  \draw[fill=gray,opacity=1, fill opacity=0.25] (0,-2.7,-.7) -- (0,2.35,-.7) -- (0,2.35,2) -- (0,-2.7,2) -- cycle;
-  \draw[looseness=.5] (2.5,-2.5,.8)
-  to[bend right] (2.5,2.5,.8)
-  to[bend right] coordinate (mp) (-2.5,2.5,.8) node[above left] {$S$}
-  to[bend left] (-2.5,-2.5,.8)
-  to[bend left] coordinate (mm) (2.5,-2.5,.8)
-  -- cycle;
-  \draw[thick,looseness=.6] (mm)  to[bend right] (mp);
-  % \path[looseness=.2] (mm) to[bend left]
-  % node[pos=.2,pin={[pin distance=1cm,pin edge={solid,<-}]below right:$\gamma$}] {} (0,0,0);
-  %\draw (0,0,0) node[below] {$\gamma$};
-  %\draw[->] (0,0,0) -- (3,0,0) node[left] {$N\times\gamma'$};
-  \draw[->] (0,0,0) -- (0,3,0) node[below right] {$w$};
-  \draw[->] (0,0,0) -- (0,0,3) node[right] {$N$};
-  %\draw[dotted] (0,0,2) -- (1,0,2) -- (1,0,0);
-  %\draw[dashed] (0,0,2) -- (1,0,2);
-  %\draw[->] (0,0,0) -- coordinate[pos=.3] (psi) (1,0,2) node[midway, left] {$\gamma''$};
-  %\node[right] at (0,0,1.4) {$k_n$};
-  %\node[above] at (.5,0,0) {$\kappa_g$};
-  %\draw (0,0,.8) to[out=170,in=55] node[above] {$\theta$} (psi);
+\begin{tikzpicture}[scale=1.45,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-2.322,0.584) (-2.171,0.452) (-2.020,0.328) (-1.869,0.213) (-1.643,0.057) (-1.492,-0.036) (-1.341,-0.120) (-1.190,-0.196) (-1.039,-0.262) (-0.888,-0.321) (-0.737,-0.370) (-0.510,-0.428) (-0.359,-0.455) (-0.208,-0.474) (0.018,-0.485) (0.169,-0.482) (0.320,-0.471) (0.471,-0.450) (0.666,-0.412) (0.797,-0.376) (0.884,-0.344) (0.971,-0.306) (1.102,-0.236) (1.232,-0.151) (1.363,-0.051) (1.494,0.063) (1.625,0.192) (1.712,0.286) (1.843,0.440) (2.061,0.729) (2.191,0.922) (2.322,1.130) (2.096,1.049) (1.945,1.006) (1.794,0.972) (1.567,0.937) (1.416,0.925) (1.190,0.923) (1.039,0.933) (0.888,0.951) (0.737,0.978) (0.510,1.035) (0.284,1.112) (0.133,1.174) (-0.018,1.245) (-0.245,1.367) (-0.396,1.460) (-0.622,1.615) (-0.753,1.448) (-0.840,1.344) (-0.927,1.247) (-1.058,1.113) (-1.189,0.995) (-1.276,0.924) (-1.407,0.830) (-1.494,0.775) (-1.668,0.686) (-1.799,0.636) (-1.886,0.611) (-1.974,0.593) (-2.104,0.577) (-2.191,0.575) (-2.322,0.584)} -- cycle;
+    \filldraw[accentcolor!60,fill=accentcolor,fill opacity=.12] plot coordinates {(-1.621,0.553) (-1.426,0.442) (-1.230,0.343) (-1.035,0.256) (-0.823,0.176) (-0.627,0.115) (-0.415,0.062) (-0.220,0.026) (-0.008,0.001) (0.187,-0.010) (0.399,-0.008) (0.611,0.009) (0.807,0.037) (1.002,0.077) (1.214,0.134) (1.426,0.206) (1.621,0.285)} -- (1.621,1.259) -- (-1.621,1.528) -- cycle;
+    \draw[accentcolor,very thick] plot coordinates {(-1.621,0.553) (-1.426,0.442) (-1.230,0.343) (-1.035,0.256) (-0.823,0.176) (-0.627,0.115) (-0.415,0.062) (-0.220,0.026) (-0.008,0.001) (0.187,-0.010) (0.399,-0.008) (0.611,0.009) (0.807,0.037) (1.002,0.077) (1.214,0.134) (1.426,0.206) (1.621,0.285)};
+    \draw[->,thick] (0.000,0.000) -- (1.179,-0.098) node[below right=-1pt] {$w$};
+    \draw[->,thick] (0.000,0.000) -- (0.000,1.123) node[right] {$N$};
+    \fill (0.000,0.000) circle (1.4pt) node[below] {$p$};
+    \node[right] at (2.322,1.130) {$S$};
 \end{tikzpicture}
+
+\nopagebreak\small A seção normal na direção $w$ é a interseção da superfície com o plano gerado por $w$ e $N$.
 \end{center}
 
-Para a curva de seção normal, o seu traço se restringe inteiramente a este plano de corte ortogonal. Consequentemente, o seu vetor normal principal $N_\gamma$ (do referencial de Frenet de $\gamma$) é colinear com o vetor normal da superfície $N$, verificando-se $N_\gamma = \pm N$. Neste caso, a curvatura normal $k_n(w)$ coincide, a menos de sinal, com a curvatura escalar plana $\kappa$ desta curva de interseção.
+A seção normal está contida no plano gerado por $w$ e $N(p)$, e a sua tangente em $p$ tem a direção de $w$. Assim, se a curvatura $\kappa$ da seção em $p$ não é nula, o seu vetor normal principal é $N_\gamma = \pm N$ em $p$. Portanto, $k_n(w)=\pm\kappa$: a curvatura normal é, a menos de sinal, a curvatura da seção normal.
 
-O sinal de $k_n(w)$ possui uma interpretação geométrica fundamental, pois reflete como a superfície se curva naquela direção específica. Se $k_n(w) > 0$, a seção normal se curva na direção do vetor normal $N$. Se $k_n(w) < 0$, a curva se dobra na direção oposta, $-N$. Se $k_n(w) = 0$, a seção normal tem curvatura nula em $p$, e a direção $w$ é chamada de \textbf{direção assintótica}\index{Direção assintótica}.
+O sinal de $k_n(w)$ diz para que lado a superfície se curva naquela direção. Se $k_n(w) > 0$, a seção normal se curva para o lado de $N$. Se $k_n(w) < 0$, ela se curva para o lado oposto. Se $k_n(w) = 0$, a seção normal tem curvatura nula em $p$, e a direção $w$ é chamada de \textbf{direção assintótica}\index{Direção assintótica}.
 
 % Podemos agora estabelecer a ligação geral entre a curvatura normal $k_n$ e a curvatura escalar $\kappa$ de uma curva qualquer $\gamma(s)$ contida na superfície. Usando a equação de Frenet $\gamma''(s) = \kappa N_\gamma$ e substituindo na fórmula da curvatura normal:
 % \[ k_n(w) =  \gamma''\cdot  N = \kappa (N_\gamma\cdot N).\]
@@ -478,7 +380,7 @@ O sinal de $k_n(w)$ possui uma interpretação geométrica fundamental, pois ref
 % Em suma, a magnitude da curvatura normal de uma superfície em uma direção é precisamente a curvatura da interseção que se obtém ao cortar a superfície com um plano vertical naquela direção.
 
 \begin{exem}
-Considere a superfície formada pela rotação da curva $z = x^4$ ao redor do eixo $z$. Vamos demonstrar que em $p = (0, 0, 0)$ a diferencial $dN_p = 0$. Para isso, verificamos que a curvatura da curva $z = x^4$ em $p$ é zero. Além disso, como o plano $xy$ é tangente à superfície em $p$, o vetor normal $N(p)$ é paralelo ao eixo $z$. Assim, qualquer seção normal em $p$ é obtida da curva $z = x^4$ por rotação, resultando em curvatura zero. Consequentemente, todas as curvaturas normais são nulas em $p$, bem como sua Segunda Forma Fundamental. Portanto, $dN_p = 0$.
+Considere a superfície formada pela rotação da curva $z = x^4$ ao redor do eixo $z$. Em $p = (0, 0, 0)$, o plano tangente é o plano $xy$ e o vetor normal $N(p)$ é paralelo ao eixo $z$. Assim, toda seção normal em $p$ é obtida da curva $z = x^4$ por rotação e tem curvatura zero em $p$. Logo, $k_n(w)=0$ em todas as direções, e a Segunda Forma Fundamental em $p$ é nula. Como $\mathcal W_p$ é determinada por $\II_p$, temos $dN_p = 0$, embora a superfície não seja um plano.
 \end{exem}
 
 \section{Exercícios}

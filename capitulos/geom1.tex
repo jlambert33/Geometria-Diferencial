@@ -3,9 +3,9 @@
 
 % A Primeira Forma Fundamental permite calcular medidas sobre a superfície, tais como, o comprimento de curva, ângulos entre vetores tangentes e áreas de regiões, sem mencionar o espaço $\R^3$ em que a superfície pertence, ou seja, com uma perspectiva intrínseca.
 
-Buscamos frequentemente propriedades que dependem apenas da métrica interna de uma superfície, sem considerar sua imersão em $\mathbb{R}^3$. A Primeira Forma Fundamental permite calcular medidas sobre a superfície, como o comprimento de curvas, ângulos entre vetores tangentes e áreas de regiões, adotando assim uma perspectiva intrínseca, sem mencionar o espaço $\mathbb{R}^3$ ao qual a superfície pertence.
+Para medir comprimentos, ângulos e áreas em uma superfície, basta saber calcular o produto interno de vetores tangentes. A Primeira Forma Fundamental guarda essa informação. As propriedades que só dependem dela são chamadas de \textbf{intrínsecas}: podem ser medidas sobre a superfície, sem usar o espaço $\mathbb{R}^3$ em volta.
 
-Seja $S$ uma superfície regular. Para cada $p\in S$ consideramos o produto interno natural de $\R^3$ restrito ao plano tangente $T_pS$, que denotaremos por 
+Seja $S$ uma superfície regular. Para cada $p\in S$ consideramos o produto interno de $\R^3$ restrito ao plano tangente $T_pS$, que denotaremos por 
 $$\langle w_1,w_2\rangle_p = w_1\cdot w_2,$$
 com $w_1,w_2\in T_pS$.
 
@@ -15,7 +15,7 @@ $$\I_p(w) = \langle w, w \rangle_{p} = \|w \|^2$$ %A função $\I_p$ é uma form
 \end{defic}
 
 %\section{A Primeira Forma em Coordenadas Locais}
-Para fins de cálculo, é essencial expressar a Primeira Forma Fundamental em termos de uma parametrização regular.
+Para fazer contas, escrevemos a Primeira Forma Fundamental em termos de uma parametrização.
 Seja $\sigma: U \to W\subset S$ uma parametrização regular tal que $p = \sigma(u_0, v_0)$. Vimos que o plano tangente $T_p S$ é gerado por $\sigma_u$ e $\sigma_v$. Assim, qualquer vetor $w \in T_p S$ pode ser escrito de forma única como $w = a \sigma_u + b \sigma_v$.
 
 Aplicando a bilinearidade e simetria da primeira forma, temos que 
@@ -34,7 +34,7 @@ Agora, definimos funções $du: T_p S \to \mathbb{R}$ e $dv: T_p S \to \mathbb{R
     dv(w) = b.
 \end{equation*}
 
-As funções $du$ e $dv$ são lineares, e em contextos mais gerais, são chamadas de \textbf{1-formas diferenciais}. 
+As funções $du$ e $dv$ são lineares. Em contextos mais gerais, elas são chamadas de \textbf{1-formas diferenciais}. 
 Substituindo os coeficientes e utilizando a notação de diferenciais, a Primeira Forma Fundamental é escrita como
 \begin{equation} \label{eq:primeira_forma_diferencial} 
 \I_p = E du^2 + 2F du dv + G dv^2.
@@ -46,19 +46,28 @@ Substituindo os coeficientes e utilizando a notação de diferenciais, a Primeir
     Para simplificar a notação, omitiremos o índice $p$ em $\langle\cdot,\cdot\rangle_p$ e $\I_p$ quando necessário.
 \end{obs}
 
-Os coeficientes da Primeira Forma Fundamental fornecem informações sobre os vetores $\sigma_u$ e $\sigma_v$. Aqui, $E>0$ e $G>0$ são os quadrados da velocidade das curvas coordenadas, e $F$ mede o ângulo $\theta$ entre elas, pois:
+Os coeficientes $E>0$ e $G>0$ são os quadrados das velocidades das curvas coordenadas, e $F$ determina o ângulo $\theta$ entre elas, pois:
 \[ F = \langle \sigma_u, \sigma_v \rangle = \|\sigma_u\| \|\sigma_v\| \cos \theta = \sqrt{E G} \cos \theta.\]
 
 \begin{center}
-    \begin{tikzpicture}[font=\small, line width=0.6pt,>=stealth]
-        \draw[->] (0,0) -- node[midway,below] {$\sqrt{E}$} (2.5,0) node[right] {$\sigma_u$};
-        \draw[->] (0,0) -- node[midway,above left] {$\sqrt{G}$} (1,1) node[above right] {$\sigma_v$};
-        \draw[->] (.5,0) arc (0:45:.5) node[midway,right] {$\theta$};
-        \filldraw (0,0) circle (1pt) node[left] {$p$};
-    \end{tikzpicture}
+\begin{tikzpicture}[scale=1,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \fill[maincolor!10] (0,0) -- (2.500,0.000) -- (3.547,1.340) -- (1.047,1.340) -- cycle;
+    \draw[maincolor!45,densely dashed] (2.500,0.000) -- (3.547,1.340) -- (1.047,1.340);
+    \draw[accentcolor,thick] (.5,0) arc (0:52:.5);
+    \node[] at (0.665,0.324) {$\theta$};
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (2.500,0.000);
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.047,1.340);
+    \node[right] at (2.500,0.000) {$\sigma_u$};
+    \node[above] at (1.047,1.340) {$\sigma_v$};
+    \node[below] at (1.250,0.000) {$\sqrt{E}$};
+    \node[above left=-2pt] at (0.523,0.670) {$\sqrt{G}$};
+    \fill (0.000,0.000) circle (1.4pt) node[below left] {$p$};
+\end{tikzpicture}
+
+\nopagebreak\small Os coeficientes $E$ e $G$ dão os comprimentos de $\sigma_u$ e $\sigma_v$, e $F$ dá o ângulo entre eles.
 \end{center}
 
-Assim, os coeficientes $E,F$ e $G$ medem como a parametrização $\sigma$ distorce uma região do plano $\R^2$ para aplicar na superfície.
+Assim, $E$, $F$ e $G$ medem como a parametrização $\sigma$ distorce uma região do plano ao levá-la para a superfície.
 
 \begin{obs}
 As curvas coordenadas de uma superfície $\sigma(u, v)$ são ortogonais em um ponto se, e somente se, o coeficiente $F$ da Primeira Forma Fundamental for nulo nesse ponto ($F=0$). 
@@ -73,7 +82,7 @@ Calculamos os coeficientes:
     G &= \|b\|^2 = 1.
 \end{align*}
 A Primeira Forma Fundamental é:
-$$I = du^2 + dv^2.$$
+$$\I = du^2 + dv^2.$$
 \end{exem}
 \begin{exem} Um cilindro generalizado pode ser parametrizado por $\sigma(u, v) = \gamma(u) + v a$, onde $\gamma$ é uma curva plana p.p.c.a. e $a$ é um vetor unitário e constante, ortogonal a $\gamma'$.
 As derivadas são $\sigma_u = \gamma'$ e $\sigma_v = a$. Os coeficientes são:
@@ -83,8 +92,8 @@ As derivadas são $\sigma_u = \gamma'$ e $\sigma_v = a$. Os coeficientes são:
     G &= \|a\|^2 = 1.
 \end{align*}
 A Primeira Forma Fundamental é:
-$$I = du^2 + dv^2$$
-A coincidência desta forma com a do plano tem grande significado geométrico: o plano e o cilindro são \textit{localmente isométricos}, ou seja, perto de cada ponto existe um difeomorfismo entre abertos das duas superfícies que preserva o comprimento de curvas (a definição precisa será dada na próxima aula).
+$$\I = du^2 + dv^2$$
+Esta é a mesma forma do plano. Isso não é coincidência: o plano e o cilindro são \textit{localmente isométricos}, ou seja, perto de cada ponto existe um difeomorfismo entre abertos das duas superfícies que preserva o comprimento de curvas (a definição precisa será dada na próxima aula).
 \end{exem}
 \begin{exem} Considere uma superfície de revolução parametrizada por $$\sigma(u, v) = (x(u) \cos v, x(u) \sen v, z(u)),$$
 onde $x(u)>0$ e $(x')^2 + (z')^2 = 1$. Assim,
@@ -111,7 +120,7 @@ $$\I = du^2 + x^2 dv^2.$$
 % \end{exem}
 \begin{exem} A esfera $S_r$ de raio $r>0$ é um exemplo de superfície de revolução. Utilizamos a parametrização esférica padrão, onde $u$ é a latitude e $v$ é a longitude, dada por:
 $$\sigma(u, v) = \left(r \cos \left(\frac{u}{r}\right) \cos v, r \cos \left(\frac{u}{r}\right) \sen v, r \sen \left(\frac{u}{r}\right)\right).$$
-Neste caso, temos $x(u) = r \cos \left(\frac{u}{r}\right)$ e $z(u) = r \sen \left(\frac{u}{r}\right)$. Claramente, satisfaz a condição $(x')^2 + (z')^2 = 1$. Logo, a Primeira Forma Fundamental da esfera de raio $r$ é dada por:
+Neste caso, temos $x(u) = r \cos \left(\frac{u}{r}\right)$ e $z(u) = r \sen \left(\frac{u}{r}\right)$. Eles satisfazem $(x')^2 + (z')^2 = 1$. Logo, a Primeira Forma Fundamental da esfera de raio $r$ é dada por:
 $$\I = du^2 + r^2 \cos^2 \left(\frac{u}{r}\right)\, dv^2.$$
 
 Os coeficientes da Primeira Forma Fundamental são $E=1$, $F=0$, e $G=r^2 \cos^2 \left(\frac{u}{r}\right)$.
@@ -136,7 +145,7 @@ $$s(t) = \int_{t_0}^{t} \sqrt{E(u')^2 + 2F u' v' + G (v')^2}\, d\tau$$
 %O comprimento de $\gamma$ entre os valores de parâmetro $t_1$ e $t_2$ é, portanto, dado pela integral: [ L(\gamma) = \int_{t_1}^{t_2} \sqrt{E \dot{u}^2 + 2 F \dot{u} \dot{v} + G \dot{v}^2} dt ]
 
 \begin{exem}[Hélice no cilindro] O cilindro $x^2+y^2=1$, parametrizado como $\sigma(u, v) = (\cos v, \sen v, u)$, para $u\in\R$ e $v\in(0,2\pi)$, tem Primeira Forma Fundamental $\I = du^2 + dv^2$. Neste caso, $E=1, F=0, G=1$.
-Considere uma curva helicoidal no cilindro dada por $\gamma(t) = \sigma(t, t)$, ou seja, $u(t)=t$ e $v(t)=t$. Temos $u'=1$ e $v'=1$. O comprimento de $\gamma$ entre $t=0$ e $t=T<2\pi$ é: 
+Considere a hélice dada por $\gamma(t) = \sigma(t, t)$, ou seja, $u(t)=t$ e $v(t)=t$. Temos $u'=1$ e $v'=1$. O comprimento de $\gamma$ entre $t=0$ e $t=T<2\pi$ é: 
 $$\int_0^T \sqrt{1 \cdot (1)^2 + 2 \cdot 0 \cdot (1)(1) + 1 \cdot (1)^2} dt = \int_0^T \sqrt{2} dt = T\sqrt{2}.$$
 \end{exem}
 
@@ -159,13 +168,46 @@ $$\int_0^T \sqrt{1 \cdot (1)^2 + 2 \cdot 0 \cdot (1)(1) + 1 \cdot (1)^2} dt = \i
 
 
 \section{Área de uma região na superfície}
-Para calcular a área $A$ de uma região $R$ contida numa superfície $S$, parametrizada localmente por $\sigma: U \to W \subset S$, consideramos o elemento de área infinitesimal da parametrização.
+Para calcular a área $A$ de uma região $\sigma(R)$ contida em uma superfície $S$, parametrizada localmente por $\sigma: U \to W \subset S$, aproximamos pequenos pedaços da superfície por paralelogramos.
 
-Considere uma pequena sub-região retangular no domínio de parâmetros $U$, delimitada por variações infinitesimais $\Delta u$ e $\Delta v$ a partir de um ponto $(u, v) \in U$.
-No espaço ambiente $\mathbb{R}^3$, a imagem desta pequena região, $\sigma(R)$, é aproximadamente um paralelogramo no plano tangente $T_p S$. Os lados adjacentes deste paralelogramo são dados por $\sigma_u \Delta u$ e $\sigma_v \Delta v$. Sabendo que a área de um paralelogramo gerado por dois vetores é dada pela norma do produto vetorial, tem-se que:
+Considere em $R$ um pequeno retângulo de lados $\Delta u$ e $\Delta v$, com um vértice em $(u, v)$. A sua imagem na superfície é aproximadamente um paralelogramo no plano tangente em $p=\sigma(u,v)$, com lados $\sigma_u \Delta u$ e $\sigma_v \Delta v$. A área do paralelogramo é a norma do produto vetorial dos lados:
 \[ \Delta A = \| (\sigma_u \Delta u) \times (\sigma_v \Delta v) \| = \| \sigma_u \times \sigma_v \| \Delta u \Delta v.\]
 
-Isto motiva a seguinte definição de área:
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[->,gray] (-7.050,-1.550) -- (-4.000,-1.550) node[below,black] {$u$};
+    \draw[->,gray] (-6.850,-1.750) -- (-6.850,1.200) node[left,black] {$v$};
+    \draw[maincolor!60,thin,fill=maincolor!6] plot coordinates {(-6.572,-1.272) (-4.628,-1.272) (-4.628,0.672) (-6.572,0.672) (-6.572,-1.272)} -- cycle;
+    \draw[maincolor!40,very thin] plot coordinates {(-5.924,-1.272) (-5.924,0.672)};
+    \draw[maincolor!40,very thin] plot coordinates {(-5.276,-1.272) (-5.276,0.672)};
+    \draw[maincolor!40,very thin] plot coordinates {(-6.572,-0.624) (-4.628,-0.624)};
+    \draw[maincolor!40,very thin] plot coordinates {(-6.572,0.024) (-4.628,0.024)};
+    \draw[maincolor,thick,fill=maincolor!30] plot coordinates {(-5.924,-0.624) (-5.276,-0.624) (-5.276,0.024) (-5.924,0.024)} -- cycle;
+    \node[below] at (-5.600,-0.624) {$\Delta u$};
+    \node[right] at (-5.276,-0.300) {$\Delta v$};
+    \fill (-5.924,-0.624) circle (1.4pt);
+    \node[] at (-6.400,0.450) {$R$};
+    \draw[->,thick] (-3.900,0.200) -- (-2.350,0.250);
+    \node[above] at (-3.100,0.450) {$\sigma$};
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-2.126,-0.940) (-1.978,-0.887) (-1.829,-0.849) (-1.680,-0.823) (-1.531,-0.811) (-1.383,-0.811) (-1.234,-0.823) (-1.085,-0.846) (-0.862,-0.898) (-0.713,-0.945) (-0.490,-1.031) (-0.342,-1.097) (-0.118,-1.210) (0.030,-1.292) (0.253,-1.424) (0.476,-1.566) (0.774,-1.765) (0.913,-1.416) (1.086,-1.019) (1.259,-0.665) (1.433,-0.354) (1.606,-0.087) (1.710,0.053) (1.780,0.138) (1.849,0.215) (1.953,0.319) (2.057,0.406) (2.126,0.456) (1.829,0.655) (1.606,0.797) (1.383,0.930) (1.234,1.012) (1.011,1.125) (0.862,1.191) (0.713,1.250) (0.565,1.301) (0.416,1.343) (0.267,1.376) (0.118,1.399) (-0.030,1.410) (-0.179,1.410) (-0.328,1.398) (-0.476,1.373) (-0.625,1.334) (-0.774,1.282) (-0.878,1.204) (-0.982,1.111) (-1.086,1.003) (-1.155,0.922) (-1.259,0.787) (-1.363,0.637) (-1.537,0.352) (-1.641,0.160) (-1.745,-0.047) (-1.849,-0.270) (-1.953,-0.508) (-2.126,-0.940)} -- cycle;
+    \draw[maincolor!40,very thin] plot coordinates {(-1.084,-0.846) (-0.901,-0.390) (-0.740,-0.031) (-0.557,0.333) (-0.396,0.613) (-0.236,0.855) (-0.075,1.061) (-0.007,1.137) (0.085,1.229) (0.177,1.308) (0.268,1.376)};
+    \draw[maincolor!40,very thin] plot coordinates {(-0.268,-1.132) (-0.108,-0.731) (0.053,-0.367) (0.236,0.004) (0.396,0.289) (0.488,0.435) (0.580,0.569) (0.740,0.774) (0.832,0.875) (0.901,0.942) (0.992,1.022) (1.084,1.089)};
+    \draw[maincolor!40,very thin] plot coordinates {(-1.640,0.161) (-1.493,0.214) (-1.345,0.252) (-1.198,0.278) (-1.050,0.290) (-0.903,0.290) (-0.706,0.273) (-0.559,0.248) (-0.362,0.199) (-0.215,0.152) (-0.018,0.077) (0.178,-0.012) (0.375,-0.112) (0.572,-0.222) (0.768,-0.341) (1.014,-0.499) (1.260,-0.664)};
+    \draw[maincolor!40,very thin] plot coordinates {(-1.260,0.786) (-1.112,0.839) (-0.965,0.877) (-0.818,0.902) (-0.670,0.915) (-0.523,0.915) (-0.326,0.898) (-0.178,0.873) (0.018,0.824) (0.166,0.777) (0.362,0.702) (0.559,0.613) (0.755,0.513) (0.952,0.403) (1.149,0.284) (1.394,0.126) (1.640,-0.039)};
+    \draw[maincolor,thick,fill=maincolor!30] plot coordinates {(-0.598,0.256) (-0.426,0.217) (-0.212,0.151) (0.003,0.068) (0.218,-0.031) (0.398,0.291) (0.498,0.450) (0.598,0.594) (0.383,0.693) (0.169,0.776) (-0.046,0.842) (-0.218,0.881) (-0.318,0.736) (-0.418,0.578) (-0.598,0.256)} -- cycle;
+    \filldraw[accentcolor!70,fill=accentcolor,fill opacity=.14] (-0.598,0.256) -- (0.218,0.103) -- (0.598,0.832) -- (-0.218,0.985) -- cycle;
+    \draw[->,accentcolor,very thick] (-0.598,0.256) -- (0.218,0.103);
+    \draw[->,accentcolor,very thick] (-0.598,0.256) -- (-0.218,0.985);
+    \node[below=1pt] at (-0.149,0.172) {$\sigma_u\Delta u$};
+    \node[above] at (-0.218,0.985) {$\sigma_v\Delta v$};
+    \fill (-0.598,0.256) circle (1.4pt) node[left] {$p$};
+\end{tikzpicture}
+
+\nopagebreak\small O pequeno retângulo de lados $\Delta u$ e $\Delta v$, a sua imagem na superfície e o paralelogramo que a aproxima, contido no plano tangente em $p$.
+\end{center}
+
+
+Somando as áreas dos paralelogramos e fazendo $\Delta u,\Delta v\to0$, chegamos à definição de área:
 %A área total $A_{\sigma}(R)$ da região $\sigma(R)$ é, portanto, obtida integrando esta norma sobre a região $R$ no domínio de parâmetros $U$.
 \begin{defic}\index{Area@Área} A \defsymbol{A_\sigma(R)}{área da região $\sigma(R)$}\textbf{área} $A_{\sigma}(R)$ da parte $\sigma(R)$ de uma superfície parametrizada $\sigma: U \to W\subset S$ correspondente a uma região $R \subseteq U$ é: \[ A_{\sigma}(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv.\] \end{defic}
 
@@ -179,12 +221,12 @@ $$
 Assim,
 \[ \| \sigma_u \times \sigma_v \|^2 = \| \sigma_u\|^2 \|\sigma_v\|^2 - \langle \sigma_u, \sigma_v \rangle^2 = EG - F^2.\]
 
-\begin{obs} Para uma superfície regular, tem-se que $\sigma_u \times \sigma_v\neq 0$, o que garante que $EG - F^2 > 0$ em todos os pontos e sua raiz quadrada é um mapa suave. \end{obs}
+\begin{obs} Para uma superfície regular, tem-se que $\sigma_u \times \sigma_v\neq 0$, o que garante que $EG - F^2 > 0$ em todos os pontos e que a sua raiz quadrada é uma função suave. \end{obs}
 
 Assim, a fórmula para a área é dada por: 
 \[ A_\sigma(R) = \iint_R \sqrt{EG - F^2} du dv.\]
 
-Note que, embora os coeficientes $E, F, G$ mudem sob reparametrização, a área $A_\sigma(R)$ calculada é invariante por reparametrização. Isso garante que a definição de área depende apenas da geometria intrínseca da superfície, e não do sistema de coordenadas escolhido.
+Note que, embora os coeficientes $E, F, G$ mudem sob reparametrização, a área $A_\sigma(R)$ calculada é invariante por reparametrização. Ou seja, a área é uma propriedade da superfície, e não do sistema de coordenadas escolhido.
 
 \begin{prop} \label{prop:invariancia_area_simples} A área $A_{\sigma}(R)$ de uma região de superfície é invariante por reparametrização.
 \end{prop}
@@ -192,7 +234,7 @@ Note que, embora os coeficientes $E, F, G$ mudem sob reparametrização, a área
 \begin{proof} Seja $\tilde \sigma$ uma reparametrização de $\sigma$, dada por $\tilde \sigma(\tilde{u}, \tilde{v}) = \sigma(\Phi(\tilde{u}, \tilde{v}))$.
 A relação entre os produtos vetoriais das parametrizações é dada por: 
 \[ \tilde \sigma_{\tilde u} \times \tilde \sigma_{\tilde v} = \det(J(\Phi))(\sigma_u \times \sigma_v) \]
-onde $J(\Phi)$ é a matriz Jacobiana do mapa de reparametrização $\Phi$. Seja $\tilde R = \Phi^{-1}(R)$, de modo que $\tilde\sigma(\tilde R) = \sigma(R)$. Logo, a área sob a parametrização $\tilde \sigma$ é dada por (a última igualdade é o teorema de mudança de variáveis para $\Phi:\tilde R\to R$): 
+onde $J(\Phi)$ é a matriz jacobiana de $\Phi$. Seja $\tilde R = \Phi^{-1}(R)$, de modo que $\tilde\sigma(\tilde R) = \sigma(R)$. Logo, a área sob a parametrização $\tilde \sigma$ é dada por (a última igualdade é o teorema de mudança de variáveis para $\Phi:\tilde R\to R$): 
 \begin{align*}
   A_{\tilde \sigma}(\tilde{R}) &= \iint_{\tilde{R}} \| \tilde \sigma_{\tilde u} \times \tilde \sigma_{\tilde v} \| d\tilde{u} d\tilde{v}\\
   &= \iint_{\tilde{R}} \| \det(J(\Phi))(\sigma_u \times \sigma_v) \| d\tilde{u} d\tilde{v} \\
@@ -203,7 +245,7 @@ onde $J(\Phi)$ é a matriz Jacobiana do mapa de reparametrização $\Phi$. Seja 
 \end{proof}
 % \begin{obs} No contexto de superfícies orientáveis, a reparametrização deve preservar a orientação para que o sinal do determinante Jacobiano seja positivo ($\det(J(\Phi)) > 0$). Quando consideramos o módulo $|\det(J(\Phi))|$, a fórmula é válida para qualquer difeomorfismo entre as regiões, assegurando a invariância da área independentemente de o mapa preservar ou inverter a orientação local. \end{obs}
 
-\begin{exem} Dada a esfera $S_r$ de raio $r>0$, com parametrização esférica, vimos que a Primeira Forma Fundamental é $I = du^2 + r^2\cos^2\left(\frac{u}{r}\right)\, dv^2$. Portanto, $E=1, F=0, G=r^2\cos^2\left(\frac{u}{r}\right)$.
+\begin{exem} Dada a esfera $S_r$ de raio $r>0$, com parametrização esférica, vimos que a Primeira Forma Fundamental é $\I = du^2 + r^2\cos^2\left(\frac{u}{r}\right)\, dv^2$. Portanto, $E=1, F=0, G=r^2\cos^2\left(\frac{u}{r}\right)$.
 O elemento de área é: 
 \[ \sqrt{EG - F^2} = \sqrt{1 \cdot r^2\cos^2\left(\frac{u}{r}\right) - 0^2} = r\cos\left(\frac{u}{r}\right).\]
 A área total da esfera é calculada integrando sobre o domínio $u \in (-\pi r/2, \pi r/2)$ e $v \in (0, 2\pi)$:
@@ -223,7 +265,7 @@ Calcule a primeira forma fundamental das superfícies:
     \item Elipsoide: $\sigma(u,v) = (a\sen u \cos v, b\sen u \sen v, c\cos u)$.
     \item Paraboloide elíptico: $\sigma(u,v) = (au\cos v, bu \sen v, u^2)$.
     \item Paraboloide hiperbólico: $\sigma(u,v) = (au \cosh v, bu \senh v, u^{2})$.
-    \item Hiperboloide de duas folhas: $\sigma(u,v) = (a\senh u \cos v, b\senh u \sen v, c\cosh u)$.
+    \item Hiperboloide de duas folhas:\\ $\sigma(u,v) = (a\senh u \cos v, b\senh u \sen v, c\cosh u)$.
 \end{enumerate}
 \end{exer}
 
@@ -233,8 +275,8 @@ Seja o helicoide parametrizado por $\sigma(u,v) = (v\cos u, v\sen u, au)$, com $
 
 \begin{exer}
 Considere o toro de revolução parametrizado por
-$$ \sigma(u,v) = ((R + r \cos u)\cos v, (R + r \cos u)\sen v, r \sen u), $$
-onde $R > r > 0$ e $(u,v) \in [0, 2\pi] \times [0, 2\pi]$.
+$$ \sigma(u,v) = ((a + b \cos u)\cos v, (a + b \cos u)\sen v, b \sen u), $$
+onde $a > b > 0$ e $(u,v) \in [0, 2\pi] \times [0, 2\pi]$.
 \begin{enumerate}[a)]
     \item Calcule os coeficientes $E$, $F$ e $G$ da primeira forma fundamental.
     \item Determine a área total do toro.

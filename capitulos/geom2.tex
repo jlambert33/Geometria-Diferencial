@@ -1,20 +1,19 @@
 \chapter{Isometrias, aplicações Conformes e Equirreais}
 
-Após a caracterização da Primeira Forma Fundamental como o objeto que codifica a geometria intrínseca de uma superfície, a questão natural que surge é determinar sob que condições uma aplicação $f: S_1 \to S_2$ preserva as propriedades métricas dessa estrutura. O estudo dessas aplicações permite-nos classificar superfícies não apenas pela sua forma no espaço, mas pela sua equivalência geométrica interna.
+A Primeira Forma Fundamental permite medir comprimentos, ângulos e áreas em uma superfície. Dada uma aplicação $f: S_1 \to S_2$, quais dessas medidas ela preserva? Um mapa da Terra, por exemplo, é uma aplicação da esfera no plano, e todo mapa distorce alguma coisa.
 
-Nesta aula, analisaremos três categorias fundamentais de aplicações, cada uma definida pela forma como transforma a Primeira Forma Fundamental da superfície de origem na superfície de destino:
+Nesta aula, estudamos três tipos de aplicações:
 
 \begin{itemize}
-    \item \textbf{Isometrias Locais:} Aplicações que preservam integralmente a Primeira Forma Fundamental e, por conseguinte, o comprimento de todas as curvas e a métrica interna.
-    \item \textbf{Aplicações Conformes:} Aplicações que preservam os ângulos entre vetores tangentes, dilatando as distâncias por um fator de escala local.
-    \item \textbf{Aplicações Equirreais:} Aplicações que preservam o elemento de área, independentemente das distorções em comprimentos ou ângulos.
+    \item \textbf{Isometrias Locais:} preservam o comprimento de todas as curvas.
+    \item \textbf{Aplicações Conformes:} preservam os ângulos entre vetores tangentes, mas podem mudar os comprimentos.
+    \item \textbf{Aplicações Equirreais:} preservam as áreas, mas podem mudar comprimentos e ângulos.
 \end{itemize}
 
-Buscamos por critérios algébricos para identificar estas propriedades através dos coeficientes $E, F$ e $G$, estabelecendo exemplos clássicos, como a projeção estereográfica e a representação de mapas cartográficos.
+Cada um deles tem um critério simples em termos dos coeficientes $E$, $F$ e $G$.
 
 \section{Isometrias Locais}
-Queremos determinar quais transformações preservam a métrica, isto é, o comprimento das curvas sobre a superfície. Essa propriedade é obtida pela Primeira Forma Fundamental.
-Recordamos que a Primeira Forma Fundamental do plano e do cilindro coincide. Este fato sugere uma equivalência geométrica local entre eles, a qual é formalizada pelo conceito de isometria.
+Vimos que o plano e o cilindro têm a mesma Primeira Forma Fundamental. De fato, uma folha de papel pode ser enrolada em um cilindro sem esticar nem rasgar, e as curvas desenhadas nela mantêm o comprimento.
 
 \begin{defic}[Isometria local]\index{Isometria!local} Sejam $S_1$ e $S_2$ superfícies regulares. Uma função diferenciável $f: S_1 \to S_2$ é uma \textbf{isometria local} se toda curva em $S_1$ é levada a uma curva de mesmo comprimento em $S_2$. Quando existe uma isometria local entre $S_1$ e $S_2$, dizemos que elas são \textbf{localmente isométricas}\index{Superfícies!localmente isométricas}.
 \end{defic}
@@ -23,9 +22,9 @@ Recordamos que a Primeira Forma Fundamental do plano e do cilindro coincide. Est
     Uma função diferenciável $f: S_1 \to S_2$ que é  uma isometria local e difeomorfismo é chamada de \textbf{isometria}.
 \end{defic}
 
-A condição de preservação de comprimento impõe uma restrição sobre o diferencial da função $f$.
 
-Note que a composição de isometrias locais é uma isometria local.
+
+Note que a composição de isometrias locais é uma isometria local. O próximo teorema traduz a definição em uma condição sobre o diferencial de $f$.
 
 % \begin{teo}\label{teo:isometria} Uma aplicação $f: S_1 \to S_2$ diferenciável é uma isometria local se, e somente se, o diferencial $df_p$ preserva o produto interno no espaço tangente: $$ \langle df_p(w_1), df_p(w_2) \rangle_{f(p)} = \langle w_1, w_2 \rangle_p $$ para todo $w_1, w_2 \in T_p S_1$. \end{teo}
 % \begin{proof}
@@ -40,7 +39,7 @@ Note que a composição de isometrias locais é uma isometria local.
 \begin{teo}\label{teo:isometria} Uma aplicação $f: S_1 \to S_2$ diferenciável é uma isometria local se, e somente se, o diferencial $df_p$ preserva o produto interno no espaço tangente: $$ \langle df_p(w_1), df_p(w_2) \rangle_{f(p)} = \langle w_1, w_2 \rangle_p $$ para todo $w_1, w_2 \in T_p S_1$. \end{teo}
 
 \begin{proof}
-A equivalência se estabelece a partir da fórmula de comprimento de arco. Se $\gamma:I\to S_1$ é uma curva em $S_1$ e $\tilde\gamma = f \circ \gamma:I\to S_2$ é a curva imagem em $S_2$, seus comprimentos em um subintervalo $[t_1, t_2] \subset I$ são dados por:
+Usamos a fórmula do comprimento de arco. Se $\gamma:I\to S_1$ é uma curva em $S_1$ e $\tilde\gamma = f \circ \gamma:I\to S_2$ é a curva imagem em $S_2$, seus comprimentos em um subintervalo $[t_1, t_2] \subset I$ são dados por:
 $$ \ell_1 = \int_{t_1}^{t_2} \sqrt{\langle \gamma'(t), \gamma'(t) \rangle} \, dt \quad \text{e} \quad \ell_2 = \int_{t_1}^{t_2} \sqrt{\langle df_{\gamma(t)}(\gamma'(t)), df_{\gamma(t)}(\gamma'(t)) \rangle} \, dt. $$
 
 Se o produto interno é preservado, temos que
@@ -61,7 +60,7 @@ $$ \langle df_p(w_1), df_p(w_2) \rangle_{f(p)} = \langle w_1, w_2 \rangle_p $$ p
 \end{proof}
 
 \begin{obs}
-    Assim, a aplicação diferenciável $f:S_1\to S_2$ é uma isometria local se, e somente se, para todo $p\in S_1$, o diferencial $df_p:T_pS_1\to T_{f(p)}S_2$ é uma isometria de transformações lineares.
+    Assim, a aplicação diferenciável $f:S_1\to S_2$ é uma isometria local se, e somente se, para todo $p\in S_1$, o diferencial $df_p:T_pS_1\to T_{f(p)}S_2$ é uma isometria linear.
 \end{obs}
 
 \begin{prop} Toda isometria local $f: S_1 \to S_2$ é um difeomorfismo local. \end{prop}
@@ -78,7 +77,7 @@ implicando que $w$ deve ser o vetor nulo, uma contradição. Pela Proposição \
 \end{exem}
 
 \begin{exem}
-Mostraremos que o catenoide e o helicoide são localmente isométricos através de uma reparametrização que preserva a Primeira Forma Fundamental.
+O catenoide e o helicoide são localmente isométricos, embora tenham formas muito diferentes no espaço.
 
 Considere o \textbf{helicoide}\index{Helicoide} parametrizado por
 $$ \sigma(u, v) = (u \cos v, u \sen v, v), \quad (u, v) \in \mathbb{R}^2. $$
@@ -111,14 +110,111 @@ Para estabelecer a isometria local, realizamos a mudança de parâmetros $u = \s
     &= \cosh^2 s (ds^2 + d\theta^2).
 \end{align*}
 
-Como $\I = \tilde{\I}$ sob esta correspondência, as superfícies são localmente isométricas.
+Como $\I = \tilde{\I}$ sob esta correspondência, as superfícies são localmente isométricas. A circunferência central do catenoide corresponde ao eixo do helicoide, e os meridianos correspondem às retas horizontais.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \begin{scope}[shift={(0,0)}]
+      \fill[maincolor!10,even odd rule] plot coordinates {(-1.888,-1.154) (-1.880,-1.109) (-1.861,-1.063) (-1.834,-1.018) (-1.751,-0.932) (-1.634,-0.850) (-1.499,-0.779) (-1.381,-0.703) (-1.291,-0.627) (-1.203,-0.534) (-1.124,-0.424) (-1.061,-0.301) (-1.022,-0.180) (-1.003,-0.061) (-1.003,0.058) (-1.016,0.154) (-1.034,0.224) (-1.079,0.340) (-1.128,0.431) (-1.173,0.496) (-1.262,0.599) (-1.383,0.704) (-1.494,0.776) (-1.627,0.845) (-1.746,0.927) (-1.830,1.013) (-1.859,1.058) (-1.878,1.104) (-1.888,1.149) (-1.888,1.195) (-1.880,1.241) (-1.861,1.286) (-1.834,1.331) (-1.797,1.375) (-1.697,1.459) (-1.563,1.538) (-1.484,1.575) (-1.305,1.642) (-1.100,1.701) (-0.873,1.748) (-0.501,1.798) (-0.240,1.816) (0.026,1.821) (0.291,1.814) (0.551,1.793) (0.800,1.761) (1.033,1.716) (1.342,1.630) (1.516,1.561) (1.659,1.484) (1.770,1.401) (1.845,1.313) (1.869,1.268) (1.884,1.223) (1.889,1.177) (1.885,1.131) (1.872,1.086) (1.849,1.041) (1.775,0.953) (1.725,0.911) (1.666,0.870) (1.412,0.725) (1.329,0.661) (1.238,0.574) (1.153,0.468) (1.085,0.354) (1.034,0.225) (1.004,0.066) (1.007,-0.097) (1.036,-0.232) (1.099,-0.381) (1.173,-0.496) (1.290,-0.626) (1.399,-0.716) (1.479,-0.768) (1.659,-0.865) (1.770,-0.948) (1.812,-0.992) (1.845,-1.036) (1.869,-1.081) (1.884,-1.126) (1.889,-1.172) (1.885,-1.218) (1.872,-1.263) (1.849,-1.308) (1.816,-1.353) (1.725,-1.439) (1.667,-1.480) (1.525,-1.557) (1.352,-1.626) (1.154,-1.687) (1.045,-1.714) (0.813,-1.759) (0.437,-1.804) (0.174,-1.819) (-0.225,-1.817) (-0.487,-1.800) (-0.739,-1.770) (-1.088,-1.704) (-1.294,-1.646) (-1.475,-1.579) (-1.555,-1.542) (-1.690,-1.464) (-1.792,-1.380) (-1.830,-1.336) (-1.859,-1.291) (-1.878,-1.246) (-1.888,-1.200)} -- cycle;
+      \draw[maincolor!40,very thin] plot coordinates {(1.775,-1.396) (1.632,-1.283) (1.491,-1.160) (1.370,-1.038) (1.255,-0.906) (1.160,-0.776) (1.084,-0.648) (1.024,-0.523) (0.981,-0.400) (0.953,-0.278) (0.940,-0.147) (0.945,-0.017) (0.965,0.098) (1.001,0.212) (1.052,0.324) (1.120,0.433) (1.205,0.541)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.887,-1.146) (1.717,-1.043) (1.555,-0.927) (1.417,-0.811) (1.302,-0.695) (1.199,-0.566) (1.118,-0.438) (1.059,-0.309) (1.021,-0.180)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.281,0.710) (1.405,0.841) (1.540,0.962) (1.700,1.082) (1.887,1.203)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.711,-0.902) (1.590,-0.838)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.026,0.642) (1.080,0.745) (1.144,0.850) (1.220,0.956) (1.297,1.051) (1.384,1.147) (1.481,1.246) (1.590,1.346) (1.711,1.448)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.716,0.592) (0.752,0.723) (0.794,0.845) (0.853,0.985) (0.918,1.116) (0.994,1.250) (1.072,1.374) (1.173,1.518) (1.276,1.651)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.351,0.549) (0.366,0.692) (0.387,0.842) (0.449,1.148) (0.538,1.467) (0.646,1.782)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.044,0.531) (-0.056,1.144) (-0.082,1.820)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.437,0.562) (-0.456,0.706) (-0.481,0.843) (-0.518,1.000) (-0.560,1.148) (-0.610,1.304) (-0.664,1.449) (-0.798,1.760)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.788,0.595) (-0.830,0.726) (-0.878,0.848) (-0.938,0.973) (-1.010,1.102) (-1.095,1.234) (-1.182,1.356) (-1.280,1.481) (-1.392,1.611)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.090,0.661) (-1.152,0.763) (-1.215,0.854) (-1.287,0.945) (-1.370,1.038) (-1.551,1.214) (-1.775,1.396)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.887,-1.203) (-1.666,-1.058) (-1.483,-0.913) (-1.334,-0.770) (-1.271,-0.698) (-1.207,-0.614) (-1.159,-0.543) (-1.112,-0.459) (-1.073,-0.376) (-1.043,-0.293) (-1.021,-0.210) (-1.006,-0.127) (-1.000,-0.044) (-1.001,0.038)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.323,0.718) (-1.443,0.834) (-1.570,0.939) (-1.717,1.043) (-1.887,1.146)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.711,-1.448) (-1.558,-1.317) (-1.424,-1.189) (-1.309,-1.065) (-1.200,-0.929) (-1.111,-0.797) (-1.032,-0.655) (-0.978,-0.528) (-0.937,-0.391) (-0.913,-0.258) (-0.906,-0.127) (-0.918,0.001) (-0.946,0.127) (-0.993,0.249) (-1.052,0.358) (-1.136,0.474) (-1.231,0.577)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.641,0.866) (-1.711,0.902)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.276,-1.651) (-1.138,-1.470) (-1.012,-1.281) (-0.910,-1.101) (-0.828,-0.929) (-0.760,-0.750) (-0.713,-0.579) (-0.685,-0.415) (-0.676,-0.258) (-0.685,-0.096) (-0.713,0.047) (-0.760,0.182) (-0.828,0.311) (-0.910,0.422) (-1.012,0.525) (-1.138,0.620) (-1.276,0.698)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.646,-1.782) (-0.576,-1.586) (-0.513,-1.385) (-0.461,-1.194) (-0.419,-1.014) (-0.385,-0.828) (-0.361,-0.652) (-0.347,-0.485) (-0.342,-0.327) (-0.347,-0.167) (-0.361,-0.027) (-0.385,0.105) (-0.419,0.226) (-0.461,0.329) (-0.513,0.421) (-0.576,0.503) (-0.646,0.568)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.082,-1.820) (0.053,-1.039) (0.044,-0.348) (0.053,0.201) (0.065,0.391) (0.082,0.529)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.798,-1.760) (0.712,-1.567) (0.633,-1.368) (0.569,-1.179) (0.518,-1.000) (0.476,-0.815) (0.446,-0.640) (0.429,-0.474) (0.423,-0.316) (0.429,-0.155) (0.446,-0.014) (0.476,0.117) (0.518,0.240) (0.569,0.344) (0.633,0.439) (0.712,0.523) (0.798,0.589)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.392,-1.611) (1.242,-1.434) (1.105,-1.249) (0.993,-1.073) (0.904,-0.903) (0.830,-0.726) (0.779,-0.557) (0.748,-0.394) (0.737,-0.237) (0.748,-0.075) (0.779,0.069) (0.830,0.206) (0.904,0.337) (0.993,0.450) (1.105,0.557) (1.242,0.656) (1.392,0.738)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.300,-0.961) (1.333,-0.925) (1.358,-0.889) (1.375,-0.852) (1.383,-0.815) (1.381,-0.770) (1.370,-0.733) (1.351,-0.696) (1.323,-0.660)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.368,-0.727) (-1.381,-0.771) (-1.383,-0.809) (-1.374,-0.853) (-1.353,-0.897) (-1.326,-0.933) (-1.283,-0.976) (-1.229,-1.016) (-1.163,-1.055) (-1.017,-1.120) (-0.822,-1.179) (-0.599,-1.225) (-0.354,-1.256) (-0.096,-1.271) (0.143,-1.269) (0.399,-1.252) (0.641,-1.218) (0.843,-1.174) (1.034,-1.113) (1.116,-1.078) (1.188,-1.041) (1.250,-1.002) (1.300,-0.961)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.036,-0.552) (1.072,-0.512) (1.096,-0.465) (1.103,-0.418) (1.095,-0.376)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.103,-0.425) (-1.097,-0.460) (-1.085,-0.490) (-1.062,-0.525) (-1.035,-0.553) (-0.954,-0.612) (-0.845,-0.665) (-0.710,-0.712) (-0.554,-0.749) (-0.381,-0.777) (-0.197,-0.794) (0.010,-0.800) (0.200,-0.794) (0.384,-0.776) (0.556,-0.749) (0.712,-0.711) (0.847,-0.665) (0.956,-0.611) (1.036,-0.552)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.932,0.625) (0.850,0.663) (0.755,0.698) (0.649,0.728) (0.531,0.753) (0.406,0.774) (0.274,0.788) (0.137,0.797) (-0.001,0.800) (-0.157,0.796) (-0.293,0.787) (-0.424,0.771) (-0.549,0.750) (-0.665,0.724) (-0.770,0.693) (-0.863,0.658) (-0.943,0.619)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.052,0.310) (-0.987,0.255) (-0.898,0.204) (-0.787,0.158) (-0.669,0.123) (-0.524,0.091) (-0.365,0.067) (-0.197,0.052) (-0.025,0.046) (0.149,0.049) (0.318,0.062) (0.480,0.083) (0.615,0.110) (0.751,0.147) (0.869,0.190) (0.964,0.240) (1.036,0.294)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.375,0.745) (1.384,0.797) (1.378,0.842) (1.355,0.894) (1.317,0.944) (1.262,0.993) (1.203,1.033) (1.120,1.076) (1.024,1.117) (0.915,1.154) (0.796,1.186) (0.549,1.233) (0.258,1.264) (-0.024,1.272) (-0.304,1.260) (-0.451,1.246) (-0.592,1.226) (-0.726,1.202) (-0.851,1.172) (-0.950,1.143) (-1.055,1.105) (-1.147,1.063) (-1.215,1.025) (-1.280,0.978) (-1.330,0.929) (-1.364,0.878) (-1.381,0.826) (-1.383,0.781) (-1.369,0.729)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.186,0.555) (-1.074,0.500) (-0.940,0.451) (-0.787,0.410) (-0.618,0.375) (-0.437,0.350) (-0.247,0.333) (-0.053,0.326) (0.143,0.328) (0.315,0.338) (0.502,0.358) (0.679,0.386) (0.843,0.423) (0.989,0.468) (1.116,0.519) (1.220,0.576) (1.300,0.637)};
+      \draw[maincolor,thick] plot coordinates {(1.775,-1.396) (1.835,-1.327) (1.873,-1.257) (1.888,-1.186) (1.880,-1.115) (1.850,-1.045) (1.797,-0.976) (1.722,-0.910) (1.627,-0.847)};
+      \draw[maincolor!40,thin,densely dashed] plot coordinates {(1.627,-0.847) (1.493,-0.779) (1.315,-0.711) (1.110,-0.652) (0.883,-0.604) (0.639,-0.567) (0.381,-0.542) (0.116,-0.530) (-0.151,-0.531) (-0.415,-0.545) (-0.671,-0.571) (-0.914,-0.609) (-1.138,-0.659) (-1.340,-0.719) (-1.514,-0.789) (-1.658,-0.866) (-1.712,-0.902) (-1.769,-0.949)};
+      \draw[maincolor,thick] plot coordinates {(-1.769,-0.949) (-1.824,-1.007) (-1.867,-1.077) (-1.885,-1.137) (-1.887,-1.198) (-1.868,-1.269) (-1.834,-1.329) (-1.783,-1.388) (-1.716,-1.444) (-1.634,-1.498) (-1.538,-1.550) (-1.408,-1.605) (-1.283,-1.649) (-1.146,-1.688) (-0.999,-1.723) (-0.817,-1.757) (-0.653,-1.781) (-0.308,-1.812) (-0.131,-1.819) (0.077,-1.820) (0.284,-1.813) (0.459,-1.801) (0.630,-1.784) (0.795,-1.761) (0.978,-1.727) (1.126,-1.693) (1.264,-1.654) (1.391,-1.611) (1.505,-1.565) (1.606,-1.514) (1.706,-1.452) (1.775,-1.396)};
+      \draw[maincolor,thick] plot coordinates {(1.775,0.954) (1.835,1.022) (1.873,1.092) (1.888,1.163) (1.880,1.234) (1.850,1.304) (1.797,1.373) (1.722,1.439) (1.642,1.494) (1.529,1.554) (1.398,1.609) (1.250,1.659) (1.086,1.703) (0.936,1.736) (0.749,1.767) (0.554,1.792) (0.352,1.809) (0.146,1.819) (-0.032,1.820) (-0.240,1.815) (-0.444,1.802) (-0.644,1.782) (-0.835,1.754) (-1.016,1.719) (-1.185,1.677) (-1.340,1.630) (-1.478,1.577) (-1.598,1.519) (-1.686,1.465) (-1.769,1.400) (-1.831,1.332) (-1.871,1.262) (-1.888,1.192) (-1.884,1.131) (-1.868,1.080) (-1.834,1.020) (-1.792,0.971) (-1.728,0.914) (-1.649,0.860) (-1.555,0.808) (-1.466,0.767) (-1.367,0.729) (-1.238,0.687) (-0.974,0.621) (-0.681,0.572) (-0.367,0.541) (-0.042,0.529) (0.284,0.536) (0.601,0.562) (0.768,0.585) (0.927,0.612) (1.197,0.675) (1.329,0.716) (1.431,0.753) (1.540,0.801) (1.622,0.844) (1.706,0.897) (1.775,0.954)};
+      \draw[maincolor,thick] plot coordinates {(-1.002,-0.055) (-1.002,0.055)};
+      \draw[maincolor,thick] plot coordinates {(1.001,0.047) (1.003,-0.064)};
+      \draw[accentcolor,very thick] plot coordinates {(0.940,-0.117) (0.968,-0.086) (0.985,-0.060) (0.997,-0.028) (1.000,0.004)};
+      \draw[accentcolor!50,thin,densely dashed] plot coordinates {(1.000,0.004) (0.994,0.037) (0.980,0.069) (0.956,0.100) (0.918,0.135) (0.869,0.169) (0.819,0.196) (0.685,0.249) (0.536,0.289) (0.353,0.320) (0.156,0.338) (-0.049,0.342) (-0.251,0.331) (-0.442,0.307) (-0.615,0.270) (-0.752,0.225) (-0.871,0.168) (-0.913,0.139) (-0.952,0.104) (-0.977,0.073) (-0.994,0.036) (-1.000,0.004) (-0.995,-0.034)};
+      \draw[accentcolor,very thick] plot coordinates {(-0.995,-0.034) (-0.981,-0.066) (-0.963,-0.092) (-0.909,-0.143) (-0.832,-0.190) (-0.724,-0.236) (-0.594,-0.275) (-0.461,-0.304) (-0.301,-0.326) (-0.132,-0.339) (0.025,-0.342) (0.197,-0.335) (0.363,-0.319) (0.518,-0.293) (0.658,-0.258) (0.778,-0.215) (0.867,-0.171) (0.940,-0.117)};
+      \draw[maincolor,very thick] plot coordinates {(0.648,-1.781) (0.578,-1.586) (0.514,-1.385) (0.462,-1.194) (0.420,-1.014) (0.386,-0.828) (0.362,-0.652) (0.348,-0.485) (0.343,-0.327) (0.348,-0.167) (0.362,-0.026) (0.386,0.105) (0.420,0.226) (0.462,0.329) (0.514,0.422) (0.578,0.504) (0.648,0.568)};
+    \end{scope}
+    \begin{scope}[shift={(5.4,0)}]
+      \fill[maincolor!10,even odd rule] plot coordinates {(-1.603,-2.625) (-1.593,-2.579) (-1.561,-2.533) (-1.509,-2.485) (-1.437,-2.435) (-1.294,-2.353) (-0.897,-2.159) (-0.693,-2.050) (-0.488,-1.915) (-0.337,-1.791) (-0.199,-1.647) (-0.121,-1.538) (-0.086,-1.478) (-0.050,-1.398) (-0.023,-1.316) (-0.010,-1.260) (-0.000,-1.148) (-0.006,-1.068) (-0.021,-0.986) (-0.040,-0.924) (-0.089,-0.813) (-0.157,-0.703) (-0.209,-0.637) (-0.354,-0.489) (-0.552,-0.335) (-0.709,-0.237) (-0.879,-0.145) (-1.260,0.040) (-1.453,0.149) (-1.548,0.223) (-1.585,0.269) (-1.596,0.292) (-1.602,0.338) (-1.587,0.384) (-1.550,0.431) (-1.457,0.504) (-1.266,0.613) (-0.887,0.797) (-0.709,0.893) (-0.481,1.042) (-0.311,1.185) (-0.192,1.315) (-0.089,1.469) (-0.040,1.580) (-0.022,1.636) (-0.007,1.718) (-0.001,1.800) (-0.003,1.860) (-0.022,1.972) (-0.048,2.048) (-0.084,2.128) (-0.121,2.194) (-0.199,2.303) (-0.297,2.410) (-0.360,2.468) (-0.481,2.566) (-0.686,2.701) (-0.889,2.811) (-1.288,3.006) (-1.433,3.088) (-1.506,3.140) (1.506,2.765) (1.472,2.680) (1.389,2.516) (1.341,2.435) (1.231,2.275) (1.036,2.046) (0.783,1.804) (1.009,1.591) (1.208,1.363) (1.321,1.205) (1.371,1.124) (1.458,0.960) (1.525,0.792) (1.551,0.708) (1.587,0.537) (1.602,0.366) (1.602,0.280) (1.586,0.109) (1.548,-0.061) (1.490,-0.230) (1.412,-0.395) (1.315,-0.557) (1.201,-0.715) (1.071,-0.869) (0.927,-1.016) (0.783,-1.148) (0.897,-1.251) (1.044,-1.398) (1.238,-1.628) (1.347,-1.788) (1.395,-1.869) (1.476,-2.034) (1.510,-2.118) (1.562,-2.286) (1.580,-2.372) (1.601,-2.543) (1.603,-2.629) (1.600,-2.714) (1.578,-2.885) (1.559,-2.971) (1.506,-3.140) (-1.505,-2.765) (-1.578,-2.694) (-1.600,-2.648)} -- cycle;
+      \draw[maincolor!40,very thin] plot coordinates {(-1.505,-2.764) (1.505,-3.139)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.600,-2.607) (1.600,-2.559)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.388,-2.435) (1.452,-1.982)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.729,-2.117) (1.082,-1.441)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.070,-1.654) (0.010,-1.183)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.004,-1.135) (0.001,-1.113)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.677,-1.235) (-0.410,-0.437)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.181,-0.739) (-1.181,0.001)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.505,-0.187) (-1.505,0.187)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.600,0.393) (-1.600,0.345)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.452,0.970) (-1.452,0.506)};
+      \draw[maincolor!40,very thin] plot coordinates {(1.082,1.511) (-0.916,0.765)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.001,1.834) (0.004,1.813)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.011,1.760) (0.070,1.298)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.255,2.401) (0.677,1.717)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.181,2.953) (1.181,2.213)};
+      \draw[maincolor!40,very thin] plot coordinates {(-1.505,3.139) (1.505,2.764)};
+      \draw[maincolor,thick] plot coordinates {(-1.505,-2.764) (-1.550,-2.725) (-1.577,-2.693) (-1.597,-2.656) (-1.602,-2.625) (-1.597,-2.594) (-1.583,-2.563) (-1.558,-2.531) (-1.516,-2.492) (-1.417,-2.423) (-1.282,-2.348) (-0.542,-1.988) (-0.149,-1.781) (0.203,-1.572) (0.498,-1.371) (0.663,-1.246) (0.819,-1.114) (0.966,-0.977) (1.082,-0.855) (1.188,-0.730) (1.285,-0.601) (1.369,-0.469) (1.441,-0.335) (1.501,-0.199) (1.547,-0.061) (1.579,0.079) (1.598,0.219) (1.602,0.336) (1.594,0.476) (1.572,0.616) (1.536,0.755) (1.486,0.893) (1.423,1.029) (1.347,1.162) (1.259,1.293) (1.160,1.421) (1.031,1.566) (0.911,1.686) (0.761,1.821)};
+      \draw[maincolor,thick] plot coordinates {(-0.955,2.844) (-1.321,3.025) (-1.425,3.084) (-1.505,3.139)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.898,-2.840) (-0.939,-2.742) (-0.956,-2.645) (-0.951,-2.558) (-0.923,-2.460) (-0.872,-2.361) (-0.800,-2.258) (-0.708,-2.151) (-0.574,-2.015)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.074,-1.547) (0.136,-1.337) (0.326,-1.129) (0.476,-0.942) (0.612,-0.747) (0.719,-0.563) (0.809,-0.374) (0.879,-0.180) (0.927,0.016) (0.952,0.215) (0.955,0.394) (0.935,0.593) (0.892,0.791) (0.827,0.985) (0.742,1.175) (0.627,1.379) (0.493,1.575)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.651,2.747) (-0.734,2.836) (-0.805,2.921) (-0.857,2.993) (-0.898,3.064)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.437,-2.897) (-0.457,-2.774) (-0.465,-2.650) (-0.462,-2.528) (-0.447,-2.404) (-0.421,-2.280) (-0.381,-2.141) (-0.329,-1.999) (-0.262,-1.841)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.015,-1.276) (0.109,-1.079) (0.193,-0.892) (0.263,-0.716) (0.320,-0.552) (0.369,-0.386) (0.405,-0.234) (0.436,-0.063) (0.455,0.092) (0.464,0.247) (0.464,0.403) (0.455,0.558) (0.434,0.730) (0.406,0.884) (0.366,1.053) (0.316,1.219) (0.252,1.399)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.169,2.301) (-0.272,2.519) (-0.343,2.690) (-0.400,2.856) (-0.437,3.006)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.437,-3.006) (0.458,-2.817) (0.465,-2.644) (0.461,-2.471) (0.443,-2.281) (0.415,-2.110) (0.372,-1.924) (0.319,-1.741) (0.249,-1.545)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.186,-0.616) (-0.309,-0.347) (-0.390,-0.128) (-0.419,-0.027) (-0.441,0.073) (-0.456,0.172) (-0.464,0.271) (-0.465,0.357) (-0.459,0.455) (-0.446,0.554) (-0.426,0.653) (-0.399,0.754) (-0.361,0.869) (-0.265,1.105)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.048,1.743) (0.196,2.068) (0.306,2.358) (0.384,2.625) (0.414,2.761) (0.437,2.897)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.898,-3.064) (0.925,-2.945) (0.941,-2.846) (0.953,-2.727) (0.956,-2.627) (0.945,-2.428) (0.930,-2.329) (0.905,-2.210) (0.878,-2.112) (0.838,-1.996) (0.747,-1.786) (0.633,-1.582) (0.487,-1.368)};
+      \draw[maincolor!40,very thin] plot coordinates {(-0.489,-0.363) (-0.699,-0.154) (-0.776,-0.068) (-0.840,0.016) (-0.890,0.097) (-0.923,0.166) (-0.947,0.244) (-0.956,0.312) (-0.953,0.379) (-0.938,0.447) (-0.912,0.516) (-0.869,0.596) (-0.820,0.668) (-0.751,0.752) (-0.660,0.851) (-0.556,0.955)};
+      \draw[maincolor!40,very thin] plot coordinates {(0.009,1.486) (0.188,1.669) (0.347,1.848) (0.482,2.018) (0.594,2.178) (0.694,2.342) (0.780,2.511) (0.850,2.684) (0.898,2.840)};
+      \draw[maincolor,thick] plot coordinates {(1.505,-3.139) (1.550,-3.001) (1.577,-2.885) (1.597,-2.745) (1.602,-2.628) (1.597,-2.511) (1.579,-2.371) (1.552,-2.254) (1.508,-2.116) (1.461,-2.002) (1.393,-1.867) (1.326,-1.757) (1.235,-1.626) (1.133,-1.499) (1.022,-1.376) (0.901,-1.256) (0.772,-1.140)};
+      \draw[maincolor,thick] plot coordinates {(-0.945,-0.113) (-1.328,0.077) (-1.441,0.143) (-1.526,0.204) (-1.579,0.262) (-1.601,0.312) (-1.602,0.336) (-1.596,0.361) (-1.567,0.411) (-1.528,0.450) (-1.476,0.490) (-1.319,0.584) (-0.482,0.994) (-0.262,1.109) (-0.061,1.221) (0.116,1.325) (0.291,1.436) (0.438,1.537) (0.581,1.642) (0.742,1.771) (0.894,1.905) (1.035,2.045) (1.163,2.190) (1.277,2.340) (1.362,2.471) (1.447,2.628) (1.505,2.764)};
+      \draw[maincolor,thick] plot coordinates {(-1.505,-2.764) (1.505,-3.139)};
+      \draw[maincolor,thick] plot coordinates {(-1.505,3.139) (1.505,2.764)};
+      \draw[maincolor,thick] plot coordinates {(-0.934,-2.178) (-0.728,-2.071) (-0.536,-1.950) (-0.373,-1.824) (-0.239,-1.695) (-0.187,-1.632) (-0.135,-1.562) (-0.093,-1.491) (-0.061,-1.427) (-0.036,-1.363) (-0.016,-1.290) (-0.004,-1.217) (-0.000,-1.149) (-0.004,-1.079) (-0.016,-1.006) (-0.036,-0.933) (-0.061,-0.869) (-0.097,-0.797) (-0.135,-0.734) (-0.185,-0.666) (-0.239,-0.601) (-0.373,-0.472) (-0.536,-0.346) (-0.728,-0.225) (-0.934,-0.118)};
+      \draw[maincolor,thick] plot coordinates {(-0.934,0.774) (-0.725,0.883) (-0.536,1.002) (-0.373,1.128) (-0.239,1.257) (-0.187,1.319) (-0.136,1.390) (-0.097,1.453) (-0.061,1.525) (-0.036,1.589) (-0.016,1.662) (-0.004,1.735) (-0.000,1.808) (-0.004,1.877) (-0.016,1.946) (-0.036,2.019) (-0.061,2.083) (-0.097,2.155) (-0.135,2.218) (-0.187,2.289) (-0.242,2.354) (-0.373,2.480) (-0.536,2.606) (-0.722,2.723) (-0.934,2.834)};
+      \draw[accentcolor,very thick] plot coordinates {(0.000,-2.952) (0.000,-1.676)};
+      \draw[accentcolor!50,thin,densely dashed] plot coordinates {(0.000,-1.676) (0.000,-1.053)};
+      \draw[accentcolor,very thick] plot coordinates {(0.000,-1.053) (0.000,1.261)};
+      \draw[accentcolor!50,thin,densely dashed] plot coordinates {(0.000,1.261) (0.000,1.884)};
+      \draw[accentcolor,very thick] plot coordinates {(0.000,1.884) (0.000,2.952)};
+      \draw[maincolor,very thick] plot coordinates {(1.600,0.393) (-1.600,0.345)};
+    \end{scope}
+    \node[] at (0.000,-2.950) {catenoide};
+    \node[] at (5.400,-3.600) {helicoide};
+\end{tikzpicture}
+
+\nopagebreak\small Partes correspondentes do catenoide e do helicoide. As curvas destacadas com a mesma cor se correspondem e têm o mesmo comprimento.
+\end{center}
+
 %Pelo Teorema Egregium, elas possuem a mesma curvatura Gaussiana em pontos correspondentes, $K = -1/\cosh^4 s$, apesar de o helicoide ser uma superfície regrada e o catenoide uma superfície de revolução.
 \end{exem}
 
 \section{Aplicações Conformes}
 
-Podemos nos perguntar agora como são as aplicações que preservam ângulos entre duas curvas quaisquer.
-Recordamos que o ângulo $\theta$ entre dois vetores tangentes $w_1$ e $w_2$ é dado por:
+Agora procuramos as aplicações que preservam os ângulos entre curvas.
+Lembre que o ângulo $\theta$ entre dois vetores tangentes $w_1$ e $w_2$ é dado por:
 $$ \cos\theta = \frac{\langle w_1, w_2 \rangle}{\|w_1\| \|w_2\|}.$$
 
 % \begin{defic}[Aplicação conforme]\index{Aplicação!conforme} Uma aplicação $f: S_1 \to S_2$ é dita \textbf{conforme} se é um difeomorfismo local e, se dadas duas curvas quaisquer em $S_1$ que se interceptam em $p$, o ângulo entre seus vetores tangentes em $p$ é preservado nas curvas imagem em $S_2$. 
@@ -184,7 +280,7 @@ que é suave em $(u,v)$, pois $df(\sigma_u) = (f\circ\sigma)_u$.
 % O ponto $q$ pode ser parametrizado em termos de $u$ e $v$ (coordenadas do plano) através da inversa da projeção estereográfica, $\sigma_1(u, v) = \Pi^{-1}(u, v, 0)$. O ponto $q$ está na linha reta que une $n$ e $p$, de modo que: $$ q - n = \rho (p - n) $$ Para $q$ na $S^2$, temos $x^2 + y^2 + z^2 = 1$. 
 A parametrização da esfera com o polo norte removido, $\sigma_1(u, v)$, é dada por: $$ \sigma_1(u, v) = \left( \frac{2u}{u^2 + v^2 + 1}, \frac{2v}{u^2 + v^2 + 1}, \frac{u^2 + v^2 - 1}{u^2 + v^2 + 1} \right).$$
 
-O plano $xy$ é trivialmente parametrizado por $\sigma_2(u, v) = (u, v, 0)$.
+O plano $xy$ é parametrizado por $\sigma_2(u, v) = (u, v, 0)$.
 A projeção estereográfica $\Pi$ entre as superfícies (vista em coordenadas) é a aplicação: $$ \Pi(\sigma_1(u, v)) = (u,v,0) = \sigma_2(u, v).$$
 
 Para $\sigma_2(u, v) = (u, v, 0)$, já sabemos que $\I_2 = du^2 + dv^2.$
@@ -209,19 +305,19 @@ Como as Primeiras Formas Fundamentais de $\sigma_1$ e $\sigma_2$ são proporcion
 \end{exem}
 
 \section{Aplicação equirreal \texorpdfstring{\opcional}{★}}
-O último tipo de transformação que preserva propriedades métricas intrínsecas é a aplicação equirreal, que preserva a área.
+O último tipo de aplicação preserva as áreas.
 Se $\sigma: U \to W$ é uma parametrização de $S$, a área $A_\sigma(R)$ correspondente a uma região $R \subset U$ é dada por:
 $$ A_\sigma(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv = \iint_R \sqrt{EG - F^2}\, du dv.$$
 
 \begin{defic}[Aplicação equirreal]\index{Aplicação!equirreal} Dizemos que um difeomorfismo local $f: S_1 \to S_2$ é \textbf{equirreal} se, para qualquer região de $S_1$, sua imagem tem a mesma área em $S_2$. \end{defic}
-A condição para que uma aplicação seja equirreal está na preservação do elemento de área, o que leva à seguinte caracterização:
+Uma aplicação é equirreal quando preserva o elemento de área:
 \begin{teo} Um difeomorfismo local $f: S_1 \to S_2$ é equirreal se, e somente se, para qualquer parametrização $\sigma_1$ em $S_1$, as primeiras formas fundamentais de $\sigma_1$ em $S_1$ e $\sigma_2=f \circ \sigma_1$ em $S_2$ satisfazem
 $$ E_1 G_1 - F_1^2 = E_2 G_2 - F_2^2.$$ 
 \end{teo}
 \begin{proof}
-    Análoga a demonstração do Teorema \ref{teo:isometria}.
+    Análoga à demonstração do Teorema \ref{teo:isometria}.
 \end{proof}
-\begin{exem} O Teorema de Arquimedes estabelece que a projeção de um segmento da esfera (excluindo os polos) sobre o cilindro circunscrito, através de linhas paralelas ao plano equatorial, é uma aplicação equirreal. Este é um exemplo notável de uma aplicação que preserva áreas, mas não comprimentos (e, portanto, não é uma isometria local). \end{exem}
+\begin{exem} O Teorema de Arquimedes diz que a projeção da esfera, sem os polos, no cilindro circunscrito, ao longo das retas horizontais que passam pelo eixo, é uma aplicação equirreal. Ela preserva áreas, mas não comprimentos e, portanto, não é uma isometria local. A demonstração é um dos exercícios desta aula. \end{exem}
 \begin{prop} Toda aplicação conforme e equirreal é uma isometria local.
 \end{prop}
 \begin{proof}
@@ -250,80 +346,32 @@ Mostre que a parametrização $\sigma$ é conforme, isto é, $E=G$ e $F=0$.
 \end{exer}
 
 \begin{exer}
-Considere a esfera $S_1$ parametrizada por $$\sigma_1(u,v) = (\cos u \cos v, \cos u \sen v, \sen u)$$ e o cilindro $S_2$ definido por $x^2 + y^2 = 1$. Sejam $p, q \in S_1$ os polos norte e sul da esfera, respectivamente. Defina a projeção de Arquimedes $f: S_1 \setminus \{p,q\} \to S_2$ dada pela extensão radial em relação ao eixo $z$, cuja expressão é:
+Considere a esfera $S_1$ parametrizada por $$\sigma_1(u,v) = (\cos u \cos v, \cos u \sen v, \sen u)$$ e o cilindro $S_2$ definido por $x^2 + y^2 = 1$. Sejam $p, q \in S_1$ os polos norte e sul da esfera, respectivamente. Defina a projeção de Arquimedes $f: S_1 \setminus \{p,q\} \to S_2$ ao longo das retas horizontais que passam pelo eixo $z$, dada por:
 $$f(x,y,z) = \left(\frac{x}{\sqrt{x^2+y^2}}, \frac{y}{\sqrt{x^2+y^2}}, z\right).$$
 Seja ${\sigma}_2 = f \circ \sigma_1$ a parametrização induzida por $f$ no cilindro $S_2$. Calcule os coeficientes da primeira forma fundamental para $\sigma_1$ ($E_1, F_1, G_1$) e para ${\sigma}_2$ ($E_2, F_2, G_2$). A partir disso, prove que $f$ é uma aplicação equirreal, verificando a identidade $ E_1 G_1 - F_1^2 = E_2 G_2 - F_2^2$.
 \begin{center}
-    \begin{tikzpicture}[scale=1.2]
-    \tdplotsetmaincoords{75}{135}
-    \begin{scope}[tdplot_main_coords, line width=0.6pt, >=stealth]
-        
-        % --- Eixos do R^3 ---
-        \draw[->] (-1.5,0,0) -- (1.8,0,0) node[anchor=north east]{$x$};
-        \draw[->] (0,-1.5,0) -- (0,1.8,0) node[anchor=west]{$y$};
-        \draw[->] (0,0,-1.2) -- (0,0,1.4) node[anchor=south]{$z$};
-
-        % --- Cilindro (Base inferior e parte de trás) ---
-        \draw[dashed, thick] ({-.707}, {.707}, -1) arc (135:315:1);
-        
-        % --- Esfera (Equador - Parte de Trás) ---
-        \draw[dashed, thick] ({-.707}, {.707}, 0) arc (135:315:1);
-        
-        % --- Meridiano de Contorno da Esfera ---
-        % (v = -45 representa o contorno visual da esfera neste ângulo de visão)
-        \draw[domain=0:2*pi, samples=50, thick] plot ({cos(\x r)*cos(-45)}, {cos(\x r)*sin(-45)}, {sin(\x r)});
-
-        % --- Cilindro (Bordas laterais e parte da frente) ---
-        \draw[thick] ({-.707}, {.707}, -1) arc (135:-45:1);
-        \draw[thick] (0,0,1) circle (1); % base superior completa
-        \draw[thick] ({.707}, {-.707}, 1) -- ({.707}, {-.707}, -1);
-        \draw[thick] ({-.707}, {.707}, -1) -- ({-.707}, {.707}, 1);
-
-        % --- Esfera (Equador - Parte da Frente) ---
-        \draw[thick] ({-.707}, {.707}, 0) arc (135:-45:1);
-        
-        % --- Curvas em v = 0 (Vermelho) ---
-        % Meridiano na esfera
-        %\draw[domain=-pi/2:pi/2, samples=50, red, thick] plot ({cos(\x r)*cos(0)}, {cos(\x r)*sin(0)}, {sin(\x r)});
-        % Geratriz no cilindro
-        %\draw[red, thick] ({cos(0)}, {sin(0)}, -1.414) -- ({cos(0)}, {sin(0)}, 1.414);
-        
-        % --- Curvas em v = 70 (Preto) ---
-        % Meridiano na esfera
-        \draw[domain=-pi/2:pi/2, samples=50, thick, red] plot ({cos(\x r)*cos(70)}, {cos(\x r)*sin(70)}, {sin(\x r)});
-        % Geratriz no cilindro
-        \draw[thick, red] ({cos(70)}, {sin(70)}, -1) -- ({cos(70)}, {sin(70)}, 1);
-
-        % --- PROJEÇÃO DE ARQUIMEDES ---
-        % O mapeamento leva (cos(u)cos(v), cos(u)sin(v), sin(u)) para (cos(v), sin(v), sin(u))
-        
-        % Ponto central no eixo z para u = 45
-        \coordinate (Z_45) at (0, 0, {sin(45)});
-        
-        % 1. Projeção na curva preta (v = 70)
-        \coordinate (P_esf_70) at ({cos(45)*cos(70)}, {cos(45)*sin(70)}, {sin(45)});
-        \coordinate (P_cil_70) at ({cos(70)}, {sin(70)}, {sin(45)});
-        
-        \draw[dotted, thick, blue] (Z_45) -- (P_cil_70);
-        \fill[red] (P_esf_70) circle (1.2pt);
-        \fill[red] (P_cil_70) circle (1.2pt);
-
-        % 2. Projeção na curva vermelha (v = 0)
-        \coordinate (P_esf_0) at ({cos(45)*cos(0)}, {cos(45)*sin(0)}, {sin(45)});
-        \coordinate (P_cil_0) at ({cos(0)}, {sin(0)}, {sin(45)});
-        
-        %\draw[dashed, thick, blue] (Z_45) -- (P_cil_0);
-        %\fill[red] (P_esf_0) circle (1.2pt);
-        %\fill[red] (P_cil_0) circle (1.2pt);
-
-        % Marcador do eixo z
-        \fill[black] (Z_45) circle (1.2pt);
-
-        % --- Ângulos (Base) ---
-        %\draw (0,0,0) -- ({cos(70)}, {sin(70)}, 0);
-        %\draw[dashed] (0,0,0) -- ({cos(0)}, {sin(0)}, 0);
-
-    \end{scope}
+\begin{tikzpicture}[scale=2,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(1.000,-0.000) (0.996,0.095) (0.982,0.188) (0.960,0.280) (0.929,0.370) (0.890,0.456) (0.843,0.538) (0.788,0.616) (0.726,0.687) (0.658,0.753) (0.584,0.812) (0.477,0.879) (0.392,0.920) (0.303,0.953) (0.212,0.977) (0.118,0.993) (0.024,1.000) (-0.071,0.997) (-0.196,0.981) (-0.288,0.958) (-0.377,0.926) (-0.463,0.886) (-0.545,0.839) (-0.622,0.783) (-0.693,0.721) (-0.758,0.652) (-0.816,0.578) (-0.867,0.498) (-0.911,0.413) (-0.946,0.325) (-0.972,0.235) (-0.994,0.110) (-1.000,0.016) (-0.997,-0.079) (-0.985,-0.173) (-0.964,-0.265) (-0.935,-0.355) (-0.897,-0.442) (-0.851,-0.525) (-0.778,-0.628) (-0.715,-0.699) (-0.646,-0.763) (-0.571,-0.821) (-0.463,-0.886) (-0.377,-0.926) (-0.288,-0.958) (-0.196,-0.981) (-0.102,-0.995) (-0.008,-1.000) (0.087,-0.996) (0.181,-0.984) (0.303,-0.953) (0.392,-0.920) (0.477,-0.879) (0.558,-0.830) (0.634,-0.773) (0.704,-0.710) (0.768,-0.640) (0.825,-0.565) (0.875,-0.484) (0.917,-0.399) (0.951,-0.311) (0.976,-0.219) (0.992,-0.126) (1.000,-0.000)} -- cycle;
+    \draw[maincolor!60,thin] plot coordinates {(0.883,-0.129) (0.929,-0.102) (0.968,-0.069) (0.990,-0.039) (1.000,-0.004)};
+    \draw[maincolor!40,thin,densely dashed] plot coordinates {(1.000,-0.004) (0.997,0.022) (0.985,0.047) (0.965,0.073) (0.930,0.102) (0.835,0.152) (0.717,0.192) (0.560,0.228) (0.380,0.255) (0.200,0.270) (-0.003,0.276) (-0.207,0.270) (-0.401,0.252) (-0.566,0.227) (-0.722,0.191) (-0.847,0.146) (-0.932,0.100) (-0.962,0.075) (-0.984,0.050) (-0.997,0.020) (-1.000,-0.006)};
+    \draw[maincolor!60,thin] plot coordinates {(-1.000,-0.006) (-0.984,-0.050) (-0.943,-0.091) (-0.872,-0.135) (-0.785,-0.171) (-0.666,-0.206) (-0.541,-0.232) (-0.402,-0.252) (-0.238,-0.268) (-0.083,-0.275) (0.090,-0.275) (0.260,-0.266) (0.408,-0.252) (0.560,-0.228) (0.683,-0.201) (0.789,-0.169) (0.883,-0.129)};
+    \draw[maincolor,thick,fill=maincolor!35] plot coordinates {(0.098,-0.068) (0.258,-0.060) (0.411,-0.045) (0.539,-0.025) (0.667,0.003) (0.635,0.160) (0.581,0.330) (0.509,0.490) (0.420,0.633) (0.249,0.602) (0.061,0.589) (0.084,0.285) (0.098,-0.068)} -- cycle;
+    \draw[accentcolor,thick,fill=accentcolor,fill opacity=.18] plot coordinates {(0.100,-0.074) (0.116,-0.074) (0.149,-0.073) (0.182,-0.071) (0.247,-0.067) (0.405,-0.052) (0.551,-0.030) (0.682,-0.002) (0.682,0.556) (0.551,0.527) (0.405,0.505) (0.247,0.490) (0.100,0.483) (0.100,0.483) (0.100,0.473) (0.100,0.462) (0.100,0.450) (0.100,0.439) (0.100,0.427) (0.100,0.415) (0.100,0.403) (0.100,0.391) (0.100,0.378) (0.100,0.366) (0.100,0.353) (0.100,0.340) (0.100,0.326) (0.100,0.313) (0.100,0.299) (0.100,0.285) (0.100,0.271) (0.100,0.257) (0.100,0.242) (0.100,0.228) (0.100,0.213) (0.100,0.198) (0.100,0.183) (0.100,0.168) (0.100,0.153) (0.100,0.137) (0.100,0.121) (0.100,0.106) (0.100,0.090) (0.100,0.074) (0.100,0.058) (0.100,0.042) (0.100,0.025) (0.100,0.009) (0.100,-0.008) (0.100,-0.024) (0.100,-0.041) (0.100,-0.058) (0.100,-0.074)} -- cycle;
+    \draw[accentcolor!70,densely dotted,thick] (0.098,-0.068) -- (0.100,-0.074);
+    \draw[accentcolor!70,densely dotted,thick] (0.667,0.003) -- (0.682,-0.002);
+    \draw[accentcolor!70,densely dotted,thick] (0.420,0.633) -- (0.682,0.556);
+    \draw[accentcolor!70,densely dotted,thick] (0.061,0.589) -- (0.100,0.483);
+    \draw[maincolor!70,thick] plot coordinates {(0.883,-1.091) (0.935,-1.059) (0.972,-1.026) (0.994,-0.992) (1.000,-0.957)};
+    \draw[maincolor!40,thin,densely dashed] plot coordinates {(1.000,-0.957) (0.994,-0.931) (0.976,-0.901) (0.951,-0.876) (0.918,-0.852) (0.818,-0.803) (0.683,-0.760) (0.534,-0.728) (0.351,-0.703) (0.169,-0.690) (-0.035,-0.686) (-0.237,-0.693) (-0.416,-0.711) (-0.592,-0.739) (-0.733,-0.774) (-0.847,-0.815) (-0.938,-0.865) (-0.966,-0.890) (-0.989,-0.920) (-0.998,-0.946) (-0.999,-0.976)};
+    \draw[maincolor!70,thick] plot coordinates {(-0.999,-0.976) (-0.991,-0.998) (-0.974,-1.024) (-0.927,-1.065) (-0.856,-1.104) (-0.765,-1.139) (-0.654,-1.170) (-0.527,-1.195) (-0.373,-1.217) (-0.223,-1.230) (-0.052,-1.237) (0.106,-1.235) (0.275,-1.226) (0.423,-1.211) (0.573,-1.187) (0.694,-1.160) (0.798,-1.127) (0.883,-1.091)};
+    \draw[maincolor!70,thick] plot coordinates {(0.883,0.832) (0.929,0.859) (0.964,0.888) (0.988,0.918) (0.999,0.948) (0.998,0.978) (0.985,1.009) (0.956,1.042) (0.918,1.071) (0.868,1.098) (0.799,1.127) (0.648,1.171) (0.466,1.205) (0.261,1.227) (0.044,1.237) (-0.191,1.232) (-0.401,1.214) (-0.592,1.183) (-0.754,1.142) (-0.821,1.118) (-0.887,1.089) (-0.938,1.057) (-0.970,1.028) (-0.991,0.998) (-1.000,0.968) (-0.999,0.946) (-0.991,0.925) (-0.953,0.878) (-0.894,0.838) (-0.804,0.797) (-0.689,0.762) (-0.554,0.732) (-0.417,0.711) (-0.254,0.695) (-0.099,0.687) (0.074,0.686) (0.245,0.694) (0.408,0.710) (0.560,0.733) (0.683,0.760) (0.789,0.792) (0.883,0.832)};
+    \draw[maincolor!70,thick] (-1.000,-0.961) -- (-1.000,0.961);
+    \draw[maincolor!70,thick] (1.000,-0.961) -- (1.000,0.961);
+    \node[] at (0.323,0.292) {$R$};
+    \draw[gray,thin] (0.682,0.315) -- (1.182,0.435) node[right,black] {$f(R)$};
+    \draw[->,gray] (0.000,0.961) -- (0.000,1.394) node[above,black] {$z$};
 \end{tikzpicture}
+
+\nopagebreak\small A região $R$ da esfera e a sua projeção $f(R)$ no cilindro têm a mesma área. Os segmentos pontilhados são horizontais.
 \end{center}
 \end{exer}
