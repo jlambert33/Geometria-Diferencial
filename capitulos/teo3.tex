@@ -97,42 +97,42 @@ Todos os pontos de $S$ estão à distância $1/|k|$ de $a$. Portanto, $S$ é um 
 Uma superfície compacta cabe dentro de uma esfera. Diminuindo a esfera até que ela encoste na superfície, obtém-se um ponto em que a superfície é pelo menos tão curva quanto a esfera.
 
 \begin{teo}\label{teo:compacta_curvatura}
-Em toda superfície compacta $S$, existe um ponto $m \in S$ com $K(m)>0$.
+Em toda superfície compacta $S$, existe um ponto $p \in S$ com $K(p)>0$.
 \end{teo}
 
 \begin{proof}
-Considere a função contínua $f: S \to \mathbb{R}$, $f(p) = \|p\|^2$. Como $S$ é compacta, $f$ tem um máximo em algum ponto $m \in S$, o ponto de $S$ mais distante da origem. Seja $r = \|m\| > 0$. A superfície está contida na bola de raio $r$ e toca a esfera de raio $r$ em $m$. Provaremos que $K(m)\geqslant 1/r^2$.
+Considere a função contínua $f: S \to \mathbb{R}$, $f(q) = \|q\|^2$. Como $S$ é compacta, $f$ tem um máximo em algum ponto $p \in S$, o ponto de $S$ mais distante da origem. Seja $r = \|p\| > 0$. A superfície está contida na bola de raio $r$ e toca a esfera de raio $r$ em $p$. Provaremos que $K(p)\geqslant 1/r^2$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.2,>=stealth]
     \draw[gray,dashed] (0,0) circle (1.8);
     \draw[thick,maincolor,fill=maincolor!10] plot[domain=0:360,samples=91] ({1.8*(.72+.16*cos(\x)+.12*cos(3*\x))*cos(\x+30)},{1.8*(.72+.16*cos(\x)+.12*cos(3*\x))*sin(\x+30)});
     \draw[gray] (0,0) -- (1.559,.9) node[pos=.5,above=-1pt,black] {$r$};
-    \draw[gray] ({1.559-.45},{.9+.779}) -- ({1.559+.45},{.9-.779}) node[right,black] {$T_mS$};
-    \draw[->,thick,accentcolor] (1.559,.9) -- ({1.559+.65},{.9+.375}) node[right] {$N=m/r$};
+    \draw[gray] ({1.559-.45},{.9+.779}) -- ({1.559+.45},{.9-.779}) node[right,black] {$T_pS$};
+    \draw[->,thick,accentcolor] (1.559,.9) -- ({1.559+.65},{.9+.375}) node[right] {$N=p/r$};
     \fill (0,0) circle (1.3pt) node[below left] {$0$};
-    \fill (1.559,.9) circle (1.5pt) node[below left=1pt and -1pt] {$m$};
+    \fill (1.559,.9) circle (1.5pt) node[below left=1pt and -1pt] {$p$};
     \node[maincolor] at (-.45,.5) {$S$};
     \node[gray] at (-1.55,-1.35) {$S_r$};
 \end{tikzpicture}
 
-\nopagebreak\small Em $m$, a superfície está dentro da esfera e tangente a ela. Por isso, curva-se pelo menos tanto quanto a esfera em todas as direções.
+\nopagebreak\small Em $p$, a superfície está dentro da esfera e tangente a ela. Por isso, curva-se pelo menos tanto quanto a esfera em todas as direções.
 \end{center}
 
-Seja $w\in T_mS$ unitário, e seja $\gamma(t)$ uma curva em $S$, parametrizada por comprimento de arco, com $\gamma(0) = m$ e $\gammap(0) = w$. A função $f\circ\gamma$ tem um máximo em $t=0$. Logo,
+Seja $w\in T_pS$ unitário, e seja $\gamma(t)$ uma curva em $S$, parametrizada por comprimento de arco, com $\gamma(0) = p$ e $\gammap(0) = w$. A função $f\circ\gamma$ tem um máximo em $t=0$. Logo,
 $$ (f\circ\gamma)'(0) = 0 \quad \text{e} \quad (f\circ\gamma)''(0) \le 0. $$
 
-Como $f\circ\gamma = \gamma \cdot \gamma$, a primeira derivada é $2\gammap \cdot \gamma$. Em $t=0$, isso dá $w \cdot m=0$. Como $w$ é arbitrário, $m$ é ortogonal a $T_mS$, e $N(m) = m/r$ é um vetor normal unitário em $m$.
+Como $f\circ\gamma = \gamma \cdot \gamma$, a primeira derivada é $2\gammap \cdot \gamma$. Em $t=0$, isso dá $w \cdot p=0$. Como $w$ é arbitrário, $p$ é ortogonal a $T_pS$, e $N(p) = p/r$ é um vetor normal unitário em $p$.
 
 A segunda derivada é $2\gamma'' \cdot \gamma + 2\gammap \cdot \gammap$. Em $t=0$, como $\|\gammap\|=1$,
-$$ 0 \ge (f\circ\gamma)''(0) = 2\left(\gamma''(0)\cdot m+1\right), \qquad\text{ou seja,}\qquad \gamma''(0)\cdot m \le -1. $$
+$$ 0 \ge (f\circ\gamma)''(0) = 2\left(\gamma''(0)\cdot p+1\right), \qquad\text{ou seja,}\qquad \gamma''(0)\cdot p \le -1. $$
 A curvatura normal na direção $w$ é, então,
-$$ k_n(w) =\gamma''(0) \cdot N(m) = \frac{1}{r}\, \gamma''(0)\cdot m\leqslant -\frac{1}{r}.$$
+$$ k_n(w) =\gamma''(0) \cdot N(p) = \frac{1}{r}\, \gamma''(0)\cdot p\leqslant -\frac{1}{r}.$$
 
 %Como $m \cdot \gammap'(0) \le -1$, concluímos que $k_n(w) \le -1/r$.
 
-Isso vale em todas as direções e, em particular, nas principais. Logo $k_1(m)$ e $k_2(m)$ são menores ou iguais a $-1/r$, e
-$$ K(m) = k_1(m) k_2(m) \ge \frac{1}{r^2} > 0. \qedhere $$
+Isso vale em todas as direções e, em particular, nas principais. Logo $k_1(p)$ e $k_2(p)$ são menores ou iguais a $-1/r$, e
+$$ K(p) = k_1(p) k_2(p) \ge \frac{1}{r^2} > 0. \qedhere $$
 \end{proof}
 
 \begin{obs}
@@ -144,7 +144,7 @@ Em particular, não existem superfícies compactas em $\mathbb{R}^3$ com $K \leq
     Uma superfície $S$ compacta, conexa e totalmente umbílica é uma esfera.
 \end{prop}
 \begin{proof}
-    Pelo Teorema \ref{teo:compacta_curvatura}, existe $m\in S$ com $K(m)>0$. Logo $S$ não é um pedaço de plano e, pelo Teorema \ref{teo:total_umbilica}, é um aberto de uma esfera $S_r$. Como $S$ é compacta, é também um subconjunto fechado de $S_r$. A esfera é conexa, e os seus únicos subconjuntos não vazios abertos e fechados são ela mesma. Portanto, $S=S_r$.
+    Pelo Teorema \ref{teo:compacta_curvatura}, existe $p\in S$ com $K(p)>0$. Logo $S$ não é um pedaço de plano e, pelo Teorema \ref{teo:total_umbilica}, é um aberto de uma esfera $S_r$. Como $S$ é compacta, é também um subconjunto fechado de $S_r$. A esfera é conexa, e os seus únicos subconjuntos não vazios abertos e fechados são ela mesma. Portanto, $S=S_r$.
 \end{proof}
 
 \section{O Lema de Hilbert}
@@ -152,10 +152,10 @@ Em particular, não existem superfícies compactas em $\mathbb{R}^3$ com $K \leq
 O próximo resultado diz que, em um ponto com $K>0$, as curvaturas principais não podem estar o mais afastadas possível uma da outra, a menos que sejam iguais. Ele é consequência das Equações de Codazzi-Mainardi (Aula~\ref{ch:teorema_egregium}).
 
 \begin{prop}[Lema de Hilbert]\index{Lema de Hilbert}\label{prop:hilbert}
-Seja $m$ um ponto não umbílico de uma superfície $S$, com $k_{1}(m)>k_{2}(m)$. Se $k_{1}$ tem um máximo local em $m$ e $k_{2}$ tem um mínimo local em $m$, então $K(m)\leq0$.
+Seja $p$ um ponto não umbílico de uma superfície $S$, com $k_{1}(p)>k_{2}(p)$. Se $k_{1}$ tem um máximo local em $p$ e $k_{2}$ tem um mínimo local em $p$, então $K(p)\leq0$.
 \end{prop}
 \begin{proof}
-Como $k_1(m) > k_2(m)$, por continuidade temos $k_1 > k_2$ em uma vizinhança de $m$, e nela $k_1$ e $k_2$ são funções suaves. Além disso, em torno de um ponto não umbílico existe uma parametrização $\sigma(u,v)$ cujas curvas coordenadas são linhas de curvatura (Exercício \ref{exer:linha_curvatura}), isto é, com $F = f = 0$ (ver, por exemplo, \cite{docarmo2010portuguese}, Seção 3-4). Podemos escolhê-la de modo que $\sigma(u_0,v_0) = m$ e
+Como $k_1(p) > k_2(p)$, por continuidade temos $k_1 > k_2$ em uma vizinhança de $p$, e nela $k_1$ e $k_2$ são funções suaves. Além disso, em torno de um ponto não umbílico existe uma parametrização $\sigma(u,v)$ cujas curvas coordenadas são linhas de curvatura (Exercício \ref{exer:linha_curvatura}), isto é, com $F = f = 0$ (ver, por exemplo, \cite{docarmo2010portuguese}, Seção 3-4). Podemos escolhê-la de modo que $\sigma(u_0,v_0) = p$ e
 $$ k_1 = \frac{e}{E}, \qquad k_2 = \frac{g}{G}. $$
 
 Com $F = f = 0$, os símbolos de Christoffel que aparecem nas Equações de Codazzi-Mainardi são $\Gamma_{12}^1 = \frac{E_v}{2E}$, $\Gamma_{11}^2 = -\frac{E_v}{2G}$, $\Gamma_{22}^1 = -\frac{G_u}{2E}$ e $\Gamma_{12}^2 = \frac{G_u}{2G}$, e as equações ficam
@@ -163,13 +163,13 @@ $$ e_v = \frac{E_v}{2}\left(\frac{e}{E} + \frac{g}{G}\right), \qquad g_u = \frac
 Substituindo $e = k_1 E$ e $g = k_2 G$, obtemos
 $$ (k_1)_v = \frac{E_v}{2E}\,(k_2 - k_1), \qquad (k_2)_u = \frac{G_u}{2G}\,(k_1 - k_2). $$
 
-Como $k_1$ tem um máximo local em $m$, a função $v \mapsto k_1(u_0, v)$ tem um máximo local em $v_0$, logo $(k_1)_v = 0$ e $(k_1)_{vv} \le 0$ em $m$. Analogamente, $(k_2)_u = 0$ e $(k_2)_{uu} \ge 0$ em $m$. Como $k_1 - k_2 \neq 0$, segue que $E_v = G_u = 0$ em $m$. Derivando as relações acima, em relação a $v$ e a $u$ respectivamente, e avaliando em $m$:
+Como $k_1$ tem um máximo local em $p$, a função $v \mapsto k_1(u_0, v)$ tem um máximo local em $v_0$, logo $(k_1)_v = 0$ e $(k_1)_{vv} \le 0$ em $p$. Analogamente, $(k_2)_u = 0$ e $(k_2)_{uu} \ge 0$ em $p$. Como $k_1 - k_2 \neq 0$, segue que $E_v = G_u = 0$ em $p$. Derivando as relações acima, em relação a $v$ e a $u$ respectivamente, e avaliando em $p$:
 $$ E_{vv} = -\frac{2E\,(k_1)_{vv}}{k_1 - k_2} \ge 0, \qquad G_{uu} = \frac{2G\,(k_2)_{uu}}{k_1 - k_2} \ge 0. $$
 
 Por fim, para uma parametrização com $F = 0$, a curvatura gaussiana é dada por (Proposição \ref{prop:K_ortogonal})
 $$ K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right]. $$
-Em $m$, os termos que contêm $E_v$ ou $G_u$ se anulam, e resta
-$$ K(m) = -\frac{E_{vv} + G_{uu}}{2EG} \le 0. \qedhere $$
+Em $p$, os termos que contêm $E_v$ ou $G_u$ se anulam, e resta
+$$ K(p) = -\frac{E_{vv} + G_{uu}}{2EG} \le 0. \qedhere $$
 \end{proof}
 
 \section{O Teorema de Liebmann}
@@ -181,7 +181,7 @@ Se $S$ é uma superfície compacta e conexa com curvatura gaussiana $K$ constant
 \begin{proof}
 Pelo Teorema \ref{teo:compacta_curvatura}, há um ponto com $K > 0$. Como $K$ é constante, $K>0$ em toda a superfície.
 
-Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $S$. Como $k_1k_2=K>0$, elas nunca se anulam e, como $S$ é conexa, têm sinal constante. Trocando $N$ por $-N$, se necessário, podemos supor que são positivas. Seja $m \in S$ um ponto em que $k_1$ é máxima, que existe porque $S$ é compacta. Como $k_2 = K/k_1$, a função $k_2$ é mínima no mesmo ponto.
+Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $S$. Como $k_1k_2=K>0$, elas nunca se anulam e, como $S$ é conexa, têm sinal constante. Trocando $N$ por $-N$, se necessário, podemos supor que são positivas. Seja $p \in S$ um ponto em que $k_1$ é máxima, que existe porque $S$ é compacta. Como $k_2 = K/k_1$, a função $k_2$ é mínima no mesmo ponto.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15,>=stealth]
@@ -193,16 +193,16 @@ Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $
     \draw[gray,<->] (3.18,.69) -- (3.18,2.48);
     \draw[gray,dotted] (3.18,0) -- (3.18,.66);
     \fill[accentcolor] (3.18,2.54) circle (1.4pt); \fill[maincolor] (3.18,.615) circle (1.4pt);
-    \node[below] at (3.18,0) {$m$};
+    \node[below] at (3.18,0) {$p$};
     \node[accentcolor,above] at (5.6,1.62) {$k_1$}; \node[maincolor,below] at (5.6,.98) {$k_2$};
 \end{tikzpicture}
 
-\nopagebreak\small Se $k_1k_2=K$ é constante, $k_1$ é máxima onde $k_2$ é mínima. Em $m$, a distância entre as duas é a maior possível.
+\nopagebreak\small Se $k_1k_2=K$ é constante, $k_1$ é máxima onde $k_2$ é mínima. Em $p$, a distância entre as duas é a maior possível.
 \end{center}
 
-Se $k_1(m) > k_2(m)$, o Lema de Hilbert (Proposição \ref{prop:hilbert}) daria $K(m) \le 0$, uma contradição. Logo $k_1(m) = k_2(m)$. Então, para todo $p\in S$,
-$$ k_1(p) \le k_1(m) = k_2(m) \le k_2(p) \le k_1(p), $$
-e $k_1(p) = k_2(p)$. Assim, $S$ é totalmente umbílica e, pela Proposição \ref{prop:compacta_umbilica}, é uma esfera. Como $K$ é o inverso do quadrado do raio, o raio é $1/\sqrt{K}$.
+Se $k_1(p) > k_2(p)$, o Lema de Hilbert (Proposição \ref{prop:hilbert}) daria $K(p) \le 0$, uma contradição. Logo $k_1(p) = k_2(p)$. Então, para todo $q\in S$,
+$$ k_1(q) \le k_1(p) = k_2(p) \le k_2(q) \le k_1(q), $$
+e $k_1(q) = k_2(q)$. Assim, $S$ é totalmente umbílica e, pela Proposição \ref{prop:compacta_umbilica}, é uma esfera. Como $K$ é o inverso do quadrado do raio, o raio é $1/\sqrt{K}$.
 \end{proof}
 
 As hipóteses são necessárias. O cilindro tem $K$ constante e não é compacto. E existem superfícies de revolução não compactas com $K=1$ que não são pedaços de esfera: pela fórmula $K=-x''/x$, basta tomar $x(u)=c\cos u$ com $0<c<1$. O caso $c=1$ é a esfera.

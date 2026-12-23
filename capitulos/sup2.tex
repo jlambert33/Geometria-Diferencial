@@ -51,10 +51,10 @@ A demonstração usa o Teorema da Função Inversa.
 %, e é um resultado mais importante para a fundação da teoria das superfícies.
 
 \begin{teo}[Teorema da Função Inversa -- \emph{Análise no $\R^n$}]
-Seja $F: U \to \R^n$ uma função suave, onde $U$ é um aberto de $\R^n$. Suponha que, para um ponto $p \in U$, a matriz Jacobiana $J(F)(p)$ é invertível. Então, existem abertos $V \subset U$ contendo $p$ e $W \subset \R^n$ contendo $F(p)$ tais que a restrição de $F$ a $V$, $F|_V: V \to W$, é um difeomorfismo suave.
+Seja $F: U \to \R^n$ uma função suave, onde $U$ é um aberto de $\R^n$. Suponha que, para um ponto $p \in U$, a matriz jacobiana $J(F)(p)$ é invertível. Então, existem abertos $V \subset U$ contendo $p$ e $W \subset \R^n$ contendo $F(p)$ tais que a restrição de $F$ a $V$, $F|_V: V \to W$, é um difeomorfismo suave.
 \end{teo}
 
-Ou seja, se a matriz Jacobiana é invertível em um ponto, então $F$ é um difeomorfismo perto dele. 
+Ou seja, se a matriz jacobiana é invertível em um ponto, então $F$ é um difeomorfismo perto dele. 
 
 \begin{teo}
     Seja $f: V\subset \R^3\to \R$ uma função suave definida no aberto $V\subset \R^3$. Se $c\in f(V)$ é valor regular de $f$, então a superfície de nível $S=f^{-1}(c)\subset V$ é uma superfície regular.
@@ -65,7 +65,7 @@ Seja $p=(x_0, y_0, z_0) \in S$, ou seja, $f(p)=c$. Como $c$ é valor regular, en
 Vamos definir uma nova função $F: V \to \mathbb{R}^3$ por
 $$F(x,y,z) = (x, y, f(x,y,z)).$$
 
-Esta função é suave, pois suas componentes o são. A matriz Jacobiana de $F$ é
+Esta função é suave, pois suas componentes o são. A matriz jacobiana de $F$ é
 $$ J(F)(x,y,z) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ f_x & f_y & f_z \end{pmatrix}. $$
 
 No ponto $p$, o determinante da Jacobiana é 

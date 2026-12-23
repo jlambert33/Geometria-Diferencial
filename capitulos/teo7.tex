@@ -102,7 +102,7 @@ Assim, $\{Z, W, N\}$ é uma base ortonormal positiva de $\mathbb{R}^3$ em cada p
 
 Ao longo dos arcos regulares de $\gamma$, denote $Z(s)=Z(\gamma(s))$ e $W(s)=W(\gamma(s))$. O vetor tangente unitário $\gamma'(s)$ se escreve como
 \[ \gamma'(s) = \cos\varphi(s) Z(s) + \sen\varphi(s) W(s), \]
-onde $\varphi(s)$ é uma função diferenciável que mede o ângulo entre $Z$ e $\gamma'$.
+onde $\varphi(s)$ é uma função suave que mede o ângulo entre $Z$ e $\gamma'$.
 O vetor $V = N \times \gamma'$, que aponta para o interior de $R$, é
 \[ V(s) = N \times (\cos\varphi Z + \sen\varphi W) = \cos\varphi W - \sen\varphi Z. \]
 
@@ -202,8 +202,8 @@ Um subconjunto $R \subset S$ é chamado de \textbf{região regular} se é compac
 A triangulação e a característica de Euler de uma região regular $R$ são definidas como na Aula \ref{ch:gauss_bonnet}, e $\chi(R)$ também não depende da triangulação. Por exemplo, uma região simples pode ser formada por um único triângulo, com $V=3$, $E=3$ e $F=1$, e por isso $\chi(R)=1$. Uma coroa circular, ou uma faixa de um cilindro, pode ser dividida em dois quadriláteros, com $V=4$, $E=6$ e $F=2$, e por isso $\chi(R)=0$.
 
 \begin{teo}[Gauss-Bonnet Global]\index{Teorema!de Gauss-Bonnet Global}
-Seja $R \subset S$ uma região regular em uma superfície orientada $S$. Suponha que $\partial R$ é formada pelas curvas $\gamma_1, \dots, \gamma_p$, orientadas positivamente em relação a $R$, e sejam $\theta_1, \dots, \theta_m$ os ângulos externos nos seus vértices. Então:
-\[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi \chi(R). \]
+Seja $R \subset S$ uma região regular em uma superfície orientada $S$. Suponha que $\partial R$ é formada pelas curvas $\gamma_1, \dots, \gamma_n$, orientadas positivamente em relação a $R$, e sejam $\theta_1, \dots, \theta_m$ os ângulos externos nos seus vértices. Então:
+\[ \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi \chi(R). \]
 \end{teo}
 \begin{proof}
 A demonstração segue a da Aula \ref{ch:gauss_bonnet}, com o teorema local no lugar da fórmula dos triângulos geodésicos, e está no Apêndice \ref{ap:gauss-bonnet}. As integrais de $k_g$ ao longo das arestas internas se cancelam, pois cada uma delas é percorrida em sentidos opostos pelos dois triângulos a que pertence. As arestas contidas em $\partial R$ pertencem a um só triângulo, e as suas integrais permanecem.
@@ -426,7 +426,7 @@ Seja $R$ a coroa do plano limitada pelos círculos de raios $a<b$ centrados na o
 % \begin{enumerate}
 %     \item \textbf{Integrais de Área:} A aditividade da integral dupla garante que $\sum_{j=1}^{F} \iint_{T_j} K \, dA = \iint_{R} K \, dA$.
 %     \item \textbf{Integrais de Linha:} O conjunto de arestas da triangulação é particionado em arestas internas ($E_{int}$) e arestas de fronteira ($E_{ext} \subset \partial R$). Cada aresta interna é partilhada por exatamente dois triângulos adjacentes, os quais induzem orientações opostas sobre a aresta. Consequentemente, as integrais da curvatura geodésica $k_g$ ao longo das arestas internas cancelam-se na soma global. Restam apenas as integrais sobre as arestas que compõem $\partial R$:
-%     \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds = \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds. \]
+%     \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds = \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds. \]
 %     \item \textbf{Soma dos Ângulos Internos:} Particionamos os vértices em internos ($V_{int}$) e vértices na fronteira ($V_{ext}$). 
 %     A soma de todos os ângulos internos convergentes num vértice interno é exatamente $2\pi$. 
 %     Para um vértice $v_i \in \partial R$, a soma dos ângulos internos depende da regularidade da curva de fronteira naquele ponto. Se $v_i$ for um vértice de $\partial R$ com ângulo externo $\theta_i$, a soma dos ângulos internos dos triângulos incidentes em $v_i$ é $\pi - \theta_i$. Se $v_i$ for um ponto regular de $\partial R$ inserido apenas por conveniência da triangulação, o ângulo externo é $\theta = 0$, e a soma dos ângulos internos é $\pi$. 
@@ -434,9 +434,9 @@ Seja $R$ a coroa do plano limitada pelos círculos de raios $a<b$ centrados na o
 %     \[ \sum_{j=1}^{F} \sum_{k=1}^{3} \gamma_{jk} = 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i. \]
 % \end{enumerate}
 % Substituindo estas avaliações na soma global:
-% \[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA - \left( 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i \right) = -\pi F. \]
+% \[ \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA - \left( 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i \right) = -\pi F. \]
 % Rearranjando os termos:
-% \[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi V_{int} + \pi V_{ext} - \pi F. \]
+% \[ \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi V_{int} + \pi V_{ext} - \pi F. \]
 % Para reduzir o lado direito à Característica de Euler $\chi(R)$, evocamos as relações de Euler para a triangulação. Como cada face possui três arestas e as arestas internas são contadas duas vezes, temos $3F = 2E_{int} + E_{ext}$. Além disso, como a fronteira $\partial R$ é composta por curvas fechadas particionadas pelas arestas e vértices externos, $E_{ext} = V_{ext}$. Temos $E = E_{int} + E_{ext}$ e $V = V_{int} + V_{ext}$. Assim,
 % \begin{align*}
 %     2\pi V_{int} + \pi V_{ext} - \pi F &= \pi (2V_{int} + V_{ext}) - 2\pi F \\
@@ -467,7 +467,7 @@ Seja $R$ a coroa do plano limitada pelos círculos de raios $a<b$ centrados na o
 % % ---------------------------------------------------------
 % \begin{teo}[Gauss-Bonnet Global]\index{Teorema!de Gauss-Bonnet Global}
 % Seja $R \subset S$ uma região regular e orientada, com $\partial R = C_1 \cup \dots \cup C_p$. Sejam $\theta_1, \dots, \theta_m$ o conjunto de todos os ângulos externos dos vértices em $\partial R$. Então:
-% \[ \sum_{l=1}^{p} \int_{C_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi \chi(R). \]
+% \[ \sum_{l=1}^{n} \int_{C_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi \chi(R). \]
 % \end{teo}
 % \begin{proof}
 % Consideremos uma triangulação $\mathcal{T}$ de $R$ suficientemente refinada para que cada triângulo $T_j \in \mathcal{T}$ esteja inteiramente contido no domínio de uma única parametrização ortogonal. Sejam $F$ o número de faces, $E$ o número de arestas e $V$ o número de vértices desta triangulação. Sabemos que $\chi(R) = F - E + V$.
@@ -480,16 +480,16 @@ Seja $R$ a coroa do plano limitada pelos círculos de raios $a<b$ centrados na o
 %     \item \textbf{Curvatura Gaussiana:} A soma das integrais de área sobre cada face $T_j$ reconstitui exatamente a integral sobre toda a região $R$:
 %     \[ \sum_{j=1}^{F} \iint_{T_j} K \, dA = \iint_{R} K \, dA. \]
 %     \item \textbf{Curvatura Geodésica:} As arestas da triangulação dividem-se em internas ($E_i$) e externas ($E_e \subset \partial R$). Cada aresta interna é compartilhada por exatamente dois triângulos adjacentes. Como a orientação positiva de cada triângulo induz orientações opostas na aresta comum, as integrais de linha da curvatura geodésica $k_g$ ao longo das arestas internas cancelam-se mutuamente. Sobram apenas as integrais sobre as arestas externas, que compõem $\partial R$:
-%     \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds = \sum_{l=1}^{p} \int_{C_l} k_g(s) \, ds. \]
+%     \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds = \sum_{l=1}^{n} \int_{C_l} k_g(s) \, ds. \]
 %     \item \textbf{Soma dos Ângulos:} Em vez de trabalhar com os ângulos externos $\theta_{jk}$, utilizaremos os ângulos internos $\phi_{jk} = \pi - \theta_{jk}$. A soma para todos os triângulos é:
 %     \[ \sum_{j=1}^{F}\sum_{k=1}^{3} \theta_{jk} = 3\pi F - \sum_{j=1}^{F}\sum_{k=1}^{3} \phi_{jk}. \]
 %     Os vértices dividem-se em internos ($V_i$) e externos ($V_e$). A soma de todos os ângulos internos incidentes em um vértice interno forma um círculo completo ($2\pi$). Num vértice externo (pertencente a $\partial R$), a soma dos ângulos internos forma o ângulo interno total da região naquele ponto, que é $\pi - \theta_m$. Assim:
 %     \[ \sum_{j=1}^{F}\sum_{k=1}^{3} \phi_{jk} = 2\pi V_i + \pi V_e - \sum_{m} \theta_m. \]
 % \end{enumerate}
 % Substituindo estas três relações na soma global, obtemos:
-% \[ \sum_{l=1}^{p} \int_{C_l} k_g(s) \, ds + \iint_{R} K \, dA + 3\pi F - \left( 2\pi V_i + \pi V_e - \sum \theta_m \right) = 2\pi F. \]
+% \[ \sum_{l=1}^{n} \int_{C_l} k_g(s) \, ds + \iint_{R} K \, dA + 3\pi F - \left( 2\pi V_i + \pi V_e - \sum \theta_m \right) = 2\pi F. \]
 % Rearranjando os termos:
-% \[ \sum_{l=1}^{p} \int_{C_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum \theta_m = \pi (2 V_i + V_e) - \pi F. \]
+% \[ \sum_{l=1}^{n} \int_{C_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum \theta_m = \pi (2 V_i + V_e) - \pi F. \]
 % Para concluir, evocamos as relações combinatórias da triangulação: $3F = 2E_i + E_e$ (cada face tem 3 arestas, as internas são contadas duas vezes) e $E_e = V_e$ (a fronteira é um conjunto de curvas fechadas). Substituindo com cuidado algébrico, demonstramos que o lado direito simplifica para $2\pi(F - E + V)$, o que estabelece o resultado de que a integral totalimenta a topologia $2\pi\chi(R)$.
 % \end{proof}
 % %\section{Aplicações e Consequências Geométricas}

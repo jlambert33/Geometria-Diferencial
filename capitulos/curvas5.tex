@@ -156,9 +156,9 @@ $$ A(\gamma) = \oint_{\gamma} -y \, dx = -\int_0^\ell y(s)x'(s) \, ds. $$
 A igualdade ocorre se, e somente se, $\gamma$ é uma circunferência. \end{teo} 
 \begin{proof}
 %Ver Pressley \cite{pressley2010}, Teorema 3.2.2.    
-Seja $\gamma(s) = (x(s), y(s))$ a curva p.p.c.a. orientada positivamente. Como o traço da curva é um conjunto compacto, a função coordenada $x(s)$ atinge máximo e mínimo. A menos de uma translação e reparametrização, podemos assumir que o mínimo ocorre em $s = 0$, com $x(0) = -R$, e o máximo em $s = s_1$, com $x(s_1) = R$, de modo que a origem do sistema de coordenadas seja o ponto médio do segmento que une esses extremos no eixo $x$. 
+Seja $\gamma(s) = (x(s), y(s))$ a curva p.p.c.a. orientada positivamente. Como o traço da curva é um conjunto compacto, a função coordenada $x(s)$ atinge máximo e mínimo. A menos de uma translação e reparametrização, podemos assumir que o mínimo ocorre em $s = 0$, com $x(0) = -r$, e o máximo em $s = s_1$, com $x(s_1) = r$, de modo que a origem do sistema de coordenadas seja o ponto médio do segmento que une esses extremos no eixo $x$. 
 
-Defina uma curva auxiliar $\tilde{\gamma}(s) = (\tilde{x}(s), \tilde{y}(s))$ com $\tilde{x}(s) = x(s)$ e $\tilde{x}(s)^2 + \tilde{y}(s)^2 = R^2$, tomando $\tilde y\leq0$ em $[0,s_1]$ e $\tilde y\geq0$ em $[s_1,\ell]$. Ela percorre a circunferência de raio $R$ centrada na origem, com a mesma coordenada $x$ de $\gamma$ em cada instante.
+Defina uma curva auxiliar $\tilde{\gamma}(s) = (\tilde{x}(s), \tilde{y}(s))$ com $\tilde{x}(s) = x(s)$ e $\tilde{x}(s)^2 + \tilde{y}(s)^2 = r^2$, tomando $\tilde y\leq0$ em $[0,s_1]$ e $\tilde y\geq0$ em $[s_1,\ell]$. Ela percorre a circunferência de raio $r$ centrada na origem, com a mesma coordenada $x$ de $\gamma$ em cada instante.
 
 \begin{center}
 \begin{tikzpicture}[scale=1,>=stealth,line width=0.6pt,line join=round,line cap=round]
@@ -177,53 +177,53 @@ Defina uma curva auxiliar $\tilde{\gamma}(s) = (\tilde{x}(s), \tilde{y}(s))$ com
     \fill (0.620,-1.366) circle (1.4pt) node[below right=-1pt] {$\tilde\gamma(s)$};
     \fill (-1.500,3.100) circle (1.4pt) node[left] {$s=0$};
     \fill (1.500,3.100) circle (1.4pt) node[right] {$s=s_1$};
-    \node[below left] at (-1.500,0.000) {$-R$};
-    \node[below right] at (1.500,0.000) {$R$};
+    \node[below left] at (-1.500,0.000) {$-r$};
+    \node[below right] at (1.500,0.000) {$r$};
 \end{tikzpicture}
 
 \nopagebreak\small A curva $\gamma$ e a circunferência auxiliar $\tilde\gamma$. Para cada $s$, os pontos $\gamma(s)$ e $\tilde\gamma(s)$ têm a mesma coordenada $x$. Para facilitar a leitura, $\gamma$ foi deslocada para cima.
 \end{center}
 
-Pelo Teorema de Green, a área $A(\gamma)$ da região delimitada por $\gamma$ e a área $A(\tilde\gamma)=\pi R^2$ da circunferência auxiliar são dadas por:
+Pelo Teorema de Green, a área $A(\gamma)$ da região delimitada por $\gamma$ e a área $A(\tilde\gamma)=\pi r^2$ da circunferência auxiliar são dadas por:
 \begin{align*}
 A(\gamma) &= \int_0^\ell x(s) y'(s) \, ds, \\
 A(\tilde\gamma) &= -\int_0^\ell \tilde{y}(s) \tilde{x}'(s) \, ds = -\int_0^\ell \tilde{y}(s) x'(s) \, ds.
 \end{align*}
 
 Somando as duas equações, obtemos:
-$$A(\gamma) + \pi R^2 = \int_0^\ell \left[ x(s) y'(s) - \tilde{y}(s) x'(s) \right] \, ds.$$
+$$A(\gamma) + \pi r^2 = \int_0^\ell \left[ x(s) y'(s) - \tilde{y}(s) x'(s) \right] \, ds.$$
 
 Aplicamos a desigualdade de Cauchy-Schwarz $|w_1\cdot w_2|\leq \|w_1\|\|w_2\|$ aos vetores $(x(s), \tilde{y}(s))$ e $(y'(s), -x'(s))$ no $\mathbb{R}^2$ e obtemos:
-$$x(s) y'(s) - \tilde{y}(s) x'(s) \leq \sqrt{x(s)^2 + \tilde{y}(s)^2} \sqrt{y'(s)^2 + x'(s)^2} = R.$$
+$$x(s) y'(s) - \tilde{y}(s) x'(s) \leq \sqrt{x(s)^2 + \tilde{y}(s)^2} \sqrt{y'(s)^2 + x'(s)^2} = r.$$
 
 Substituindo esses valores na integral:
-$$A(\gamma) + \pi R^2 \leq \int_0^\ell R\, ds = \ell R.$$
+$$A(\gamma) + \pi r^2 \leq \int_0^\ell r\, ds = \ell r.$$
 
-Agora, aplicamos a desigualdade entre as médias aritmética e geométrica para os números reais positivos $A(\gamma)$ e $\pi R^2$:
-$$2 \sqrt{A(\gamma) \pi R^2} \leq A(\gamma) + \pi R^2 \leq \ell R.$$
+Agora, aplicamos a desigualdade entre as médias aritmética e geométrica para os números reais positivos $A(\gamma)$ e $\pi r^2$:
+$$2 \sqrt{A(\gamma) \pi r^2} \leq A(\gamma) + \pi r^2 \leq \ell r.$$
 
 Elevando a desigualdade aos extremos ao quadrado e simplificando:
-$$4 A(\gamma) \pi R^2 \leq \ell^2 R^2 \implies A(\gamma) \leq \frac{\ell^2}{4\pi}.$$
+$$4 A(\gamma) \pi r^2 \leq \ell^2 r^2 \implies A(\gamma) \leq \frac{\ell^2}{4\pi}.$$
 
-Para analisar o caso de igualdade $A(\gamma) = \frac{\ell^2}{4\pi}$, é necessário que a igualdade seja satisfeita tanto na desigualdade das médias quanto na desigualdade de Cauchy-Schwarz. A igualdade nas médias implica $A(\gamma) = \pi R^2$ e, consequentemente, $\ell = 2\pi R$.
+Para analisar o caso de igualdade $A(\gamma) = \frac{\ell^2}{4\pi}$, é necessário que a igualdade seja satisfeita tanto na desigualdade das médias quanto na desigualdade de Cauchy-Schwarz. A igualdade nas médias implica $A(\gamma) = \pi r^2$ e, consequentemente, $\ell = 2\pi r$.
 
 %A igualdade em Cauchy-Schwarz exige que os vetores $(x(s), \tilde{y}(s))$ e $(y'(s), -x'(s))$ sejam linearmente dependentes para todo $s$. Como ambos possuem normas constantes $R$ e $1$, respectivamente, concluímos que $(x(s), \tilde{y}(s)) = \pm R (y'(s), -x'(s))$. 
 
-A igualdade na desigualdade de Cauchy-Schwarz exige que os vetores $(x(s), \tilde{y}(s))$ e $(y'(s), -x'(s))$ sejam linearmente dependentes para todo $s$. Como suas normas são $R$ e $1$, respectivamente, concluímos que $(x(s), \tilde{y}(s)) = R (y'(s), -x'(s))$. Em particular, comparando a primeira coordenada, obtemos a relação:
-$$ y'(s) = \frac{1}{R} x(s). $$
+A igualdade na desigualdade de Cauchy-Schwarz exige que os vetores $(x(s), \tilde{y}(s))$ e $(y'(s), -x'(s))$ sejam linearmente dependentes para todo $s$. Como suas normas são $r$ e $1$, respectivamente, concluímos que $(x(s), \tilde{y}(s)) = r (y'(s), -x'(s))$. Em particular, comparando a primeira coordenada, obtemos a relação:
+$$ y'(s) = \frac{1}{r} x(s). $$
 
-O mesmo argumento pode ser feito com a coordenada $y$. Depois de uma translação vertical, ela varia de $-r$ a $r$, e a igualdade dá $A(\gamma) = \pi r^2$. Logo $r = R$ e, de forma análoga,
-$$ x'(s) = -\frac{1}{R} y(s). $$
+O mesmo argumento pode ser feito com a coordenada $y$. Depois de uma translação vertical, ela varia de $-\rho$ a $\rho$, e a igualdade dá $A(\gamma) = \pi \rho^2$. Logo $\rho = r$ e, de forma análoga,
+$$ x'(s) = -\frac{1}{r} y(s). $$
 
 % Podemos efetuar a mesma construção geométrica para o máximo e o mínimo de $y(s)$, com $y$ variando de $-r$ a $r$. Refazendo o argumento para esta escolha, temos que $\pi r^2=\piR^2$, isto é, $r=R$. Assim, obtemos de forma análoga a relação:
 % $$ x'(s) = -\frac{1}{R} y(s). $$
 
 Lembrando que $\gamma$ está parametrizada por comprimento de arco, a norma do seu vetor tangente é unitária, isto é, $x'(s)^2 + y'(s)^2 = 1$. Substituindo as duas relações obtidas nesta identidade, temos:
-$$ 1 = (x')^2 + (y')^2 = \left(-\frac{1}{R}y\right)^2 + \left(\frac{1}{R}x\right)^2 = \frac{1}{R^2} (x^2 + y^2). $$
+$$ 1 = (x')^2 + (y')^2 = \left(-\frac{1}{r}y\right)^2 + \left(\frac{1}{r}x\right)^2 = \frac{1}{r^2} (x^2 + y^2). $$
 
-Multiplicando ambos os lados por $R^2$, concluímos que:
-$$ x(s)^2 + y(s)^2 = R^2, $$
-o que estabelece que o traço de $\gamma$ é um círculo de raio $R$ centrado na origem.
+Multiplicando ambos os lados por $r^2$, concluímos que:
+$$ x(s)^2 + y(s)^2 = r^2, $$
+o que estabelece que o traço de $\gamma$ é um círculo de raio $r$ centrado na origem.
 \end{proof}
 
 %Este teorema é um resultado clássico que estabelece que, entre todas as curvas com um dado comprimento, o círculo é a que possui a maior área interior.
@@ -296,7 +296,7 @@ Suponha, por absurdo, que a derivada $\ksinal'(s)$ mude de sinal apenas em $p$ e
 
 %Seja $K \subset \mathbb{R}^2$ a região compacta e convexa cujo bordo é a curva $\gamma$. Sejam $p$ e $q$ dois pontos distintos em $\gamma$. Pela proposição anterior, o segmento de reta $[p,q]$ está inteiramente contido no interior de $K$.
 
-Considere a reta $R$ que passa por $p$ e $q$. Ela divide o plano em dois semiplanos. Pela convexidade, o segmento de reta $[p,q]$ deve estar contido na região fechada delimitada por $\gamma$. Note que $R$ não pode intersectar o bordo $\gamma$ em nenhum outro ponto $r$ além de $p$ e $q$. Caso contrário, na vizinhança de $r$, não teríamos convexidade da região.
+Considere a reta $L$ que passa por $p$ e $q$. Ela divide o plano em dois semiplanos. Pela convexidade, o segmento de reta $[p,q]$ deve estar contido na região fechada delimitada por $\gamma$. Note que $L$ não pode intersectar a curva $\gamma$ em nenhum outro ponto além de $p$ e $q$. Caso contrário, na vizinhança desse ponto, não teríamos convexidade da região.
 
 Logo, os pontos $p$ e $q$ dividem $\gamma$ em exatamente dois arcos, $C_1$ e $C_2$ e cada um deve estar inteiramente contido em um dos semiplanos.
 
@@ -304,7 +304,7 @@ Logo, os pontos $p$ e $q$ dividem $\gamma$ em exatamente dois arcos, $C_1$ e $C_
 \begin{tikzpicture}[scale=1,>=stealth,line width=0.6pt,line join=round,line cap=round]
     \fill[maincolor!12] plot coordinates {(1.644,0.635) (1.569,0.709) (1.485,0.777) (1.394,0.841) (1.245,0.928) (1.139,0.978) (0.971,1.043) (0.854,1.079) (0.673,1.121) (0.549,1.141) (0.362,1.161) (0.237,1.166) (0.050,1.164) (-0.073,1.155) (-0.254,1.132) (-0.428,1.098) (-0.595,1.053) (-0.753,1.000) (-0.900,0.938) (-1.036,0.870) (-1.159,0.795) (-1.270,0.715) (-1.369,0.631) (-1.454,0.543) (-1.525,0.453) (-1.583,0.361) (-1.627,0.267) (-1.658,0.172) (-1.676,0.076) (-1.678,-0.052) (-1.664,-0.148) (-1.636,-0.243) (-1.595,-0.338)} -- cycle;
     \fill[accentcolor!10] plot coordinates {(-1.595,-0.338) (-1.557,-0.406) (-1.511,-0.473) (-1.429,-0.571) (-1.331,-0.665) (-1.217,-0.755) (-1.041,-0.867) (-0.892,-0.942) (-0.730,-1.008) (-0.556,-1.065) (-0.371,-1.110) (-0.177,-1.143) (0.023,-1.162) (0.159,-1.167) (0.365,-1.161) (0.569,-1.139) (0.771,-1.100) (0.901,-1.065) (1.089,-0.999) (1.264,-0.918) (1.424,-0.821) (1.521,-0.749) (1.649,-0.631) (1.722,-0.546) (1.811,-0.411) (1.856,-0.317) (1.889,-0.220) (1.902,-0.171) (1.917,-0.072) (1.920,0.028) (1.916,0.077) (1.900,0.176) (1.872,0.274) (1.808,0.416) (1.751,0.507) (1.644,0.635)} -- cycle;
-    \draw[thick] (-2.361,-0.568) -- (2.506,0.894) node[right] {$R$};
+    \draw[thick] (-2.361,-0.568) -- (2.506,0.894) node[right] {$L$};
     \draw[maincolor,very thick] plot coordinates {(1.644,0.635) (1.569,0.709) (1.485,0.777) (1.394,0.841) (1.245,0.928) (1.139,0.978) (0.971,1.043) (0.854,1.079) (0.673,1.121) (0.549,1.141) (0.362,1.161) (0.237,1.166) (0.050,1.164) (-0.073,1.155) (-0.254,1.132) (-0.428,1.098) (-0.595,1.053) (-0.753,1.000) (-0.900,0.938) (-1.036,0.870) (-1.159,0.795) (-1.270,0.715) (-1.369,0.631) (-1.454,0.543) (-1.525,0.453) (-1.583,0.361) (-1.627,0.267) (-1.658,0.172) (-1.676,0.076) (-1.678,-0.052) (-1.664,-0.148) (-1.636,-0.243) (-1.595,-0.338)};
     \draw[accentcolor,very thick] plot coordinates {(-1.595,-0.338) (-1.557,-0.406) (-1.511,-0.473) (-1.429,-0.571) (-1.331,-0.665) (-1.217,-0.755) (-1.041,-0.867) (-0.892,-0.942) (-0.730,-1.008) (-0.556,-1.065) (-0.371,-1.110) (-0.177,-1.143) (0.023,-1.162) (0.159,-1.167) (0.365,-1.161) (0.569,-1.139) (0.771,-1.100) (0.901,-1.065) (1.089,-0.999) (1.264,-0.918) (1.424,-0.821) (1.521,-0.749) (1.649,-0.631) (1.722,-0.546) (1.811,-0.411) (1.856,-0.317) (1.889,-0.220) (1.902,-0.171) (1.917,-0.072) (1.920,0.028) (1.916,0.077) (1.900,0.176) (1.872,0.274) (1.808,0.416) (1.751,0.507) (1.644,0.635)};
     \fill (1.644,0.635) circle (1.4pt) node[above right] {$p$};
@@ -315,13 +315,13 @@ Logo, os pontos $p$ e $q$ dividem $\gamma$ em exatamente dois arcos, $C_1$ e $C_
     \node[] at (0.450,-0.350) {\small$f<0$};
 \end{tikzpicture}
 
-\nopagebreak\small A reta $R$ divide a curva nos arcos $C_1$ e $C_2$. A função $f$, definida a seguir, tem sinais opostos nos dois.
+\nopagebreak\small A reta $L$ divide a curva nos arcos $C_1$ e $C_2$. A função $f$, definida a seguir, tem sinais opostos nos dois.
 \end{center}
 
 
-Podemos representar a reta $R$ por uma equação da forma $v \cdot (x, y) = c$, onde $v \in \mathbb{R}^2$ é um vetor normal a $R$ e $c \in \mathbb{R}$ é uma constante. Definimos:
+Podemos representar a reta $L$ por uma equação da forma $v \cdot (x, y) = c$, onde $v \in \mathbb{R}^2$ é um vetor normal a $L$ e $c \in \mathbb{R}$ é uma constante. Definimos:
 $$ f(s) = v \cdot \gamma(s) - c, $$
-que mede a ``distância orientada'' (a menos da norma de $v$) do ponto $\gamma(s)$ à reta $R$. 
+que mede a ``distância orientada'' (a menos da norma de $v$) do ponto $\gamma(s)$ à reta $L$. 
 
 %Pela separação espacial dos arcos estipulada pela convexidade, 
 

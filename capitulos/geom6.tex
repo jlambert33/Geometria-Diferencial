@@ -16,7 +16,7 @@ Como $\mathcal{W}_p$ é auto-adjunto, podemos aplicar o seguinte resultado:
 Todo operador auto-adjunto em um espaço vetorial real de dimensão finita possui apenas autovalores reais e é diagonalizável em relação a uma base ortonormal de autovetores.
 \end{teo}
 
-Como $T_pS$ tem dimensão 2, o operador $\mathcal{W}_p$ tem dois autovalores reais, que podem ser iguais, e existe uma base ortonormal $\{t_1, t_2\}$ de $T_pS$ formada por autovetores.
+Como $T_pS$ tem dimensão 2, o operador $\mathcal{W}_p$ tem dois autovalores reais, que podem ser iguais, e existe uma base ortonormal $\{e_1, e_2\}$ de $T_pS$ formada por autovetores.
 
 % Relembramos que a Segunda Forma Fundamental, ${\II}_p(v, w) = \langle W(v), w \rangle$ (onde $\langle \cdot, \cdot \rangle$ é o produto interno restrito ao plano tangente), é uma forma bilinear simétrica. Esta simetria implica que a aplicação de Weingarten $W_p: T_pS \to T_pS$ é um operador auto-adjunto (ou autônomo).
 
@@ -24,10 +24,10 @@ Como $T_pS$ tem dimensão 2, o operador $\mathcal{W}_p$ tem dois autovalores rea
 
 \begin{defic}[Curvaturas Principais e Vetores Principais]
 \index{Curvatura!principal}\index{Vetor!principal}
-Seja $\mathcal W: T_pS \to T_pS$ a aplicação de Weingarten em um ponto $p \in S$. Os autovalores de $\mathcal{W}$, $k_1$ e $k_2$ são chamados de \defsymbol{k_1, k_2}{curvaturas principais}\textbf{curvaturas principais} de $S$ em $p$. Os autovetores associados, $t_1$ e $t_2$, são chamados de \defsymbol{t_1, t_2}{vetores principais}\textbf{vetores principais}.
+Seja $\mathcal W: T_pS \to T_pS$ a aplicação de Weingarten em um ponto $p \in S$. Os autovalores de $\mathcal{W}$, $k_1$ e $k_2$ são chamados de \defsymbol{k_1, k_2}{curvaturas principais}\textbf{curvaturas principais} de $S$ em $p$. Os autovetores associados, $e_1$ e $e_2$, são chamados de \defsymbol{e_1, e_2}{vetores principais}\textbf{vetores principais}.
 \end{defic}
 
-Se as curvaturas principais $k_1$ e $k_2$ são distintas ($k_1 \neq k_2$), os vetores principais $t_1$ e $t_2$ são necessariamente ortogonais. Mesmo que sejam iguais, podemos sempre encontrar uma base ortonormal de vetores principais.
+Se as curvaturas principais $k_1$ e $k_2$ são distintas ($k_1 \neq k_2$), os vetores principais $e_1$ e $e_2$ são necessariamente ortogonais. Mesmo que sejam iguais, podemos sempre encontrar uma base ortonormal de vetores principais.
 
 \begin{prop}
 As curvaturas gaussiana $K$ e média $H$ são dadas pelas curvaturas principais:
@@ -36,7 +36,7 @@ K = k_1 k_2 \quad \text{ e } \quad H = \frac{1}{2}(k_1 + k_2).
 \end{equation*}
 \end{prop}
 \begin{proof}
-Basta notar que, ao escolhermos a base ortonormal de vetores principais $\{t_1, t_2\}$, a matriz de $\mathcal W$ nesta base é diagonal. A curvatura gaussiana é dada por:
+Basta notar que, ao escolhermos a base ortonormal de vetores principais $\{e_1, e_2\}$, a matriz de $\mathcal W$ nesta base é diagonal. A curvatura gaussiana é dada por:
 $$ K = \det(\mathcal W) = k_1 k_2.$$
 A curvatura média é dada por:
 \begin{equation*}
@@ -47,19 +47,19 @@ H = \frac{1}{2}\tr(\mathcal W) = \frac{1}{2}(k_1 + k_2). \qedhere
 Conhecidas as curvaturas principais, o Teorema de Euler dá a curvatura normal em qualquer direção.
 
 \begin{teo}[Teorema de Euler]\index{Teorema!de Euler}
-Seja $S$ uma superfície orientada e $k_1, k_2$ suas curvaturas principais nos vetores principais ortogonais $t_1$ e $t_2$. A curvatura normal $k_n(\gammap)$ de uma curva $\gamma$ p.p.c.a. que passa por $p$ é dada por:
+Seja $S$ uma superfície orientada e $k_1, k_2$ suas curvaturas principais nos vetores principais ortogonais $e_1$ e $e_2$. A curvatura normal $k_n(\gammap)$ de uma curva $\gamma$ p.p.c.a. que passa por $p$ é dada por:
 $$ k_n = k_1 \cos^2 \theta + k_2 \sen^2 \theta,$$
-onde $\theta$ é o ângulo (orientado) entre o vetor principal $t_1$ e $\gammap$.
+onde $\theta$ é o ângulo (orientado) entre o vetor principal $e_1$ e $\gammap$.
 \end{teo}
 \begin{proof}
-Podemos assumir que $\{t_1, t_2\}$ é uma base ortonormal de $T_pS$. Seja $\gammap$ o vetor tangente unitário na direção desejada. Ele pode ser escrito como uma combinação linear da base:
-$$ \gammap = \cos \theta \cdot t_1 + \sen \theta \cdot t_2. $$
+Podemos assumir que $\{e_1, e_2\}$ é uma base ortonormal de $T_pS$. Seja $\gammap$ o vetor tangente unitário na direção desejada. Ele pode ser escrito como uma combinação linear da base:
+$$ \gammap = \cos \theta \cdot e_1 + \sen \theta \cdot e_2. $$
 A curvatura normal $k_n(\gammap)$ é dada pela Segunda Forma Fundamental avaliada em $\gammap$:
 $$ k_n = \II_p(\gammap) = \langle \mathcal W(\gammap), \gammap \rangle.$$
 Substituindo $\gammap$:
-\begin{align*} k_n &= \langle \mathcal W(\cos \theta\cdot t_1 + \sen \theta\cdot t_2), \cos \theta\cdot t_1 + \sen \theta\cdot t_2 \rangle \\ &= \langle \cos \theta\cdot \mathcal W(t_1) + \sen \theta \cdot \mathcal W(t_2), \cos \theta \cdot t_1 + \sen \theta \cdot t_2 \rangle \end{align*}
-Como $t_1$ e $t_2$ são autovetores, temos $\mathcal W(t_1) = k_1 t_1$ e $\mathcal W(t_2) = k_2 t_2$:
-$$ k_n = \langle k_1 \cos \theta \cdot t_1 + k_2\sen \theta \cdot t_2, \cos \theta\cdot t_1 + \sen \theta\cdot t_2 \rangle $$
+\begin{align*} k_n &= \langle \mathcal W(\cos \theta\cdot e_1 + \sen \theta\cdot e_2), \cos \theta\cdot e_1 + \sen \theta\cdot e_2 \rangle \\ &= \langle \cos \theta\cdot \mathcal W(e_1) + \sen \theta \cdot \mathcal W(e_2), \cos \theta \cdot e_1 + \sen \theta \cdot e_2 \rangle \end{align*}
+Como $e_1$ e $e_2$ são autovetores, temos $\mathcal W(e_1) = k_1 e_1$ e $\mathcal W(e_2) = k_2 e_2$:
+$$ k_n = \langle k_1 \cos \theta \cdot e_1 + k_2\sen \theta \cdot e_2, \cos \theta\cdot e_1 + \sen \theta\cdot e_2 \rangle $$
 Usando as propriedades de ortonormalidade da base:
 $$ k_n = k_1 \cos^2 \theta + k_2 \sen^2 \theta.$$
 \end{proof}
@@ -67,7 +67,7 @@ $$ k_n = k_1 \cos^2 \theta + k_2 \sen^2 \theta.$$
 O Teorema de Euler nos permite determinar os valores extremos da curvatura normal.
 
 \begin{prop}
-As curvaturas principais $k_1$ e $k_2$ em um ponto $p \in S$ são os valores máximo e mínimo da curvatura normal $k_n$. Os vetores principais $t_1$ e $t_2$ são os vetores tangentes unitários (direções) onde esses extremos são atingidos.
+As curvaturas principais $k_1$ e $k_2$ em um ponto $p \in S$ são os valores máximo e mínimo da curvatura normal $k_n$. Os vetores principais $e_1$ e $e_2$ são os vetores tangentes unitários (direções) onde esses extremos são atingidos.
 \end{prop}
 \begin{proof}
 Seja $k_n = k_1 \cos^2 \theta + k_2 \sen^2 \theta$. Podemos reescrever a expressão usando a identidade $\cos^2 \theta = 1 - \sen^2 \theta$:
@@ -77,8 +77,8 @@ Se $k_1 = k_2$, então $k_n(\theta) = k_1$ para todo $\theta$, e a curvatura nor
 
 Suponha, sem perda de generalidade, que $k_1 < k_2$. Como $0 \le \sen^2 \theta \le 1$:
 \begin{itemize}
-    \item O mínimo ocorre quando $\sen^2 \theta = 0$, ou seja, $\theta = 0$ ou $\theta = \pi$. O valor mínimo é $k_n = k_1$. Esta direção corresponde ao vetor principal $t_1$.
-    \item O máximo ocorre quando $\sen^2 \theta = 1$, ou seja, $\theta = \frac{\pi}{2}$ ou $\theta = \frac{3\pi}{2}$. O valor máximo é $k_n = k_1 + (k_2 - k_1) = k_2$. Esta direção corresponde ao vetor principal $t_2$.\qedhere
+    \item O mínimo ocorre quando $\sen^2 \theta = 0$, ou seja, $\theta = 0$ ou $\theta = \pi$. O valor mínimo é $k_n = k_1$. Esta direção corresponde ao vetor principal $e_1$.
+    \item O máximo ocorre quando $\sen^2 \theta = 1$, ou seja, $\theta = \frac{\pi}{2}$ ou $\theta = \frac{3\pi}{2}$. O valor máximo é $k_n = k_1 + (k_2 - k_1) = k_2$. Esta direção corresponde ao vetor principal $e_2$.\qedhere
 \end{itemize}
 \end{proof}
 
@@ -144,7 +144,7 @@ Os sinais das curvaturas principais dizem com que a superfície se parece perto 
 É claro que a classificação acima não depende da orientação escolhida para $S$.
 
 \begin{obs}
-\textbf{Interpretação geométrica.} Para simplificar, suponha que $p$ é a origem $(0,0,0)$, o plano tangente $T_pS$ é o plano $xy$, e as direções principais $t_1, t_2$ são os vetores $(1,0,0)$ e $(0,1,0)$.
+\textbf{Interpretação geométrica.} Para simplificar, suponha que $p$ é a origem $(0,0,0)$, o plano tangente $T_pS$ é o plano $xy$, e as direções principais $e_1, e_2$ são os vetores $(1,0,0)$ e $(0,1,0)$.
 
 Pela expansão de Taylor, a altura $z$ da superfície próxima à origem pode ser aproximada pela Segunda Forma Fundamental:
 $$ z \cong \frac{1}{2}(e x^2 + 2f xy + g y^2) = \frac{1}{2}\langle\mathcal{W}(x,y,0),(x,y,0)\rangle.$$

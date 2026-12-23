@@ -165,15 +165,15 @@ O produto vetorial associa a cada par de vetores de $\mathbb{R}^3$ um terceiro v
 \begin{defic}[Produto Vetorial]\index{Produto!vetorial} Dados dois vetores ${v} = (v_1, v_2, v_3)$ e ${w} = (w_1, w_2, w_3)$ em $\mathbb{R}^3$, o produto vetorial, denotado por ${v} \times {w}$, é definido como: \begin{align*}
 {v} \times {w}
 &= \begin{vmatrix}
-\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+e_1 & e_2 & e_3 \\
  v_1 & v_2 & v_3 \\
  w_1 & w_2 & w_3
 \end{vmatrix} \\
-&= (v_2 w_3 - v_3 w_2)\mathbf{i}
-  - (v_1 w_3 - v_3 w_1)\mathbf{j}
-  + (v_1 w_2 - v_2 w_1)\mathbf{k}
+&= (v_2 w_3 - v_3 w_2)e_1
+  - (v_1 w_3 - v_3 w_1)e_2
+  + (v_1 w_2 - v_2 w_1)e_3
 \end{align*}
-onde $\mathbf i$, $\mathbf j$ e $\mathbf k$ são os vetores canônicos de $\R^3$.
+onde $e_1$, $e_2$ e $e_3$ são os vetores canônicos de $\R^3$.
 De forma equivalente, $${v} \times {w} = (v_2 w_3 - v_3 w_2, v_3 w_1 - v_1 w_3, v_1 w_2 - v_2 w_1).$$
 \end{defic}
 
@@ -252,7 +252,7 @@ Sejam $\mathcal{B} = \{v_1, v_2, v_3\}$ e $\mathcal{B}' = \{w_1, w_2, w_3\}$ dua
 Dizemos que as bases $\mathcal{B}$ e $\mathcal{B}'$ têm a \textbf{mesma orientação} se $\det(A) > 0$, e \textbf{orientações opostas} se $\det(A) < 0$. Ter a mesma orientação é uma relação de equivalência no conjunto das bases ordenadas de $\mathbb{R}^3$, com exatamente duas classes. Cada uma destas classes é chamada de uma \textbf{orientação} do $\mathbb{R}^3$.
 
 \begin{defic}[Base Positivamente Orientada]\index{Base!orientada}
-Fixamos a base canônica $\mathcal{C}=\{\mathbf{i},\mathbf{j},\mathbf{k}\}$ de $\mathbb{R}^3$ para representar a classe de equivalência da \textbf{orientação positiva} (frequentemente associada à regra da mão direita). Uma base ordenada $\mathcal{B} = \{v_1, v_2, v_3\}$ é dita \textbf{positivamente orientada} se a matriz de transição de $\mathcal{C}$ para $\mathcal{B}$ (cujas colunas são as coordenadas dos vetores $v_i$) tem determinante positivo. Se o determinante é negativo, a base é dita \textbf{negativamente orientada}.
+Fixamos a base canônica $\mathcal{C}=\{e_1,e_2,e_3\}$ de $\mathbb{R}^3$ para representar a classe de equivalência da \textbf{orientação positiva} (frequentemente associada à regra da mão direita). Uma base ordenada $\mathcal{B} = \{v_1, v_2, v_3\}$ é dita \textbf{positivamente orientada} se a matriz de transição de $\mathcal{C}$ para $\mathcal{B}$ (cujas colunas são as coordenadas dos vetores $v_i$) tem determinante positivo. Se o determinante é negativo, a base é dita \textbf{negativamente orientada}.
 \end{defic}
 
 \begin{center}
@@ -291,7 +291,7 @@ Uma consequência imediata é que, para quaisquer dois vetores linearmente indep
 
 A orientação do plano vem da orientação do espaço, identificando $\mathbb{R}^2$ com o plano $xy$ pela inclusão $(x, y) \mapsto (x, y, 0)$. 
 
-Uma base ordenada $\{v_1, v_2\}$ de $\mathbb{R}^2$ é \textbf{positivamente orientada} se a base $\{v_1, v_2, \mathbf{k}\}$ é positivamente orientada em $\mathbb{R}^3$. Isso equivale a $\det(v_1, v_2) > 0$. 
+Uma base ordenada $\{v_1, v_2\}$ de $\mathbb{R}^2$ é \textbf{positivamente orientada} se a base $\{v_1, v_2, e_3\}$ é positivamente orientada em $\mathbb{R}^3$. Isso equivale a $\det(v_1, v_2) > 0$. 
 
 Por exemplo, um vetor não nulo $v = (x, y)$ e a sua rotação por $90^\circ$ no sentido anti-horário, $w=(-y,x)$, formam uma base positivamente orientada:
 \begin{equation*}
@@ -439,7 +439,7 @@ Segue que $\tilde{\gamma}(s) - M (\gamma(s))$ é um vetor constante. Como por co
 \section{A mudança de parâmetros é um difeomorfismo}\label{ap:mudanca_parametros}
 
 \begin{prop}[Prop. \ref{prop:mudanca_parametros}]
-Seja $S$ uma superfície regular. Se $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ são duas parametrizações regulares e suaves cujas imagens se sobrepõem, então a função de mudança de parâmetros $\Phi = \sigma^{-1} \circ \tilde{\sigma}$ é um difeomorfismo. \end{prop}
+Seja $S$ uma superfície regular. Se $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ são duas parametrizações regulares e suaves cujas imagens se sobrepõem, então a mudança de parâmetros $\Phi = \sigma^{-1} \circ \tilde{\sigma}$ é um difeomorfismo. \end{prop}
 \begin{proof} 
 Seja $p$ um ponto na interseção das imagens, ou seja, $p = \sigma(u_0, v_0) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. Denote $\sigma(u,v)=(x(u,v), y(u,v), z(u,v))$. Como $\sigma$ é regular, os vetores $\sigma_u = (x_u, y_u, z_u)$ e $\sigma_v = (x_v, y_v, z_v)$ são linearmente independentes em $(u_0, v_0)$. Isso significa que a matriz jacobiana de $\sigma$:
 $$ J(\sigma) = \begin{pmatrix} x_u & x_v \\ y_u & y_v \\ z_u & z_v \end{pmatrix} $$
@@ -483,8 +483,8 @@ Assim, perto de $(\tilde u_0,\tilde v_0)$, a mudança de parâmetros $\Phi = \si
 \section{Teorema de Gauss-Bonnet para superfícies}\label{ap:gauss-bonnet}
 
 \begin{teo}[Gauss-Bonnet Global]\index{Teorema!de Gauss-Bonnet Global}
-Seja $R \subset S$ uma região regular em uma superfície orientada $S$. Suponha que a fronteira $\partial R$ seja formada por uma união de curvas fechadas, simples e regulares por partes $\gamma_1, \dots, \gamma_p$, orientadas positivamente em relação a $R$. Se $\theta_1, \dots, \theta_m$ denotam os ângulos externos nos vértices destas curvas de fronteira, então:
-\[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi \chi(R). \]
+Seja $R \subset S$ uma região regular em uma superfície orientada $S$. Suponha que a fronteira $\partial R$ seja formada por uma união de curvas fechadas, simples e regulares por partes $\gamma_1, \dots, \gamma_n$, orientadas positivamente em relação a $R$. Se $\theta_1, \dots, \theta_m$ denotam os ângulos externos nos vértices destas curvas de fronteira, então:
+\[ \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi \chi(R). \]
 \end{teo}
 
 \begin{proof}
@@ -506,7 +506,7 @@ Vejamos os três termos do lado esquerdo:
     \item \textbf{Integrais de Área:} Pela aditividade da integral, $\sum_{j=1}^{F} \iint_{T_j} K \, dA = \iint_{R} K \, dA$.
     
     \item \textbf{Integrais de Linha:} Há $E_{int}$ arestas internas e $E_{ext}$ arestas contidas em $\partial R$. Cada aresta interna pertence a dois triângulos, que a percorrem em sentidos opostos. Por isso, as integrais de $k_g$ nas arestas internas se cancelam. Restam apenas as integrais sobre as arestas que compõem $\partial R$:
-    \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds = \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds. \]
+    \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds = \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds. \]
 
     \item \textbf{Soma dos Ângulos Internos:} Há $V_{int}$ vértices no interior de $R$ e $V_{ext}$ vértices na fronteira. 
     Os ângulos em torno de um vértice interior somam $2\pi$. 
@@ -589,9 +589,9 @@ Vejamos os três termos do lado esquerdo:
 \end{center}
 
 Substituindo na soma:
-\[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA - \left( 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i \right) = -\pi F. \]
+\[ \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA - \left( 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i \right) = -\pi F. \]
 Rearranjando os termos:
-\[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi V_{int} + \pi V_{ext} - \pi F. \]
+\[ \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi V_{int} + \pi V_{ext} - \pi F. \]
 
 Falta escrever o lado direito em termos de $\chi(R)=V-E+F$. Como cada face tem três arestas e as arestas internas são contadas duas vezes, temos $3F = 2E_{int} + E_{ext}$. Além disso, como a fronteira $\partial R$ é composta por curvas fechadas particionadas pelas arestas e vértices externos, $E_{ext} = V_{ext}$. Temos $E = E_{int} + E_{ext}$ e $V = V_{int} + V_{ext}$. Assim,
 \begin{align*}

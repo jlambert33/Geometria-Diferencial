@@ -15,11 +15,11 @@ Cada um deles tem um critério simples em termos dos coeficientes $E$, $F$ e $G$
 \section{Isometrias Locais}
 Vimos que o plano e o cilindro têm a mesma Primeira Forma Fundamental. De fato, uma folha de papel pode ser enrolada em um cilindro sem esticar nem rasgar, e as curvas desenhadas nela mantêm o comprimento.
 
-\begin{defic}[Isometria local]\index{Isometria!local} Sejam $S_1$ e $S_2$ superfícies regulares. Uma função diferenciável $f: S_1 \to S_2$ é uma \textbf{isometria local} se toda curva em $S_1$ é levada a uma curva de mesmo comprimento em $S_2$. Quando existe uma isometria local entre $S_1$ e $S_2$, dizemos que elas são \textbf{localmente isométricas}\index{Superfícies!localmente isométricas}.
+\begin{defic}[Isometria local]\index{Isometria!local} Sejam $S_1$ e $S_2$ superfícies regulares. Uma função suave $f: S_1 \to S_2$ é uma \textbf{isometria local} se toda curva em $S_1$ é levada a uma curva de mesmo comprimento em $S_2$. Quando existe uma isometria local entre $S_1$ e $S_2$, dizemos que elas são \textbf{localmente isométricas}\index{Superfícies!localmente isométricas}.
 \end{defic}
 
 \begin{defic}[Isometria]\index{Isometria}
-    Uma função diferenciável $f: S_1 \to S_2$ que é  uma isometria local e difeomorfismo é chamada de \textbf{isometria}.
+    Uma função suave $f: S_1 \to S_2$ que é  uma isometria local e difeomorfismo é chamada de \textbf{isometria}.
 \end{defic}
 
 
@@ -36,7 +36,7 @@ Note que a composição de isometrias locais é uma isometria local. O próximo 
 % $$ \langle df_p(w_1), df_p(w_2) \rangle_{f(p)} = \langle w_1, w_2 \rangle_p $$ para todo $w_1, w_2 \in T_p S_1$.
 % \end{proof}
 
-\begin{teo}\label{teo:isometria} Uma aplicação $f: S_1 \to S_2$ diferenciável é uma isometria local se, e somente se, o diferencial $df_p$ preserva o produto interno no espaço tangente: $$ \langle df_p(w_1), df_p(w_2) \rangle_{f(p)} = \langle w_1, w_2 \rangle_p $$ para todo $w_1, w_2 \in T_p S_1$. \end{teo}
+\begin{teo}\label{teo:isometria} Uma aplicação $f: S_1 \to S_2$ suave é uma isometria local se, e somente se, o diferencial $df_p$ preserva o produto interno no espaço tangente: $$ \langle df_p(w_1), df_p(w_2) \rangle_{f(p)} = \langle w_1, w_2 \rangle_p $$ para todo $w_1, w_2 \in T_p S_1$. \end{teo}
 
 \begin{proof}
 Usamos a fórmula do comprimento de arco. Se $\gamma:I\to S_1$ é uma curva em $S_1$ e $\tilde\gamma = f \circ \gamma:I\to S_2$ é a curva imagem em $S_2$, seus comprimentos em um subintervalo $[t_1, t_2] \subset I$ são dados por:
@@ -60,7 +60,7 @@ $$ \langle df_p(w_1), df_p(w_2) \rangle_{f(p)} = \langle w_1, w_2 \rangle_p $$ p
 \end{proof}
 
 \begin{obs}
-    Assim, a aplicação diferenciável $f:S_1\to S_2$ é uma isometria local se, e somente se, para todo $p\in S_1$, o diferencial $df_p:T_pS_1\to T_{f(p)}S_2$ é uma isometria linear.
+    Assim, a aplicação suave $f:S_1\to S_2$ é uma isometria local se, e somente se, para todo $p\in S_1$, o diferencial $df_p:T_pS_1\to T_{f(p)}S_2$ é uma isometria linear.
 \end{obs}
 
 \begin{prop} Toda isometria local $f: S_1 \to S_2$ é um difeomorfismo local. \end{prop}
@@ -71,7 +71,7 @@ Suponha, por contradição, que $df_p$ não seja invertível. Como $T_p S_1$ e $
 Aplicando a condição de preservação da norma: $$ \langle w, w \rangle_p = \langle df_p(w), df_p(w) \rangle_{f(p)}=0$$
 implicando que $w$ deve ser o vetor nulo, uma contradição. Pela Proposição \ref{prop:difeo_local}, se a aplicação suave $f: S_1 \to S_2$ tem o diferencial $df_p$ invertível em todos os pontos $p$, então $f$ é um difeomorfismo local. \end{proof}
 
-\begin{coro} Uma aplicação diferenciável $f: S_1 \to S_2$ é uma isometria local se, e somente se, para qualquer parametrização regular $\sigma_1$ em $S_1$, as primeiras formas fundamentais de $\sigma_1$ em $S_1$ e $\sigma_2=f \circ \sigma_1$ em $S_2$ coincidem, ou seja, $\I_1=\I_2$. \end{coro}
+\begin{coro} Uma aplicação suave $f: S_1 \to S_2$ é uma isometria local se, e somente se, para qualquer parametrização regular $\sigma_1$ em $S_1$, as primeiras formas fundamentais de $\sigma_1$ em $S_1$ e $\sigma_2=f \circ \sigma_1$ em $S_2$ coincidem, ou seja, $\I_1=\I_2$. \end{coro}
 
 \begin{exem} A aplicação $f$ do plano $S_1 = \{(x, 0, z)\}$ para o cilindro $S_2 = \{(x, y, z) \mid x^2 + y^2 = 1\}$ dado por $f(x, 0, z) = (\cos x, \sen x, z)$ é uma isometria local, pois, usando as parametrizações $\sigma_1(u, v) = (u, 0, v)$ para $S_1$ e  $\sigma_2(u, v) = f\circ \sigma_1 (u,v) = (\cos u, \sen u, v)$ para $S_2$, ambas possuem a mesma Primeira Forma Fundamental $\I = du^2 + dv^2$. 
 \end{exem}

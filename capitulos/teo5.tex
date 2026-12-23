@@ -82,9 +82,9 @@ Por fim, \eqref{eq:sigma_theta} dá $\sqrt G=\|\sigma_\theta\|=\rho\,h(\rho)$, c
 \begin{exem}\label{exem:polares_plano_esfera}
 No plano, as geodésicas são retas e as coordenadas polares geodésicas são as coordenadas polares usuais, com $\sqrt G=\rho$.
 
-Na esfera de raio $R$, as geodésicas que partem do polo norte são os meridianos. O ponto a uma distância $\rho$ do polo está no paralelo de raio $R\sen(\rho/R)$, de modo que
-\[ \sigma(\rho,\theta)=\left(R\sen\tfrac{\rho}{R}\cos\theta,\;R\sen\tfrac{\rho}{R}\sen\theta,\;R\cos\tfrac{\rho}{R}\right), \qquad \sqrt G=R\sen\tfrac{\rho}{R}, \]
-para $0<\rho<\pi R$. O círculo geodésico de raio $\rho$ tem comprimento $2\pi R\sen(\rho/R)$, menor que o comprimento $2\pi\rho$ do círculo de mesmo raio no plano.
+Na esfera de raio $r$, as geodésicas que partem do polo norte são os meridianos. O ponto a uma distância $\rho$ do polo está no paralelo de raio $r\sen(\rho/r)$, de modo que
+\[ \sigma(\rho,\theta)=\left(r\sen\tfrac{\rho}{r}\cos\theta,\;r\sen\tfrac{\rho}{r}\sen\theta,\;r\cos\tfrac{\rho}{r}\right), \qquad \sqrt G=r\sen\tfrac{\rho}{r}, \]
+para $0<\rho<\pi r$. O círculo geodésico de raio $\rho$ tem comprimento $2\pi r\sen(\rho/r)$, menor que o comprimento $2\pi\rho$ do círculo de mesmo raio no plano.
 \end{exem}
 
 A primeira consequência do Lema de Gauss é que as geodésicas são, localmente, os caminhos mais curtos.
@@ -98,7 +98,7 @@ Seja $\alpha$ uma curva de $p$ a $q$. Para chegar a $q$, ela tem de encontrar o 
 Se o comprimento de $\alpha$ é $\rho_0$, não sobra comprimento antes de $t_0$ nem depois de $t_1$, e as duas desigualdades são igualdades. Como $G>0$, isso significa que $\theta'=0$ e $\rho'\geq0$. Logo $\theta$ é constante, e $\alpha$ percorre a geodésica radial, sem voltar atrás.
 \end{proof}
 
-O resultado é local. Na esfera, um arco de círculo máximo com comprimento maior que $\pi R$ é uma geodésica, mas não é o caminho mais curto entre os seus extremos: o arco complementar é menor. A existência de caminhos mais curtos entre pontos distantes é o assunto da Aula \ref{ch:hopf_rinow}.
+O resultado é local. Na esfera, um arco de círculo máximo com comprimento maior que $\pi r$ é uma geodésica, mas não é o caminho mais curto entre os seus extremos: o arco complementar é menor. A existência de caminhos mais curtos entre pontos distantes é o assunto da Aula \ref{ch:hopf_rinow}.
 
 \section{O Teorema de Minding}
 
@@ -123,9 +123,9 @@ Seja $L(\rho)$ o comprimento do círculo geodésico de centro $p$ e raio $\rho$.
 Seja $y(\rho)=\sqrt{G(\rho,\theta)}$, com $\theta$ fixo. Pelo Lema de Gauss, $y$ é suave até $\rho=0$, com $y(0)=0$ e $y'(0)=1$. Pela Proposição \ref{prop:K_polares}, $y''=-Ky$, e derivando mais uma vez, $y'''=-K_\rho\,y-Ky'$. Logo
 \[ y''(0)=0 \qquad\text{e}\qquad y'''(0)=-K(p). \]
 Pela fórmula de Taylor,
-\[ \sqrt G=\rho-\frac{K(p)}{6}\rho^3+R(\rho,\theta), \qquad \lim_{\rho\to0}\frac{R(\rho,\theta)}{\rho^3}=0, \]
+\[ \sqrt G=\rho-\frac{K(p)}{6}\rho^3+\eta(\rho,\theta), \qquad \lim_{\rho\to0}\frac{\eta(\rho,\theta)}{\rho^3}=0, \]
 e o limite é uniforme em $\theta$, pois as derivadas de $\sqrt G$ são contínuas em $(\rho,\theta)$ e $\theta$ varia em um intervalo compacto. Integrando ao longo do círculo,
-\[ L(\rho)=\int_0^{2\pi}\sqrt G\,d\theta=2\pi\rho-\frac{\pi K(p)}{3}\rho^3+\int_0^{2\pi}R\,d\theta, \]
+\[ L(\rho)=\int_0^{2\pi}\sqrt G\,d\theta=2\pi\rho-\frac{\pi K(p)}{3}\rho^3+\int_0^{2\pi}\eta\,d\theta, \]
 e basta isolar $K(p)$ e fazer $\rho\to0$.
 \end{proof}
 
@@ -235,7 +235,7 @@ Portanto, $\sigma(s,\theta)\mapsto(\theta,e^s)$ leva a pseudo-esfera, cortada ao
 \section{Exercícios}
 
 \begin{exer}
-Verifique a fórmula de Bertrand-Puiseux na esfera de raio $R$, usando o comprimento $L(\rho)=2\pi R\sen(\rho/R)$ calculado no Exemplo \ref{exem:polares_plano_esfera}.
+Verifique a fórmula de Bertrand-Puiseux na esfera de raio $r$, usando o comprimento $L(\rho)=2\pi r\sen(\rho/r)$ calculado no Exemplo \ref{exem:polares_plano_esfera}.
 \end{exer}
 
 \begin{exer}

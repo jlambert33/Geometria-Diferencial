@@ -12,7 +12,7 @@ Em cada ponto de uma superfície, há dois vetores normais unitários, um oposto
 % \end{defic}
 
 \begin{defic}[Campo de vetores]\index{Campo de vetores}
-    Dada uma superfície regular $S\subset \mathbb{R}^3$, um \textbf{campo de vetores} em $S$ é uma aplicação $X:S\to \mathbb{R}^3$ que associa a cada ponto $p \in S$ um vetor $X(p) \in \mathbb{R}^3$. Dizemos que $X$ é \textbf{diferenciável}\index{Campo de vetores!diferenciável} se as suas funções coordenadas em relação à base canônica de $\mathbb{R}^3$, digamos $X(p) = (x_1(p), x_2(p), x_3(p))$, forem funções diferenciáveis $x_i:S\to \R$.
+    Dada uma superfície regular $S\subset \mathbb{R}^3$, um \textbf{campo de vetores} em $S$ é uma aplicação $X:S\to \mathbb{R}^3$ que associa a cada ponto $p \in S$ um vetor $X(p) \in \mathbb{R}^3$. Dizemos que $X$ é \textbf{suave}\index{Campo de vetores!suave} se as suas funções coordenadas em relação à base canônica de $\mathbb{R}^3$, digamos $X(p) = (x_1(p), x_2(p), x_3(p))$, forem funções suaves $x_i:S\to \R$.
     
     Além disso, dizemos que $X$ é:
     \begin{itemize}
@@ -49,15 +49,15 @@ Se não existe um atlas com esta propriedade, dizemos que a superfície é \text
 \end{defic}
 
 \begin{exem}
-Uma superfície definida como o gráfico de uma função diferenciável é uma superfície orientável, pois seu atlas contém apenas uma parametrização.
+Uma superfície definida como o gráfico de uma função suave é uma superfície orientável, pois seu atlas contém apenas uma parametrização.
 \end{exem}
 
-\begin{prop} Uma superfície regular $S$ é orientável se, e somente se, existe um campo de vetores diferenciável normal unitário $N: S \rightarrow \mathbb{R}^3$ em $S$. %Isto é, é possível fazer uma escolha suave do vetor normal unitário em cada ponto de $S$.
+\begin{prop} Uma superfície regular $S$ é orientável se, e somente se, existe um campo suave de vetores normais unitários $N: S \rightarrow \mathbb{R}^3$ em $S$. %Isto é, é possível fazer uma escolha suave do vetor normal unitário em cada ponto de $S$.
 \end{prop}
 \begin{proof} 
-Suponha que $S$ seja orientável. Tomamos um atlas $\mathcal{A}$ que satisfaz a condição de orientabilidade, ou seja, $\det(J(\Phi)) > 0$ para todas as aplicações de mudança de parâmetros $\Phi$. Isso garante que $N_{\tilde{\sigma}} = N_{\sigma}$ na interseção. Para cada $p\in S$, tome $\sigma$ uma parametrização regular ao redor de $p=\sigma(u,v)$. Defina o campo de vetores $N:S\to \R^3$ por $N(p)=N_\sigma(u,v)$. Este campo de vetores é diferenciável, normal, unitário e está bem definido na interseção de duas parametrizações.
+Suponha que $S$ seja orientável. Tomamos um atlas $\mathcal{A}$ que satisfaz a condição de orientabilidade, ou seja, $\det(J(\Phi)) > 0$ para todas as aplicações de mudança de parâmetros $\Phi$. Isso garante que $N_{\tilde{\sigma}} = N_{\sigma}$ na interseção. Para cada $p\in S$, tome $\sigma$ uma parametrização regular ao redor de $p=\sigma(u,v)$. Defina o campo de vetores $N:S\to \R^3$ por $N(p)=N_\sigma(u,v)$. Este campo de vetores é suave, normal, unitário e está bem definido na interseção de duas parametrizações.
 
-Suponha que $N:S\to \R^3$ seja um campo de vetores diferenciável normal unitário, e seja $\mathcal{A}$ um atlas com vizinhanças coordenadas conexas cobrindo $S$. Dada uma parametrização $\sigma:U\to W\subset S$, com $W$ conexo, temos que no ponto $p=\sigma(u,v)$,
+Suponha que $N:S\to \R^3$ seja um campo suave de vetores normais unitários, e seja $\mathcal{A}$ um atlas com vizinhanças coordenadas conexas cobrindo $S$. Dada uma parametrização $\sigma:U\to W\subset S$, com $W$ conexo, temos que no ponto $p=\sigma(u,v)$,
 $$
 N_\sigma(u,v) = \pm N(p).
 $$
@@ -238,10 +238,10 @@ Ao percorrer o círculo central, o vetor normal volta ao ponto inicial apontando
     \end{equation*}
     
     Isso implica que $\nabla f(p)$ é ortogonal ao plano tangente $T_pS$.
-    Definimos o campo de vetores diferenciável normal unitário $N: S \to \mathbb{R}^3$ como:
+    Definimos o campo suave de vetores normais unitários $N: S \to \mathbb{R}^3$ como:
     $$N(p) = \frac{\nabla f(p)}{\|\nabla f(p)\|}.$$
     
-    Como $c$ é um valor regular, $\|\nabla f(p)\| > 0$ em todos os pontos $p \in S$. Portanto, a divisão é bem definida e $N$ é um campo normal unitário diferenciável, provando que $S$ é orientável.
+    Como $c$ é um valor regular, $\|\nabla f(p)\| > 0$ em todos os pontos $p \in S$. Portanto, a divisão é bem definida e $N$ é um campo normal unitário suave, provando que $S$ é orientável.
 \end{proof}
 
 \begin{prop}
@@ -288,7 +288,7 @@ Pelo Teorema~\ref{thm:separacao_espaco}, cada componente conexa de $S$ separa $\
 %Esta escolha define um campo ${N}: S \to \mathbb{R}^3$ que é contínuo e nunca se anula. Portanto, a superfície $S$ é orientável.
 %De fato, é essa construção que fundamenta a noção de "vetor normal exterior" utilizada em cursos de cálculo para a aplicação de teoremas como o de Gauss.
 
-Esta escolha define um campo de vetores normal unitário $N: S \to \mathbb{R}^3$ que é contínuo. Como em uma superfície regular qualquer campo normal unitário contínuo é localmente um múltiplo constante de $\pm \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}$, o campo $N$ é necessariamente diferenciável. Portanto, a superfície $S$ é orientável.
+Esta escolha define um campo de vetores normal unitário $N: S \to \mathbb{R}^3$ que é contínuo. Como em uma superfície regular qualquer campo normal unitário contínuo é localmente um múltiplo constante de $\pm \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}$, o campo $N$ é necessariamente suave. Portanto, a superfície $S$ é orientável.
 \end{proof}
 
 \section{Exercícios}

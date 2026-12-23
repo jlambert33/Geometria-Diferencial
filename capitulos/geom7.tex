@@ -88,21 +88,21 @@ A curvatura $\kappa$ de uma curva em uma superfície, a sua curvatura geodésica
 % \end{obs}
 
 \begin{exem}[Paralelos de uma Esfera]\label{exem:paralelos_esfera}
-Considere a esfera $S_R$ de raio $R$ centrada na origem, com o vetor normal para fora $N(p) = p/R$. Vamos analisar um paralelo de latitude $u$ (medida em relação ao equador, com $u \in (-\pi/2, \pi/2)$).
+Considere a esfera $S_r$ de raio $r$ centrada na origem, com o vetor normal para fora $N(p) = p/r$. Vamos analisar um paralelo de latitude $u$ (medida em relação ao equador, com $u \in (-\pi/2, \pi/2)$).
 
-O paralelo é um círculo de raio $r = R \cos u$ em um plano horizontal. A sua curvatura como curva de $\mathbb{R}^3$ é o inverso do raio: $\kappa = \frac{1}{R \cos u}$. O seu vetor normal principal $N_\gamma$ aponta para o centro deste círculo menor (no eixo $z$).
+O paralelo é um círculo de raio $r \cos u$ em um plano horizontal. A sua curvatura como curva de $\mathbb{R}^3$ é o inverso do raio: $\kappa = \frac{1}{r \cos u}$. O seu vetor normal principal $N_\gamma$ aponta para o centro deste círculo menor (no eixo $z$).
 
-O vetor $N_\gamma$ é horizontal e aponta para o eixo, enquanto $N = p/R$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $N_\gamma$ e $N$ é $\theta = \pi - u$. Logo, a curvatura normal deste paralelo é:
-\[ k_n = \kappa \cos \theta = \left( \frac{1}{R \cos u} \right) (-\cos u) = -\frac{1}{R}. \]
-(Como esperado, pois, com $N(p) = p/R$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/R$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/R$ em qualquer direção.)
+O vetor $N_\gamma$ é horizontal e aponta para o eixo, enquanto $N = p/r$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $N_\gamma$ e $N$ é $\theta = \pi - u$. Logo, a curvatura normal deste paralelo é:
+\[ k_n = \kappa \cos \theta = \left( \frac{1}{r \cos u} \right) (-\cos u) = -\frac{1}{r}. \]
+(Como esperado, pois, com $N(p) = p/r$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/r$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/r$ em qualquer direção.)
 
 Para obter a curvatura geodésica, usamos a relação $\kappa^2 = k_g^2 + k_n^2$:
 \begin{align*}
     k_g^2 &= \kappa^2 - k_n^2 \\
-    k_g^2 &= \left( \frac{1}{R \cos u} \right)^2 - \left( \frac{1}{R} \right)^2 \\
-    k_g^2 &= \frac{1 - \cos^2 u}{R^2 \cos^2 u} = \frac{\sen^2 u}{R^2 \cos^2 u} = \frac{\tg^2 u}{R^2}.
+    k_g^2 &= \left( \frac{1}{r \cos u} \right)^2 - \left( \frac{1}{r} \right)^2 \\
+    k_g^2 &= \frac{1 - \cos^2 u}{r^2 \cos^2 u} = \frac{\sen^2 u}{r^2 \cos^2 u} = \frac{\tg^2 u}{r^2}.
 \end{align*}
-Portanto, a curvatura geodésica do paralelo é $|k_g| = \frac{|\tg u|}{R}$. 
+Portanto, a curvatura geodésica do paralelo é $|k_g| = \frac{|\tg u|}{r}$. 
 
 No equador ($u = 0$), obtemos $k_g = 0$. Perto dos polos ($u \to \pm\pi/2$), os paralelos são cada vez menores, e $|k_g|$ tende a infinito.
 \end{exem}
@@ -155,7 +155,7 @@ Como $\gamma$ é p.p.c.a., $\gamma''(s)$ é ortogonal a $\gamma'(s)$. O vetor $N
 Os exemplos a seguir usam apenas a condição $\gamma''\parallel N$ e a Proposição \ref{prop:geodesica_plana}, sem resolver equações diferenciais.
 
 \begin{exem}[Círculos máximos]\label{exem:circulos_maximos}
-Seja $S_R$ a esfera de raio $R$ centrada na origem. Um \textbf{círculo máximo}\index{Círculo máximo} é a interseção de $S_R$ com um plano $\Pi$ que passa pela origem. Em cada ponto $p$ dessa interseção, o vetor normal $N(p)=\frac{1}{R}p$ é paralelo ao segmento que liga a origem a $p$, que está contido em $\Pi$. Assim, $\Pi$ contém o vetor normal ao longo de toda a curva e, pela Proposição \ref{prop:geodesica_plana}, \emph{todo círculo máximo, percorrido com velocidade constante, é uma geodésica}.
+Seja $S_r$ a esfera de raio $r$ centrada na origem. Um \textbf{círculo máximo}\index{Círculo máximo} é a interseção de $S_r$ com um plano $\Pi$ que passa pela origem. Em cada ponto $p$ dessa interseção, o vetor normal $N(p)=\frac{1}{r}p$ é paralelo ao segmento que liga a origem a $p$, que está contido em $\Pi$. Assim, $\Pi$ contém o vetor normal ao longo de toda a curva e, pela Proposição \ref{prop:geodesica_plana}, \emph{todo círculo máximo, percorrido com velocidade constante, é uma geodésica}.
 
 Entre os paralelos, o único círculo máximo é o equador, e ele é também o único com $k_g=0$, como calculado no Exemplo \ref{exem:paralelos_esfera}.
 \end{exem}

@@ -1,45 +1,45 @@
 \chapter{Funções e aplicações sobre superfícies}
 %Até o momento, nosso estudo focou na definição e na construção das superfícies regulares, entendendo como parametrizá-las e descrevê-las localmente através de cartas. No entanto, a verdadeira riqueza da geometria diferencial surge quando deixamos de olhar para a superfície apenas como um objeto estático no espaço e passamos a fazer cálculo \textit{sobre} ela. 
 
-A temperatura em cada ponto da superfície da Terra é uma função definida em uma esfera. O que significa dizer que ela é diferenciável? As derivadas parciais do Cálculo só fazem sentido para funções definidas em abertos de $\mathbb{R}^n$, e a esfera não é um deles. A solução é usar as parametrizações: uma função na superfície se torna uma função de duas variáveis.
+A temperatura em cada ponto da superfície da Terra é uma função definida em uma esfera. O que significa dizer que ela é suave? As derivadas parciais do Cálculo só fazem sentido para funções definidas em abertos de $\mathbb{R}^n$, e a esfera não é um deles. A solução é usar as parametrizações: uma função na superfície se torna uma função de duas variáveis.
 
 A mesma ideia vale para aplicações entre superfícies e leva ao conceito de difeomorfismo, que diz quando duas superfícies são iguais do ponto de vista do cálculo.
 
-\section{Funções diferenciáveis sobre Superfícies}
+\section{Funções suaves sobre Superfícies}
 
 
 
-\begin{defic}[Função diferenciável]
-Seja $S \subset \mathbb{R}^3$ uma superfície regular. Uma função $f: S \to \mathbb{R}$ é dita \textbf{diferenciável em um ponto}\index{Função!diferenciável} $p \in S$ se existir uma parametrização regular $\sigma: U \to W$ de $S$, com $p \in W$, tal que a função composta $f \circ \sigma: U \to \mathbb{R}$ seja suave em uma vizinhança de $\sigma^{-1}(p)$ (no sentido do cálculo diferencial em $\mathbb{R}^2$). Neste texto, ``diferenciável'' significa sempre suave. 
+\begin{defic}[Função suave]
+Seja $S \subset \mathbb{R}^3$ uma superfície regular. Uma função $f: S \to \mathbb{R}$ é dita \textbf{suave em um ponto}\index{Função!suave} $p \in S$ se existir uma parametrização regular $\sigma: U \to W$ de $S$, com $p \in W$, tal que a função composta $f \circ \sigma: U \to \mathbb{R}$ seja suave em uma vizinhança de $\sigma^{-1}(p)$ (no sentido do cálculo diferencial em $\mathbb{R}^2$). Em outros textos, estas funções são chamadas de \textbf{diferenciáveis}. 
 
-Dizemos que $f$ é \textbf{diferenciável em $S$} se for diferenciável em todos os pontos $p \in S$.
+Dizemos que $f$ é \textbf{suave em $S$} se for suave em todos os pontos $p \in S$.
 \end{defic}
 
 A definição exige apenas a existência de \textit{uma} parametrização, mas não depende da escolha, porque as mudanças de parâmetros são difeomorfismos. De fato, se $\sigma_1: U_1 \to W_1$ e $\sigma_2: U_2 \to W_2$ são parametrizações contendo $p$, na interseção de suas imagens temos
 \[ f \circ \sigma_2 = (f \circ \sigma_1) \circ (\sigma_1^{-1} \circ \sigma_2) = (f \circ \sigma_1) \circ \Phi \]
-Como a transição $\Phi$ é suave (Proposição \ref{prop:mudanca_parametros}), se $f \circ \sigma_1$ for suave em $\mathbb{R}^2$, a composição de funções diferenciáveis garante que $f \circ \sigma_2$ também o será.
+Como a transição $\Phi$ é suave (Proposição \ref{prop:mudanca_parametros}), se $f \circ \sigma_1$ for suave em $\mathbb{R}^2$, a composição de funções suaves garante que $f \circ \sigma_2$ também o será.
 
 \begin{prop}
-Seja $S$ uma superfície regular e $V \subset \mathbb{R}^3$ um aberto tal que $S \subset V$. Se $F: V \to \mathbb{R}$ é uma função diferenciável no espaço ambiente, então a sua restrição $f = F|_S : S \to \mathbb{R}$ é uma função diferenciável na superfície $S$.
+Seja $S$ uma superfície regular e $V \subset \mathbb{R}^3$ um aberto tal que $S \subset V$. Se $F: V \to \mathbb{R}$ é uma função suave no espaço ambiente, então a sua restrição $f = F|_S : S \to \mathbb{R}$ é uma função suave na superfície $S$.
 \end{prop}
 \begin{proof}
 Dado qualquer ponto $p \in S$ e uma parametrização regular $\sigma: U \to W$ contendo $p$, a função em coordenadas locais é dada pela composição $f \circ \sigma = F \circ \sigma$. Como as funções $F$ e $\sigma$ são suaves, a sua composição $F \circ \sigma: U \to \mathbb{R}$ também é suave.
 \end{proof}
 
-Na prática, é assim que se verifica a diferenciabilidade: basta que a função seja a restrição de uma função suave de $\mathbb{R}^3$.
+Na prática, é assim que se verifica que uma função em $S$ é suave: basta que ela seja a restrição de uma função suave de $\mathbb{R}^3$.
 
 \begin{exem}[Função altura]\index{Função!altura}
-Dada uma superfície regular $S$, definimos a função altura $f: S \to \mathbb{R}$ em relação ao plano $xy$ como $f(x,y,z) = z$. Esta função é a restrição à superfície da função projeção linear $F: \mathbb{R}^3 \to \mathbb{R}$ dada por $F(x,y,z) = z$. Como $F$ é diferenciável em $\mathbb{R}^3$, $f$ é diferenciável em $S$.
+Dada uma superfície regular $S$, definimos a função altura $f: S \to \mathbb{R}$ em relação ao plano $xy$ como $f(x,y,z) = z$. Esta função é a restrição à superfície da função projeção linear $F: \mathbb{R}^3 \to \mathbb{R}$ dada por $F(x,y,z) = z$. Como $F$ é suave em $\mathbb{R}^3$, $f$ é suave em $S$.
 \end{exem}
 
 \begin{exem}[Função quadrado da distância]\index{Função!quadrado da distância} 
 Seja $S$ uma superfície e fixe um ponto $p_0 = (x_0, y_0, z_0) \in \mathbb{R}^3$. Definimos a função $f: S \to \mathbb{R}$ que mede o quadrado da distância de um ponto em $S$ ao ponto $p_0$ por $f(p) = \|p - p_0\|^2$. Precisamos tomar o quadrado da distância pois a função distância padrão $\|p - p_0\|$ não é diferenciável no próprio ponto $p_0$. No entanto, o quadrado da distância é a restrição da função $F: \mathbb{R}^3 \to \mathbb{R}$ dada por
 \[ F(x,y,z) = (x-x_0)^2 + (y-y_0)^2 + (z-z_0)^2 \]
-que é um polinômio nas variáveis $x,y,z$ e, portanto, diferenciável em todo o $\mathbb{R}^3$. Logo, $f$ é diferenciável em $S$.
+que é um polinômio nas variáveis $x,y,z$ e, portanto, suave em todo o $\mathbb{R}^3$. Logo, $f$ é suave em $S$.
 \end{exem}
 
 \begin{obs}
-A recíproca também vale, localmente: uma função $f: S \to \mathbb{R}$ é diferenciável em um ponto $p \in S$ se, e somente se, existir um conjunto aberto $V \subset \mathbb{R}^3$ contendo $p$ e uma função diferenciável $F: V \to \mathbb{R}$ tal que a restrição local satisfaça $f = F|_{S \cap V}$.
+A recíproca também vale, localmente: uma função $f: S \to \mathbb{R}$ é suave em um ponto $p \in S$ se, e somente se, existir um conjunto aberto $V \subset \mathbb{R}^3$ contendo $p$ e uma função suave $F: V \to \mathbb{R}$ tal que a restrição local satisfaça $f = F|_{S \cap V}$.
 \end{obs}
 
 % A definição de diferenciabilidade de $f:S\to \R$ não depende da escolha de parametrização. De fato, se $\sigma_1:U_1\to W_1$ e $\sigma_2:U_2\to W_2$ são parametrizações de $p\in S$ e $\Phi=\sigma_1^{-1}\circ \sigma_2$ é a mudança de parâmetros, então $f\circ \sigma_2=f\circ \sigma_1\circ \Phi$ também é diferenciável.
@@ -60,16 +60,16 @@ A recíproca também vale, localmente: uma função $f: S \to \mathbb{R}$ é dif
 % Pode-se demonstrar que a definição de diferenciabilidade é equivalente a uma condição de extensão. Especificamente, uma função $f: S \to \mathbb{R}$ é diferenciável em um ponto $p \in S$ se, e somente se, existir um conjunto aberto $V \subset \mathbb{R}^3$ contendo $S$ e uma função diferenciável $F: U \to \mathbb{R}$ tal que $f = F|_S$.
 % \end{obs}
 
-\section{Aplicações diferenciáveis entre Superfícies}
+\section{Aplicações suaves entre Superfícies}
 
 Para aplicações entre duas superfícies, são necessárias parametrizações nas duas.
 
-\begin{defic}[Aplicação diferenciável]\label{def:mapa_diferenciavel}\index{Aplicação!diferenciável}
-Sejam $S_1$ e $S_2$ superfícies regulares. Uma aplicação $f: S_1 \to S_2$ é \textbf{diferenciável em um ponto } $p \in S_1$ se existirem parametrizações regulares $\sigma_1: U_1 \to W_1$ contendo $p$, e $\sigma_2: U_2 \to W_2$ contendo $f(p)$, com $f(W_1) \subset W_2$, tais que a composição
+\begin{defic}[Aplicação suave]\label{def:mapa_diferenciavel}\index{Aplicação!suave}
+Sejam $S_1$ e $S_2$ superfícies regulares. Uma aplicação $f: S_1 \to S_2$ é \textbf{suave em um ponto } $p \in S_1$ se existirem parametrizações regulares $\sigma_1: U_1 \to W_1$ contendo $p$, e $\sigma_2: U_2 \to W_2$ contendo $f(p)$, com $f(W_1) \subset W_2$, tais que a composição
 \[ \sigma_2^{-1} \circ f \circ \sigma_1 : U_1 \to U_2 \]
 seja uma aplicação suave em uma vizinhança de $\sigma_1^{-1}(p)$ (no sentido do cálculo em $\mathbb{R}^2$).
 
-Dizemos que $f$ é \textbf{diferenciável em $S_1$} se for diferenciável em todos os seus pontos.
+Dizemos que $f$ é \textbf{suave em $S_1$} se for suave em todos os seus pontos.
 \end{defic}
 
 \begin{center}
@@ -150,15 +150,15 @@ Dizemos que $f$ é \textbf{diferenciável em $S_1$} se for diferenciável em tod
     \draw[->] (1.9,0) -- node[above] {$\sigma_2^{-1}\circ f\circ\sigma_1$} (5.1,0);
 \end{tikzpicture}
 
-\nopagebreak\small A aplicação $f$ é diferenciável quando a sua expressão em coordenadas, $\sigma_2^{-1}\circ f\circ\sigma_1$, é suave. A malha de $U_1$ mostra a ação de $f$.
+\nopagebreak\small A aplicação $f$ é suave quando a sua expressão em coordenadas, $\sigma_2^{-1}\circ f\circ\sigma_1$, é suave. A malha de $U_1$ mostra a ação de $f$.
 \end{center}
 
-Assim como no caso de funções reais, a Proposição \ref{prop:mudanca_parametros} garante que esta definição independe da escolha das parametrizações $\sigma_1$ e $\sigma_2$. Dela também segue que a composição de aplicações diferenciáveis é diferenciável, como no Cálculo.
+Assim como no caso de funções reais, a Proposição \ref{prop:mudanca_parametros} garante que esta definição independe da escolha das parametrizações $\sigma_1$ e $\sigma_2$. Dela também segue que a composição de aplicações suaves é suave, como no Cálculo.
 
 \begin{exem} 
 Consideremos a aplicação $f: S_1 \to S_2$ do plano $yz$ para o cilindro unitário dada por $f(0,y,z) = (\cos y, \sen y, z)$. 
 
-Para mostrar que $f$ é diferenciável, escolhemos parametrizações regulares adequadas que cubram os pontos em questão:
+Para mostrar que $f$ é suave, escolhemos parametrizações regulares adequadas que cubram os pontos em questão:
 \begin{itemize} 
     \item Para $S_1$ (o plano $yz$), usamos $\sigma_1(u,v) = (0,u,v)$, com $(u,v) \in U = (a, a+2\pi)\times\mathbb{R}$, onde $a\in\mathbb{R}$ é escolhido de modo que o ponto considerado esteja em $\sigma_1(U)$.
     \item Para $S_2$ (o cilindro), usamos $\sigma_2(u,v) = (\cos u, \sen u, v)$, com $(u,v) \in U$ (o mesmo domínio, de largura $2\pi$, no qual $\sigma_2$ é injetiva).
@@ -168,7 +168,7 @@ Analisando a aplicação em coordenadas locais, obtemos a composição:
 \[ (f \circ \sigma_1)(u,v) = f(0,u,v) = (\cos u, \sen u, v). \]
 Note que a imagem de $(f \circ \sigma_1)$ é precisamente a parametrização $\sigma_2(u,v)$. Em particular, $f(\sigma_1(U)) = \sigma_2(U)$ e a aplicação expressa nos domínios planos, $\sigma_2^{-1} \circ f \circ \sigma_1: U \to U$, é simplesmente a identidade $(u,v) \mapsto (u,v)$.
 
-Como a identidade é diferenciável e todo ponto do plano está em uma faixa $\sigma_1(U)$ deste tipo, concluímos que $f$ é uma aplicação diferenciável. 
+Como a identidade é suave e todo ponto do plano está em uma faixa $\sigma_1(U)$ deste tipo, concluímos que $f$ é uma aplicação suave. 
 
 No entanto, note que $f$ \textit{não} é injetiva. Por exemplo, os pontos $(0, y, z)$ e $(0, y+2\pi, z)$ são levados no mesmo ponto do cilindro, pois o plano se enrola infinitas vezes sobre $S_2$. Se restringirmos o domínio a uma faixa vertical de largura menor que $2\pi$, a aplicação passa a ser bijetiva sobre a sua imagem.
 \end{exem}
@@ -176,33 +176,33 @@ No entanto, note que $f$ \textit{não} é injetiva. Por exemplo, os pontos $(0, 
 Como no caso das funções, basta que a aplicação seja a restrição de uma aplicação suave de $\mathbb{R}^3$.
 
 \begin{prop}
-Sejam $S_1$ e $S_2$ superfícies regulares. Suponha que $S_1 \subset V \subset \mathbb{R}^3$, com $V$ aberto, e que $F: V \to \mathbb{R}^3$ seja uma aplicação diferenciável no espaço ambiente tal que $F(S_1) \subset S_2$. Então, a restrição $f = F|_{S_1}: S_1 \to S_2$ é uma aplicação diferenciável.
+Sejam $S_1$ e $S_2$ superfícies regulares. Suponha que $S_1 \subset V \subset \mathbb{R}^3$, com $V$ aberto, e que $F: V \to \mathbb{R}^3$ seja uma aplicação suave no espaço ambiente tal que $F(S_1) \subset S_2$. Então, a restrição $f = F|_{S_1}: S_1 \to S_2$ é uma aplicação suave.
 \end{prop}
 \begin{proof}
 Dado $p\in S_1$, tome parametrizações $\sigma_1:U_1\to W_1$ e $\sigma_2:U_2\to W_2$ em $p$ e $f(p)$, respectivamente. Como $F$ é contínua, diminuindo $U_1$ podemos supor que $F(\sigma_1(U_1))\subset W_2$. Como visto na demonstração da Proposição \ref{prop:mudanca_parametros} (Apêndice \ref{ap:mudanca_parametros}), perto de $f(p)$ a inversa $\sigma_2^{-1}$ coincide com uma aplicação suave definida em um aberto de $\mathbb{R}^3$, da forma $G^{-1}\circ\pi$, com $\pi$ uma projeção sobre um plano coordenado (lá denotada $F^{-1}\circ\pi$). Assim, $\sigma_2^{-1}\circ F\circ \sigma_1$ é, perto de $\sigma_1^{-1}(p)$, uma composição de aplicações suaves entre abertos de espaços euclidianos e, pela regra da cadeia, é suave.
 \end{proof}
 
 \begin{exem}[Simetria]\index{Aplicação!simétrica}
-Seja uma superfície $S$ simétrica em relação ao plano $xy$. A aplicação $f: S \to S$, que leva um ponto $(x,y,z) \in S$ ao seu simétrico $(x,y,-z)$, é diferenciável. De fato, $f$ é a restrição à superfície $S$ da transformação linear $F(x, y, z) = (x, y, -z)$, que é suave em todo o $\mathbb{R}^3$.
+Seja uma superfície $S$ simétrica em relação ao plano $xy$. A aplicação $f: S \to S$, que leva um ponto $(x,y,z) \in S$ ao seu simétrico $(x,y,-z)$, é suave. De fato, $f$ é a restrição à superfície $S$ da transformação linear $F(x, y, z) = (x, y, -z)$, que é suave em todo o $\mathbb{R}^3$.
 \end{exem}
 
 \begin{exem}[Escala]\index{Aplicação!escala}
-A transformação linear $F: \mathbb{R}^3 \to \mathbb{R}^3$ dada por $F(x, y, z) = (ax, by, cz)$, com constantes não nulas, é suave. A restrição de $F$ à esfera unitária $S^2$ define uma aplicação diferenciável $f: S^2 \to S$ que a mapeia de forma bijetiva sobre o elipsoide $S$ de equação $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$. 
+A transformação linear $F: \mathbb{R}^3 \to \mathbb{R}^3$ dada por $F(x, y, z) = (ax, by, cz)$, com constantes não nulas, é suave. A restrição de $F$ à esfera unitária $S^2$ define uma aplicação suave $f: S^2 \to S$ que a leva bijetivamente no elipsoide $S$ de equação $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$. 
 %Como a inversa $F^{-1}$ também é suave, concluímos que a esfera e o elipsoide são superfícies difeomorfas.
 \end{exem}
 
 \begin{prop}
-Se $\sigma:U\to W$ é uma parametrização regular de uma superfície $S$, então a sua inversa $\sigma^{-1}:W\to U$ é uma aplicação diferenciável (onde $U$ é interpretado como uma superfície plana).
+Se $\sigma:U\to W$ é uma parametrização regular de uma superfície $S$, então a sua inversa $\sigma^{-1}:W\to U$ é uma aplicação suave (onde $U$ é interpretado como uma superfície plana).
 \end{prop}
 \begin{proof}
-Dado $p\in W$, escolha uma parametrização $\tilde\sigma:\tilde{U}\to S\cap \tilde W$ contendo $p$. Pela Proposição \ref{prop:mudanca_parametros}, a mudança de parâmetros $\sigma^{-1}\circ \tilde{\sigma}$ é diferenciável. Logo, $\sigma^{-1}$ satisfaz a definição de aplicação diferenciável.
+Dado $p\in W$, escolha uma parametrização $\tilde\sigma:\tilde{U}\to S\cap \tilde W$ contendo $p$. Pela Proposição \ref{prop:mudanca_parametros}, a mudança de parâmetros $\sigma^{-1}\circ \tilde{\sigma}$ é suave. Logo, $\sigma^{-1}$ satisfaz a definição de aplicação suave.
 \end{proof}
 
 %Esta proposição mostra que o domínio $U$ e a vizinhança $W$ são difeomorfos, ou seja, toda superfície regular é localmente difeomorfa a um plano aberto.
 
 
 \begin{defic}[Difeomorfismo]\index{Difeomorfismo} 
-Uma aplicação diferenciável $f: S_1 \to S_2$ é um \textbf{difeomorfismo} se for bijetiva e a sua inversa $f^{-1}: S_2 \to S_1$ também for diferenciável. Quando existe um difeomorfismo entre $S_1$ e $S_2$, dizemos que as superfícies são \textbf{difeomorfas}.
+Uma aplicação suave $f: S_1 \to S_2$ é um \textbf{difeomorfismo} se for bijetiva e a sua inversa $f^{-1}: S_2 \to S_1$ também for suave. Quando existe um difeomorfismo entre $S_1$ e $S_2$, dizemos que as superfícies são \textbf{difeomorfas}.
 \end{defic}
 
 % \begin{exem} Consideremos o mapa $f$ do plano $yz$ para o cilindro unitário. Defina
@@ -288,7 +288,7 @@ Por exemplo, a esfera e o elipsoide são difeomorfos. Um difeomorfismo não prec
 Muitas vezes, só se tem um difeomorfismo perto de cada ponto.
 
 \begin{defic}[Difeomorfismo local]\index{Difeomorfismo!local} 
-Uma aplicação diferenciável $f: S_1 \to S_2$ é um \textbf{difeomorfismo local} em $p \in S_1$ se existir uma vizinhança $O \subset S_1$ contendo $p$ tal que a restrição $f|_O: O \to f(O)$ seja um difeomorfismo.
+Uma aplicação suave $f: S_1 \to S_2$ é um \textbf{difeomorfismo local} em $p \in S_1$ se existir uma vizinhança $O \subset S_1$ contendo $p$ tal que a restrição $f|_O: O \to f(O)$ seja um difeomorfismo.
 \end{defic}
 
 Todo difeomorfismo é um difeomorfismo local. A recíproca não vale: a aplicação que enrola o plano no cilindro é um difeomorfismo local em todos os pontos, mas não é injetiva.
@@ -317,7 +317,7 @@ Seja $S^{2} = \{(x,y,z) \in \R^{3} \mid x^{2}+y^{2}+z^{2}=1\}$ a esfera unitári
 \end{exer}
 
 \begin{exer}
-    Defina explicitamente uma função diferenciável do toro $T^{2}$ na esfera $S^{2}$ que seja sobrejetiva.
+    Defina explicitamente uma função suave do toro $T^{2}$ na esfera $S^{2}$ que seja sobrejetiva.
 \end{exer}
 
 % \begin{exer}

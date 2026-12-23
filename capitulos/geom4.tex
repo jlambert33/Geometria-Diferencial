@@ -4,7 +4,7 @@ O plano e o cilindro têm a mesma Primeira Forma Fundamental, mas o cilindro é 
 
 Precisamos escolher um campo de vetores normais unitários. Por isso, consideramos apenas superfícies regulares orientadas.
 
-Seja $N:S\to \R^3$ um campo de vetores diferenciável normal unitário de $S$ e suponha que $\sigma:U\to W\subset S$ é uma parametrização em $p\in S$ compatível com
+Seja $N:S\to \R^3$ um campo suave de vetores normais unitários de $S$ e suponha que $\sigma:U\to W\subset S$ é uma parametrização em $p\in S$ compatível com
 $N$, ou seja,
 $$
 N = N_{\sigma} = \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}.
@@ -52,7 +52,7 @@ Como $N(p)$ é unitário, ele pode ser visto como um ponto da esfera unitária $
 \nopagebreak\small A aplicação de Gauss leva cada ponto da superfície ao vetor normal unitário, com origem no centro da esfera.
 \end{center}
 
-Por definição, a aplicação de Gauss é diferenciável. A diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $N(p)$. Como os dois têm dimensão $2$, eles são iguais, e a diferencial é uma transformação linear $dN_p: T_p S \to T_p S$.
+Por definição, a aplicação de Gauss é suave. A diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $N(p)$. Como os dois têm dimensão $2$, eles são iguais, e a diferencial é uma transformação linear $dN_p: T_p S \to T_p S$.
 
 \begin{defic}[Aplicação de Weingarten]\index{Aplicação!de Weingarten} A \defsymbol{\mathcal{W}_p}{aplicação de Weingarten}\textbf{aplicação de Weingarten} $\mathcal{W}_p$ de $S$ em $p$ é definida por
 $$\mathcal{W}_p = -dN_p.$$ \end{defic}
@@ -123,7 +123,7 @@ Logo,
 \end{itemize}
 \end{defic}
 
-Os coeficientes $e, f$ e $g$ são diferenciáveis, pois $N$ é diferenciável e $\sigma$ é suave.
+Os coeficientes $e, f$ e $g$ são suaves, pois $N$ e $\sigma$ são suaves.
 
 Lembre-se que definimos funções $du: T_p S \to \mathbb{R}$ e $dv: T_p S \to \mathbb{R}$ de tal forma que, para $w = a \sigma_u + b \sigma_v$, temos 
 \begin{equation*}
@@ -151,7 +151,7 @@ Primeiramente, calculamos as derivadas parciais de primeira ordem:
 
 Para encontrar o vetor normal unitário $N$, calculamos o produto vetorial $\sigma_u \times \sigma_v$:
 \begin{align*}
-\sigma_u \times \sigma_v &= \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ x' \cos v & x' \sen v & z' \\ -x \sen v & x \cos v & 0 \end{vmatrix} \\
+\sigma_u \times \sigma_v &= \begin{vmatrix} e_1 & e_2 & e_3 \\ x' \cos v & x' \sen v & z' \\ -x \sen v & x \cos v & 0 \end{vmatrix} \\
 &= (0 - z' x \cos v, - (0 - z' (-x \sen v)), x' x \cos^2 v - (-x' x \sen^2 v)) \\
 &= (-x z' \cos v, -x z' \sen v, x x').
 \end{align*}

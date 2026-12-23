@@ -10,7 +10,7 @@ No Cálculo, a derivada aproxima uma função por uma aplicação linear. Para f
 Os vetores tangentes a uma superfície são os vetores tangentes às curvas contidas nela.
 
 \begin{defic}[Vetor Tangente]\index{Vetor!tangente}
-Seja $S$ uma superfície regular. Um \textbf{vetor tangente} a $S$ em um ponto $p \in S$ é o vetor velocidade $\gamma'(0)$ de alguma curva diferenciável $\gamma: (-\varepsilon, \varepsilon) \to S$ tal que $\gamma(0) = p$.
+Seja $S$ uma superfície regular. Um \textbf{vetor tangente} a $S$ em um ponto $p \in S$ é o vetor velocidade $\gamma'(0)$ de alguma curva suave $\gamma: (-\varepsilon, \varepsilon) \to S$ tal que $\gamma(0) = p$.
 \end{defic}
 
 
@@ -109,7 +109,7 @@ $$T_pS = \text{span}\{\sigma_u, \sigma_v\}.$$
 Ademais, o subespaço $T_pS$ independe da escolha da parametrização regular $\sigma$.
 \end{prop}
 \begin{proof}
-Seja $\gamma$ uma curva suave em $S$ com $\gamma(0) = p$. Escrevemos $\gamma(t) = \sigma(u(t), v(t))$, onde $(u(t),v(t)) = \sigma^{-1}(\gamma(t))$ é suave, pois $\sigma^{-1}$ é diferenciável. Pela regra da cadeia, $\gamma'(0) = u'(0)\sigma_u(u_0, v_0) + v'(0)\sigma_v(u_0, v_0)$. Isso mostra que qualquer vetor tangente pertence ao espaço gerado, ou seja, $T_pS \subseteq \text{span}\{\sigma_u, \sigma_v\}$.
+Seja $\gamma$ uma curva suave em $S$ com $\gamma(0) = p$. Escrevemos $\gamma(t) = \sigma(u(t), v(t))$, onde $(u(t),v(t)) = \sigma^{-1}(\gamma(t))$ é suave, pois $\sigma^{-1}$ é suave. Pela regra da cadeia, $\gamma'(0) = u'(0)\sigma_u(u_0, v_0) + v'(0)\sigma_v(u_0, v_0)$. Isso mostra que qualquer vetor tangente pertence ao espaço gerado, ou seja, $T_pS \subseteq \text{span}\{\sigma_u, \sigma_v\}$.
 
 Reciprocamente, dado um vetor qualquer $w = a\sigma_u(u_0, v_0) + b\sigma_v(u_0, v_0)$ no espaço gerado, podemos construir a curva $\gamma(t) = \sigma(u_0 + at, v_0 + bt)$. Esta curva é suave, $\gamma(0) = p$, e sua derivada é $\gamma'(0) = w$. Portanto, $w$ é um vetor tangente, garantindo que $\text{span}\{\sigma_u, \sigma_v\} \subseteq T_pS$.
 
@@ -212,7 +212,7 @@ As \textbf{curvas de parâmetro}\index{Curva!de parâmetro} associadas a uma car
 A diferencial de uma função em um ponto $p$ generaliza a derivada direcional: ela diz com que velocidade a função varia quando se sai de $p$ na direção de um vetor tangente.
 
 \begin{defic}[Diferencial de uma função] \index{Diferencial!de uma função}
-Seja $f: S \to \mathbb{R}$ uma função diferenciável sobre uma superfície regular $S$ e $p \in S$. A \textbf{diferencial} de $f$ em $p$, denotada por $\dif{f}{p}$, é a aplicação linear $\dif{f}{p}: T_pS \to \mathbb{R}$ definida da seguinte forma: para qualquer vetor tangente $w \in T_pS$, se escolhermos uma curva suave $\gamma: (-\varepsilon, \varepsilon) \to S$ com $\gamma(0) = p$ e $\gamma'(0) = w$, então
+Seja $f: S \to \mathbb{R}$ uma função suave sobre uma superfície regular $S$ e $p \in S$. A \textbf{diferencial} de $f$ em $p$, denotada por $\dif{f}{p}$, é a aplicação linear $\dif{f}{p}: T_pS \to \mathbb{R}$ definida da seguinte forma: para qualquer vetor tangente $w \in T_pS$, se escolhermos uma curva suave $\gamma: (-\varepsilon, \varepsilon) \to S$ com $\gamma(0) = p$ e $\gamma'(0) = w$, então
 \begin{equation*}
     \dif{f}{p}(w) = (f\circ \gamma)'(0).
 \end{equation*}
@@ -221,7 +221,7 @@ Seja $f: S \to \mathbb{R}$ uma função diferenciável sobre uma superfície reg
 Há muitas curvas com o mesmo vetor tangente $w$. É preciso mostrar que o resultado não depende da curva escolhida e que a aplicação é linear.
 
 \begin{prop}
-A diferencial $\dif{f}{p}: T_pS \to \mathbb{R}$ de uma função diferenciável $f: S \to \mathbb{R}$ não depende da escolha da curva $\gamma$ e é, de fato, uma transformação linear.
+A diferencial $\dif{f}{p}: T_pS \to \mathbb{R}$ de uma função suave $f: S \to \mathbb{R}$ não depende da escolha da curva $\gamma$ e é, de fato, uma transformação linear.
 \end{prop}
 \begin{proof}
 Seja $\sigma: U \subset \mathbb{R}^2 \to W$ uma parametrização em torno de $p \in S$, com $\sigma(u_0, v_0) = p$. O conjunto $\{\sigma_u, \sigma_v\}$ forma uma base para $T_pS$. A representação local da função é a composição $f \circ \sigma: U \to \mathbb{R}$.
@@ -239,7 +239,7 @@ $$\dif{f}{p}(w) = \nabla (f \circ \sigma)(u_0,v_0) \cdot (a,b),$$ que é linear 
 \end{proof}
 
 \begin{exem}[Diferencial da Função Altura] 
-Considere uma superfície regular $S$ e a função altura $f: S \to \mathbb{R}$ dada por $f(x,y,z) = z$, que sabemos ser diferenciável. Para calcular a ação de $\dif{f}{p}$ num vetor tangente $w \in T_pS$, tome uma curva $\gamma(t) = (x(t), y(t), z(t))$ em $S$ com $\gamma(0) = p$ e $\gamma'(0) = w = (w_1, w_2, w_3)$.
+Considere uma superfície regular $S$ e a função altura $f: S \to \mathbb{R}$ dada por $f(x,y,z) = z$, que sabemos ser suave. Para calcular a ação de $\dif{f}{p}$ num vetor tangente $w \in T_pS$, tome uma curva $\gamma(t) = (x(t), y(t), z(t))$ em $S$ com $\gamma(0) = p$ e $\gamma'(0) = w = (w_1, w_2, w_3)$.
 Como $(f \circ \gamma)(t) = z(t)$, aplicando a definição obtemos:
 \[ \dif{f}{p}(w) = z'(0) = w_3 = w \cdot (0,0,1). \]
 A diferencial da altura é a componente vertical do vetor tangente.
@@ -248,7 +248,7 @@ A diferencial da altura é a componente vertical do vetor tangente.
 Para aplicações entre duas superfícies, a definição é a mesma.
 
 \begin{defic}[Diferencial de uma aplicação] \index{Diferencial!de uma aplicação}
-Seja $f: S_1 \to S_2$ uma aplicação diferenciável entre superfícies regulares, e seja $p \in S_1$. A \defsymbol{df_p}{diferencial de $f$ em $p$}\textbf{diferencial} de $f$ em $p$ é a aplicação linear $\dif{f}{p}: T_pS_1 \to T_{f(p)}S_2$ definida por: para todo $w \in T_pS_1$, se $w = \gamma'(0)$ para alguma curva suave $\gamma$ em $S_1$ com $\gamma(0) = p$, então
+Seja $f: S_1 \to S_2$ uma aplicação suave entre superfícies regulares, e seja $p \in S_1$. A \defsymbol{df_p}{diferencial de $f$ em $p$}\textbf{diferencial} de $f$ em $p$ é a aplicação linear $\dif{f}{p}: T_pS_1 \to T_{f(p)}S_2$ definida por: para todo $w \in T_pS_1$, se $w = \gamma'(0)$ para alguma curva suave $\gamma$ em $S_1$ com $\gamma(0) = p$, então
 \[ \dif{f}{p}(w) = (f\circ \gamma)'(0), \]
 onde $f \circ \gamma$ é a curva contida em $S_2$.
 \end{defic}
@@ -268,13 +268,13 @@ Seja $w = a \sigma_u + b \sigma_v \in T_pS_1$ e seja $\gamma$ uma curva qualquer
 \end{align*}
 onde as derivadas da carta $\tilde{\sigma}$ são avaliadas em $(\tilde{u}_0, \tilde{v}_0)$. Como a expressão depende apenas de $(a,b)$ e das parciais de $\alpha$ e $\beta$, e não da curva $\gamma$, a diferencial está bem definida. 
 
-Ademais, ao adotarmos as bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$, a representação matricial de $\dif{f}{p}$ é exatamente a matriz Jacobiana da representação local em $(u_0, v_0)$:
+Ademais, ao adotarmos as bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$, a representação matricial de $\dif{f}{p}$ é exatamente a matriz jacobiana da representação local em $(u_0, v_0)$:
 \[ [\dif{f}{p}] = \begin{pmatrix} \alpha_u & \alpha_v \\ \beta_u & \beta_v \end{pmatrix} = J(\tilde{\sigma}^{-1} \circ f \circ \sigma). \]
 Em particular, $\dif{f}{p}$ é linear.
 \end{proof}
 
 \begin{exem}[Diferencial da Projeção Ortogonal]\index{Projeção!ortogonal} 
-Seja $S_1 \subset \mathbb{R}^3$ uma superfície regular qualquer e considere como $S_2$ o plano $xy$ em $\mathbb{R}^3$. A projeção ortogonal sobre $S_2$ é a aplicação $f: S_1 \to S_2$ dada por $f(x,y,z) = (x,y,0)$. A aplicação $f$ é diferenciável, pois é a restrição à superfície $S_1$ da transformação linear $F: \mathbb{R}^3 \to \mathbb{R}^3$ definida pela mesma lei.
+Seja $S_1 \subset \mathbb{R}^3$ uma superfície regular qualquer e considere como $S_2$ o plano $xy$ em $\mathbb{R}^3$. A projeção ortogonal sobre $S_2$ é a aplicação $f: S_1 \to S_2$ dada por $f(x,y,z) = (x,y,0)$. A aplicação $f$ é suave, pois é a restrição à superfície $S_1$ da transformação linear $F: \mathbb{R}^3 \to \mathbb{R}^3$ definida pela mesma lei.
 
 Para calcular a diferencial $df_p: T_pS_1 \to T_{f(p)}S_2$ em um ponto $p \in S_1$, seja $w = (w_1, w_2, w_3) \in T_pS_1$ um vetor tangente e $\gamma(t) = (x(t), y(t), z(t))$ uma curva em $S_1$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$.
 
@@ -307,7 +307,7 @@ A diferencial tem as mesmas propriedades da derivada em relação a composiçõe
 Temos as seguintes propriedades para a diferencial:
 \begin{enumerate}
     \item \textbf{Identidade:} Se $\mathrm{Id}: S \to S$ é a aplicação identidade\index{Aplicação!identidade}, então $\dif{(\mathrm{Id})}{p}=\mathrm{Id}$ é a transformação identidade em $T_pS$.
-    \item \textbf{Regra da Cadeia:}\index{Regra da cadeia para aplicações} Se $f_1: S_1 \to S_2$ e $f_2: S_2 \to S_3$ são diferenciáveis, então para todo $p \in S_1$,
+    \item \textbf{Regra da Cadeia:}\index{Regra da cadeia para aplicações} Se $f_1: S_1 \to S_2$ e $f_2: S_2 \to S_3$ são suaves, então para todo $p \in S_1$,
     \[ \dif{(f_2 \circ f_1)}{p} = \dif{(f_2)}{f_1(p)} \circ \dif{(f_1)}{p}. \]
     \item \textbf{Inversibilidade:} Se $f: S_1 \to S_2$ é um difeomorfismo, então a transformação linear $\dif{f}{p} : T_pS_1 \to T_{f(p)}S_2$ é um isomorfismo (invertível).
 \end{enumerate}
@@ -321,14 +321,14 @@ Para (3), seja $g = f^{-1}$. Como $g \circ f = \mathrm{Id}_{S_1}$ e $f \circ g =
 A propriedade (3) tem uma recíproca local, que é o Teorema da Função Inversa para superfícies.
 
 \begin{prop}[Teorema da Função Inversa para Superfícies]\index{Teorema!da Função Inversa para Superfícies} \label{prop:difeo_local}
-Sejam $S$ e $\tilde{S}$ superfícies e $f: S \to \tilde{S}$ uma aplicação diferenciável. A aplicação $f$ é um difeomorfismo local\index{Difeomorfismo!local} em $p \in S$ se, e somente se, a transformação linear $\dif{f}{p}: T_p S \to T_{f(p)} \tilde{S}$ for invertível.
+Sejam $S$ e $\tilde{S}$ superfícies e $f: S \to \tilde{S}$ uma aplicação suave. A aplicação $f$ é um difeomorfismo local\index{Difeomorfismo!local} em $p \in S$ se, e somente se, a transformação linear $\dif{f}{p}: T_p S \to T_{f(p)} \tilde{S}$ for invertível.
 \end{prop}
 \begin{proof}
 Se $f$ é um difeomorfismo local, sua restrição a uma vizinhança é um difeomorfismo, e a Proposição \ref{prop:prop-fundamentais-diferencial} garante que $\dif{f}{p}$ é invertível.
 
 Reciprocamente, assuma que $\dif{f}{p}$ é invertível em $p$. Sejam $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ parametrizações em $p = \sigma(u_0, v_0)$ e $f(p) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. Restringindo os domínios, se necessário, garantimos que $f(W) \subset \tilde{W}$. 
 
-Sabemos que a representação matricial da diferencial $\dif{f}{p}$ nas bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$ é precisamente a matriz Jacobiana da representação local $\tilde{\sigma}^{-1} \circ f \circ \sigma$ em $(u_0, v_0)$. Como a transformação $\dif{f}{p}$ é invertível, a sua representação matricial possui determinante não nulo em $(u_0,v_0)$.
+Sabemos que a representação matricial da diferencial $\dif{f}{p}$ nas bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$ é precisamente a matriz jacobiana da representação local $\tilde{\sigma}^{-1} \circ f \circ \sigma$ em $(u_0, v_0)$. Como a transformação $\dif{f}{p}$ é invertível, a sua representação matricial possui determinante não nulo em $(u_0,v_0)$.
 
 Pelo Teorema da Função Inversa em  $\mathbb{R}^2$, a composição local é um difeomorfismo entre uma vizinhança aberta $V \subset U$ de $(u_0, v_0)$ e uma vizinhança $\tilde{V} \subset \tilde{U}$. Definindo os abertos na superfície como $O = \sigma(V)$ e $\tilde{O} = \tilde{\sigma}(\tilde{V})$, concluímos que a restrição $f|_{O} = \tilde{\sigma} \circ (\tilde{\sigma}^{-1} \circ f \circ \sigma) \circ \sigma^{-1}$ é a composição de difeomorfismos, sendo ela própria um difeomorfismo.
 \end{proof}
@@ -482,7 +482,7 @@ Seja $S$ uma superfície regular em $\mathbb{R}^{3}$ e considere a função $f: 
 
 % Seja $\sigma: U \to W$ uma parametrização local de $S$ contendo $p$, digamos $\sigma(u_0, v_0) = p$, e seja $\tilde{\sigma}: \tilde{U} \to \tilde W$ uma parametrização local de $\tilde{S}$ contendo $f(p)$. Restringindo o domínio $U$ e $\tilde U$ se necessário, podemos assumir que $f$ mapeia $W$ em $\tilde W$. Como $f$ é diferenciável, existem funções suaves $\alpha: U \to \mathbb{R}$ e $\beta: U \to \mathbb{R}$ tais que a aplicação $f$ pode ser escrita em coordenadas locais como:
 % $$f(\sigma(u, v)) = \tilde{\sigma}(\alpha(u, v), \beta(u, v)).$$
-% A matriz de $D_p f$ com respeito às bases $\{\sigma_u, \sigma_v\}$ de $T_p S$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$ de $T_{f(p)} \tilde{S}$ é a matriz Jacobiana do mapa $F(u,v) = (\alpha(u,v), \beta(u,v))$ em $(u_0, v_0)$, i.e., $[D_pf] = J(F)$.
+% A matriz de $D_p f$ com respeito às bases $\{\sigma_u, \sigma_v\}$ de $T_p S$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$ de $T_{f(p)} \tilde{S}$ é a matriz jacobiana do mapa $F(u,v) = (\alpha(u,v), \beta(u,v))$ em $(u_0, v_0)$, i.e., $[D_pf] = J(F)$.
 % Como, por hipótese, $D_p f$ é invertível, pelo {Teorema da Função Inversa}, o mapa $F: U \to \tilde U$ é um difeomorfismo de um aberto $V \subset U$ contendo $(u_0, v_0)$ para um aberto $\tilde{V} \subset \tilde{U}$.
 
 % Tome $O = \sigma(V)$ e $\tilde{O} = \tilde{\sigma}(\tilde{V})$. Como $V$ e $\tilde{V}$ são abertos e $\sigma, \tilde{\sigma}$ são homeomorfismos em suas imagens, então $O$ é uma vizinhança de $p$ em $S$ e $\tilde{O}$ é uma vizinhança de $\tilde p$ em $\tilde{S}$. A restrição $f|_{O}: O \to \tilde{O}$ é a composição de difeomorfismos, $f|_{O} = \tilde{\sigma} \circ F \circ \sigma^{-1}$, e portanto é, um difeomorfismo.
