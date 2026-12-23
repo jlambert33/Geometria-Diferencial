@@ -52,7 +52,7 @@ Se não existe um atlas com esta propriedade, dizemos que a superfície é \text
 Uma superfície definida como o gráfico de uma função suave é uma superfície orientável, pois seu atlas contém apenas uma parametrização.
 \end{exem}
 
-\begin{prop} Uma superfície regular $S$ é orientável se, e somente se, existe um campo suave de vetores normais unitários $N: S \rightarrow \mathbb{R}^3$ em $S$. %Isto é, é possível fazer uma escolha suave do vetor normal unitário em cada ponto de $S$.
+\begin{prop}\label{prop:campo_normal} Uma superfície regular $S$ é orientável se, e somente se, existe um campo suave de vetores normais unitários $N: S \rightarrow \mathbb{R}^3$ em $S$. %Isto é, é possível fazer uma escolha suave do vetor normal unitário em cada ponto de $S$.
 \end{prop}
 \begin{proof} 
 Suponha que $S$ seja orientável. Tomamos um atlas $\mathcal{A}$ que satisfaz a condição de orientabilidade, ou seja, $\det(J(\Phi)) > 0$ para todas as aplicações de mudança de parâmetros $\Phi$. Isso garante que $N_{\tilde{\sigma}} = N_{\sigma}$ na interseção. Para cada $p\in S$, tome $\sigma$ uma parametrização regular ao redor de $p=\sigma(u,v)$. Defina o campo de vetores $N:S\to \R^3$ por $N(p)=N_\sigma(u,v)$. Este campo de vetores é suave, normal, unitário e está bem definido na interseção de duas parametrizações.
@@ -81,7 +81,7 @@ A outra orientação da esfera é
 \end{equation*}
 \end{exem}
 
-Para mostrar que uma superfície não é orientável, mostra-se que não existe um campo normal unitário contínuo em toda ela.
+Pela Proposição \ref{prop:campo_normal}, para mostrar que uma superfície não é orientável, mostra-se que não existe um campo normal unitário contínuo em toda ela.
 
 \begin{exem}[Faixa de Möbius]\label{exem:mobius}\index{Faixa de Möbius}
 % A Faixa de Möbius é construída ao considerarmos um segmento de reta $l$ de comprimento 1, que gira ao redor de seu ponto médio $p$ enquanto $p$ se move em um círculo $C$. O segmento $l$ executa uma rotação de $180^\circ$ (meia-volta) sobre seu ponto médio no momento em que $p$ completa uma volta em $C$.
@@ -241,7 +241,7 @@ Ao percorrer o círculo central, o vetor normal volta ao ponto inicial apontando
     Definimos o campo suave de vetores normais unitários $N: S \to \mathbb{R}^3$ como:
     $$N(p) = \frac{\nabla f(p)}{\|\nabla f(p)\|}.$$
     
-    Como $c$ é um valor regular, $\|\nabla f(p)\| > 0$ em todos os pontos $p \in S$. Portanto, a divisão é bem definida e $N$ é um campo normal unitário suave, provando que $S$ é orientável.
+    Como $c$ é um valor regular, $\|\nabla f(p)\| > 0$ em todos os pontos $p \in S$. Portanto, a divisão é bem definida e $N$ é um campo normal unitário suave. Pela Proposição \ref{prop:campo_normal}, $S$ é orientável.
 \end{proof}
 
 \begin{prop}
@@ -261,7 +261,7 @@ Se $\lambda(p) = -1$ para todo $p \in S$, então $N_2(p) = -N_1(p)$. As duas ori
 Assim, $S$ possui a orientação $N$ e a orientação $-N$.
 \end{proof}
 
-O próximo teorema é o análogo do Teorema da Curva de Jordan para superfícies.
+O próximo teorema é o análogo, para superfícies, do Teorema da Curva de Jordan (Teorema \ref{teo:jordan}).
 
 \begin{teo}[\emph{Topologia}]%[Análogo ao Teorema da Curva de Jordan para Superfícies]
 \label{thm:separacao_espaco}

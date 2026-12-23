@@ -1,6 +1,6 @@
 \chapter{Curvatura constante: o Teorema de Minding}\label{ch:minding}
 
-O Teorema Egregium afirma que superfícies localmente isométricas têm a mesma curvatura gaussiana. Nesta aula, estudamos a recíproca. Usamos as geodésicas que partem de um ponto para construir coordenadas nas quais a curvatura determina a métrica, e provamos o Teorema de Minding: superfícies com a mesma curvatura gaussiana constante são localmente isométricas. Esta aula usa a Aula \ref{ch:teorema_egregium} e as equações das geodésicas (Aula \ref{ch:geodesicas}).
+O Teorema Egregium (Teorema \ref{teo:egregium}) afirma que superfícies localmente isométricas têm a mesma curvatura gaussiana. Nesta aula, estudamos a recíproca. Usamos as geodésicas que partem de um ponto para construir coordenadas nas quais a curvatura determina a métrica, e provamos o Teorema de Minding (Teorema \ref{teo:minding}): superfícies com a mesma curvatura gaussiana constante são localmente isométricas. Esta aula usa a Aula \ref{ch:teorema_egregium} e as equações das geodésicas (Aula \ref{ch:geodesicas}).
 
 \section{Coordenadas polares geodésicas}\label{sec:polares_geodesicas}
 
@@ -102,7 +102,7 @@ O resultado é local. Na esfera, um arco de círculo máximo com comprimento mai
 
 \section{O Teorema de Minding}
 
-Em geral, a recíproca do Teorema Egregium é falsa. Vimos na Aula \ref{ch:teorema_egregium} que um aberto do helicoide e uma superfície de revolução podem ter a mesma função $K$ sem serem localmente isométricos. O Teorema de Minding diz que a recíproca vale quando $K$ é constante. A ideia é que, em coordenadas polares geodésicas, a curvatura determina a função $G$.
+Em geral, a recíproca do Teorema Egregium é falsa. Um aberto do helicoide e uma superfície de revolução podem ter a mesma função $K$ sem serem localmente isométricos (Exemplo \ref{exem:mesma_curvatura}). O Teorema de Minding diz que a recíproca vale quando $K$ é constante. A ideia é que, em coordenadas polares geodésicas, a curvatura determina a função $G$.
 
 \begin{prop}\label{prop:K_polares}
 Em coordenadas polares geodésicas,
@@ -120,7 +120,7 @@ Seja $L(\rho)$ o comprimento do círculo geodésico de centro $p$ e raio $\rho$.
 \[ K(p)=\lim_{\rho\to0}\frac{3}{\pi}\,\frac{2\pi\rho-L(\rho)}{\rho^3}. \]
 \end{prop}
 \begin{proof}
-Seja $y(\rho)=\sqrt{G(\rho,\theta)}$, com $\theta$ fixo. Pelo Lema de Gauss, $y$ é suave até $\rho=0$, com $y(0)=0$ e $y'(0)=1$. Pela Proposição \ref{prop:K_polares}, $y''=-Ky$, e derivando mais uma vez, $y'''=-K_\rho\,y-Ky'$. Logo
+Seja $y(\rho)=\sqrt{G(\rho,\theta)}$, com $\theta$ fixo. Pelo Lema de Gauss (Proposição \ref{prop:lema_gauss}), $y$ é suave até $\rho=0$, com $y(0)=0$ e $y'(0)=1$. Pela Proposição \ref{prop:K_polares}, $y''=-Ky$, e derivando mais uma vez, $y'''=-K_\rho\,y-Ky'$. Logo
 \[ y''(0)=0 \qquad\text{e}\qquad y'''(0)=-K(p). \]
 Pela fórmula de Taylor,
 \[ \sqrt G=\rho-\frac{K(p)}{6}\rho^3+\eta(\rho,\theta), \qquad \lim_{\rho\to0}\frac{\eta(\rho,\theta)}{\rho^3}=0, \]
@@ -235,7 +235,7 @@ Portanto, $\sigma(s,\theta)\mapsto(\theta,e^s)$ leva a pseudo-esfera, cortada ao
 \section{Exercícios}
 
 \begin{exer}
-Verifique a fórmula de Bertrand-Puiseux na esfera de raio $r$, usando o comprimento $L(\rho)=2\pi r\sen(\rho/r)$ calculado no Exemplo \ref{exem:polares_plano_esfera}.
+Verifique a fórmula de Bertrand-Puiseux (Proposição \ref{prop:bertrand_puiseux}) na esfera de raio $r$, usando o comprimento $L(\rho)=2\pi r\sen(\rho/r)$ calculado no Exemplo \ref{exem:polares_plano_esfera}.
 \end{exer}
 
 \begin{exer}

@@ -9,7 +9,7 @@
 
 %Até este ponto, concentramos nosso estudo em propriedades \emph{locais} das superfícies. Ou seja, estudamos características que dependem apenas de uma pequena vizinhança de um ponto $p \in S$. Agora, exploraremos como certas hipóteses podem determinar a geometria \emph{global} de toda a superfície.
 
-Até aqui, quase todos os resultados foram \emph{locais}: descrevem a superfície perto de um ponto. Esta aula trata de um resultado \emph{global}. Localmente, há muitas superfícies com curvatura gaussiana constante e positiva que não são pedaços de uma esfera. O Teorema de Liebmann mostra que, entre as superfícies compactas e conexas, só a esfera tem curvatura constante. Diz-se, por isso, que a esfera é \emph{rígida}: não é possível deformá-la sem alterar as distâncias medidas sobre ela.
+Até aqui, quase todos os resultados foram \emph{locais}: descrevem a superfície perto de um ponto. Esta aula trata de um resultado \emph{global}. Localmente, há muitas superfícies com curvatura gaussiana constante e positiva que não são pedaços de uma esfera. O Teorema de Liebmann (Teorema \ref{teo:liebmann}) mostra que, entre as superfícies compactas e conexas, só a esfera tem curvatura constante. Diz-se, por isso, que a esfera é \emph{rígida}: não é possível deformá-la sem alterar as distâncias medidas sobre ela.
 
 A demonstração tem duas partes. A primeira caracteriza a esfera pelas curvaturas principais: ela é a única superfície compacta e conexa em que $k_1=k_2$ em todos os pontos. A segunda mostra que, se $K$ é constante, então $k_1=k_2$.
 
@@ -28,7 +28,7 @@ Uma superfície $S$ é \textbf{totalmente umbílica} se todos os seus pontos $p 
 
 Os planos ($k=0$) e as esferas de raio $r$ ($|k|=1/r$) são totalmente umbílicos. O objetivo desta seção é mostrar que não há outros exemplos.
 
-\begin{prop}
+\begin{prop}\label{prop:umbilica_constante}
 Seja $S$ uma superfície conexa e totalmente umbílica. Então $S$ tem curvatura gaussiana constante e satisfaz $K\geqslant 0$. 
 \end{prop}
 %\begin{proof}
@@ -68,7 +68,7 @@ Seja $S$ uma superfície conexa e totalmente umbílica. Então $S$ é um aberto 
 % Se $k \neq 0$, pode-se demonstrar que $k$ é constante. O campo de vetores $\sigma - (1/k) N$ é constante, o que implica que a superfície reside a uma distância constante do centro de curvatura. Logo, $S$ é um aberto de uma esfera.
 %\end{proof}
 \begin{proof}
-Pela proposição anterior, as curvaturas principais são constantes e iguais a $k=k_1=k_2$.
+Pela Proposição \ref{prop:umbilica_constante}, as curvaturas principais são constantes e iguais a $k=k_1=k_2$.
 
 \textbf{Caso $k = 0$.} Então $N_u = N_v = 0$.
 
@@ -149,7 +149,7 @@ Em particular, não existem superfícies compactas em $\mathbb{R}^3$ com $K \leq
 
 \section{O Lema de Hilbert}
 
-O próximo resultado diz que, em um ponto com $K>0$, as curvaturas principais não podem estar o mais afastadas possível uma da outra, a menos que sejam iguais. Ele é consequência das Equações de Codazzi-Mainardi (Aula~\ref{ch:teorema_egregium}).
+O próximo resultado diz que, em um ponto com $K>0$, as curvaturas principais não podem estar o mais afastadas possível uma da outra, a menos que sejam iguais. Ele é consequência das Equações de Codazzi-Mainardi (Proposição \ref{prop:codazzi}).
 
 \begin{prop}[Lema de Hilbert]\index{Lema de Hilbert}\label{prop:hilbert}
 Seja $p$ um ponto não umbílico de uma superfície $S$, com $k_{1}(p)>k_{2}(p)$. Se $k_{1}$ tem um máximo local em $p$ e $k_{2}$ tem um mínimo local em $p$, então $K(p)\leq0$.
@@ -163,7 +163,7 @@ $$ e_v = \frac{E_v}{2}\left(\frac{e}{E} + \frac{g}{G}\right), \qquad g_u = \frac
 Substituindo $e = k_1 E$ e $g = k_2 G$, obtemos
 $$ (k_1)_v = \frac{E_v}{2E}\,(k_2 - k_1), \qquad (k_2)_u = \frac{G_u}{2G}\,(k_1 - k_2). $$
 
-Como $k_1$ tem um máximo local em $p$, a função $v \mapsto k_1(u_0, v)$ tem um máximo local em $v_0$, logo $(k_1)_v = 0$ e $(k_1)_{vv} \le 0$ em $p$. Analogamente, $(k_2)_u = 0$ e $(k_2)_{uu} \ge 0$ em $p$. Como $k_1 - k_2 \neq 0$, segue que $E_v = G_u = 0$ em $p$. Derivando as relações acima, em relação a $v$ e a $u$ respectivamente, e avaliando em $p$:
+Como $k_1$ tem um máximo local em $p$, a função $v \mapsto k_1(u_0, v)$ tem um máximo local em $v_0$, logo $(k_1)_v = 0$ e $(k_1)_{vv} \le 0$ em $p$. Analogamente, $(k_2)_u = 0$ e $(k_2)_{uu} \ge 0$ em $p$. Como $k_1 - k_2 \neq 0$, segue que $E_v = G_u = 0$ em $p$. Derivando as expressões de $(k_1)_v$ e $(k_2)_u$ em relação a $v$ e a $u$ respectivamente, e avaliando em $p$:
 $$ E_{vv} = -\frac{2E\,(k_1)_{vv}}{k_1 - k_2} \ge 0, \qquad G_{uu} = \frac{2G\,(k_2)_{uu}}{k_1 - k_2} \ge 0. $$
 
 Por fim, para uma parametrização com $F = 0$, a curvatura gaussiana é dada por (Proposição \ref{prop:K_ortogonal})
@@ -174,14 +174,14 @@ $$ K(p) = -\frac{E_{vv} + G_{uu}}{2EG} \le 0. \qedhere $$
 
 \section{O Teorema de Liebmann}
 
-\begin{teo}[Teorema de Liebmann]\index{Teorema!de Liebmann}
+\begin{teo}[Teorema de Liebmann]\label{teo:liebmann}\index{Teorema!de Liebmann}
 Se $S$ é uma superfície compacta e conexa com curvatura gaussiana $K$ constante, então $S$ é uma esfera de raio $1/\sqrt{K}$.
 \end{teo}
 
 \begin{proof}
 Pelo Teorema \ref{teo:compacta_curvatura}, há um ponto com $K > 0$. Como $K$ é constante, $K>0$ em toda a superfície.
 
-Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $S$. Como $k_1k_2=K>0$, elas nunca se anulam e, como $S$ é conexa, têm sinal constante. Trocando $N$ por $-N$, se necessário, podemos supor que são positivas. Seja $p \in S$ um ponto em que $k_1$ é máxima, que existe porque $S$ é compacta. Como $k_2 = K/k_1$, a função $k_2$ é mínima no mesmo ponto.
+Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $S$. Como $k_1k_2=K>0$ (Proposição \ref{prop:K_H_principais}), elas nunca se anulam e, como $S$ é conexa, têm sinal constante. Trocando $N$ por $-N$, se necessário, podemos supor que são positivas. Seja $p \in S$ um ponto em que $k_1$ é máxima, que existe porque $S$ é compacta. Como $k_2 = K/k_1$, a função $k_2$ é mínima no mesmo ponto.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15,>=stealth]
@@ -205,7 +205,7 @@ $$ k_1(q) \le k_1(p) = k_2(p) \le k_2(q) \le k_1(q), $$
 e $k_1(q) = k_2(q)$. Assim, $S$ é totalmente umbílica e, pela Proposição \ref{prop:compacta_umbilica}, é uma esfera. Como $K$ é o inverso do quadrado do raio, o raio é $1/\sqrt{K}$.
 \end{proof}
 
-As hipóteses são necessárias. O cilindro tem $K$ constante e não é compacto. E existem superfícies de revolução não compactas com $K=1$ que não são pedaços de esfera: pela fórmula $K=-x''/x$, basta tomar $x(u)=c\cos u$ com $0<c<1$. O caso $c=1$ é a esfera.
+As hipóteses são necessárias. O cilindro tem $K$ constante e não é compacto. E existem superfícies de revolução não compactas com $K=1$ que não são pedaços de esfera: pela fórmula $K=-x''/x$ (Exemplo \ref{exem:revolucao_K}), basta tomar $x(u)=c\cos u$ com $0<c<1$. O caso $c=1$ é a esfera.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.5]
@@ -236,7 +236,7 @@ Considere a superfície de revolução com $x(u)=c\cos u$, $0<c<1$, apresentada 
 \begin{enumerate}[a)]
     \item Mostre que $z'(u)=\sqrt{1-c^2\sen^2u}$ e que $K=1$.
     \item Calcule as curvaturas principais nos pontos em que $u=0$ e conclua que a superfície não é um pedaço de esfera.
-    \item Por que isso não contradiz o Teorema de Liebmann?
+    \item Por que isso não contradiz o Teorema de Liebmann (Teorema \ref{teo:liebmann})?
 \end{enumerate}
 \end{exer}
 

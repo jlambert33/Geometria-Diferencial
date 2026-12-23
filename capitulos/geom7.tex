@@ -1,6 +1,6 @@
 \chapter{Curvatura geodésica e geodésicas}\label{ch:geodesicas_extrinseca}
 
-Uma reta, percorrida com velocidade constante, tem aceleração nula. Em uma superfície curva, isso em geral não é possível: a curva precisa acompanhar a superfície. O mais perto disso é uma curva cuja aceleração não tem componente tangente à superfície. Essas curvas são as \emph{geodésicas}, que fazem em uma superfície o papel das retas no plano. Nesta aula, usamos apenas o que já vimos sobre a Segunda Forma Fundamental. A descrição das geodésicas por equações diferenciais e a sua invariância por isometrias ficam para a Parte IV.
+Uma reta, percorrida com velocidade constante, tem aceleração nula. Em uma superfície curva, isso em geral não é possível: a curva precisa acompanhar a superfície. O mais perto disso é uma curva cuja aceleração não tem componente tangente à superfície. Essas curvas são as \emph{geodésicas}, que fazem em uma superfície o papel das retas no plano. Nesta aula, usamos apenas a Segunda Forma Fundamental (Aula \ref{ch:segunda_forma}). A descrição das geodésicas por equações diferenciais e a sua invariância por isometrias ficam para a Parte IV.
 
 % \section{Definição Geométrica}
 
@@ -35,7 +35,7 @@ O vetor $V(s)$ é tangente à superfície e ortogonal à curva. A base ortonorma
 Como a curva é parametrizada por comprimento de arco, a sua aceleração $\gamma''(s)$ é sempre ortogonal à velocidade $T(s)$. Logo, ela está no plano gerado por $V(s)$ e $N(s)$:
 \[ \gamma''(s) = c_1 V(s) + c_2 N(s). \]
 
-O coeficiente da direção normal $N(s)$ é, como já vimos, a curvatura normal $k_n = \gamma''(s)\cdot N(s)$. O coeficiente da direção $V(s)$ define uma nova curvatura.
+O coeficiente da direção normal $N(s)$ é a curvatura normal $k_n = \gamma''(s)\cdot N(s)$, definida na Aula \ref{ch:segunda_forma}. O coeficiente da direção $V(s)$ define uma nova curvatura.
 
 \begin{defic}[Curvatura geodésica]\index{Curvatura!geodésica}
 A componente tangencial da aceleração de uma curva $\gamma(s)$ parametrizada por comprimento de arco, dada pelo produto interno na direção de $V$, é denominada \defsymbol{k_g}{curvatura geodésica}\textbf{curvatura geodésica} $k_g$:
@@ -75,10 +75,10 @@ Pode-se mostrar que a curvatura geodésica $k_g$ é um \textit{invariante intrí
 \nopagebreak\small A aceleração $\gamma''$ tem componente $k_n$ na direção de $N$ e componente $k_g$ na direção de $V$. O plano destacado é o plano tangente.
 \end{center}
 
-Sabemos que $\|\gamma''(s)\| = \kappa$, a curvatura de $\gamma$ como curva em $\mathbb{R}^3$. Como $V$ e $N$ são unitários e ortogonais,
+Por definição, $\|\gamma''(s)\| = \kappa$, a curvatura de $\gamma$ como curva em $\mathbb{R}^3$. Como $V$ e $N$ são unitários e ortogonais,
 \[ \kappa^2 =\|\gamma''(s)\|^2 = \|k_g V + k_n N\|^2 = k_g^2 \|V\|^2 + k_n^2 \|N\|^2 = k_g^2 + k_n^2. \]
 
-\begin{teo}[Teorema de Pitágoras das Curvaturas]
+\begin{teo}[Teorema de Pitágoras das Curvaturas]\label{teo:pitagoras_curvaturas}
 A curvatura $\kappa$ de uma curva em uma superfície, a sua curvatura geodésica $k_g$ e a sua curvatura normal $k_n$ satisfazem
 \[ \kappa^2 = k_g^2 + k_n^2. \]
 \end{teo}
@@ -96,7 +96,7 @@ O vetor $N_\gamma$ é horizontal e aponta para o eixo, enquanto $N = p/r$ aponta
 \[ k_n = \kappa \cos \theta = \left( \frac{1}{r \cos u} \right) (-\cos u) = -\frac{1}{r}. \]
 (Como esperado, pois, com $N(p) = p/r$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/r$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/r$ em qualquer direção.)
 
-Para obter a curvatura geodésica, usamos a relação $\kappa^2 = k_g^2 + k_n^2$:
+Para obter a curvatura geodésica, usamos a relação $\kappa^2 = k_g^2 + k_n^2$ (Teorema \ref{teo:pitagoras_curvaturas}):
 \begin{align*}
     k_g^2 &= \kappa^2 - k_n^2 \\
     k_g^2 &= \left( \frac{1}{r \cos u} \right)^2 - \left( \frac{1}{r} \right)^2 \\

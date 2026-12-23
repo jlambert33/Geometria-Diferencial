@@ -1,6 +1,6 @@
 \chapter{Superfícies completas: o Teorema de Hopf-Rinow}\label{ch:hopf_rinow}
 
-Dois pontos de uma superfície podem sempre ser ligados por um caminho de comprimento mínimo? Na Aula \ref{ch:minding}, vimos que sim, desde que os pontos estejam suficientemente próximos. Em geral, a resposta é não. No plano sem a origem, os pontos $(-1,0)$ e $(1,0)$ são ligados por curvas de comprimento tão próximo de $2$ quanto se queira, mas nenhuma tem comprimento $2$: a única candidata é o segmento entre eles, que passa pela origem.
+Dois pontos de uma superfície podem sempre ser ligados por um caminho de comprimento mínimo? A Proposição \ref{prop:geodesica_minimiza} diz que sim, desde que os pontos estejam suficientemente próximos. Em geral, a resposta é não. No plano sem a origem, os pontos $(-1,0)$ e $(1,0)$ são ligados por curvas de comprimento tão próximo de $2$ quanto se queira, mas nenhuma tem comprimento $2$: a única candidata é o segmento entre eles, que passa pela origem.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.5,>=stealth]
@@ -14,7 +14,7 @@ Dois pontos de uma superfície podem sempre ser ligados por um caminho de compri
 \nopagebreak\small No plano sem a origem, sempre há uma curva mais curta.
 \end{center}
 
-O que falha nesse exemplo é que há geodésicas interrompidas: a que parte de $(-1,0)$ em direção à origem não pode ser prolongada. O Teorema de Hopf-Rinow diz que, sem interrupções desse tipo, a resposta é sim.
+O que falha nesse exemplo é que há geodésicas interrompidas: a que parte de $(-1,0)$ em direção à origem não pode ser prolongada. O Teorema de Hopf-Rinow (Teorema \ref{teo:hopf_rinow}) diz que, sem interrupções desse tipo, a resposta é sim.
 
 \section{Distância intrínseca}
 
@@ -56,7 +56,7 @@ Seja $\sigma(u,v)$ uma parametrização em torno de $p$. Os vetores tangentes a 
 \[ \Phi(q,w)=(q,\exp_q(w)), \]
 que é suave para $w$ pequeno, pois as soluções das equações das geodésicas dependem suavemente das condições iniciais. Temos $\exp_q(0)=q$, e a derivada de $\exp_p$ em $0$ é a identidade. Nas coordenadas acima, a matriz jacobiana de $\Phi$ em $(p,0)$ é
 \[ \begin{pmatrix} \Id & 0\\ \Id & \Id\end{pmatrix}, \]
-que é invertível. Pelo Teorema da Função Inversa, $\Phi$ é um difeomorfismo em uma vizinhança de $(p,0)$, que contém todos os pares $(q,w)$ com $q\in W$ e $\|w\|<\delta$, para alguma vizinhança $W$ de $p$ e algum $\delta>0$. Fixado $q\in W$, segue que $\exp_q$ é injetora no disco de raio $\delta$ e tem inversa suave.
+que é invertível. Pelo Teorema da Função Inversa (Teorema \ref{teo:funcao_inversa}), $\Phi$ é um difeomorfismo em uma vizinhança de $(p,0)$, que contém todos os pares $(q,w)$ com $q\in W$ e $\|w\|<\delta$, para alguma vizinhança $W$ de $p$ e algum $\delta>0$. Fixado $q\in W$, segue que $\exp_q$ é injetora no disco de raio $\delta$ e tem inversa suave.
 \end{proof}
 
 \begin{prop}\label{prop:minimizante_geodesica}
@@ -87,7 +87,7 @@ Seja $\gamma$ uma geodésica com $\|\gamma'\|=1$, e suponha que ela só possa se
 Sejam $W$ e $\delta$ como no Lema \ref{lem:delta_uniforme}, em torno de $p$. Escolha $t_1<b$ com $\gamma(t_1)\in W$ e $b-t_1<\delta$. A geodésica que parte de $\gamma(t_1)$ com velocidade $\gamma'(t_1)$ está definida por um tempo $\delta$ e, pela unicidade, coincide com $\gamma$. Ela prolonga $\gamma$ além de $b$, uma contradição.
 \end{proof}
 
-Assim, são completos os gráficos $z=f(x,y)$ de funções suaves definidas em todo o plano e, mais geralmente, as superfícies $f(x,y,z)=c$, com $c$ valor regular de $f:\mathbb{R}^3\to\mathbb{R}$.
+Pela Proposição \ref{prop:fechada_completa}, são completos os gráficos $z=f(x,y)$ de funções suaves definidas em todo o plano e, mais geralmente, as superfícies $f(x,y,z)=c$, com $c$ valor regular de $f:\mathbb{R}^3\to\mathbb{R}$.
 
 \section{O Teorema de Hopf-Rinow}
 

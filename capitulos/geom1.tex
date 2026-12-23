@@ -16,7 +16,7 @@ $$\I_p(w) = \langle w, w \rangle_{p} = \|w \|^2$$ %A função $\I_p$ é uma form
 
 %\section{A Primeira Forma em Coordenadas Locais}
 Para fazer contas, escrevemos a Primeira Forma Fundamental em termos de uma parametrização.
-Seja $\sigma: U \to W\subset S$ uma parametrização regular tal que $p = \sigma(u_0, v_0)$. Vimos que o plano tangente $T_p S$ é gerado por $\sigma_u$ e $\sigma_v$. Assim, qualquer vetor $w \in T_p S$ pode ser escrito de forma única como $w = a \sigma_u + b \sigma_v$.
+Seja $\sigma: U \to W\subset S$ uma parametrização regular tal que $p = \sigma(u_0, v_0)$. O plano tangente $T_p S$ é gerado por $\sigma_u$ e $\sigma_v$ (Proposição \ref{prop:geracao-plano-tangente}). Assim, qualquer vetor $w \in T_p S$ pode ser escrito de forma única como $w = a \sigma_u + b \sigma_v$.
 
 Aplicando a bilinearidade e simetria da primeira forma, temos que 
 $$\I_p(w) = \langle w, w \rangle=  a^2 \langle \sigma_u, \sigma_u \rangle + 2 ab \langle\sigma_u, \sigma_v \rangle + b^2 \langle \sigma_v, \sigma_v \rangle.$$
@@ -73,7 +73,7 @@ Assim, $E$, $F$ e $G$ medem como a parametrização $\sigma$ distorce uma regiã
 As curvas coordenadas de uma superfície $\sigma(u, v)$ são ortogonais em um ponto se, e somente se, o coeficiente $F$ da Primeira Forma Fundamental for nulo nesse ponto ($F=0$). 
 \end{obs}
 
-\begin{exem} Considere um plano parametrizado por $\sigma(u, v) = p + u a + v b$, onde $a$ e $b$ são vetores unitários e ortogonais ($a \cdot b = 0$).
+\begin{exem}\label{exem:I_plano} Considere um plano parametrizado por $\sigma(u, v) = p + u a + v b$, onde $a$ e $b$ são vetores unitários e ortogonais ($a \cdot b = 0$).
 As derivadas parciais são $\sigma_u = a$ e $\sigma_v = b$.
 Calculamos os coeficientes:
 \begin{align*}
@@ -84,7 +84,7 @@ Calculamos os coeficientes:
 A Primeira Forma Fundamental é:
 $$\I = du^2 + dv^2.$$
 \end{exem}
-\begin{exem} Um cilindro generalizado pode ser parametrizado por $\sigma(u, v) = \gamma(u) + v a$, onde $\gamma$ é uma curva plana p.p.c.a. e $a$ é um vetor unitário e constante, ortogonal a $\gamma'$.
+\begin{exem}\label{exem:I_cilindro} Um cilindro generalizado pode ser parametrizado por $\sigma(u, v) = \gamma(u) + v a$, onde $\gamma$ é uma curva plana p.p.c.a. e $a$ é um vetor unitário e constante, ortogonal a $\gamma'$.
 As derivadas são $\sigma_u = \gamma'$ e $\sigma_v = a$. Os coeficientes são:
 \begin{align*}
     E &= \|\gamma'\|^2 = 1, \\
@@ -93,7 +93,7 @@ As derivadas são $\sigma_u = \gamma'$ e $\sigma_v = a$. Os coeficientes são:
 \end{align*}
 A Primeira Forma Fundamental é:
 $$\I = du^2 + dv^2$$
-Esta é a mesma forma do plano. Isso não é coincidência: o plano e o cilindro são \textit{localmente isométricos}, ou seja, perto de cada ponto existe um difeomorfismo entre abertos das duas superfícies que preserva o comprimento de curvas (a definição precisa será dada na próxima aula).
+Esta é a mesma forma do plano. Isso não é coincidência: o plano e o cilindro são \textit{localmente isométricos}, ou seja, perto de cada ponto existe um difeomorfismo entre abertos das duas superfícies que preserva o comprimento de curvas (a definição precisa será dada na Aula \ref{ch:isometrias}).
 \end{exem}
 \begin{exem} Considere uma superfície de revolução parametrizada por $$\sigma(u, v) = (x(u) \cos v, x(u) \sen v, z(u)),$$
 onde $x(u)>0$ e $(x')^2 + (z')^2 = 1$. Assim,
@@ -213,7 +213,7 @@ Somando as áreas dos paralelogramos e fazendo $\Delta u,\Delta v\to0$, chegamos
 
 % A área $A_\sigma(R)$ de uma região $\sigma(R)$ da superfície, onde $R$ é um subconjunto do domínio de parametrização $U$, é definida através da integral do elemento de área infinitesimal, que é a norma do produto vetorial dos vetores tangentes: 
 % \[ A_\sigma(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv. \]
-O termo $\| \sigma_u \times \sigma_v \|$ pode ser expresso diretamente pelos coeficientes da Primeira Forma Fundamental. Lembre que a Identidade de Lagrange diz que dados vetores $w_1$ e $w_2$, tem-se que
+O termo $\| \sigma_u \times \sigma_v \|$ pode ser expresso diretamente pelos coeficientes da Primeira Forma Fundamental. Pela Identidade de Lagrange \eqref{eq:lagrange}, para quaisquer vetores $w_1$ e $w_2$,
 $$
 \|w_1\times w_2\|^2=\|w_1\|^2 \|w_2\|^2 - (w_1\cdot w_2)^2.
 $$
@@ -223,8 +223,10 @@ Assim,
 
 \begin{obs} Para uma superfície regular, tem-se que $\sigma_u \times \sigma_v\neq 0$, o que garante que $EG - F^2 > 0$ em todos os pontos e que a sua raiz quadrada é uma função suave. \end{obs}
 
-Assim, a fórmula para a área é dada por: 
-\[ A_\sigma(R) = \iint_R \sqrt{EG - F^2} du dv.\]
+Assim, a fórmula para a área é
+\begin{equation}\label{eq:area}
+A_\sigma(R) = \iint_R \sqrt{EG - F^2}\, du dv.
+\end{equation}
 
 Note que, embora os coeficientes $E, F, G$ mudem sob reparametrização, a área $A_\sigma(R)$ calculada é invariante por reparametrização. Ou seja, a área é uma propriedade da superfície, e não do sistema de coordenadas escolhido.
 

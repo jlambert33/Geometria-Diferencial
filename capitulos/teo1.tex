@@ -147,7 +147,7 @@ $$
 \Gamma_{12}^1=\Gamma_{21}^1 \quad \text{ e } \quad \Gamma_{12}^2=\Gamma_{21}^2.
 $$
 
-Para calcular $\Gamma_{ij}^k$, fazemos o produto escalar das equações acima com $\sigma_u$ e $\sigma_v$. Os produtos que aparecem são derivadas de $E$, $F$ e $G$. Por exemplo, $E_u=(\sigma_u\cdot\sigma_u)_u=2\,\sigma_{uu}\cdot\sigma_u$. O resultado são três sistemas lineares:
+Para calcular $\Gamma_{ij}^k$, fazemos o produto escalar destas equações com $\sigma_u$ e $\sigma_v$. Os produtos que aparecem são derivadas de $E$, $F$ e $G$. Por exemplo, $E_u=(\sigma_u\cdot\sigma_u)_u=2\,\sigma_{uu}\cdot\sigma_u$. O resultado são três sistemas lineares:
 \[
 \begin{cases}
 \Gamma_{11}^1 E + \Gamma_{11}^2 F = \sigma_{uu}\cdot \sigma_u  = \frac{1}{2} E_u \\
@@ -186,14 +186,14 @@ As derivadas terceiras de $\sigma$ também não dependem da ordem. Em particular
 \end{equation}
 Escrevendo os dois lados na base $\{\sigma_u, \sigma_v, N\}$ e igualando as componentes, obtêm-se relações entre os símbolos de Christoffel e os coeficientes $e$, $f$, $g$. O mesmo vale para $(\sigma_{vv})_u=(\sigma_{uv})_v$.
 
-\begin{prop}[Equações de Codazzi-Mainardi]
+\begin{prop}[Equações de Codazzi-Mainardi]\label{prop:codazzi}
 \begin{align*}
     e_v - f_u &= e \Gamma_{12}^1 + f(\Gamma_{12}^2 - \Gamma_{11}^1) - g \Gamma_{11}^2 \\
     f_v - g_u &= e \Gamma_{22}^1 + f(\Gamma_{22}^2 - \Gamma_{12}^1) - g \Gamma_{12}^2
 \end{align*}
 \end{prop}
 
-\begin{prop}[Equações de Gauss]
+\begin{prop}[Equações de Gauss]\label{prop:equacoes_gauss}
 \begin{align*}
 EK &= (\Gamma_{11}^{2})_v - (\Gamma_{12}^{2})_u + \Gamma_{11}^{1} \Gamma_{12}^{2} + \Gamma_{11}^{2} \Gamma_{22}^{2} - \Gamma_{12}^{1} \Gamma_{11}^{2} - (\Gamma_{12}^{2})^2 \\
 FK &= (\Gamma_{12}^{1})_u - (\Gamma_{11}^{1})_v + \Gamma_{12}^{2} \Gamma_{12}^{1} - \Gamma_{11}^{2} \Gamma_{22}^{1} \\
@@ -225,11 +225,11 @@ que é a primeira equação de Gauss.
 
 Não é preciso memorizar essas fórmulas. O que importa é o que aconteceu na última conta: a combinação de $e$, $f$ e $g$ que apareceu é exatamente $eg-f^2$, e a curvatura $K$ ficou escrita só com os símbolos de Christoffel.
 
-\begin{teo}[Teorema Egregium de Gauss]\index{Teorema!Egregium de Gauss}
+\begin{teo}[Teorema Egregium de Gauss]\label{teo:egregium}\index{Teorema!Egregium de Gauss}
 A curvatura gaussiana $K$ é \textit{intrínseca}: depende apenas dos coeficientes $E$, $F$, $G$ da Primeira Forma Fundamental e das suas derivadas.
 \end{teo}
 \begin{proof}
-Pela primeira Equação de Gauss, e como $E>0$, a curvatura $K$ é uma função de $E$, dos símbolos $\Gamma_{ij}^k$ e das suas derivadas. Pela Proposição \ref{prop:christoffel_intrinseco}, os símbolos são funções de $E$, $F$, $G$ e das suas derivadas.
+Pela primeira Equação de Gauss (Proposição \ref{prop:equacoes_gauss}), e como $E>0$, a curvatura $K$ é uma função de $E$, dos símbolos $\Gamma_{ij}^k$ e das suas derivadas. Pela Proposição \ref{prop:christoffel_intrinseco}, os símbolos são funções de $E$, $F$, $G$ e das suas derivadas.
 \end{proof}
 
 \begin{coro}
@@ -257,7 +257,7 @@ Multiplicando por $-\frac12\sqrt{E/G}$, obtém-se o primeiro parêntese. Da mesm
 
 
 \begin{exem}[Cilindro e plano]
-O cilindro é localmente isométrico ao plano: basta desenrolá-lo. Pelo Teorema Egregium, a sua curvatura gaussiana é a do plano, $K=0$, embora o cilindro seja curvo no espaço. As curvaturas principais do cilindro e do plano são diferentes, mas o produto delas é o mesmo.
+O cilindro é localmente isométrico ao plano: basta desenrolá-lo. Pelo Teorema Egregium (Teorema \ref{teo:egregium}), a sua curvatura gaussiana é a do plano, $K=0$, embora o cilindro seja curvo no espaço. As curvaturas principais do cilindro e do plano são diferentes, mas o produto delas é o mesmo.
 
 \begin{center}
 \begin{tikzpicture}[scale=1,>=stealth]
@@ -362,12 +362,12 @@ o que contradiz o fato de $f$ preservar comprimentos.
 
 \section{Teoremas Fundamentais da Teoria de Superfícies}
 
-As Equações de Gauss e de Codazzi-Mainardi valem em toda superfície. Reciprocamente, elas são as únicas restrições: seis funções que as satisfazem são os coeficientes das formas fundamentais de alguma superfície. Este é o análogo, para superfícies, do Teorema Fundamental das Curvas.
+As Equações de Gauss e de Codazzi-Mainardi valem em toda superfície. Reciprocamente, elas são as únicas restrições: seis funções que as satisfazem são os coeficientes das formas fundamentais de alguma superfície. Este é o análogo, para superfícies, do Teorema Fundamental das Curvas (Teorema \ref{teo:fundamental_curvas}).
 
-\begin{teo}[Teorema de Bonnet (Existência e Unicidade)]\index{Teorema!de Bonnet}\ \\
+\begin{teo}[Teorema de Bonnet (Existência e Unicidade)]\label{teo:bonnet}\index{Teorema!de Bonnet}\ \\
 %\begin{itemize}
 %\item \textbf{(Unicidade)} 
-Sejam $E, F, G$ e $e, f, g$ seis funções suaves definidas em um aberto conexo $U \subset \mathbb{R}^2$, satisfazendo $E>0, G>0, EG-F^2>0$. Se estas funções satisfazem as \textbf{Equações de Gauss} e as \textbf{Equações de Codazzi-Mainardi}, então existe (localmente) uma superfície $\sigma(u,v)$ cujas formas fundamentais têm exatamente esses coeficientes.
+Sejam $E, F, G$ e $e, f, g$ seis funções suaves definidas em um aberto conexo $U \subset \mathbb{R}^2$, satisfazendo $E>0, G>0, EG-F^2>0$. Se estas funções satisfazem as \textbf{Equações de Gauss} e as \textbf{Equações de Codazzi-Mainardi} (Proposições \ref{prop:equacoes_gauss} e \ref{prop:codazzi}), então existe (localmente) uma superfície $\sigma(u,v)$ cujas formas fundamentais têm exatamente esses coeficientes.
 
 Além disso, se duas parametrizações $\sigma_1,\sigma_2:U\to\mathbb{R}^3$ têm os mesmos coeficientes, então elas são congruentes: existe um movimento rígido $M$ de $\mathbb{R}^3$, que preserva a orientação, tal que $\sigma_1 = M\circ\sigma_2$.
 %\item \textbf{(Existência)}    
@@ -395,7 +395,7 @@ Os dois lados das Equações de Gauss são, então, nulos. O mesmo ocorre com as
     f_v - g_u &= 0.
 \end{align*}
 
-Pelo Teorema de Bonnet, existe uma parametrização $\sigma(u,v)$ com essas formas.
+Pelo Teorema de Bonnet (Teorema \ref{teo:bonnet}), existe uma parametrização $\sigma(u,v)$ com essas formas.
 
 \noindent\textbf{2. Integração das Equações da Superfície:}
 Como $\Gamma_{ij}^k=0$, $e=f=0$ e $g=1$, a definição dos símbolos de Christoffel dá
@@ -428,7 +428,7 @@ Avaliando em $v=0$ e $v=\pi/2$, verificamos que $\|c_1\|=1$ e $\|d_1\|=1$. Assim
 
 \noindent\textbf{4. Conclusão:}
 Para descobrir o vetor $a$, usamos a relação 
-$\sigma_u \times \sigma_v = \|\sigma_u \times \sigma_v\| N$. Sabemos que $\sigma_u = a$ e $\sigma_v = b'$, e o fator escalar é $\|\sigma_u \times \sigma_v\| = \sqrt{EG-F^2} = 1$. Portanto, $a \times b' = N = -B$.
+$\sigma_u \times \sigma_v = \|\sigma_u \times \sigma_v\| N$. Temos $\sigma_u = a$ e $\sigma_v = b'$, e o fator escalar é $\|\sigma_u \times \sigma_v\| = \sqrt{EG-F^2} = 1$. Portanto, $a \times b' = N = -B$.
 Escrevendo $a = (a_1, a_2, a_3)$, o produto vetorial resulta em:
 \[ \begin{vmatrix} e_1 & e_2 & e_3 \\ a_1 & a_2 & a_3\\ -\sen v & \cos v & 0 \end{vmatrix} = (-a_3 \cos v, -a_3 \sen v, a_1 \cos v + a_2 \sen v). \]
 

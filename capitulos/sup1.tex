@@ -398,7 +398,7 @@ Todo conjunto conexo por caminhos é conexo. A recíproca, no entanto, não é v
 Seja $F: A \subset \R^n \to \R^m$ uma aplicação contínua. Se $A$ é um conjunto conexo (respectivamente, conexo por caminhos), então a sua imagem $F(A)$ é conexa (respectivamente, conexa por caminhos).
 \end{prop}
 
-\begin{exem}O \textbf{cone}\index{Cone} $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=z^2\}$ não é uma superfície regular, por causa do vértice na origem. A ideia é que retirar o vértice separa o cone em duas partes, e retirar um ponto não separa um disco.
+\begin{exem}\label{exem:cone}O \textbf{cone}\index{Cone} $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=z^2\}$ não é uma superfície regular, por causa do vértice na origem. A ideia é que retirar o vértice separa o cone em duas partes, e retirar um ponto não separa um disco.
 
 Suponha, por absurdo, que o cone seja uma superfície. Então, deve existir uma vizinhança $W \subset S$ contendo o vértice $p$, um aberto $U \subset \mathbb{R}^2$ e um homeomorfismo $\sigma: U \to W$.
 Se $\sigma: U \to W$ é um homeomorfismo, então a aplicação restrita $\sigma|_{U - \{a\}}: U - \{a\} \to W - \{p\}$ também é um homeomorfismo, onde $a = \sigma^{-1}(p)$ é o ponto em $U$ que corresponde ao vértice.
@@ -552,7 +552,7 @@ Para uma função suave $F: U \subset \R^m \to \R^n$, com $F(x_1, \dots, x_m) = 
 
 \end{defic}
 
-\begin{prop}[Regra da Cadeia -- \emph{Análise no $\R^n$}]
+\begin{prop}[Regra da Cadeia -- \emph{Análise no $\R^n$}]\label{prop:regra_cadeia}
 Sejam $F: U \subset \R^m \to V \subset \R^n$ e $G: V \to \R^p$ aplicações suaves. A matriz jacobiana da composta $G \circ F$ em um ponto $x \in U$ é o produto das matrizes jacobianas:
 \[ J(G \circ F)(x) = J(G)(F(x)) \cdot J(F)(x). \]
 \end{prop}
@@ -588,7 +588,7 @@ Sejam $U$ e $V$ subconjuntos abertos de $\R^n$ (note que a dimensão é a mesma)
 %Seja $S$ uma superfície regular. Se $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ são duas parametrizações regulares e suaves cujas imagens se sobrepõem, 
 A mudança de parâmetros $\Phi = \sigma^{-1} \circ \tilde{\sigma}$ é um difeomorfismo suave. \end{prop}
 \begin{proof}
-A demonstração usa o Teorema da Função Inversa e está no Apêndice \ref{ap:mudanca_parametros}.\end{proof}
+A demonstração usa o Teorema da Função Inversa (Teorema \ref{teo:funcao_inversa}) e está no Apêndice \ref{ap:mudanca_parametros}.\end{proof}
 % \begin{proof} 
 % Seja $p$ um ponto na interseção das imagens, ou seja, $p = \sigma(u_0, v_0) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. Denote $\sigma(u,v)=(x(u,v), y(u,v), z(u,v))$. Como $\sigma$ é regular, os vetores $\sigma_u = (x_u, y_u, z_u)$ e $\sigma_v = (x_v, y_v, z_v)$ são linearmente independentes em $(u_0, v_0)$. Isso significa que a matriz jacobiana de $\sigma$:
 % $$ J(\sigma) = \begin{pmatrix} x_u & x_v \\ y_u & y_v \\ z_u & z_v \end{pmatrix} $$
@@ -621,7 +621,7 @@ Toda reparametrização de uma parametrização regular é também uma parametri
 \begin{proof} 
 Seja $\tilde{\sigma} = \sigma \circ \Phi$. Denotemos $\Phi(\tilde{u}, \tilde{v}) = (u(\tilde{u}, \tilde{v}), v(\tilde{u}, \tilde{v}))$. Por hipótese, tanto $\sigma$ quanto $\Phi$ são homeomorfismos suaves, logo a composição $\tilde{\sigma}$ também é um homeomorfismo suave sobre a imagem $W$. Resta verificar a condição de regularidade.
 
-Usando a regra da cadeia para as derivadas parciais, temos:
+Usando a regra da cadeia (Proposição \ref{prop:regra_cadeia}) para as derivadas parciais, temos:
 \begin{align*} 
 \tilde{\sigma}_{\tilde{u}} &= \sigma_u u_{\tilde{u}} + \sigma_v v_{\tilde{u}}, \\ 
 \tilde{\sigma}_{\tilde{v}} &= \sigma_u u_{\tilde{v}} + \sigma_v v_{\tilde{v}}.

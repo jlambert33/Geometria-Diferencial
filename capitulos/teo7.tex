@@ -1,8 +1,8 @@
 \chapter{Gauss-Bonnet para regiões com fronteira}\label{ch:gauss_bonnet_fronteira}
 
-Na Aula \ref{ch:gauss_bonnet}, o Teorema de Gauss-Bonnet foi obtido para superfícies compactas, a partir da fórmula para a soma dos ângulos de um triângulo geodésico. Agora, os lados podem ser curvas quaisquer. A curvatura geodésica da fronteira mede o quanto cada lado se afasta de uma geodésica, e o teorema passa a valer para regiões com fronteira.
+Na Aula \ref{ch:gauss_bonnet}, o Teorema de Gauss-Bonnet (Teorema \ref{teo:gauss_bonnet}) foi obtido para superfícies compactas, a partir da fórmula para a soma dos ângulos de um triângulo geodésico. Agora, os lados podem ser curvas quaisquer. A curvatura geodésica da fronteira mede o quanto cada lado se afasta de uma geodésica, e o teorema passa a valer para regiões com fronteira.
 
-A demonstração vai do local ao global. Primeiro, prova-se o teorema para regiões pequenas, limitadas por curvas que podem ter vértices. Dele sai a fórmula dos triângulos geodésicos. Depois, regiões maiores são divididas em triângulos, como na aula anterior. No final, o teorema é usado para estudar as figuras que as geodésicas podem formar. Esta aula usa as Aulas \ref{ch:geodesicas_extrinseca} e \ref{ch:gauss_bonnet}.
+A demonstração vai do local ao global. Primeiro, prova-se o teorema para regiões pequenas, limitadas por curvas que podem ter vértices. Dele sai a fórmula dos triângulos geodésicos. Depois, regiões maiores são divididas em triângulos, como na Aula \ref{ch:gauss_bonnet}. No final, o teorema é usado para estudar as figuras que as geodésicas podem formar. Esta aula usa as Aulas \ref{ch:geodesicas_extrinseca} e \ref{ch:gauss_bonnet}.
 
 \section{Curvas Regulares por Partes}
 
@@ -77,9 +77,9 @@ Seja $R \subset S$ uma região cuja fronteira $\partial R$ contém a curva $\gam
 \nopagebreak\small Fronteira orientada positivamente: $V$ aponta para o interior de $R$.
 \end{center}
 
-O próximo resultado é a versão, para regiões contidas em uma vizinhança coordenada, do Teorema do Índice de Rotação das curvas planas. Ele diz que a tangente dá exatamente uma volta ao percorrer a fronteira, contando também as mudanças de direção nos vértices. O resultado é usado aqui sem demonstração. 
+O próximo resultado é a versão, para regiões contidas em uma vizinhança coordenada, do Teorema de Rotação de Hopf para curvas planas (Teorema \ref{teo:rotacao_hopf}). Ele diz que a tangente dá exatamente uma volta ao percorrer a fronteira, contando também as mudanças de direção nos vértices. O resultado é usado aqui sem demonstração. 
 
-\begin{teo}[Teorema do Índice de Rotação em Vizinhanças Coordenadas]\index{Teorema!do Índice de Rotação}
+\begin{teo}[Teorema do Índice de Rotação em Vizinhanças Coordenadas]\label{teo:indice_rotacao_coordenadas}\index{Teorema!do Índice de Rotação}
 Seja $\sigma: U \to S$ uma parametrização regular de uma superfície orientada e $R \subset \sigma(U)$ uma região simples cuja fronteira é dada por uma curva $\gamma: [0, l] \to S$ fechada, simples e regular por partes, orientada positivamente. 
 Se $\varphi_i(s)$ é uma determinação contínua do ângulo orientado que a tangente $\gamma'(s)$ faz com $\sigma_u$ no trecho regular $(s_{i-1}, s_i)$, e $\theta_i$ são os ângulos externos nos vértices, então:
 \[ \sum_{i=1}^{k} \left( \varphi_i(s_i^-) - \varphi_i(s_{i-1}^+) \right) + \sum_{i=1}^{k} \theta_i = 2\pi. \]
@@ -89,7 +89,7 @@ Se $\varphi_i(s)$ é uma determinação contínua do ângulo orientado que a tan
 
 Seja $R \subset S$ uma região simples, cuja fronteira $\partial R$ é percorrida por uma curva $\gamma(s)$ parametrizada por comprimento de arco e orientada positivamente.
 
-\begin{teo}[Gauss-Bonnet Local]\index{Teorema!de Gauss-Bonnet Local}
+\begin{teo}[Gauss-Bonnet Local]\label{teo:gauss_bonnet_local}\index{Teorema!de Gauss-Bonnet Local}
 Seja $\sigma: U \to S$ uma parametrização compatível com a orientação de $S$. Seja $R \subset \sigma(U)$ uma região simples com $\partial R = \gamma(s)$, $s\in[0,l]$, orientada positivamente. Sejam $0=s_0<s_1<\dots<s_n=l$ tais que $\gamma$ é regular em cada $[s_{i-1},s_i]$, e sejam $\theta_1, \dots, \theta_n$ os ângulos externos nos vértices $\gamma(s_1),\dots,\gamma(s_n)$. Então:
 \[ \sum_{i=1}^{n} \int_{s_{i-1}}^{s_{i}} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{n} \theta_i = 2\pi. \]
 \end{teo}
@@ -127,10 +127,10 @@ Derivando $Z \cdot  W = 0 $, obtemos $ Z' \cdot W  = - Z\cdot W' $. Portanto,
 Integrando a curvatura geodésica ao longo dos arcos regulares da fronteira $\partial R$, obtemos:
 \[ \sum_{i=1}^{n} \int_{s_{i-1}}^{s_{i}} k_g(s) \, ds = \sum_{i=1}^{n} \int_{s_{i-1}}^{s_{i}} \varphi'(s) \, ds - \int_{\partial R}  Z(s)\cdot W'(s) \, ds. \]
 
-Como $Z$ tem a direção de $\sigma_u$, o Teorema do Índice de Rotação dá
+Como $Z$ tem a direção de $\sigma_u$, o Teorema \ref{teo:indice_rotacao_coordenadas} dá
 \[ \sum_{i=1}^{n} \int_{s_{i-1}}^{s_{i}} \varphi'(s) \, ds + \sum_{i=1}^{n} \theta_i = 2\pi \implies \sum_{i=1}^{n} \int_{s_{i-1}}^{s_{i}} \varphi'(s) \, ds = 2\pi - \sum_{i=1}^{n} \theta_i. \]
 
-Para o segundo termo, escrevemos $\gamma(s)=\sigma(u(s),v(s))$ e usamos a regra da cadeia e o Teorema de Green:
+Para o segundo termo, escrevemos $\gamma(s)=\sigma(u(s),v(s))$ e usamos a regra da cadeia e o Teorema de Green (Teorema \ref{teo:green}):
 \begin{align*}
 \int_{\partial R} Z \cdot W' \, ds 
 &= \int_{\gamma} Z \cdot (W_u u' + W_v v') \, ds \\
@@ -201,7 +201,7 @@ Um subconjunto $R \subset S$ é chamado de \textbf{região regular} se é compac
 
 A triangulação e a característica de Euler de uma região regular $R$ são definidas como na Aula \ref{ch:gauss_bonnet}, e $\chi(R)$ também não depende da triangulação. Por exemplo, uma região simples pode ser formada por um único triângulo, com $V=3$, $E=3$ e $F=1$, e por isso $\chi(R)=1$. Uma coroa circular, ou uma faixa de um cilindro, pode ser dividida em dois quadriláteros, com $V=4$, $E=6$ e $F=2$, e por isso $\chi(R)=0$.
 
-\begin{teo}[Gauss-Bonnet Global]\index{Teorema!de Gauss-Bonnet Global}
+\begin{teo}[Gauss-Bonnet Global]\label{teo:gauss_bonnet_global}\index{Teorema!de Gauss-Bonnet Global}
 Seja $R \subset S$ uma região regular em uma superfície orientada $S$. Suponha que $\partial R$ é formada pelas curvas $\gamma_1, \dots, \gamma_n$, orientadas positivamente em relação a $R$, e sejam $\theta_1, \dots, \theta_m$ os ângulos externos nos seus vértices. Então:
 \[ \sum_{l=1}^{n} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi \chi(R). \]
 \end{teo}
@@ -238,7 +238,7 @@ Seja $S$ uma superfície com $K \le 0$ em todos os pontos. Então:
 \end{enumerate}
 \end{teo}
 \begin{proof}
-\textbf{Parte 1.} Suponha que uma geodésica fechada e simples é a fronteira de uma região simples $R$. Então $k_g=0$, não há vértices e $\chi(R)=1$. O Teorema de Gauss-Bonnet dá $\iint_R K \,dA = 2\pi$, o que é impossível, pois $K\le 0$.
+\textbf{Parte 1.} Suponha que uma geodésica fechada e simples é a fronteira de uma região simples $R$. Então $k_g=0$, não há vértices e $\chi(R)=1$. O Teorema de Gauss-Bonnet (Teorema \ref{teo:gauss_bonnet_global}) dá $\iint_R K \,dA = 2\pi$, o que é impossível, pois $K\le 0$.
 
 \textbf{Parte 2.} Suponha que duas geodésicas partem de $p$, encontram-se em $q$ e limitam uma região simples $R$, um ``biângulo''. Os únicos vértices são $p$ e $q$, com ângulos externos $\theta_1$ e $\theta_2$, e o Teorema de Gauss-Bonnet dá
 \[ \theta_1 + \theta_2 = 2\pi - \iint_R K \,dA \geq 2\pi. \]

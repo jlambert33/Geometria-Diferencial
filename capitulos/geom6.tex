@@ -1,8 +1,8 @@
 \chapter{Curvaturas Principais}
 
-Nas aulas anteriores, definimos a curvatura normal $k_n(w) = \II_p(w)$ para um vetor tangente unitário $w \in T_pS$. Em quais direções a superfície se curva mais, e em quais se curva menos? A resposta vem da Álgebra Linear: as direções são dadas pelos autovetores da aplicação de Weingarten $\mathcal{W}_p$, e os valores máximo e mínimo de $k_n$ são os seus autovalores.
+Na Aula \ref{ch:segunda_forma}, definimos a curvatura normal $k_n(w) = \II_p(w)$ para um vetor tangente unitário $w \in T_pS$. Em quais direções a superfície se curva mais, e em quais se curva menos? A resposta vem da Álgebra Linear: as direções são dadas pelos autovetores da aplicação de Weingarten $\mathcal{W}_p$, e os valores máximo e mínimo de $k_n$ são os seus autovalores.
 
-\begin{prop}
+\begin{prop}\label{prop:weingarten_autoadjunto}
 A aplicação de Weingarten $\mathcal{W}_p: T_pS \to T_pS$ é um operador linear auto-adjunto em relação à Primeira Forma Fundamental, ou seja, para todos $v, w \in T_pS$, vale:
 $$ \langle \mathcal{W}_p(v), w \rangle_p = \langle v, \mathcal{W}_p(w) \rangle_p.$$
 \end{prop}
@@ -29,7 +29,7 @@ Seja $\mathcal W: T_pS \to T_pS$ a aplicação de Weingarten em um ponto $p \in 
 
 Se as curvaturas principais $k_1$ e $k_2$ são distintas ($k_1 \neq k_2$), os vetores principais $e_1$ e $e_2$ são necessariamente ortogonais. Mesmo que sejam iguais, podemos sempre encontrar uma base ortonormal de vetores principais.
 
-\begin{prop}
+\begin{prop}\label{prop:K_H_principais}
 As curvaturas gaussiana $K$ e média $H$ são dadas pelas curvaturas principais:
 \begin{equation*}
 K = k_1 k_2 \quad \text{ e } \quad H = \frac{1}{2}(k_1 + k_2).
@@ -46,7 +46,7 @@ H = \frac{1}{2}\tr(\mathcal W) = \frac{1}{2}(k_1 + k_2). \qedhere
 
 Conhecidas as curvaturas principais, o Teorema de Euler dá a curvatura normal em qualquer direção.
 
-\begin{teo}[Teorema de Euler]\index{Teorema!de Euler}
+\begin{teo}[Teorema de Euler]\label{teo:euler}\index{Teorema!de Euler}
 Seja $S$ uma superfície orientada e $k_1, k_2$ suas curvaturas principais nos vetores principais ortogonais $e_1$ e $e_2$. A curvatura normal $k_n(\gammap)$ de uma curva $\gamma$ p.p.c.a. que passa por $p$ é dada por:
 $$ k_n = k_1 \cos^2 \theta + k_2 \sen^2 \theta,$$
 onde $\theta$ é o ângulo (orientado) entre o vetor principal $e_1$ e $\gammap$.
@@ -82,7 +82,7 @@ Suponha, sem perda de generalidade, que $k_1 < k_2$. Como $0 \le \sen^2 \theta \
 \end{itemize}
 \end{proof}
 
-Para calcular as curvaturas principais $k_1$ e $k_2$, determinamos os autovalores da aplicação de Weingarten $\mathcal{W}$. Seja $\sigma(u, v)$ uma parametrização local. Vimos que a matriz de $\mathcal W$ em relação à base $\{ \sigma_u, \sigma_v \}$ é $\mathcal{W} = A_\I^{-1} A_{\II}$, onde $A_\I$ e $A_{\II}$ são as matrizes das Formas Fundamentais:
+Para calcular as curvaturas principais $k_1$ e $k_2$, determinamos os autovalores da aplicação de Weingarten $\mathcal{W}$. Seja $\sigma(u, v)$ uma parametrização local. Pela Proposição \ref{prop:matriz_weingarten}, a matriz de $\mathcal W$ em relação à base $\{ \sigma_u, \sigma_v \}$ é $\mathcal{W} = A_\I^{-1} A_{\II}$, onde $A_\I$ e $A_{\II}$ são as matrizes das Formas Fundamentais:
 
 $$ A_\I = \begin{pmatrix} E & F \\ F & G \end{pmatrix}, \quad A_{\II} = \begin{pmatrix} e & f \\ f & g \end{pmatrix}.$$
 onde utilizamos $E, F, G$ e $e, f, g$ como coeficientes das Primeira e Segunda Formas Fundamentais, respectivamente.

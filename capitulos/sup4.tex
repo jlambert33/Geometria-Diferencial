@@ -109,7 +109,7 @@ $$T_pS = \text{span}\{\sigma_u, \sigma_v\}.$$
 Ademais, o subespaço $T_pS$ independe da escolha da parametrização regular $\sigma$.
 \end{prop}
 \begin{proof}
-Seja $\gamma$ uma curva suave em $S$ com $\gamma(0) = p$. Escrevemos $\gamma(t) = \sigma(u(t), v(t))$, onde $(u(t),v(t)) = \sigma^{-1}(\gamma(t))$ é suave, pois $\sigma^{-1}$ é suave. Pela regra da cadeia, $\gamma'(0) = u'(0)\sigma_u(u_0, v_0) + v'(0)\sigma_v(u_0, v_0)$. Isso mostra que qualquer vetor tangente pertence ao espaço gerado, ou seja, $T_pS \subseteq \text{span}\{\sigma_u, \sigma_v\}$.
+Seja $\gamma$ uma curva suave em $S$ com $\gamma(0) = p$. Escrevemos $\gamma(t) = \sigma(u(t), v(t))$, onde $(u(t),v(t)) = \sigma^{-1}(\gamma(t))$ é suave, pois $\sigma^{-1}$ é suave (Proposição \ref{prop:inversa_parametrizacao}). Pela regra da cadeia, $\gamma'(0) = u'(0)\sigma_u(u_0, v_0) + v'(0)\sigma_v(u_0, v_0)$. Isso mostra que qualquer vetor tangente pertence ao espaço gerado, ou seja, $T_pS \subseteq \text{span}\{\sigma_u, \sigma_v\}$.
 
 Reciprocamente, dado um vetor qualquer $w = a\sigma_u(u_0, v_0) + b\sigma_v(u_0, v_0)$ no espaço gerado, podemos construir a curva $\gamma(t) = \sigma(u_0 + at, v_0 + bt)$. Esta curva é suave, $\gamma(0) = p$, e sua derivada é $\gamma'(0) = w$. Portanto, $w$ é um vetor tangente, garantindo que $\text{span}\{\sigma_u, \sigma_v\} \subseteq T_pS$.
 
@@ -220,7 +220,7 @@ Seja $f: S \to \mathbb{R}$ uma função suave sobre uma superfície regular $S$ 
 
 Há muitas curvas com o mesmo vetor tangente $w$. É preciso mostrar que o resultado não depende da curva escolhida e que a aplicação é linear.
 
-\begin{prop}
+\begin{prop}\label{prop:diferencial_funcao}
 A diferencial $\dif{f}{p}: T_pS \to \mathbb{R}$ de uma função suave $f: S \to \mathbb{R}$ não depende da escolha da curva $\gamma$ e é, de fato, uma transformação linear.
 \end{prop}
 \begin{proof}
@@ -239,7 +239,7 @@ $$\dif{f}{p}(w) = \nabla (f \circ \sigma)(u_0,v_0) \cdot (a,b),$$ que é linear 
 \end{proof}
 
 \begin{exem}[Diferencial da Função Altura] 
-Considere uma superfície regular $S$ e a função altura $f: S \to \mathbb{R}$ dada por $f(x,y,z) = z$, que sabemos ser suave. Para calcular a ação de $\dif{f}{p}$ num vetor tangente $w \in T_pS$, tome uma curva $\gamma(t) = (x(t), y(t), z(t))$ em $S$ com $\gamma(0) = p$ e $\gamma'(0) = w = (w_1, w_2, w_3)$.
+Considere uma superfície regular $S$ e a função altura $f: S \to \mathbb{R}$ dada por $f(x,y,z) = z$, que é suave (Proposição \ref{prop:restricao_funcao}). Para calcular a ação de $\dif{f}{p}$ num vetor tangente $w \in T_pS$, tome uma curva $\gamma(t) = (x(t), y(t), z(t))$ em $S$ com $\gamma(0) = p$ e $\gamma'(0) = w = (w_1, w_2, w_3)$.
 Como $(f \circ \gamma)(t) = z(t)$, aplicando a definição obtemos:
 \[ \dif{f}{p}(w) = z'(0) = w_3 = w \cdot (0,0,1). \]
 A diferencial da altura é a componente vertical do vetor tangente.
@@ -260,7 +260,7 @@ A diferencial $\dif{f}{p}: T_pS_1 \to T_{f(p)}S_2$ independe da curva $\gamma$ e
 Considere parametrizações regulares $\sigma: U \to W$ em $p = \sigma(u_0, v_0)$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ em $f(p) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. A aplicação expressa em coordenadas locais é a composição $\tilde{\sigma}^{-1} \circ f \circ \sigma: U \to \tilde{U}$, que denotaremos por 
 $$\tilde{\sigma}^{-1} \circ f \circ \sigma(u,v) =(\alpha(u,v), \beta(u,v)).$$
     
-Seja $w = a \sigma_u + b \sigma_v \in T_pS_1$ e seja $\gamma$ uma curva qualquer em $S_1$ com $\gamma(0)=p$ e $\gamma'(0)=w$. Como na proposição anterior, escrevemos $\gamma(t) = \sigma(u(t), v(t))$, com $u'(0)=a$ e $v'(0)=b$. A diferencial $\dif{f}{p}(w)$ é a derivada da curva $f \circ \gamma = \tilde{\sigma} \circ (\alpha, \beta)\circ(u,v)$ em $t=0$:
+Seja $w = a \sigma_u + b \sigma_v \in T_pS_1$ e seja $\gamma$ uma curva qualquer em $S_1$ com $\gamma(0)=p$ e $\gamma'(0)=w$. Como na demonstração da Proposição \ref{prop:diferencial_funcao}, escrevemos $\gamma(t) = \sigma(u(t), v(t))$, com $u'(0)=a$ e $v'(0)=b$. A diferencial $\dif{f}{p}(w)$ é a derivada da curva $f \circ \gamma = \tilde{\sigma} \circ (\alpha, \beta)\circ(u,v)$ em $t=0$:
 \begin{align*}
 \dif{f}{p}(w) &= (f\circ \gamma)'(0)\\
 &= \frac{d}{dt}\bigg|_{t=0} \tilde{\sigma}\big(\alpha(u(t), v(t)), \beta(u(t), v(t))\big) \\
@@ -328,9 +328,9 @@ Se $f$ é um difeomorfismo local, sua restrição a uma vizinhança é um difeom
 
 Reciprocamente, assuma que $\dif{f}{p}$ é invertível em $p$. Sejam $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ parametrizações em $p = \sigma(u_0, v_0)$ e $f(p) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. Restringindo os domínios, se necessário, garantimos que $f(W) \subset \tilde{W}$. 
 
-Sabemos que a representação matricial da diferencial $\dif{f}{p}$ nas bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$ é precisamente a matriz jacobiana da representação local $\tilde{\sigma}^{-1} \circ f \circ \sigma$ em $(u_0, v_0)$. Como a transformação $\dif{f}{p}$ é invertível, a sua representação matricial possui determinante não nulo em $(u_0,v_0)$.
+A representação matricial da diferencial $\dif{f}{p}$ nas bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$ é precisamente a matriz jacobiana da representação local $\tilde{\sigma}^{-1} \circ f \circ \sigma$ em $(u_0, v_0)$. Como a transformação $\dif{f}{p}$ é invertível, a sua representação matricial possui determinante não nulo em $(u_0,v_0)$.
 
-Pelo Teorema da Função Inversa em  $\mathbb{R}^2$, a composição local é um difeomorfismo entre uma vizinhança aberta $V \subset U$ de $(u_0, v_0)$ e uma vizinhança $\tilde{V} \subset \tilde{U}$. Definindo os abertos na superfície como $O = \sigma(V)$ e $\tilde{O} = \tilde{\sigma}(\tilde{V})$, concluímos que a restrição $f|_{O} = \tilde{\sigma} \circ (\tilde{\sigma}^{-1} \circ f \circ \sigma) \circ \sigma^{-1}$ é a composição de difeomorfismos, sendo ela própria um difeomorfismo.
+Pelo Teorema da Função Inversa em $\mathbb{R}^2$ (Teorema \ref{teo:funcao_inversa}), a composição local é um difeomorfismo entre uma vizinhança aberta $V \subset U$ de $(u_0, v_0)$ e uma vizinhança $\tilde{V} \subset \tilde{U}$. Definindo os abertos na superfície como $O = \sigma(V)$ e $\tilde{O} = \tilde{\sigma}(\tilde{V})$, concluímos que a restrição $f|_{O} = \tilde{\sigma} \circ (\tilde{\sigma}^{-1} \circ f \circ \sigma) \circ \sigma^{-1}$ é a composição de difeomorfismos, sendo ela própria um difeomorfismo.
 \end{proof}
 
 \section{Exercícios}

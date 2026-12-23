@@ -24,14 +24,14 @@ $$ A_\I = \begin{pmatrix} E & F \\ F & G \end{pmatrix} \quad \text{e} \quad A_{\
 
 O determinante de $A_\I$ é $\det(A_\I) = EG - F^2$, e este valor é sempre positivo para uma superfície regular, o que garante que $A_\I$ é invertível.
 
-\begin{prop}
+\begin{prop}\label{prop:matriz_weingarten}
 A matriz da aplicação de Weingarten $\mathcal{W}$ em relação à base $\{\sigma_u, \sigma_v\}$ é dada por:
 $$\mathcal{W} = A_\I^{-1} A_{\II} =  \frac{1}{EG - F^2} \begin{pmatrix} e \cdot G - f \cdot F & f \cdot G - g \cdot F \\ f \cdot E - e \cdot F & g \cdot E - f \cdot F \end{pmatrix}$$
 \end{prop}
 \begin{proof} Seja $M$ a matriz da aplicação de Weingarten $\mathcal{W}$ em relação à base $\{\sigma_u, \sigma_v\}$:
 $$ M = \begin{pmatrix} a & c \\ b & d \end{pmatrix}.$$
 
-Sabemos que:
+Por definição,
 $$ \mathcal{W}(\sigma_u) = -N_u \quad \text{e} \quad \mathcal{W}(\sigma_v) = -N_v .$$
 
 Assim, os vetores $-N_u$ e $-N_v$ devem ser decompostos na base $\{\sigma_u, \sigma_v\}$: \begin{align*}-N_u &= a\sigma_u + b\sigma_v, \\ -N_v &= c\sigma_u + d\sigma_v. \end{align*}
@@ -55,7 +55,7 @@ A forma explícita segue da fórmula da inversa de $A_\I$.
 
 
 \begin{coro}\label{coro:gaussianamedia} A curvatura gaussiana $K$ e a curvatura média $H$ são dadas pelas seguintes fórmulas, em termos dos coeficientes das Formas Fundamentais: $$ K = \frac{eg - f^2}{EG - F^2} $$ $$ H = \frac{eG - 2fF + gE}{2(EG - F^2)} $$ \end{coro}
-\begin{proof} Pela proposição anterior, 
+\begin{proof} Pela Proposição \ref{prop:matriz_weingarten}, 
 \begin{align*}
 K &= \det(\mathcal{W}) = \det(A_\I^{-1} A_{\II}) = \frac{\det(A_{\II})}{\det(A_\I)} = \frac{eg - f^2}{EG - F^2}, \\
 H &= \frac{1}{2} \text{tr}(\mathcal{W}) = \frac{1}{2} \cdot \frac{(eG - fF) + (gE - fF)}{EG - F^2} = \frac{eG - 2fF + gE}{2(EG - F^2)}.
@@ -145,7 +145,7 @@ $$
 \end{teo}
 \begin{proof}
 %Para entender como essa relação surge, consideremos as fórmulas para o cálculo das áreas:
-Já sabemos que a área da superfície $A_\sigma(R_\delta)$ é dada por:
+Por definição, a área da superfície $A_\sigma(R_\delta)$ é dada por:
 $$
 A_\sigma(R_\delta) = \iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv
 $$
@@ -156,7 +156,7 @@ A_N(R_\delta) = \iint_{R_\delta} \| {N}_u \times {N}_v \| \, dudv
 $$
 Esta integral é a área da imagem $N(\sigma(R_\delta))$ quando $N\circ\sigma$ é injetiva em $R_\delta$, o que vale para $\delta$ pequeno se $K(p)\neq 0$. Se $K(p)=0$, isso pode falhar, mas a integral é sempre maior ou igual à área da imagem, e a conta abaixo continua valendo.
 
-Vamos relacionar $N_u\times N_v$ com $\sigma_u\times\sigma_v$. Lembre que, se a matriz 
+Vamos relacionar $N_u\times N_v$ com $\sigma_u\times\sigma_v$. Como na demonstração da Proposição \ref{prop:matriz_weingarten}, se a matriz 
 $$M = \begin{pmatrix} a & c \\ b & d \end{pmatrix}$$
 representa a aplicação de Weingarten $\mathcal{W}_p$, então as derivadas do vetor normal, $N_u$ e $N_v$, são dadas por:
 $$
@@ -171,7 +171,7 @@ N_u \times N_v &= (a\sigma_u + b\sigma_v) \times (c\sigma_u + d\sigma_v) \\
 &= K(\sigma_u \times \sigma_v).
 \end{align*}
 
-Substituindo a identidade acima nas fórmulas de área, a razão das áreas se torna:
+Substituindo esta identidade nas fórmulas de área, a razão das áreas se torna:
 $$
 \frac{A_N(R_\delta)}{A_\sigma(R_\delta)} = \frac{\iint_{R_\delta} \| K (\sigma_u \times \sigma_v) \| \, dudv}{\iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv} = \frac{\iint_{R_\delta} |K| \| \sigma_u \times \sigma_v \| \, dudv}{\iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv}.
 $$

@@ -19,7 +19,7 @@ A definição exige apenas a existência de \textit{uma} parametrização, mas n
 \[ f \circ \sigma_2 = (f \circ \sigma_1) \circ (\sigma_1^{-1} \circ \sigma_2) = (f \circ \sigma_1) \circ \Phi \]
 Como a transição $\Phi$ é suave (Proposição \ref{prop:mudanca_parametros}), se $f \circ \sigma_1$ for suave em $\mathbb{R}^2$, a composição de funções suaves garante que $f \circ \sigma_2$ também o será.
 
-\begin{prop}
+\begin{prop}\label{prop:restricao_funcao}
 Seja $S$ uma superfície regular e $V \subset \mathbb{R}^3$ um aberto tal que $S \subset V$. Se $F: V \to \mathbb{R}$ é uma função suave no espaço ambiente, então a sua restrição $f = F|_S : S \to \mathbb{R}$ é uma função suave na superfície $S$.
 \end{prop}
 \begin{proof}
@@ -179,7 +179,7 @@ Como no caso das funções, basta que a aplicação seja a restrição de uma ap
 Sejam $S_1$ e $S_2$ superfícies regulares. Suponha que $S_1 \subset V \subset \mathbb{R}^3$, com $V$ aberto, e que $F: V \to \mathbb{R}^3$ seja uma aplicação suave no espaço ambiente tal que $F(S_1) \subset S_2$. Então, a restrição $f = F|_{S_1}: S_1 \to S_2$ é uma aplicação suave.
 \end{prop}
 \begin{proof}
-Dado $p\in S_1$, tome parametrizações $\sigma_1:U_1\to W_1$ e $\sigma_2:U_2\to W_2$ em $p$ e $f(p)$, respectivamente. Como $F$ é contínua, diminuindo $U_1$ podemos supor que $F(\sigma_1(U_1))\subset W_2$. Como visto na demonstração da Proposição \ref{prop:mudanca_parametros} (Apêndice \ref{ap:mudanca_parametros}), perto de $f(p)$ a inversa $\sigma_2^{-1}$ coincide com uma aplicação suave definida em um aberto de $\mathbb{R}^3$, da forma $G^{-1}\circ\pi$, com $\pi$ uma projeção sobre um plano coordenado (lá denotada $F^{-1}\circ\pi$). Assim, $\sigma_2^{-1}\circ F\circ \sigma_1$ é, perto de $\sigma_1^{-1}(p)$, uma composição de aplicações suaves entre abertos de espaços euclidianos e, pela regra da cadeia, é suave.
+Dado $p\in S_1$, tome parametrizações $\sigma_1:U_1\to W_1$ e $\sigma_2:U_2\to W_2$ em $p$ e $f(p)$, respectivamente. Como $F$ é contínua, diminuindo $U_1$ podemos supor que $F(\sigma_1(U_1))\subset W_2$. Como visto na demonstração da Proposição \ref{prop:mudanca_parametros} (Apêndice \ref{ap:mudanca_parametros}), perto de $f(p)$ a inversa $\sigma_2^{-1}$ coincide com uma aplicação suave definida em um aberto de $\mathbb{R}^3$, da forma $G^{-1}\circ\pi$, com $\pi$ uma projeção sobre um plano coordenado (lá denotada $F^{-1}\circ\pi$). Assim, $\sigma_2^{-1}\circ F\circ \sigma_1$ é, perto de $\sigma_1^{-1}(p)$, uma composição de aplicações suaves entre abertos de espaços euclidianos e, pela regra da cadeia (Proposição \ref{prop:regra_cadeia}), é suave.
 \end{proof}
 
 \begin{exem}[Simetria]\index{Aplicação!simétrica}
@@ -191,7 +191,7 @@ A transformação linear $F: \mathbb{R}^3 \to \mathbb{R}^3$ dada por $F(x, y, z)
 %Como a inversa $F^{-1}$ também é suave, concluímos que a esfera e o elipsoide são superfícies difeomorfas.
 \end{exem}
 
-\begin{prop}
+\begin{prop}\label{prop:inversa_parametrizacao}
 Se $\sigma:U\to W$ é uma parametrização regular de uma superfície $S$, então a sua inversa $\sigma^{-1}:W\to U$ é uma aplicação suave (onde $U$ é interpretado como uma superfície plana).
 \end{prop}
 \begin{proof}

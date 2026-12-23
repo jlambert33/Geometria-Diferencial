@@ -347,7 +347,7 @@ As derivadas de $T$ e $\Nsinal$ têm uma expressão simples na própria base $\{
 
 %No estudo de curvas planas, é útil associar a cada ponto da curva um referencial ortonormal móvel, o que nos permite descrever a geometria da curva de forma intrínseca.
 
-\begin{prop}[Equações de Frenet-Serret para curvas planas]\index{Equações de Frenet-Serret!curvas planas}
+\begin{prop}[Equações de Frenet-Serret para curvas planas]\label{prop:frenet_plana}\index{Equações de Frenet-Serret!curvas planas}
 Seja $\gamma: I \to \mathbb{R}^2$ uma curva plana regular parametrizada por comprimento de arco $s$. A curva satisfaz o seguinte sistema de equações:
 \begin{align*}
     T'(s) &= \ksinal(s) \Nsinal(s), \\
@@ -364,7 +364,7 @@ Na forma matricial, o sistema é expresso como:
 Por definição, temos que 
 $T'(s) = \gamma'' = \ksinal(s)\Nsinal(s).$
 
-Para analisar a derivada do vetor normal com sinal, lembramos que $\Nsinal$ é unitário, ou seja, a derivada $\Nsinal'(s)$ é ortogonal a $\Nsinal(s)$. Sendo assim, $\Nsinal'(s)$ é um múltiplo do vetor tangente:
+Para analisar a derivada do vetor normal com sinal, usamos que $\Nsinal$ é unitário. Logo, a derivada $\Nsinal'(s)$ é ortogonal a $\Nsinal(s)$ (Proposição \ref{prop:vet_unit}). Sendo assim, $\Nsinal'(s)$ é um múltiplo do vetor tangente:
 \[ \Nsinal'(s) = a(s) T(s), \]
 onde $a(s)$ é uma função escalar a ser determinada. Para calculá-la, usamos que os vetores da base são ortogonais:
 \[ T(s)\cdot \Nsinal(s) = 0. \]
@@ -379,7 +379,7 @@ Portanto, concluímos que $\Nsinal'(s) = -\ksinal(s) T(s)$.
 
 A definição da curvatura com sinal usa a parametrização por comprimento de arco, que nem sempre é fácil de obter. A fórmula a seguir vale para um parâmetro $t$ qualquer. Nela, $\ksinal(t)$ é a curvatura no ponto $\gamma(t)$, isto é, $\ksinal(t)=\ksinal(s(t))$. Da mesma forma, $\Nsinal(t) = \Nsinal(s(t))$.
 
-\begin{prop}
+\begin{prop}\label{prop:curvatura_parametro}
 Seja $\gamma: I \to \R^2$ uma curva plana regular parametrizada por um parâmetro arbitrário $t$, com $\gamma(t) = (x(t), y(t))$. A curvatura com sinal avaliada em $t$ é dada por:
 $$ \ksinal(t) = \frac{\det(\gamma'(t), \gamma''(t))}{\|\gamma'(t)\|^3}. $$
 \end{prop}
@@ -432,7 +432,7 @@ O vetor tangente unitário $T(t)$ é a normalização da velocidade:
 O vetor normal com sinal $\Nsinal(t)$ é obtido pela rotação de $T(t)$ em $90^\circ$ no sentido anti-horário. Se $T = (x_T, y_T)$, então $\Nsinal = (-y_T, x_T)$:
 \[ \Nsinal(t) = \frac{1}{\sqrt{a^2 \sen^2 t + b^2 \cos^2 t}} (-b \cos t, -a \sen t). \]
 
-Para calcular a curvatura com sinal $\ksinal(t)$, utilizamos a fórmula do determinante para parâmetros arbitrários:
+Para calcular a curvatura com sinal $\ksinal(t)$, usamos a Proposição \ref{prop:curvatura_parametro}:
 \[ \ksinal(t) = \frac{\det(\gamma'(t), \gamma''(t))}{v(t)^3}. \]
 
 O determinante é dado por:
@@ -549,7 +549,7 @@ Como o determinante é $1$, a rotação preserva a orientação das bases.
 \end{center}
 
 
-\begin{teo}[Teorema Fundamental das Curvas Planas]\index{Teorema Fundamental das Curvas! Planas}
+\begin{teo}[Teorema Fundamental das Curvas Planas]\label{teo:fundamental_curvas_planas}\index{Teorema Fundamental das Curvas! Planas}
 Seja $k: (\alpha, \beta) \to \mathbb{R}$ uma função suave. Então, existe uma curva p.p.c.a. $\gamma: (\alpha, \beta) \to \mathbb{R}^2$ cuja curvatura com sinal é $k$.
 
 Além disso, se $\tilde{\gamma}: (\alpha, \beta) \to \mathbb{R}^2$ é outra curva p.p.c.a. cuja curvatura com sinal é $k$, então existe um movimento rígido $M: \mathbb{R}^2 \to \mathbb{R}^2$ tal que $\tilde{\gamma}(s) = M(\gamma(s))$ para todo $s \in (\alpha, \beta)$.
@@ -637,5 +637,5 @@ Estas integrais são conhecidas como as integrais de Fresnel e a curva resultant
 \end{exer}
 
 \begin{exer}
-    Utilize a demonstração do Teorema Fundamental das Curvas Planas para obter a parametrização por comprimento de arco $\gamma(s)$ da curva cuja curvatura com sinal é constante e igual a $\ksinal(s) = k > 0$, sujeita às condições iniciais $\gamma(0) = (0, -1/k)$ e $\gamma'(0) = (1, 0)$. Verifique que se trata da circunferência de raio $1/k$ centrada na origem.
+    Utilize a demonstração do Teorema Fundamental das Curvas Planas (Teorema \ref{teo:fundamental_curvas_planas}) para obter a parametrização por comprimento de arco $\gamma(s)$ da curva cuja curvatura com sinal é constante e igual a $\ksinal(s) = k > 0$, sujeita às condições iniciais $\gamma(0) = (0, -1/k)$ e $\gamma'(0) = (1, 0)$. Verifique que se trata da circunferência de raio $1/k$ centrada na origem.
 \end{exer}

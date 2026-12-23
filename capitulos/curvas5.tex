@@ -63,11 +63,11 @@ Uma curva  em $\mathbb{R}^2$ é dita \textbf{simples}\index{Curva!simples} se el
 
 Uma curva de Jordan separa o plano em um lado de dentro e um lado de fora.
 
-\begin{teo}[Teorema das curvas de Jordan -- \emph{Topologia}]\index{Teorema!das curvas de Jordan} Toda curva simples fechada no plano $\mathbb{R}^2$ divide o plano em duas regiões disjuntas: uma região interior limitada e uma região exterior ilimitada. \end{teo}
+\begin{teo}[Teorema das curvas de Jordan -- \emph{Topologia}]\label{teo:jordan}\index{Teorema!das curvas de Jordan} Toda curva simples fechada no plano $\mathbb{R}^2$ divide o plano em duas regiões disjuntas: uma região interior limitada e uma região exterior ilimitada. \end{teo}
 
 O enunciado parece evidente, mas a demonstração é difícil, porque uma curva contínua pode ser muito irregular. Ela é feita em cursos de topologia. Mesmo para curvas suaves, nem sempre é fácil dizer, olhando o desenho, se um ponto está dentro ou fora.
 
-\begin{teo}[Umlaufsatz de Hopf -- Teorema de Rotação]\index{Teorema!do índice de rotação} A curvatura com sinal total de uma curva regular, simples e fechada em $\mathbb{R}^2$ é $\pm 2\pi$. \end{teo}
+\begin{teo}[Umlaufsatz de Hopf -- Teorema de Rotação]\label{teo:rotacao_hopf}\index{Teorema!do índice de rotação} A curvatura com sinal total de uma curva regular, simples e fechada em $\mathbb{R}^2$ é $\pm 2\pi$. \end{teo}
 
 %O sinal da curvatura total indica se a curva rotaciona positivamente na direção anti-horária ou negativamente na direção horária.
 
@@ -124,7 +124,7 @@ em que a igualdade só ocorre no círculo. A demonstração a seguir é de Erhar
 
 A área é calculada com o Teorema de Green.
 
-\begin{teo}[Teorema de Green -- \emph{Cálculo}]\index{Teorema! de Green} Seja $\gamma$ uma curva simples, fechada em $\mathbb{R}^2$ orientada positivamente e $f(x,y)$, $g(x,y)$ funções suaves. Então, $$ \iint_{\text{int}(\gamma)} \left(\frac{\partial g}{\partial x} - \frac{\partial f}{\partial y}\right) dxdy = \oint_{\gamma} f(x,y)dx + g(x,y)dy $$ \end{teo}
+\begin{teo}[Teorema de Green -- \emph{Cálculo}]\label{teo:green}\index{Teorema! de Green} Seja $\gamma$ uma curva simples, fechada em $\mathbb{R}^2$ orientada positivamente e $f(x,y)$, $g(x,y)$ funções suaves. Então, $$ \iint_{\text{int}(\gamma)} \left(\frac{\partial g}{\partial x} - \frac{\partial f}{\partial y}\right) dxdy = \oint_{\gamma} f(x,y)dx + g(x,y)dy $$ \end{teo}
 
 % Se uma curva p.p.c.a é dada por $\gamma(s) = (x(s), y(s))$, podemos tomar as funções $f(x,y) = -\frac{1}{2}y$ e $g(x,y) = \frac{1}{2}x$. Assim, a área $A(\gamma)$ da região interior de $\gamma$ é dada por:
 % \begin{align*}
@@ -149,7 +149,7 @@ $$ A(\gamma) = \oint_{\gamma} x \, dy = \int_0^\ell x(s)y'(s) \, ds. $$
 e, com $f(x,y) = -y$ e $g(x,y) = 0$,
 $$ A(\gamma) = \oint_{\gamma} -y \, dx = -\int_0^\ell y(s)x'(s) \, ds. $$
 
-\begin{teo}[Desigualdade Isoperimétrica]\index{Desigualdade Isoperimétrica} Seja $\gamma:[0,\ell]\to \R^2$ uma curva plana, simples e fechada, parametrizada por comprimento de arco $s$ com $A(\gamma)$ a área da região interior. Então, vale a desigualdade
+\begin{teo}[Desigualdade Isoperimétrica]\label{teo:isoperimetrica}\index{Desigualdade Isoperimétrica} Seja $\gamma:[0,\ell]\to \R^2$ uma curva plana, simples e fechada, parametrizada por comprimento de arco $s$ com $A(\gamma)$ a área da região interior. Então, vale a desigualdade
 \begin{equation*}
   A(\gamma) \leq \frac{1}{4\pi} \ell^2.
 \end{equation*}
@@ -184,7 +184,7 @@ Defina uma curva auxiliar $\tilde{\gamma}(s) = (\tilde{x}(s), \tilde{y}(s))$ com
 \nopagebreak\small A curva $\gamma$ e a circunferência auxiliar $\tilde\gamma$. Para cada $s$, os pontos $\gamma(s)$ e $\tilde\gamma(s)$ têm a mesma coordenada $x$. Para facilitar a leitura, $\gamma$ foi deslocada para cima.
 \end{center}
 
-Pelo Teorema de Green, a área $A(\gamma)$ da região delimitada por $\gamma$ e a área $A(\tilde\gamma)=\pi r^2$ da circunferência auxiliar são dadas por:
+Pelo Teorema de Green (Teorema \ref{teo:green}), a área $A(\gamma)$ da região delimitada por $\gamma$ e a área $A(\tilde\gamma)=\pi r^2$ da circunferência auxiliar são dadas por:
 \begin{align*}
 A(\gamma) &= \int_0^\ell x(s) y'(s) \, ds, \\
 A(\tilde\gamma) &= -\int_0^\ell \tilde{y}(s) \tilde{x}'(s) \, ds = -\int_0^\ell \tilde{y}(s) x'(s) \, ds.
@@ -232,7 +232,7 @@ o que estabelece que o traço de $\gamma$ é um círculo de raio $r$ centrado na
 
 \section{Teorema dos quatro vértices \texorpdfstring{\opcional}{★}}
 
-Ao longo de uma curva fechada, a curvatura tem um máximo e um mínimo. O Teorema dos Quatro Vértices diz que, se a curva é simples, ela não pode ter só esses dois pontos críticos: há pelo menos quatro. A elipse mostra que esse número não pode ser melhorado.
+Ao longo de uma curva fechada, a curvatura tem um máximo e um mínimo. O Teorema dos Quatro Vértices (Teorema \ref{teo:quatro_vertices}) diz que, se a curva é simples, ela não pode ter só esses dois pontos críticos: há pelo menos quatro. A elipse mostra que esse número não pode ser melhorado.
 
 \begin{defic}[Vértice]\index{Vértice} Um vértice de uma curva plana $\gamma$ é um ponto onde a derivada da curvatura com sinal, $\ksinal'(t)$, é zero.  \end{defic}
 
@@ -286,7 +286,7 @@ Note que, se uma curva é convexa, então sua curvatura com sinal preserva o mes
 
 A convexidade de uma curva está relacionada com a convexidade da região delimitada pela curva. Pode-se mostrar que, se $\gamma$ é uma curva simples, fechada e convexa então a região fechada delimitada pela curva é convexa, isto é, o segmento de reta ligando dois pontos quaisquer da região está inteiramente contido na região. Este fato é usado, sem demonstração, na prova a seguir.
 
-\begin{teo}[Teorema dos Quatro Vértices]\index{Teorema!dos Quatro Vértices}
+\begin{teo}[Teorema dos Quatro Vértices]\label{teo:quatro_vertices}\index{Teorema!dos Quatro Vértices}
 Toda curva plana, simples, fechada e convexa possui pelo menos quatro vértices.
 \end{teo}
 \begin{proof}
@@ -338,7 +338,7 @@ $$ \int_0^\ell \ksinal'(s) \, ds = \ksinal(\ell) - \ksinal(0) = 0. $$
 
 Para calcular o termo vetorial restante, aplicamos integração por partes:
 $$ \int_0^\ell \ksinal'(s) \gamma(s) \, ds = \Big[ \ksinal(s) \gamma(s) \Big]_0^\ell - \int_0^\ell \ksinal(s) \gamma'(s) \, ds = - \int_0^\ell \ksinal(s) T(s) \, ds, $$
-onde $T(s)$ é o vetor tangente unitário. Sabendo que $T(s) = (\cos \varphi(s), \sen \varphi(s))$, onde $\varphi(s)$ é a função ângulo, e lembrando que $\ksinal(s) = \varphi'(s)$, temos
+onde $T(s)$ é o vetor tangente unitário. Sabendo que $T(s) = (\cos \varphi(s), \sen \varphi(s))$, onde $\varphi(s)$ é a função ângulo, e que $\ksinal(s) = \varphi'(s)$ (Proposição \ref{prop:curvatura_com_sinal}), temos
 \begin{align*}
 \int_0^\ell \ksinal(s) T(s) \, ds 
 &= \int_0^\ell \varphi'(s) (\cos \varphi(s), \sen \varphi(s)) \, ds \\
@@ -401,7 +401,7 @@ A hipótese de convexidade não é necessária: em 1912, Adolf Kneser provou o t
         \item de uma circunferência percorrida duas vezes no sentido anti-horário;
         \item do limaçon $\gamma(t) = ((1+2\cos t)\cos t, (1+2\cos t)\sen t)$, $t\in[0,2\pi]$, acompanhando no desenho o giro do vetor tangente.
     \end{enumerate}
-    Por que esses resultados não contradizem o Teorema de Rotação de Hopf?
+    Por que esses resultados não contradizem o Teorema de Rotação de Hopf (Teorema \ref{teo:rotacao_hopf})?
 \end{exer}
 
 \begin{exer}

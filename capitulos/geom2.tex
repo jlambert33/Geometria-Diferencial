@@ -1,4 +1,4 @@
-\chapter{Isometrias, aplicações Conformes e Equirreais}
+\chapter{Isometrias, aplicações Conformes e Equirreais}\label{ch:isometrias}
 
 A Primeira Forma Fundamental permite medir comprimentos, ângulos e áreas em uma superfície. Dada uma aplicação $f: S_1 \to S_2$, quais dessas medidas ela preserva? Um mapa da Terra, por exemplo, é uma aplicação da esfera no plano, e todo mapa distorce alguma coisa.
 
@@ -13,7 +13,7 @@ Nesta aula, estudamos três tipos de aplicações:
 Cada um deles tem um critério simples em termos dos coeficientes $E$, $F$ e $G$.
 
 \section{Isometrias Locais}
-Vimos que o plano e o cilindro têm a mesma Primeira Forma Fundamental. De fato, uma folha de papel pode ser enrolada em um cilindro sem esticar nem rasgar, e as curvas desenhadas nela mantêm o comprimento.
+O plano e o cilindro têm a mesma Primeira Forma Fundamental (Exemplos \ref{exem:I_plano} e \ref{exem:I_cilindro}). De fato, uma folha de papel pode ser enrolada em um cilindro sem esticar nem rasgar, e as curvas desenhadas nela mantêm o comprimento.
 
 \begin{defic}[Isometria local]\index{Isometria!local} Sejam $S_1$ e $S_2$ superfícies regulares. Uma função suave $f: S_1 \to S_2$ é uma \textbf{isometria local} se toda curva em $S_1$ é levada a uma curva de mesmo comprimento em $S_2$. Quando existe uma isometria local entre $S_1$ e $S_2$, dizemos que elas são \textbf{localmente isométricas}\index{Superfícies!localmente isométricas}.
 \end{defic}
@@ -49,7 +49,7 @@ para todo $t$, implicando $\ell_1 = \ell_2$.
 Reciprocamente, suponha que $\ell_1 = \ell_2$ para qualquer curva $\gamma$ e qualquer intervalo de integração. Fixado $p \in S_1$ e $w \in T_p S_1$, considere uma curva $\gamma: (-\varepsilon, \varepsilon) \to S_1$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$. A igualdade dos comprimentos no intervalo $[0, s] \subset (-\varepsilon, \varepsilon)$ fornece:
 $$ \int_{0}^{s} \sqrt{\langle \gamma'(t), \gamma'(t) \rangle} \, dt = \int_{0}^{s} \sqrt{\langle df_{\gamma(t)}(\gamma'(t)), df_{\gamma(t)}(\gamma'(t)) \rangle} \, dt. $$
 
-Como os integrandos são funções contínuas da variável $t$, derivando a equação acima em relação a $s$ e avaliando em $s=0$ pelo Teorema Fundamental do Cálculo, obtemos:
+Como os integrandos são funções contínuas da variável $t$, derivando esta igualdade em relação a $s$ e avaliando em $s=0$ pelo Teorema Fundamental do Cálculo, obtemos:
 $$ \sqrt{\langle \gamma'(0), \gamma'(0) \rangle_{\gamma(0)}} = \sqrt{\langle df_{\gamma(0)}(\gamma'(0)), df_{\gamma(0)}(\gamma'(0)) \rangle_{f(\gamma(0))}}. $$
 
 Elevando ambos os lados ao quadrado e substituindo as condições iniciais $\gamma(0) = p$ e $\gamma'(0) = w$, resulta em:
@@ -283,7 +283,7 @@ A parametrização da esfera com o polo norte removido, $\sigma_1(u, v)$, é dad
 O plano $xy$ é parametrizado por $\sigma_2(u, v) = (u, v, 0)$.
 A projeção estereográfica $\Pi$ entre as superfícies (vista em coordenadas) é a aplicação: $$ \Pi(\sigma_1(u, v)) = (u,v,0) = \sigma_2(u, v).$$
 
-Para $\sigma_2(u, v) = (u, v, 0)$, já sabemos que $\I_2 = du^2 + dv^2.$
+Para $\sigma_2(u, v) = (u, v, 0)$, temos $\I_2 = du^2 + dv^2$ (Exemplo \ref{exem:I_plano}).
 Agora, calculamos os coeficientes $E_1, F_1, G_1$ da $\sigma_1$. Definindo $D = u^2 + v^2 + 1$, temos:
 \begin{align*}
 \sigma_{u} &= \left( \frac{2\bigl(v^2 - u^2 + 1\bigr)}{D^2}, \frac{-4uv}{D^2}, \frac{4u}{D^2} \right), \\
@@ -306,8 +306,8 @@ Como as Primeiras Formas Fundamentais de $\sigma_1$ e $\sigma_2$ são proporcion
 
 \section{Aplicação equirreal \texorpdfstring{\opcional}{★}}
 O último tipo de aplicação preserva as áreas.
-Se $\sigma: U \to W$ é uma parametrização de $S$, a área $A_\sigma(R)$ correspondente a uma região $R \subset U$ é dada por:
-$$ A_\sigma(R) = \iint_R \| \sigma_u \times \sigma_v \| du dv = \iint_R \sqrt{EG - F^2}\, du dv.$$
+Se $\sigma: U \to W$ é uma parametrização de $S$, a área $A_\sigma(R)$ correspondente a uma região $R \subset U$ é dada pela fórmula \eqref{eq:area}:
+$$ A_\sigma(R) = \iint_R \sqrt{EG - F^2}\, du dv.$$
 
 \begin{defic}[Aplicação equirreal]\index{Aplicação!equirreal} Dizemos que um difeomorfismo local $f: S_1 \to S_2$ é \textbf{equirreal} se, para qualquer região de $S_1$, sua imagem tem a mesma área em $S_2$. \end{defic}
 Uma aplicação é equirreal quando preserva o elemento de área:

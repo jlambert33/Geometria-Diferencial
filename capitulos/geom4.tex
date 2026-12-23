@@ -1,4 +1,4 @@
-\chapter{Segunda Forma Fundamental}
+\chapter{Segunda Forma Fundamental}\label{ch:segunda_forma}
 
 O plano e o cilindro têm a mesma Primeira Forma Fundamental, mas o cilindro é curvo no espaço. Para medir isso, estudamos como a superfície se afasta do seu plano tangente $T_pS$ perto de um ponto $p$ ou, o que dá no mesmo, como o vetor normal varia. A Segunda Forma Fundamental guarda essa informação. Ela é \textbf{extrínseca}: depende de como a superfície está em $\mathbb{R}^3$.
 
@@ -98,7 +98,7 @@ $$
 As outras fórmulas são obtidas de maneira análoga.
 \end{proof}
 
-Vimos que o plano tangente $T_p S$ é gerado por $\sigma_u$ e $\sigma_v$. Assim, qualquer vetor $w \in T_p S$ pode ser escrito de forma única como $w = a \sigma_u + b \sigma_v$. 
+O plano tangente $T_p S$ é gerado por $\sigma_u$ e $\sigma_v$ (Proposição \ref{prop:geracao-plano-tangente}). Assim, qualquer vetor $w \in T_p S$ pode ser escrito de forma única como $w = a \sigma_u + b \sigma_v$. 
 
 Precisamos calcular a aplicação de Weingarten no vetor $w$. Seja $\gamma:(-\varepsilon,\varepsilon)\to S$ a curva em $S$ definida por $\gamma(t)=\sigma(at+u_0,bt+v_0)$, onde temos que $\gamma(0)=p$ e $\gammap(0)=w$.
 Assim,
@@ -125,7 +125,7 @@ Logo,
 
 Os coeficientes $e, f$ e $g$ são suaves, pois $N$ e $\sigma$ são suaves.
 
-Lembre-se que definimos funções $du: T_p S \to \mathbb{R}$ e $dv: T_p S \to \mathbb{R}$ de tal forma que, para $w = a \sigma_u + b \sigma_v$, temos 
+Lembre que $du: T_p S \to \mathbb{R}$ e $dv: T_p S \to \mathbb{R}$ são as funções lineares da equação \eqref{eq:primeira_forma_diferencial}: para $w = a \sigma_u + b \sigma_v$, temos 
 \begin{equation*}
     du(w) = a, \quad
     dv(w) = b.
@@ -268,7 +268,7 @@ De forma equivalente, se $\gamma(s)$ é qualquer curva p.p.c.a. em $S$ com $\gam
 \nopagebreak\small Para uma curva p.p.c.a., a curvatura normal $k_n$ é a componente de $\gamma''$ na direção de $N$.
 \end{center}
 
-Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas fórmulas de Frenet como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal\defsymbol{N_\gamma}{normal principal de uma curva $\gamma$ em uma superfície}{} em $p$. Assim:
+Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas Equações de Frenet-Serret (Proposição \ref{prop:frenet_serret}) como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal\defsymbol{N_\gamma}{normal principal de uma curva $\gamma$ em uma superfície}{} em $p$. Assim:
 $$ k_n(w) = \gammap' \cdot N = \kappa N_\gamma \cdot N. $$
 
 Se $\theta$ for o ângulo entre o vetor normal da curva, $N_\gamma$, e o vetor normal da superfície, $N$, em $p$, então o produto escalar é $N_\gamma \cdot N = \cos\theta$. Isso nos leva à relação:
@@ -279,7 +279,7 @@ A curvatura normal não muda se trocarmos $w$ por $-w$:
 
 Logo, ela depende apenas da \textit{reta tangente} em $p$. Isto prova o seguinte teorema:
 
-\begin{teo}[Teorema de Meusnier]\index{Teorema!de Meusnier}
+\begin{teo}[Teorema de Meusnier]\label{teo:meusnier}\index{Teorema!de Meusnier}
 Todas as curvas parametrizadas por comprimento de arco em uma superfície $S$ que passam por um dado ponto $p$ e possuem a mesma reta tangente nesse ponto, têm a mesma curvatura normal em $p$.
 \end{teo}
 

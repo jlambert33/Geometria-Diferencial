@@ -50,13 +50,13 @@ Nem toda superfície de nível é uma superfície regular: o cone é um exemplo.
 A demonstração usa o Teorema da Função Inversa.
 %, e é um resultado mais importante para a fundação da teoria das superfícies.
 
-\begin{teo}[Teorema da Função Inversa -- \emph{Análise no $\R^n$}]
+\begin{teo}[Teorema da Função Inversa -- \emph{Análise no $\R^n$}]\label{teo:funcao_inversa}
 Seja $F: U \to \R^n$ uma função suave, onde $U$ é um aberto de $\R^n$. Suponha que, para um ponto $p \in U$, a matriz jacobiana $J(F)(p)$ é invertível. Então, existem abertos $V \subset U$ contendo $p$ e $W \subset \R^n$ contendo $F(p)$ tais que a restrição de $F$ a $V$, $F|_V: V \to W$, é um difeomorfismo suave.
 \end{teo}
 
 Ou seja, se a matriz jacobiana é invertível em um ponto, então $F$ é um difeomorfismo perto dele. 
 
-\begin{teo}
+\begin{teo}\label{teo:superficie_nivel}
     Seja $f: V\subset \R^3\to \R$ uma função suave definida no aberto $V\subset \R^3$. Se $c\in f(V)$ é valor regular de $f$, então a superfície de nível $S=f^{-1}(c)\subset V$ é uma superfície regular.
 \end{teo}
 \begin{proof} A ideia é mostrar que, perto de cada ponto, a condição $\nabla f \neq 0$ permite escrever uma das coordenadas em função das outras duas. Assim, $S$ é localmente um gráfico.
@@ -98,7 +98,7 @@ Para verificar que $0$ é valor regular, calculamos o gradiente $\nabla f(x,y,z)
 \begin{exem}
 O cone $S = \{(x,y,z) \in \mathbb{R}^3 \,|\, x^2+y^2-z^2 = 0\}$ é a superfície de nível $f^{-1}(0)$ de $f(x,y,z) = x^2+y^2-z^2$. O gradiente é
 $$ \nabla f(x,y,z) = (2x, 2y, -2z).$$
-Este vetor se anula em $(0,0,0)$, que é um ponto do cone (o vértice) e, portanto, $0$ não é valor regular. No entanto, já sabemos que este conjunto não é uma superfície regular.
+Este vetor se anula em $(0,0,0)$, que é um ponto do cone (o vértice) e, portanto, $0$ não é valor regular. De fato, este conjunto não é uma superfície regular (Exemplo \ref{exem:cone}).
 \end{exem}
 
 \begin{exem}

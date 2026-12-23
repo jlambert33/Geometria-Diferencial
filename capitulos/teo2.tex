@@ -1,6 +1,6 @@
 \chapter{Geodésicas: a relação de Clairaut}\label{ch:geodesicas}
 
-Na Aula \ref{ch:geodesicas_extrinseca}, as geodésicas foram definidas por uma condição extrínseca, $\gamma''\parallel N$. Com os símbolos de Christoffel (Aula~\ref{ch:teorema_egregium}), essa condição se torna um sistema de equações diferenciais que só depende da Primeira Forma Fundamental. Por isso, as geodésicas são intrínsecas e preservadas por isometrias. Em superfícies de revolução, essas equações se resumem a uma lei de conservação, a relação de Clairaut, que descreve o comportamento das geodésicas sem que seja preciso resolvê-las. Esta aula usa as Aulas \ref{ch:geodesicas_extrinseca} e \ref{ch:teorema_egregium}.
+Na Aula \ref{ch:geodesicas_extrinseca}, as geodésicas foram definidas por uma condição extrínseca, $\gamma''\parallel N$. Com os símbolos de Christoffel (Aula~\ref{ch:teorema_egregium}), essa condição se torna um sistema de equações diferenciais que só depende da Primeira Forma Fundamental. Por isso, as geodésicas são intrínsecas e preservadas por isometrias. Em superfícies de revolução, essas equações se resumem a uma lei de conservação, a relação de Clairaut (Proposição \ref{prop:clairaut}), que descreve o comportamento das geodésicas sem que seja preciso resolvê-las. Esta aula usa as Aulas \ref{ch:geodesicas_extrinseca} e \ref{ch:teorema_egregium}.
 
 \section{As equações diferenciais das geodésicas}
 
@@ -54,7 +54,7 @@ Substituindo e agrupando as componentes,
 Como $\sigma_u$ e $\sigma_v$ são linearmente independentes, a componente tangencial é nula quando os dois primeiros coeficientes são nulos. 
 %Como estes vetores são linearmente independentes, os coeficientes escalares de ambas as direções tangenciais devem anular-se simultaneamente.
 
-\begin{prop}[Equação da Geodésica]\index{Equação!da geodésica}
+\begin{prop}[Equação da Geodésica]\label{prop:equacao_geodesicas}\index{Equação!da geodésica}
 Uma curva $\gamma(t) = \sigma(u(t), v(t))$ é uma geodésica se, e somente se,
 \begin{align*}
     u'' + \Gamma_{11}^1 (u')^2 + 2\Gamma_{12}^1 u'v' + \Gamma_{22}^1 (v')^2 &= 0, \\
@@ -62,7 +62,7 @@ Uma curva $\gamma(t) = \sigma(u(t), v(t))$ é uma geodésica se, e somente se,
 \end{align*}
 \end{prop}
 
-Como os símbolos de Christoffel só dependem de $E$, $F$ e $G$, \textit{as geodésicas são intrínsecas}: um habitante da superfície pode determiná-las medindo apenas comprimentos sobre ela.
+Como os símbolos de Christoffel só dependem de $E$, $F$ e $G$ (Proposição \ref{prop:christoffel_intrinseco}), \textit{as geodésicas são intrínsecas}: um habitante da superfície pode determiná-las medindo apenas comprimentos sobre ela.
 
 O teorema de existência e unicidade para equações diferenciais ordinárias, aplicado a esse sistema, tem a seguinte interpretação geométrica: conhecidos o ponto e a velocidade de partida, a geodésica está determinada.
 
@@ -77,7 +77,7 @@ Dado um ponto $p \in S$ e um vetor tangente $w \in T_pS$ não nulo, existem $\va
 % \end{exem}
 
 \begin{exem}[O Cilindro]
-Considere o cilindro unitário parametrizado por $\sigma(u,v) = (\cos u, \sen u, v)$. A sua primeira forma fundamental é $\I = du^2 + dv^2$, igual à do plano. Os Símbolos de Christoffel são, então, todos nulos, e as equações das geodésicas são $u'' = 0$ e $v'' = 0$, cujas soluções são as retas $u(t) = at + b$, $v(t) = ct + d$ no plano dos parâmetros. Levadas à superfície por $\sigma$, essas retas são as geratrizes, os círculos horizontais e as hélices do Exemplo \ref{exem:geodesicas_cilindro}.
+Considere o cilindro unitário parametrizado por $\sigma(u,v) = (\cos u, \sen u, v)$. A sua primeira forma fundamental é $\I = du^2 + dv^2$, igual à do plano. Os Símbolos de Christoffel são, então, todos nulos, e as equações das geodésicas (Proposição \ref{prop:equacao_geodesicas}) são $u'' = 0$ e $v'' = 0$, cujas soluções são as retas $u(t) = at + b$, $v(t) = ct + d$ no plano dos parâmetros. Levadas à superfície por $\sigma$, essas retas são as geratrizes, os círculos horizontais e as hélices do Exemplo \ref{exem:geodesicas_cilindro}.
 \end{exem}
 
 % \begin{exem}[A Esfera]
@@ -89,7 +89,7 @@ Considere o cilindro unitário parametrizado por $\sigma(u,v) = (\cos u, \sen u,
 % \end{exem}
 
 \begin{exem}[A esfera]
-Vimos no Exemplo \ref{exem:circulos_maximos} que todo círculo máximo da esfera $S_r$ é uma geodésica. O Teorema de Existência e Unicidade mostra que não há outras. De fato, dados um ponto $p \in S_r$ e um vetor tangente não nulo $w \in T_pS_r$, os vetores $p$ e $w$ são linearmente independentes e geram um único plano $\Pi$ passando pela origem. O círculo máximo $\Pi\cap S_r$, percorrido com velocidade constante $\|w\|$, é uma geodésica que passa por $p$ com velocidade $w$; pela unicidade, é a única. Portanto, os círculos máximos são todas as geodésicas da esfera. Não foi preciso resolver o sistema de equações.
+Vimos no Exemplo \ref{exem:circulos_maximos} que todo círculo máximo da esfera $S_r$ é uma geodésica. O Teorema \ref{teo:geodesica_unicidade} mostra que não há outras. De fato, dados um ponto $p \in S_r$ e um vetor tangente não nulo $w \in T_pS_r$, os vetores $p$ e $w$ são linearmente independentes e geram um único plano $\Pi$ passando pela origem. O círculo máximo $\Pi\cap S_r$, percorrido com velocidade constante $\|w\|$, é uma geodésica que passa por $p$ com velocidade $w$; pela unicidade, é a única. Portanto, os círculos máximos são todas as geodésicas da esfera. Não foi preciso resolver o sistema de equações.
 \end{exem}
 
 \begin{exem}[Semiplano de Poincaré \opcional]\label{exem:poincare}\index{Semiplano de Poincaré}

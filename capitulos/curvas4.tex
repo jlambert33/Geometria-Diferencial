@@ -104,7 +104,7 @@ Finalmente, podemos calcular a derivada do vetor normal $N(s)$. Derivando a equa
 
 As três derivadas formam as Equações de Frenet-Serret.
 
-\begin{prop}[Equações de Frenet-Serret]\index{Equações de Frenet-Serret}
+\begin{prop}[Equações de Frenet-Serret]\label{prop:frenet_serret}\index{Equações de Frenet-Serret}
 Seja $\gamma: I \to \mathbb{R}^3$ uma curva parametrizada por comprimento de arco $s$, com curvatura $\kappa(s) > 0$ para todo $s \in I$. A curva satisfaz o seguinte sistema de equações:
 \begin{align*}
     T'(s) &= \kappa(s) N(s), \\
@@ -155,12 +155,12 @@ Seja $v(t) = \|\gamma'(t)\|$. No parâmetro $t$, as fórmulas de Frenet ganham u
 \begin{proof}
 Seja $\tilde{\gamma}$ a reparametrização por comprimento de arco de $\gamma$. Por definição, $T(t) = \tilde{T}(s(t))$, onde $s$ é a função comprimento de arco. Usando a regra da cadeia, temos:
 $$ T'(t) = \tilde{T}'(s(t)) s'(t) $$
-Pelas fórmulas de Frenet para velocidade unitária, $\tilde{T}'(s) = \tilde{\kappa}(s)\tilde{N}(s)$. Como $s'(t) = \|\gamma'(t)\|=v(t)$, a equação se torna $T' = \kappa vN$. As outras duas fórmulas são obtidas de maneira análoga.
+Pelas Equações de Frenet-Serret (Proposição \ref{prop:frenet_serret}), $\tilde{T}'(s) = \tilde{\kappa}(s)\tilde{N}(s)$. Como $s'(t) = \|\gamma'(t)\|=v(t)$, a equação se torna $T' = \kappa vN$. As outras duas fórmulas são obtidas de maneira análoga.
 \end{proof}
 
 O triedro de Frenet também separa a aceleração em duas partes.
 
-\begin{prop}
+\begin{prop}\label{prop:velocidade_aceleracao}
 Se $\gamma$ é uma curva regular, então a velocidade e a aceleração de $\gamma$ são dadas por:
 \begin{align*}
     \gamma' &= vT, \\
@@ -197,7 +197,7 @@ A componente tangente, $v'T$, vem da variação do módulo da velocidade. A comp
 
 %Para realizar cálculos práticos, precisamos de fórmulas que expressem o aparato de Frenet diretamente em termos de $\gamma$ e suas derivadas.
 
-\begin{prop}%[Fórmulas Computacionais]
+\begin{prop}\label{prop:formulas_curvatura_torcao}%[Fórmulas Computacionais]
 Seja $\gamma(t)$ uma curva regular em $\mathbb{R}^3$. Então, as fórmulas para $T$ e $\kappa$ abaixo valem sempre, e as fórmulas para $B$, $N$ e $\tau$ valem nos pontos em que $\gamma'\times\gamma''\neq 0$ (isto é, $\kappa\neq 0$):
 \begin{align*}
     & T = \dfrac{\gamma'}{\|\gamma'\|}, & & \kappa = \dfrac{\|\gamma' \times \gamma''\|}{\|\gamma'\|^3}, \\
@@ -206,7 +206,7 @@ Seja $\gamma(t)$ uma curva regular em $\mathbb{R}^3$. Então, as fórmulas para 
 \end{align*}
 \end{prop}
 \begin{proof}
-A fórmula para $T$ segue da definição, pois $v = \|\gamma'\|$. Usando a proposição anterior, calculamos o produto vetorial:
+A fórmula para $T$ segue da definição, pois $v = \|\gamma'\|$. Usando a Proposição \ref{prop:velocidade_aceleracao}, calculamos o produto vetorial:
 $$ \gamma' \times \gamma'' = (vT) \times (v'T + \kappa v^2 N) = v v'(T \times T) + \kappa v^3 (T \times N) = \kappa v^3 B $$
 Tomando a norma de ambos os lados, obtemos $\|\gamma' \times \gamma''\| = \kappa v^3$, já que $\|B\|=1$ e $\kappa, v > 0$. Isso leva diretamente às fórmulas para $\kappa$ e $B$. A fórmula para $N$ segue da definição do triedro de Frenet (um sistema ortonormal à direita).
 
@@ -268,7 +268,7 @@ Finalmente, %calculamos o produto escalar $(\gamma'(t) \times \gamma''(t)) \cdot
     %&= ab \sen t (a \sen t) - ab \cos t(-a \cos t) + a^2 (0) \\
     &= a^2b \sen^2 t + a^2b \cos^2 t = a^2b.
 \end{align*}
-Substituindo nas fórmulas:
+Substituindo nas fórmulas da Proposição \ref{prop:formulas_curvatura_torcao}:
 \begin{align*}
 \kappa(t) &= \frac{a\sqrt{a^2 + b^2}}{(\sqrt{a^2 + b^2})^3} = \frac{a}{a^2 + b^2},\\
 \tau(t) &= \frac{a^2b}{a^2(a^2 + b^2)} = \frac{b}{a^2 + b^2}.
@@ -382,7 +382,7 @@ Então, tanto $T(s)$ quanto $N(s)$ são vetores unitários perpendiculares a $v$
  
 Isso implica que $\tau(s) = 0$ para todo $s$.
 
-Suponha que $\tau = 0$. Então, pelas Fórmulas de Frenet-Serret, temos $B'(s) = -\tau(s)N(s) = 0$, ou seja, o vetor binormal $B$ é um vetor constante. Considere a função escalar $f(s) = \gamma(s) \cdot B$. Diferenciando $f(s)$ em relação a $s$:
+Suponha que $\tau = 0$. Então, pelas Equações de Frenet-Serret (Proposição \ref{prop:frenet_serret}), temos $B'(s) = -\tau(s)N(s) = 0$, ou seja, o vetor binormal $B$ é um vetor constante. Considere a função escalar $f(s) = \gamma(s) \cdot B$. Diferenciando $f(s)$ em relação a $s$:
 \begin{align*}
   f'(s) &= \gamma'(s) \cdot B + \gamma(s) \cdot B' \\
   &= \gamma'(s) \cdot B = T \cdot B = 0,
