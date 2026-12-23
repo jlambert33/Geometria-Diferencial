@@ -121,28 +121,28 @@
 \label{ch:teorema_egregium}
 
 
-A curvatura gaussiana foi definida pela aplicação de Weingarten $\mathcal{W}$, calculada a partir das duas formas fundamentais. A Segunda Forma Fundamental depende do vetor normal $N$ e, portanto, de como a superfície está no espaço. À primeira vista, a curvatura $K$ é uma medida \emph{extrínseca}.
+A curvatura gaussiana foi definida pela aplicação de Weingarten $\mathcal{W}$, calculada a partir das duas formas fundamentais. A Segunda Forma Fundamental depende do vetor normal $\Nsup$ e, portanto, de como a superfície está no espaço. À primeira vista, a curvatura $K$ é uma medida \emph{extrínseca}.
 
-Imagine, porém, um habitante bidimensional da superfície, que só consegue medir comprimentos e ângulos \emph{sobre} ela. Ele conhece $E$, $F$ e $G$, mas não tem acesso ao vetor $N$. É possível para ele calcular $K$? Gauss mostrou que sim, e chamou o resultado de \textit{Theorema Egregium}, teorema notável.
+Imagine, porém, um habitante bidimensional da superfície, que só consegue medir comprimentos e ângulos \emph{sobre} ela. Ele conhece $E$, $F$ e $G$, mas não tem acesso ao vetor $\Nsup$. É possível para ele calcular $K$? Gauss mostrou que sim, e chamou o resultado de \textit{Theorema Egregium}, teorema notável.
 
-A estratégia é escrever as derivadas segundas da parametrização na base $\{\sigma_u,\sigma_v,N\}$ e usar o fato de que a ordem das derivadas não importa.
+A estratégia é escrever as derivadas segundas da parametrização na base $\{\sigma_u,\sigma_v,\Nsup\}$ e usar o fato de que a ordem das derivadas não importa.
 
 \section{Símbolos de Christoffel}
 
-Seja $\sigma: U\to S$ uma parametrização regular e seja $N$ o campo normal unitário compatível com $\sigma$. Em cada ponto, $\{\sigma_u, \sigma_v, N\}$ é uma base de $\mathbb{R}^3$, na qual as derivadas segundas podem ser decompostas.
+Seja $\sigma: U\to S$ uma parametrização regular e seja $\Nsup$ o campo normal unitário compatível com $\sigma$. Em cada ponto, $\{\sigma_u, \sigma_v, \Nsup\}$ é uma base de $\mathbb{R}^3$, na qual as derivadas segundas podem ser decompostas.
 
 \begin{defic}[Símbolos de Christoffel]\index{Símbolos de Christoffel}
 As segundas derivadas parciais de $\sigma$ são escritas como
 \begin{align*}
-    \sigma_{uu} &= \Gamma_{11}^1 \sigma_u + \Gamma_{11}^2 \sigma_v + e N, \\
-    \sigma_{uv} &= \Gamma_{12}^1 \sigma_u + \Gamma_{12}^2 \sigma_v + f N, \\
-    \sigma_{vu} &= \Gamma_{21}^1 \sigma_u + \Gamma_{21}^2 \sigma_v + f N, \\
-    \sigma_{vv} &= \Gamma_{22}^1 \sigma_u + \Gamma_{22}^2 \sigma_v + g N,
+    \sigma_{uu} &= \Gamma_{11}^1 \sigma_u + \Gamma_{11}^2 \sigma_v + e \Nsup, \\
+    \sigma_{uv} &= \Gamma_{12}^1 \sigma_u + \Gamma_{12}^2 \sigma_v + f \Nsup, \\
+    \sigma_{vu} &= \Gamma_{21}^1 \sigma_u + \Gamma_{21}^2 \sigma_v + f \Nsup, \\
+    \sigma_{vv} &= \Gamma_{22}^1 \sigma_u + \Gamma_{22}^2 \sigma_v + g \Nsup,
 \end{align*}
 onde $e, f, g$ são os coeficientes da Segunda Forma Fundamental. Os coeficientes $\Gamma_{ij}^k$ (para $i, j, k \in \{1, 2\}$) são chamados \defsymbol{\Gamma_{ij}^k}{símbolos de Christoffel}\textbf{Símbolos de Christoffel} da parametrização.
 \end{defic}
 
-As componentes na direção de $N$ são $e$, $f$ e $g$ pela própria definição desses coeficientes. Como $\sigma_{uv}=\sigma_{vu}$, os símbolos são simétricos nos índices inferiores:
+As componentes na direção de $\Nsup$ são $e$, $f$ e $g$ pela própria definição desses coeficientes. Como $\sigma_{uv}=\sigma_{vu}$, os símbolos são simétricos nos índices inferiores:
 $$
 \Gamma_{12}^1=\Gamma_{21}^1 \quad \text{ e } \quad \Gamma_{12}^2=\Gamma_{21}^2.
 $$
@@ -184,7 +184,7 @@ As derivadas terceiras de $\sigma$ também não dependem da ordem. Em particular
 \begin{equation}\label{eq:compatibilidade}
 (\sigma_{uu})_v = (\sigma_{uv})_u.
 \end{equation}
-Escrevendo os dois lados na base $\{\sigma_u, \sigma_v, N\}$ e igualando as componentes, obtêm-se relações entre os símbolos de Christoffel e os coeficientes $e$, $f$, $g$. O mesmo vale para $(\sigma_{vv})_u=(\sigma_{uv})_v$.
+Escrevendo os dois lados na base $\{\sigma_u, \sigma_v, \Nsup\}$ e igualando as componentes, obtêm-se relações entre os símbolos de Christoffel e os coeficientes $e$, $f$, $g$. O mesmo vale para $(\sigma_{vv})_u=(\sigma_{uv})_v$.
 
 \begin{prop}[Equações de Codazzi-Mainardi]\label{prop:codazzi}
 \begin{align*}
@@ -205,15 +205,15 @@ GK &= (\Gamma_{22}^{1})_u - (\Gamma_{12}^{1})_v + \Gamma_{22}^{1} \Gamma_{11}^{1
 \begin{proof}
 Calculamos a primeira equação de cada proposição; as outras são análogas. Derivando a expressão de $\sigma_{uu}$ em relação a $v$ e a de $\sigma_{uv}$ em relação a $u$,
 \begin{align*}
-(\sigma_{uu})_v &= (\Gamma_{11}^1)_v\sigma_u+\Gamma_{11}^1\sigma_{uv}+(\Gamma_{11}^2)_v\sigma_v+\Gamma_{11}^2\sigma_{vv}+e_vN+eN_v,\\
-(\sigma_{uv})_u &= (\Gamma_{12}^1)_u\sigma_u+\Gamma_{12}^1\sigma_{uu}+(\Gamma_{12}^2)_u\sigma_v+\Gamma_{12}^2\sigma_{uv}+f_uN+fN_u.
+(\sigma_{uu})_v &= (\Gamma_{11}^1)_v\sigma_u+\Gamma_{11}^1\sigma_{uv}+(\Gamma_{11}^2)_v\sigma_v+\Gamma_{11}^2\sigma_{vv}+e_v\Nsup+e\Nsup_v,\\
+(\sigma_{uv})_u &= (\Gamma_{12}^1)_u\sigma_u+\Gamma_{12}^1\sigma_{uu}+(\Gamma_{12}^2)_u\sigma_v+\Gamma_{12}^2\sigma_{uv}+f_u\Nsup+f\Nsup_u.
 \end{align*}
 
-\textbf{Componente de $N$.} Os vetores $N_u$ e $N_v$ são tangentes e não contribuem. Substituindo $\sigma_{uu}$, $\sigma_{uv}$ e $\sigma_{vv}$, a igualdade \eqref{eq:compatibilidade} dá
+\textbf{Componente de $\Nsup$.} Os vetores $\Nsup_u$ e $\Nsup_v$ são tangentes e não contribuem. Substituindo $\sigma_{uu}$, $\sigma_{uv}$ e $\sigma_{vv}$, a igualdade \eqref{eq:compatibilidade} dá
 \[ \Gamma_{11}^1f+\Gamma_{11}^2g+e_v=\Gamma_{12}^1e+\Gamma_{12}^2f+f_u, \]
 que é a primeira equação de Codazzi-Mainardi.
 
-\textbf{Componente de $\sigma_v$.} Pela matriz de Weingarten $A_\I^{-1}A_\II$, as componentes de $N_u$ e $N_v$ na direção de $\sigma_v$ são
+\textbf{Componente de $\sigma_v$.} Pela matriz de Weingarten $A_\I^{-1}A_\II$, as componentes de $\Nsup_u$ e $\Nsup_v$ na direção de $\sigma_v$ são
 \[ -\frac{fE-eF}{EG-F^2} \qquad\text{e}\qquad -\frac{gE-fF}{EG-F^2}. \]
 Logo, \eqref{eq:compatibilidade} dá
 \begin{multline*}
@@ -415,36 +415,36 @@ Pelo Teorema de Bonnet (Teorema \ref{teo:bonnet}), existe uma parametrização $
 
 \noindent\textbf{2. Integração das Equações da Superfície:}
 Como $\Gamma_{ij}^k=0$, $e=f=0$ e $g=1$, a definição dos símbolos de Christoffel dá
-\[ \sigma_{uu} = 0, \quad \sigma_{uv} = 0, \quad \sigma_{vv} = N. \]
+\[ \sigma_{uu} = 0, \quad \sigma_{uv} = 0, \quad \sigma_{vv} = \Nsup. \]
 
 Integrando $\sigma_{uu} = 0$ em relação a $u$, resulta $\sigma_u = a(v)$. Como $\sigma_{uv} = 0$, a derivada de $a(v)$ tem de ser zero, logo $\sigma_u = a$ é constante. 
 Integrando novamente em relação a $u$, obtemos a forma da superfície:
 \begin{equation} \label{eq:cilindro_forma}
     \sigma(u,v) = au + b(v), 
 \end{equation}
-onde $b(v)$ é uma função vetorial que depende apenas de $v$. Sabendo que $\sigma_{vv} = N$, deduzimos que $N = b''(v)$.
+onde $b(v)$ é uma função vetorial que depende apenas de $v$. Sabendo que $\sigma_{vv} = \Nsup$, deduzimos que $\Nsup = b''(v)$.
 
 \noindent\textbf{3. Equações de Weingarten e Determinação da Geratriz:}
 A matriz de Weingarten na base $\{\sigma_u,\sigma_v\}$ é:
 \[
 \mathcal{W} = A_\I^{-1} A_\II= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.
 \]
-Assim, $-N_u = 0$ e $-N_v = 0 \cdot \sigma_u + 1 \cdot \sigma_v = \sigma_v$.
-Substituindo $N = b''(v)$ em $N_v = -\sigma_v$, obtemos:
+Assim, $-\Nsup_u = 0$ e $-\Nsup_v = 0 \cdot \sigma_u + 1 \cdot \sigma_v = \sigma_v$.
+Substituindo $\Nsup = b''(v)$ em $\Nsup_v = -\sigma_v$, obtemos:
 \[ b'''(v) = -b'(v). \]
 
 Integrando em relação a $v$, vem $b''(v) + b(v) = c$ (vetor constante). Definindo uma nova curva $B(v) = b(v) - c$ (uma translação), a equação fica
 \[ B''(v) + B(v) = 0, \]
 cuja solução geral é $B(v) = c_1\cos v  + d_1\sen v$, com $c_1, d_1 \in \mathbb{R}^3$ vetores constantes. 
 
-Note que $N = b''(v) = B''(v) = -B(v)$. Como $\|N\| = 1$, temos $\|B(v)\| = 1$ para todo $v$:
+Note que $\Nsup = b''(v) = B''(v) = -B(v)$. Como $\|\Nsup\| = 1$, temos $\|B(v)\| = 1$ para todo $v$:
 \[ 1 = B\cdot B = \|c_1\|^2 \cos^2 v  + 2(c_1\cdot d_1)\cos v\sen v  + \|d_1\|^2\sen^2 v.\]
 
 Avaliando em $v=0$ e $v=\pi/2$, verificamos que $\|c_1\|=1$ e $\|d_1\|=1$. Assim, $c_1 \cdot d_1 = 0$ e os vetores $c_1$ e $d_1$ são ortonormais. A menos de um movimento rígido do espaço ambiente, podemos fixar $c_1 = (1,0,0)$ e $d_1 = (0,1,0)$. Logo, $B(v) = (\cos v, \sen v, 0)$ e $B'(v) = b'(v) = (-\sen v, \cos v, 0)$.
 
 \noindent\textbf{4. Conclusão:}
 Para descobrir o vetor $a$, usamos a relação 
-$\sigma_u \times \sigma_v = \|\sigma_u \times \sigma_v\| N$. Temos $\sigma_u = a$ e $\sigma_v = b'$, e o fator escalar é $\|\sigma_u \times \sigma_v\| = \sqrt{EG-F^2} = 1$. Portanto, $a \times b' = N = -B$.
+$\sigma_u \times \sigma_v = \|\sigma_u \times \sigma_v\| \Nsup$. Temos $\sigma_u = a$ e $\sigma_v = b'$, e o fator escalar é $\|\sigma_u \times \sigma_v\| = \sqrt{EG-F^2} = 1$. Portanto, $a \times b' = \Nsup = -B$.
 Escrevendo $a = (a_1, a_2, a_3)$, o produto vetorial resulta em:
 \[ \begin{vmatrix} e_1 & e_2 & e_3 \\ a_1 & a_2 & a_3\\ -\sen v & \cos v & 0 \end{vmatrix} = (-a_3 \cos v, -a_3 \sen v, a_1 \cos v + a_2 \sen v). \]
 

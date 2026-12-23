@@ -11,7 +11,7 @@ A curvatura normal depende da direção. Nesta aula, resumimos a curvatura da su
 H &= \frac{1}{2} \tr(\mathcal{W}).
 \end{align*} \end{defic}
 
-Note que, ao tomar a orientação oposta $-N$, a nova aplicação de Weingarten é da forma $-\mathcal{W}:T_pS\to T_pS$. Como a dimensão do plano tangente é dois, temos que
+Note que, ao tomar a orientação oposta $-\Nsup$, a nova aplicação de Weingarten é da forma $-\mathcal{W}:T_pS\to T_pS$. Como a dimensão do plano tangente é dois, temos que
 $$
 \det (-\mathcal{W})=\det \mathcal{W} \quad \text{ e }\quad \tr(-\mathcal{W}) = -\tr\mathcal{W}.
 $$
@@ -32,15 +32,15 @@ $$\mathcal{W} = A_\I^{-1} A_{\II} =  \frac{1}{EG - F^2} \begin{pmatrix} e \cdot 
 $$ M = \begin{pmatrix} a & c \\ b & d \end{pmatrix}.$$
 
 Por definição,
-$$ \mathcal{W}(\sigma_u) = -N_u \quad \text{e} \quad \mathcal{W}(\sigma_v) = -N_v .$$
+$$ \mathcal{W}(\sigma_u) = -\Nsup_u \quad \text{e} \quad \mathcal{W}(\sigma_v) = -\Nsup_v .$$
 
-Assim, os vetores $-N_u$ e $-N_v$ devem ser decompostos na base $\{\sigma_u, \sigma_v\}$: \begin{align*}-N_u &= a\sigma_u + b\sigma_v, \\ -N_v &= c\sigma_u + d\sigma_v. \end{align*}
+Assim, os vetores $-\Nsup_u$ e $-\Nsup_v$ devem ser decompostos na base $\{\sigma_u, \sigma_v\}$: \begin{align*}-\Nsup_u &= a\sigma_u + b\sigma_v, \\ -\Nsup_v &= c\sigma_u + d\sigma_v. \end{align*}
 Usando o Lema \ref{lem:segundaforma} e tomando o produto escalar da equação com $\sigma_u$ e $\sigma_v$, tem-se que:
 \begin{align*}
-    e &= - N_u \cdot \sigma_u = aE + bF,\\
-    f &= - N_u \cdot \sigma_v = aF + bG,\\
-    f &= - N_v \cdot \sigma_u = cE + dF,\\
-    g &= - N_v \cdot \sigma_v = cF + dG.\\
+    e &= - \Nsup_u \cdot \sigma_u = aE + bF,\\
+    f &= - \Nsup_u \cdot \sigma_v = aF + bG,\\
+    f &= - \Nsup_v \cdot \sigma_u = cE + dF,\\
+    g &= - \Nsup_v \cdot \sigma_v = cF + dG.\\
 \end{align*}
 
 Podemos reescrever essas quatro equações escalares em uma única equação matricial: 
@@ -124,11 +124,11 @@ Gauss interpretou a curvatura gaussiana como uma razão entre áreas. A aplicaç
     \fill (5.700,0.100) circle (1.4pt);
     \fill (0.000,0.432) circle (1.4pt) node[right] {$p$};
     \node[] at (-0.805,-0.352) {\small$\sigma(R_\delta)$};
-    \node[above] at (5.700,1.350) {\small$N(\sigma(R_\delta))$};
+    \node[above] at (5.700,1.350) {\small$\Nsup(\sigma(R_\delta))$};
     \node[right] at (2.164,0.173) {$S$};
     \node[right] at (6.950,-0.500) {$S^2$};
     \draw[->,thick] (2.600,0.400) -- (3.900,0.400);
-    \node[above] at (3.250,0.400) {$N$};
+    \node[above] at (3.250,0.400) {$\Nsup$};
 \end{tikzpicture}
 
 \nopagebreak\small Uma região $\sigma(R_\delta)$ em torno de $p$ e a sua imagem pela aplicação de Gauss.
@@ -138,9 +138,9 @@ Gauss interpretou a curvatura gaussiana como uma razão entre áreas. A aplicaç
 %A interpretação geométrica da curvatura Gaussiana $K$, descoberta por Gauss, é um resultado fundamental que conecta a variação do campo normal de uma superfície com a própria curvatura, independentemente das derivadas da parametrização de segunda ordem, exceto indiretamente através de $K$.
 
 \begin{teo}
-Seja $S$ uma superfície orientada e $\sigma: U \to W\subset S$ um sistema de coordenadas, com $(u_0, v_0) \in U$. Seja $R_\delta$ um disco de centro $(u_0, v_0)$ e raio $\delta$ contido em $U$. Denotamos por $A_\sigma(R_\delta)$ a área da região $\sigma(R_\delta)$ na superfície e $A_N(R_\delta)$ a área da imagem dessa região sob a aplicação de Gauss $N$. Então, a curvatura gaussiana $K$ no ponto $p = \sigma(u_0, v_0)$ satisfaz:
+Seja $S$ uma superfície orientada e $\sigma: U \to W\subset S$ um sistema de coordenadas, com $(u_0, v_0) \in U$. Seja $R_\delta$ um disco de centro $(u_0, v_0)$ e raio $\delta$ contido em $U$. Denotamos por $A_\sigma(R_\delta)$ a área da região $\sigma(R_\delta)$ na superfície e $A_{\Nsup}(R_\delta)$ a área da imagem dessa região sob a aplicação de Gauss $\Nsup$. Então, a curvatura gaussiana $K$ no ponto $p = \sigma(u_0, v_0)$ satisfaz:
 $$
-\lim_{\delta \to 0} \frac{A_N(R_\delta)}{A_\sigma(R_\delta)} = |K(p)|
+\lim_{\delta \to 0} \frac{A_{\Nsup}(R_\delta)}{A_\sigma(R_\delta)} = |K(p)|
 $$
 \end{teo}
 \begin{proof}
@@ -150,22 +150,22 @@ $$
 A_\sigma(R_\delta) = \iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv
 $$
 
-A área da imagem na esfera $A_N(R_\delta)$ é dada pela integral do elemento de área gerado pelas derivadas parciais do vetor normal $N$:
+A área da imagem na esfera $A_{\Nsup}(R_\delta)$ é dada pela integral do elemento de área gerado pelas derivadas parciais do vetor normal $\Nsup$:
 $$
-A_N(R_\delta) = \iint_{R_\delta} \| {N}_u \times {N}_v \| \, dudv
+A_{\Nsup}(R_\delta) = \iint_{R_\delta} \| {\Nsup}_u \times {\Nsup}_v \| \, dudv
 $$
-Esta integral é a área da imagem $N(\sigma(R_\delta))$ quando $N\circ\sigma$ é injetiva em $R_\delta$, o que vale para $\delta$ pequeno se $K(p)\neq 0$. Se $K(p)=0$, isso pode falhar, mas a integral é sempre maior ou igual à área da imagem, e a conta abaixo continua valendo.
+Esta integral é a área da imagem $\Nsup(\sigma(R_\delta))$ quando $\Nsup\circ\sigma$ é injetiva em $R_\delta$, o que vale para $\delta$ pequeno se $K(p)\neq 0$. Se $K(p)=0$, isso pode falhar, mas a integral é sempre maior ou igual à área da imagem, e a conta abaixo continua valendo.
 
-Vamos relacionar $N_u\times N_v$ com $\sigma_u\times\sigma_v$. Como na demonstração da Proposição \ref{prop:matriz_weingarten}, se a matriz 
+Vamos relacionar $\Nsup_u\times \Nsup_v$ com $\sigma_u\times\sigma_v$. Como na demonstração da Proposição \ref{prop:matriz_weingarten}, se a matriz 
 $$M = \begin{pmatrix} a & c \\ b & d \end{pmatrix}$$
-representa a aplicação de Weingarten $\mathcal{W}_p$, então as derivadas do vetor normal, $N_u$ e $N_v$, são dadas por:
+representa a aplicação de Weingarten $\mathcal{W}_p$, então as derivadas do vetor normal, $\Nsup_u$ e $\Nsup_v$, são dadas por:
 $$
-N_u = -(a\sigma_u + b\sigma_v) \quad \text{e} \quad N_v = -(c\sigma_u + d\sigma_v).
+\Nsup_u = -(a\sigma_u + b\sigma_v) \quad \text{e} \quad \Nsup_v = -(c\sigma_u + d\sigma_v).
 $$
 
-O produto vetorial $N_u \times N_v$ é, então, calculado em termos do produto $\sigma_u \times \sigma_v$:
+O produto vetorial $\Nsup_u \times \Nsup_v$ é, então, calculado em termos do produto $\sigma_u \times \sigma_v$:
 \begin{align*}
-N_u \times N_v &= (a\sigma_u + b\sigma_v) \times (c\sigma_u + d\sigma_v) \\
+\Nsup_u \times \Nsup_v &= (a\sigma_u + b\sigma_v) \times (c\sigma_u + d\sigma_v) \\
 &= (ad - bc)(\sigma_u \times \sigma_v)\\
 &= \det(\mathcal{W})(\sigma_u \times \sigma_v)\\
 &= K(\sigma_u \times \sigma_v).
@@ -173,7 +173,7 @@ N_u \times N_v &= (a\sigma_u + b\sigma_v) \times (c\sigma_u + d\sigma_v) \\
 
 Substituindo esta identidade nas fórmulas de área, a razão das áreas se torna:
 $$
-\frac{A_N(R_\delta)}{A_\sigma(R_\delta)} = \frac{\iint_{R_\delta} \| K (\sigma_u \times \sigma_v) \| \, dudv}{\iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv} = \frac{\iint_{R_\delta} |K| \| \sigma_u \times \sigma_v \| \, dudv}{\iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv}.
+\frac{A_{\Nsup}(R_\delta)}{A_\sigma(R_\delta)} = \frac{\iint_{R_\delta} \| K (\sigma_u \times \sigma_v) \| \, dudv}{\iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv} = \frac{\iint_{R_\delta} |K| \| \sigma_u \times \sigma_v \| \, dudv}{\iint_{R_\delta} \| \sigma_u \times \sigma_v \| \, dudv}.
 $$
 
 Para tomar o limite quando $\delta \to 0$ (ou seja, quando $R_\delta$ encolhe até o ponto $p = \sigma(u_0, v_0)$), usamos a continuidade de $K$.
@@ -191,7 +191,7 @@ Multiplicando pela função $\| \sigma_u \times \sigma_v \|$ e integrando sobre 
 
 Dividindo toda a expressão pela área da superfície $A_\sigma(R_\delta) = \iint_{R_\delta}\| \sigma_u \times \sigma_v \| \, dudv$:
 $$
-|K(u_0, v_0)| - \varepsilon < \frac{A_N(R_\delta)}{A_\sigma(R_\delta)} < |K(u_0, v_0)| + \varepsilon.
+|K(u_0, v_0)| - \varepsilon < \frac{A_{\Nsup}(R_\delta)}{A_\sigma(R_\delta)} < |K(u_0, v_0)| + \varepsilon.
 $$
 
 Como $\varepsilon>0$ pode ser arbitrariamente pequeno, a razão das áreas deve convergir para $|K(u_0, v_0)|$.
@@ -199,10 +199,10 @@ Como $\varepsilon>0$ pode ser arbitrariamente pequeno, a razão das áreas deve 
 
 %Esta interpretação nos diz que o valor absoluto da curvatura Gaussiana $|K(p)|$ mede o quanto a aplicação de Gauss está distorcendo a área local na vizinhança de $p$. Se a superfície for ``muito curvada'' em $p$ (grande $|K|$), a vizinhança é ``espalhada'' para uma área grande na esfera $S^2$.
 
-\begin{exem}[Plano] Se $S$ é um plano, o vetor normal $N$ é constante. Logo, a imagem de qualquer região $R$ sob a aplicação de Gauss $N(R)$ é apenas um ponto na esfera $S^2$, e $A_N(R) = 0$. Consequentemente, $\frac{A_N}{A_\sigma} = 0$, o que confirma que $K=0$ para o plano.
+\begin{exem}[Plano] Se $S$ é um plano, o vetor normal $\Nsup$ é constante. Logo, a imagem de qualquer região $R$ sob a aplicação de Gauss $\Nsup(R)$ é apenas um ponto na esfera $S^2$, e $A_{\Nsup}(R) = 0$. Consequentemente, $\frac{A_{\Nsup}}{A_\sigma} = 0$, o que confirma que $K=0$ para o plano.
 \end{exem}
 
-\begin{exem}[Esfera Unitária] A curvatura gaussiana da esfera de raio $r$ é $K = 1/r^2$. Para a esfera unitária, $K=1$. Neste caso, a aplicação de Gauss é a identidade ou a aplicação antípoda, conforme a orientação, e as duas preservam áreas. Assim, $A_N(R) = A_\sigma(R)$, o que confirma que $|K|=1$.
+\begin{exem}[Esfera Unitária] A curvatura gaussiana da esfera de raio $r$ é $K = 1/r^2$. Para a esfera unitária, $K=1$. Neste caso, a aplicação de Gauss é a identidade ou a aplicação antípoda, conforme a orientação, e as duas preservam áreas. Assim, $A_{\Nsup}(R) = A_\sigma(R)$, o que confirma que $|K|=1$.
 \end{exem}
 
 \section{Exercícios}

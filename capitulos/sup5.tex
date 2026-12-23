@@ -29,17 +29,17 @@ Em cada ponto de uma superfície, há dois vetores normais unitários, um oposto
 
 %A definição acima possui natureza extrínseca, avaliando o campo em relação ao espaço ambiente. Para o desenvolvimento do cálculo intrínseco sobre a superfície, precisamos garantir que a diferenciabilidade de um campo tangente possa ser lida estritamente nas cartas locais.
 
-Dada uma parametrização regular $\sigma: U \rightarrow W$ ao redor de $p \in S$, definimos o campo de vetores  normal unitário associado a $\sigma$, $N_{\sigma}: U \rightarrow \mathbb{R}^3$, por:
-$$N_{\sigma} = \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}.$$
+Dada uma parametrização regular $\sigma: U \rightarrow W$ ao redor de $p \in S$, definimos o campo de vetores  normal unitário associado a $\sigma$, $\Nsup_{\sigma}: U \rightarrow \mathbb{R}^3$, por:
+$$\Nsup_{\sigma} = \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}.$$
 
-Sempre que for conveniente, podemos escrever $N_{\sigma}: \sigma(U) \rightarrow \mathbb{R}^3$ e $N_\sigma(p)=N_\sigma(u,v)$, com $p=\sigma(u,v)$.
+Sempre que for conveniente, podemos escrever $\Nsup_{\sigma}: \sigma(U) \rightarrow \mathbb{R}^3$ e $\Nsup_\sigma(p)=\Nsup_\sigma(u,v)$, com $p=\sigma(u,v)$.
 
-Como os vetores $\sigma_u$ e $\sigma_v$ são linearmente independentes (LI), o produto vetorial $\sigma_u \times \sigma_v$ é não nulo. Embora o plano tangente $T_p S$ seja independente da escolha de parametrização regular, o campo de vetores normal unitário $N_{\sigma}$ depende desta escolha.
+Como os vetores $\sigma_u$ e $\sigma_v$ são linearmente independentes (LI), o produto vetorial $\sigma_u \times \sigma_v$ é não nulo. Embora o plano tangente $T_p S$ seja independente da escolha de parametrização regular, o campo de vetores normal unitário $\Nsup_{\sigma}$ depende desta escolha.
 Se $\tilde{\sigma}: \tilde{U} \rightarrow \mathbb{R}^3$ é uma outra parametrização regular para a superfície, e $\Phi = \sigma^{-1} \circ \tilde{\sigma}$ é a mudança de parâmetros, o produto vetorial está relacionado ao determinante Jacobiano de $\Phi$ pela relação: $$\tilde{\sigma}_{\tilde{u}} \times \tilde{\sigma}_{\tilde{v}} = \det(J(\Phi))\sigma_u \times \sigma_v.$$
 
 Portanto, o campo de vetores normal associado a $\tilde{\sigma}$ é 
 \begin{align*}
-N_{\tilde{\sigma}} &= \frac{\det(J(\Phi))}{|\det(J(\Phi))|}  N_{\sigma} = \pm N_{\sigma}.
+\Nsup_{\tilde{\sigma}} &= \frac{\det(J(\Phi))}{|\det(J(\Phi))|}  \Nsup_{\sigma} = \pm \Nsup_{\sigma}.
 \end{align*}
 
 \begin{defic}[Superfície orientável]\index{Superfície!orientável} Uma superfície $S$ é dita \textbf{orientável} se existe um atlas $\mathcal{A}$ para $S$ tal que todas as aplicações de mudança de parâmetros $\Phi$ entre quaisquer duas parametrizações regulares neste atlas têm determinante jacobiano positivo, ou seja, $\det(J(\Phi)) > 0$. %A escolha de tal atlas é chamada de \textbf{orientação} e 
@@ -52,32 +52,32 @@ Se não existe um atlas com esta propriedade, dizemos que a superfície é \text
 Uma superfície definida como o gráfico de uma função suave é uma superfície orientável, pois seu atlas contém apenas uma parametrização.
 \end{exem}
 
-\begin{prop}\label{prop:campo_normal} Uma superfície regular $S$ é orientável se, e somente se, existe um campo suave de vetores normais unitários $N: S \rightarrow \mathbb{R}^3$ em $S$. %Isto é, é possível fazer uma escolha suave do vetor normal unitário em cada ponto de $S$.
+\begin{prop}\label{prop:campo_normal} Uma superfície regular $S$ é orientável se, e somente se, existe um campo suave de vetores normais unitários $\Nsup: S \rightarrow \mathbb{R}^3$ em $S$. %Isto é, é possível fazer uma escolha suave do vetor normal unitário em cada ponto de $S$.
 \end{prop}
 \begin{proof} 
-Suponha que $S$ seja orientável. Tomamos um atlas $\mathcal{A}$ que satisfaz a condição de orientabilidade, ou seja, $\det(J(\Phi)) > 0$ para todas as aplicações de mudança de parâmetros $\Phi$. Isso garante que $N_{\tilde{\sigma}} = N_{\sigma}$ na interseção. Para cada $p\in S$, tome $\sigma$ uma parametrização regular ao redor de $p=\sigma(u,v)$. Defina o campo de vetores $N:S\to \R^3$ por $N(p)=N_\sigma(u,v)$. Este campo de vetores é suave, normal, unitário e está bem definido na interseção de duas parametrizações.
+Suponha que $S$ seja orientável. Tomamos um atlas $\mathcal{A}$ que satisfaz a condição de orientabilidade, ou seja, $\det(J(\Phi)) > 0$ para todas as aplicações de mudança de parâmetros $\Phi$. Isso garante que $\Nsup_{\tilde{\sigma}} = \Nsup_{\sigma}$ na interseção. Para cada $p\in S$, tome $\sigma$ uma parametrização regular ao redor de $p=\sigma(u,v)$. Defina o campo de vetores $\Nsup:S\to \R^3$ por $\Nsup(p)=\Nsup_\sigma(u,v)$. Este campo de vetores é suave, normal, unitário e está bem definido na interseção de duas parametrizações.
 
-Suponha que $N:S\to \R^3$ seja um campo suave de vetores normais unitários, e seja $\mathcal{A}$ um atlas com vizinhanças coordenadas conexas cobrindo $S$. Dada uma parametrização $\sigma:U\to W\subset S$, com $W$ conexo, temos que no ponto $p=\sigma(u,v)$,
+Suponha que $\Nsup:S\to \R^3$ seja um campo suave de vetores normais unitários, e seja $\mathcal{A}$ um atlas com vizinhanças coordenadas conexas cobrindo $S$. Dada uma parametrização $\sigma:U\to W\subset S$, com $W$ conexo, temos que no ponto $p=\sigma(u,v)$,
 $$
-N_\sigma(u,v) = \pm N(p).
+\Nsup_\sigma(u,v) = \pm \Nsup(p).
 $$
 
-Defina $f:W\to \R$ por $f(p)=N(p)\cdot N_\sigma(u,v)=\pm 1$. Como $f$ é contínua e $W$ conexo, a função $f$ é constante. Se $f\equiv -1$, substituímos $\sigma$ no atlas $\mathcal{A}$ pela parametrização $\tilde{\sigma}(u,v)=\sigma(v,u)$ onde os parâmetros $u$ e $v$ são trocados.
+Defina $f:W\to \R$ por $f(p)=\Nsup(p)\cdot \Nsup_\sigma(u,v)=\pm 1$. Como $f$ é contínua e $W$ conexo, a função $f$ é constante. Se $f\equiv -1$, substituímos $\sigma$ no atlas $\mathcal{A}$ pela parametrização $\tilde{\sigma}(u,v)=\sigma(v,u)$ onde os parâmetros $u$ e $v$ são trocados.
 
 Fazendo isso para todas as parametrizações, teremos que a mudança de parâmetros entre duas parametrizações quaisquer tem determinante jacobiano positivo.
 % A prova desta proposição envolve tomar um atlas cujos mapas de transição têm determinante Jacobiano positivo. Assim, o campo normal $N_{\sigma}$ definido por um patch será igual ao campo normal $N_{\tilde{\sigma}}$ na intersecção, garantindo que a escolha do normal seja suave em toda a superfície.
 \end{proof}
 
-\begin{defic}[Orientação]\index{Orientação} Dada uma superfície regular $S$, uma \defsymbol{N(p)}{normal unitário de uma superfície orientada}\textbf{orientação} de $S$ é a escolha de um campo de vetores normal unitário $N: S \rightarrow \mathbb{R}^3$.
+\begin{defic}[Orientação]\index{Orientação} Dada uma superfície regular $S$, uma \defsymbol{\Nsup(p)}{normal unitário de uma superfície orientada}\textbf{orientação} de $S$ é a escolha de um campo de vetores normal unitário $\Nsup: S \rightarrow \mathbb{R}^3$.
 \end{defic} 
 
-\begin{exem} A esfera $S_r$ de raio $r>0$ centrada na origem é orientável. Dado $p\in S_r$, o vetor posição $p$ é normal ao plano tangente $T_p S_r$ e podemos definir o campo de vetores normal unitário $N:S_r\to \R^3$ por
+\begin{exem} A esfera $S_r$ de raio $r>0$ centrada na origem é orientável. Dado $p\in S_r$, o vetor posição $p$ é normal ao plano tangente $T_p S_r$ e podemos definir o campo de vetores normal unitário $\Nsup:S_r\to \R^3$ por
 \begin{equation*}
-    N(p) = \frac{1}{r}p.
+    \Nsup(p) = \frac{1}{r}p.
 \end{equation*}
 A outra orientação da esfera é
 \begin{equation*}
-    \tilde N(p) = -\frac{1}{r}p.
+    \tilde \Nsup(p) = -\frac{1}{r}p.
 \end{equation*}
 \end{exem}
 
@@ -164,17 +164,17 @@ $$
 
 %A não orientabilidade é evidenciada pela impossibilidade de se definir um campo normal unitário $N$ suave em toda a superfície. Se tentarmos seguir o vetor normal ao longo de um caminho fechado no círculo mediano ($t=0$), ele retorna ao ponto de partida com o sinal oposto, ou seja, $N(\theta)$ e $N(\theta + 2\pi)$ seriam opostos. Como o limite do vetor normal $N_{\sigma}$ quando $\theta \downarrow 0$ é $(-1, 0, 0)$ e o limite quando $\theta \uparrow 2\pi$ é $(1, 0, 0)$ (no ponto $\sigma(0, 0)$), e estes são diferentes, o mapa normal $N$ não pode ser contínuo globalmente. 
 
-Calculando o campo normal $N_\sigma$ nos pontos onde $t=0$, ou seja, $\sigma(0, \theta) = (\cos \theta, \sen \theta, 0)$, temos: 
+Calculando o campo normal $\Nsup_\sigma$ nos pontos onde $t=0$, ou seja, $\sigma(0, \theta) = (\cos \theta, \sen \theta, 0)$, temos: 
 $$\sigma_t \times \sigma_\theta = \left( -\cos \theta \cos \frac{\theta}{2}, -\sen \theta \cos \frac{\theta}{2}, -\sen \frac{\theta}{2} \right).$$
 
-O vetor normal unitário $N_\sigma$ é suave no domínio $(0, 2\pi)$. Se a superfície fosse orientável, $N$ deveria ser suave e bem definido no ponto $\sigma(0, 0) = \sigma(0, 2\pi)$.
+O vetor normal unitário $\Nsup_\sigma$ é suave no domínio $(0, 2\pi)$. Se a superfície fosse orientável, $\Nsup$ deveria ser suave e bem definido no ponto $\sigma(0, 0) = \sigma(0, 2\pi)$.
 Tomando o limite de $\theta$ para $0$ pela direita: 
-$$\lim_{\theta \to 0^+} N_{\sigma} = (-1, 0, 0).$$
+$$\lim_{\theta \to 0^+} \Nsup_{\sigma} = (-1, 0, 0).$$
 
 Por outro lado, o limite de $\theta$ para $2\pi$ pela esquerda: 
-$$\lim_{\theta \to 2\pi^-} N_{\sigma} = (1, 0, 0).$$
+$$\lim_{\theta \to 2\pi^-} \Nsup_{\sigma} = (1, 0, 0).$$
 
-Suponha que existisse um campo normal unitário contínuo $N$ em $S$. Como $U$ é conexo, teríamos $N=N_\sigma$ em todo $\sigma(U)$ ou $N=-N_\sigma$ em todo $\sigma(U)$. Em qualquer dos casos, os limites acima dariam dois valores diferentes para $N(\sigma(0,0))$, o que é uma contradição. Logo, a Faixa de Möbius não é orientável.
+Suponha que existisse um campo normal unitário contínuo $\Nsup$ em $S$. Como $U$ é conexo, teríamos $\Nsup=\Nsup_\sigma$ em todo $\sigma(U)$ ou $\Nsup=-\Nsup_\sigma$ em todo $\sigma(U)$. Em qualquer dos casos, os limites acima dariam dois valores diferentes para $\Nsup(\sigma(0,0))$, o que é uma contradição. Logo, a Faixa de Möbius não é orientável.
 
 Ao percorrer o círculo central, o vetor normal volta ao ponto inicial apontando para o lado oposto.
 
@@ -213,7 +213,7 @@ Ao percorrer o círculo central, o vetor normal volta ao ponto inicial apontando
     \node[right] at (2.607,-0.592) {\small$\theta\to2\pi^-$};
 \end{tikzpicture}
 
-\nopagebreak\small O normal $N_\sigma$ ao longo do círculo central. Em $p$, os limites para $\theta\to0^+$ e $\theta\to2\pi^-$ são opostos.
+\nopagebreak\small O normal $\Nsup_\sigma$ ao longo do círculo central. Em $p$, os limites para $\theta\to0^+$ e $\theta\to2\pi^-$ são opostos.
 \end{center}
 
 \geogebra{https://www.geogebra.org/m/ecqhub97}{Faixa de Möbius.}
@@ -255,27 +255,27 @@ A faixa foi descoberta em 1858 por Johann Listing e por August Möbius, de forma
     \end{equation*}
     
     Isso implica que $\nabla f(p)$ é ortogonal ao plano tangente $T_pS$.
-    Definimos o campo suave de vetores normais unitários $N: S \to \mathbb{R}^3$ como:
-    $$N(p) = \frac{\nabla f(p)}{\|\nabla f(p)\|}.$$
+    Definimos o campo suave de vetores normais unitários $\Nsup: S \to \mathbb{R}^3$ como:
+    $$\Nsup(p) = \frac{\nabla f(p)}{\|\nabla f(p)\|}.$$
     
-    Como $c$ é um valor regular, $\|\nabla f(p)\| > 0$ em todos os pontos $p \in S$. Portanto, a divisão é bem definida e $N$ é um campo normal unitário suave. Pela Proposição \ref{prop:campo_normal}, $S$ é orientável.
+    Como $c$ é um valor regular, $\|\nabla f(p)\| > 0$ em todos os pontos $p \in S$. Portanto, a divisão é bem definida e $\Nsup$ é um campo normal unitário suave. Pela Proposição \ref{prop:campo_normal}, $S$ é orientável.
 \end{proof}
 
 \begin{prop}
 Seja $S$ uma superfície conexa e orientável. Então, $S$ possui exatamente duas orientações.
 \end{prop}
 \begin{proof}
-Suponhamos que $N_1: S \to \mathbb{R}^3$ e $N_2: S \to \mathbb{R}^3$ sejam duas escolhas de campos de vetores normais unitários para $S$.
-Em qualquer ponto $p \in S$, tanto $N_1(p)$ quanto $N_2(p)$ são vetores unitários ortogonais ao plano tangente $T_p S$. O vetor normal unitário em um ponto é definido de forma única, a menos do sinal. Portanto, para cada $p \in S$, devemos ter: 
-$$N_2(p) = \lambda(p) N_1(p),$$
-onde $\lambda(p) = N_2(p) \cdot N_1(p) = \pm 1$ é uma função contínua em $S$.
+Suponhamos que $\Nsup_1: S \to \mathbb{R}^3$ e $\Nsup_2: S \to \mathbb{R}^3$ sejam duas escolhas de campos de vetores normais unitários para $S$.
+Em qualquer ponto $p \in S$, tanto $\Nsup_1(p)$ quanto $\Nsup_2(p)$ são vetores unitários ortogonais ao plano tangente $T_p S$. O vetor normal unitário em um ponto é definido de forma única, a menos do sinal. Portanto, para cada $p \in S$, devemos ter: 
+$$\Nsup_2(p) = \lambda(p) \Nsup_1(p),$$
+onde $\lambda(p) = \Nsup_2(p) \cdot \Nsup_1(p) = \pm 1$ é uma função contínua em $S$.
 Como a superfície $S$ é {conexa}, a função $\lambda$ é constante.
 
-Se $\lambda(p) = 1$ para todo $p \in S$, então $N_2(p) = N_1(p)$. As duas orientações são idênticas. 
+Se $\lambda(p) = 1$ para todo $p \in S$, então $\Nsup_2(p) = \Nsup_1(p)$. As duas orientações são idênticas. 
 
-Se $\lambda(p) = -1$ para todo $p \in S$, então $N_2(p) = -N_1(p)$. As duas orientações são opostas.
+Se $\lambda(p) = -1$ para todo $p \in S$, então $\Nsup_2(p) = -\Nsup_1(p)$. As duas orientações são opostas.
 
-Assim, $S$ possui a orientação $N$ e a orientação $-N$.
+Assim, $S$ possui a orientação $\Nsup$ e a orientação $-\Nsup$.
 \end{proof}
 
 O próximo teorema é o análogo, para superfícies, do Teorema da Curva de Jordan (Teorema \ref{teo:jordan}).
@@ -300,20 +300,20 @@ Toda superfície regular compacta\index{Superfície!compacta} em $\mathbb{R}^3$ 
 \begin{proof}
 A orientabilidade de uma superfície $S$ equivale à existência de um campo de vetores normal unitário sobre $S$.
 
-Pelo Teorema~\ref{thm:separacao_espaco}, cada componente conexa de $S$ separa $\mathbb{R}^3$ em um interior e um exterior. Para cada ponto ${p} \in S$, podemos definir o vetor normal unitário ${N}({p})$ como aquele que aponta para o exterior da componente que contém $p$.
+Pelo Teorema~\ref{thm:separacao_espaco}, cada componente conexa de $S$ separa $\mathbb{R}^3$ em um interior e um exterior. Para cada ponto ${p} \in S$, podemos definir o vetor normal unitário ${\Nsup}({p})$ como aquele que aponta para o exterior da componente que contém $p$.
 
 %Esta escolha define um campo ${N}: S \to \mathbb{R}^3$ que é contínuo e nunca se anula. Portanto, a superfície $S$ é orientável.
 %De fato, é essa construção que fundamenta a noção de "vetor normal exterior" utilizada em cursos de cálculo para a aplicação de teoremas como o de Gauss.
 
-Esta escolha define um campo de vetores normal unitário $N: S \to \mathbb{R}^3$ que é contínuo. Como em uma superfície regular qualquer campo normal unitário contínuo é localmente um múltiplo constante de $\pm \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}$, o campo $N$ é necessariamente suave. Portanto, a superfície $S$ é orientável.
+Esta escolha define um campo de vetores normal unitário $\Nsup: S \to \mathbb{R}^3$ que é contínuo. Como em uma superfície regular qualquer campo normal unitário contínuo é localmente um múltiplo constante de $\pm \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}$, o campo $\Nsup$ é necessariamente suave. Portanto, a superfície $S$ é orientável.
 \end{proof}
 
 \section{Exercícios}
 
 \begin{exer}
-Seja $S$ uma superfície regular descrita como o gráfico de uma função suave $f(x,y)$ definida em um aberto $U \subset \R^2$. Escreva explicitamente um campo de vetores normal unitário $N$ para $S$.
+Seja $S$ uma superfície regular descrita como o gráfico de uma função suave $f(x,y)$ definida em um aberto $U \subset \R^2$. Escreva explicitamente um campo de vetores normal unitário $\Nsup$ para $S$.
 \end{exer}
 
 \begin{exer}
-Prove que o hiperboloide de uma folha $x^2+y^2-z^2=1$ é uma superfície orientável, exibindo a expressão do campo de vetores normal unitário $N: S \to \R^3$.
+Prove que o hiperboloide de uma folha $x^2+y^2-z^2=1$ é uma superfície orientável, exibindo a expressão do campo de vetores normal unitário $\Nsup: S \to \R^3$.
 \end{exer}

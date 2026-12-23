@@ -16,7 +16,7 @@ Os pontos $\gamma(t_i)$ são os \textbf{vértices}\index{Vértice} da curva. Em 
 \[ \gamma'_-(t_i) = \lim_{t \to t_i^-} \gamma'(t) \quad \text{e} \quad \gamma'_+(t_i) = \lim_{t \to t_i^+} \gamma'(t). \]
 Como a curva é fechada, no vértice $\gamma(t_0)=\gamma(t_k)$ o vetor de chegada é $\gamma'_-(t_k)$ e o de partida é $\gamma'_+(t_0)$.
 
-O \defsymbol{\theta_i}{ângulo externo em um vértice}\textbf{ângulo externo}\index{Angulo externo@Ângulo externo} $\theta_i \in (-\pi, \pi]$ é o ângulo de $\gamma'_-(t_i)$ a $\gamma'_+(t_i)$, isto é, o quanto a curva muda de direção no vértice. Ele é positivo se $\{\gamma'_-(t_i), \gamma'_+(t_i), N\}$ é uma base positiva de $\mathbb{R}^3$, ou seja, se a curva vira para a esquerda quando $N$ aponta para o observador, e é negativo se ela vira para a direita.
+O \defsymbol{\theta_i}{ângulo externo em um vértice}\textbf{ângulo externo}\index{Angulo externo@Ângulo externo} $\theta_i \in (-\pi, \pi]$ é o ângulo de $\gamma'_-(t_i)$ a $\gamma'_+(t_i)$, isto é, o quanto a curva muda de direção no vértice. Ele é positivo se $\{\gamma'_-(t_i), \gamma'_+(t_i), \Nsup\}$ é uma base positiva de $\mathbb{R}^3$, ou seja, se a curva vira para a esquerda quando $\Nsup$ aponta para o observador, e é negativo se ela vira para a direita.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15,>=stealth]
@@ -30,7 +30,7 @@ O \defsymbol{\theta_i}{ângulo externo em um vértice}\textbf{ângulo externo}\i
         \node[accentcolor] at (42:.88) {$\theta_i$};
         \fill (0,0) circle (1.4pt);
         \node at (-1.1,.9) {$R$};
-        \draw (-1.55,1.5) circle (3pt); \fill (-1.55,1.5) circle (.8pt); \node[right] at (-1.5,1.5) {$N$};
+        \draw (-1.55,1.5) circle (3pt); \fill (-1.55,1.5) circle (.8pt); \node[right] at (-1.5,1.5) {$\Nsup$};
         \node at (-.9,-1.25) {$\theta_i>0$};
     \end{scope}
     \begin{scope}[shift={(4.9,0)}]
@@ -43,18 +43,18 @@ O \defsymbol{\theta_i}{ângulo externo em um vértice}\textbf{ângulo externo}\i
         \node[accentcolor] at (-18:.87) {$\theta_i$};
         \fill (0,0) circle (1.4pt);
         \node at (-1.1,.9) {$R$};
-        \draw (-1.55,1.5) circle (3pt); \fill (-1.55,1.5) circle (.8pt); \node[right] at (-1.5,1.5) {$N$};
+        \draw (-1.55,1.5) circle (3pt); \fill (-1.55,1.5) circle (.8pt); \node[right] at (-1.5,1.5) {$\Nsup$};
         \node at (-.9,-1.25) {$\theta_i<0$};
     \end{scope}
 \end{tikzpicture}
 
-\nopagebreak\small Ângulo externo em um vértice, com $N$ apontando para o observador.
+\nopagebreak\small Ângulo externo em um vértice, com $\Nsup$ apontando para o observador.
 \end{center}
 
 Nesta aula, uma \textbf{região simples}\index{Região simples} é uma região de $S$ homeomorfa a um disco fechado do plano, cuja fronteira é uma curva simples, fechada e regular por partes.
 
 \begin{defic}[Orientação Positiva]
-Seja $R \subset S$ uma região cuja fronteira $\partial R$ contém a curva $\gamma$, e seja $\{\gamma'(s), V(s), N(\gamma(s))\}$ o referencial de Darboux ao longo de $\gamma$. Dizemos que $\gamma$ está \textbf{orientada positivamente} em relação a $R$ se o vetor $V(s)=N\times\gamma'(s)$ aponta para o interior de $R$.
+Seja $R \subset S$ uma região cuja fronteira $\partial R$ contém a curva $\gamma$, e seja $\{\gamma'(s), V(s), \Nsup(\gamma(s))\}$ o referencial de Darboux ao longo de $\gamma$. Dizemos que $\gamma$ está \textbf{orientada positivamente} em relação a $R$ se o vetor $V(s)=\Nsup\times\gamma'(s)$ aponta para o interior de $R$.
 \end{defic}
 
 \begin{center}
@@ -67,7 +67,7 @@ Seja $R \subset S$ uma região cuja fronteira $\partial R$ contém a curva $\gam
     \coordinate (P) at ({1.8*cos(-62)},{.85*sin(-62)});
     \draw[->,very thick,maincolor] (P) -- ++({1.15*sin(62)},{.543*cos(62)}) node[right] {$\gamma'$};
     \draw[->,very thick,accentcolor] (P) -- ++({-1.15*cos(62)},{.543*sin(62)}) node[left] {$V$};
-    \draw[->,very thick] (P) -- ++(0,1.05) node[above] {$N$};
+    \draw[->,very thick] (P) -- ++(0,1.05) node[above] {$\Nsup$};
     \fill (P) circle (1.3pt);
     \node at (-.9,.15) {$R$};
     \node at (-1.75,-.75) {$\gamma$};
@@ -98,13 +98,13 @@ Seja $\sigma: U \to S$ uma parametrização compatível com a orientação de $S
 A ideia é comparar o vetor $\gamma'$ com um referencial ortonormal $\{Z, W\}$ do plano tangente, definido em toda a vizinhança $\sigma(U)$. Aplicando o processo de Gram-Schmidt à base natural $\{\sigma_u, \sigma_v\}$, tomamos:
 \[ Z(u,v) = \frac{\sigma_u}{\sqrt{E}}, \quad W(u,v) = \frac{\sigma_v - \langle \sigma_v, Z \rangle Z}{\|\sigma_v - \langle \sigma_v, Z \rangle Z\|}. \]
 
-Assim, $\{Z, W, N\}$ é uma base ortonormal positiva de $\mathbb{R}^3$ em cada ponto.
+Assim, $\{Z, W, \Nsup\}$ é uma base ortonormal positiva de $\mathbb{R}^3$ em cada ponto.
 
 Ao longo dos arcos regulares de $\gamma$, denote $Z(s)=Z(\gamma(s))$ e $W(s)=W(\gamma(s))$. O vetor tangente unitário $\gamma'(s)$ se escreve como
 \[ \gamma'(s) = \cos\varphi(s) Z(s) + \sen\varphi(s) W(s), \]
 onde $\varphi(s)$ é uma função suave que mede o ângulo entre $Z$ e $\gamma'$.
-O vetor $V = N \times \gamma'$, que aponta para o interior de $R$, é
-\[ V(s) = N \times (\cos\varphi Z + \sen\varphi W) = \cos\varphi W - \sen\varphi Z. \]
+O vetor $V = \Nsup \times \gamma'$, que aponta para o interior de $R$, é
+\[ V(s) = \Nsup \times (\cos\varphi Z + \sen\varphi W) = \cos\varphi W - \sen\varphi Z. \]
 
 Derivando $\gamma'(s)$ em relação a $s$, obtemos o vetor aceleração:
 \begin{align*}
@@ -143,35 +143,35 @@ Para o segundo termo, escrevemos $\gamma(s)=\sigma(u(s),v(s))$ e usamos a regra 
 Resta verificar a identidade
 \[ Z_u \cdot W_v - Z_v \cdot W_u = K \sqrt{EG-F^2}. \]
 
-Como $\{Z, W, N\}$ forma uma base ortonormal do $\mathbb{R}^3$, podemos decompor as derivadas parciais de $Z(u,v)$ e $W(u,v)$. Como $Z$ e $W$ são unitários, temos $Z_u \cdot Z = Z_v \cdot Z = W_u \cdot W = W_v \cdot W = 0$. Assim:
+Como $\{Z, W, \Nsup\}$ forma uma base ortonormal do $\mathbb{R}^3$, podemos decompor as derivadas parciais de $Z(u,v)$ e $W(u,v)$. Como $Z$ e $W$ são unitários, temos $Z_u \cdot Z = Z_v \cdot Z = W_u \cdot W = W_v \cdot W = 0$. Assim:
 \begin{align*}
-    Z_u &= (Z_u \cdot W)W + (Z_u \cdot N)N, \\
-    W_v &= (W_v \cdot Z)Z + (W_v \cdot N)N, \\
-    Z_v &= (Z_v \cdot W)W + (Z_v \cdot N)N, \\
-    W_u &= (W_u \cdot Z)Z + (W_u \cdot N)N.
+    Z_u &= (Z_u \cdot W)W + (Z_u \cdot \Nsup)\Nsup, \\
+    W_v &= (W_v \cdot Z)Z + (W_v \cdot \Nsup)\Nsup, \\
+    Z_v &= (Z_v \cdot W)W + (Z_v \cdot \Nsup)\Nsup, \\
+    W_u &= (W_u \cdot Z)Z + (W_u \cdot \Nsup)\Nsup.
 \end{align*}
 
-Como $W\cdot Z=0$ e $W\cdot N=Z\cdot N=0$, só sobram os produtos das componentes na direção de $N$:
+Como $W\cdot Z=0$ e $W\cdot \Nsup=Z\cdot \Nsup=0$, só sobram os produtos das componentes na direção de $\Nsup$:
 \begin{align*}
-    Z_u \cdot W_v &= (Z_u \cdot N)(W_v \cdot N), \\
-    Z_v \cdot W_u &= (Z_v \cdot N)(W_u \cdot N).
+    Z_u \cdot W_v &= (Z_u \cdot \Nsup)(W_v \cdot \Nsup), \\
+    Z_v \cdot W_u &= (Z_v \cdot \Nsup)(W_u \cdot \Nsup).
 \end{align*}
 
 Subtraindo,
-\[ Z_u \cdot W_v - Z_v \cdot W_u = (Z_u \cdot N)(W_v \cdot N) - (Z_v \cdot N)(W_u \cdot N). \]
+\[ Z_u \cdot W_v - Z_v \cdot W_u = (Z_u \cdot \Nsup)(W_v \cdot \Nsup) - (Z_v \cdot \Nsup)(W_u \cdot \Nsup). \]
 
-Derivando as relações de ortogonalidade $Z \cdot N = 0$ e $W \cdot N = 0$, obtemos:
-\[ Z_u \cdot N = -Z \cdot N_u, \quad Z_v \cdot N = -Z \cdot N_v, \]
-\[ W_u \cdot N = -W \cdot N_u, \quad W_v \cdot N = -W \cdot N_v. \]
+Derivando as relações de ortogonalidade $Z \cdot \Nsup = 0$ e $W \cdot \Nsup = 0$, obtemos:
+\[ Z_u \cdot \Nsup = -Z \cdot \Nsup_u, \quad Z_v \cdot \Nsup = -Z \cdot \Nsup_v, \]
+\[ W_u \cdot \Nsup = -W \cdot \Nsup_u, \quad W_v \cdot \Nsup = -W \cdot \Nsup_v. \]
 
 Substituindo, os sinais se cancelam:
-\[ Z_u \cdot W_v - Z_v \cdot W_u = (Z \cdot N_u)(W \cdot N_v) - (Z \cdot N_v)(W \cdot N_u). \]
+\[ Z_u \cdot W_v - Z_v \cdot W_u = (Z \cdot \Nsup_u)(W \cdot \Nsup_v) - (Z \cdot \Nsup_v)(W \cdot \Nsup_u). \]
 
-O lado direito é o produto escalar de $Z \times W$ e $N_u \times N_v$, pela identidade de Lagrange:
-\[ (Z \cdot N_u)(W \cdot N_v) - (Z \cdot N_v)(W \cdot N_u) = (Z \times W) \cdot (N_u \times N_v). \]
+O lado direito é o produto escalar de $Z \times W$ e $\Nsup_u \times \Nsup_v$, pela identidade de Lagrange:
+\[ (Z \cdot \Nsup_u)(W \cdot \Nsup_v) - (Z \cdot \Nsup_v)(W \cdot \Nsup_u) = (Z \times W) \cdot (\Nsup_u \times \Nsup_v). \]
 
-Como o referencial é positivamente orientado, $Z \times W = N$, temos:
-\[ Z_u \cdot W_v - Z_v \cdot W_u = N \cdot (N_u \times N_v) = K 
+Como o referencial é positivamente orientado, $Z \times W = \Nsup$, temos:
+\[ Z_u \cdot W_v - Z_v \cdot W_u = \Nsup \cdot (\Nsup_u \times \Nsup_v) = K 
 \|\sigma_u\times\sigma_v\|= K \sqrt{EG-F^2}. \]
 
 Substituindo na integral dupla,

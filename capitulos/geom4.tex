@@ -4,10 +4,10 @@ O plano e o cilindro têm a mesma Primeira Forma Fundamental, mas o cilindro é 
 
 Precisamos escolher um campo de vetores normais unitários. Por isso, consideramos apenas superfícies regulares orientadas.
 
-Seja $N:S\to \R^3$ um campo suave de vetores normais unitários de $S$ e suponha que $\sigma:U\to W\subset S$ é uma parametrização em $p\in S$ compatível com
-$N$, ou seja,
+Seja $\Nsup:S\to \R^3$ um campo suave de vetores normais unitários de $S$ e suponha que $\sigma:U\to W\subset S$ é uma parametrização em $p\in S$ compatível com
+$\Nsup$, ou seja,
 $$
-N = N_{\sigma} = \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}.
+\Nsup = \Nsup_{\sigma} = \frac{\sigma_u \times \sigma_v}{\|\sigma_u \times \sigma_v\|}.
 $$
 
 %\section{mapa de Gauss e mapa de Weingarten}
@@ -15,9 +15,9 @@ $$
 
 %O vetor normal unitário $N$ varia ao longo da superfície $S$. O quão rápido $N$ varia reflete o quão "curvada" é a superfície.
 
-Como $N(p)$ é unitário, ele pode ser visto como um ponto da esfera unitária $S^2$.
+Como $\Nsup(p)$ é unitário, ele pode ser visto como um ponto da esfera unitária $S^2$.
 
-\begin{defic}[Aplicação de Gauss]\index{Aplicação!de Gauss} A aplicação $N: S \to S^2$ de uma superfície orientada $S$ é chamada de \textbf{aplicação de Gauss}.
+\begin{defic}[Aplicação de Gauss]\index{Aplicação!de Gauss} A aplicação $\Nsup: S \to S^2$ de uma superfície orientada $S$ é chamada de \textbf{aplicação de Gauss}.
 %é a função que associa a cada ponto $p \in S$ ao vetor normal unitário $N(p)$ na esfera unitária $S^2$.
 \end{defic}
 
@@ -41,21 +41,21 @@ Como $N(p)$ é unitário, ele pode ser visto como um ponto da esfera unitária $
     \draw[->,maincolor!55,very thick] (5.600,0.100) -- (6.046,0.786);
     \fill (5.600,0.100) circle (1.4pt);
     \node[below] at (0.000,0.396) {$p$};
-    \node[right] at (0.000,0.971) {$N(p)$};
-    \node[above] at (5.600,1.250) {$N(p)$};
+    \node[right] at (0.000,0.971) {$\Nsup(p)$};
+    \node[above] at (5.600,1.250) {$\Nsup(p)$};
     \node[right] at (2.164,0.211) {$S$};
     \node[right] at (6.750,-0.500) {$S^2$};
     \draw[->,thick] (2.600,0.400) -- (3.900,0.400);
-    \node[above] at (3.250,0.400) {$N$};
+    \node[above] at (3.250,0.400) {$\Nsup$};
 \end{tikzpicture}
 
 \nopagebreak\small A aplicação de Gauss leva cada ponto da superfície ao vetor normal unitário, com origem no centro da esfera.
 \end{center}
 
-Por definição, a aplicação de Gauss é suave. A diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $N(p)$. Como os dois têm dimensão $2$, eles são iguais, e a diferencial é uma transformação linear $dN_p: T_p S \to T_p S$.
+Por definição, a aplicação de Gauss é suave. A diferencial $d\Nsup_p: T_p S \to T_{\Nsup(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{\Nsup(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $\Nsup(p)$. Como os dois têm dimensão $2$, eles são iguais, e a diferencial é uma transformação linear $d\Nsup_p: T_p S \to T_p S$.
 
 \begin{defic}[Aplicação de Weingarten]\index{Aplicação!de Weingarten} A \defsymbol{\mathcal{W}_p}{aplicação de Weingarten}\textbf{aplicação de Weingarten} $\mathcal{W}_p$ de $S$ em $p$ é definida por
-$$\mathcal{W}_p = -dN_p.$$ \end{defic}
+$$\mathcal{W}_p = -d\Nsup_p.$$ \end{defic}
 
 A aplicação de Weingarten é uma transformação linear no espaço tangente $T_p S$. A partir dela, definimos a Segunda Forma Fundamental:
 \begin{defic}[Segunda Forma Fundamental] A \defsymbol{\II_p}{Segunda Forma Fundamental}\textbf{Segunda Forma Fundamental}\index{Forma Fundamental!Segunda} de $S$ em $p$ é a função $\II_p: T_p S\to \R$ definida por
@@ -63,37 +63,37 @@ $$ \II_p(w) = \langle \mathcal{W}_p(w), w \rangle_p, $$
 onde $\langle \cdot, \cdot \rangle_p$ representa o produto interno do espaço euclidiano restrito ao plano tangente. \end{defic}
 
 \begin{exem} Considere $P \subset \mathbb{R}^3$ um plano.
-Como um plano $P$ é uma superfície orientável, ao escolhermos uma orientação, o campo normal unitário (a aplicação de Gauss) $N$ é um vetor constante em todos os pontos $p \in P$. Uma vez que $N$ é uma função constante, sua diferencial é necessariamente a aplicação nula. Pela definição da aplicação de Weingarten $\mathcal{W}_p = -dN_p \equiv 0$ e sua Segunda Forma Fundamental é $\II \equiv 0$.
+Como um plano $P$ é uma superfície orientável, ao escolhermos uma orientação, o campo normal unitário (a aplicação de Gauss) $\Nsup$ é um vetor constante em todos os pontos $p \in P$. Uma vez que $\Nsup$ é uma função constante, sua diferencial é necessariamente a aplicação nula. Pela definição da aplicação de Weingarten $\mathcal{W}_p = -d\Nsup_p \equiv 0$ e sua Segunda Forma Fundamental é $\II \equiv 0$.
 \end{exem}
 
 \begin{exem}\label{exem:II_esfera} Consideremos a esfera $S_r$ de raio $r$ centrada na origem.
-Tomemos o vetor normal para fora, $N(p) = p/r$.
-Para obter a diferencial da aplicação de Gauss $dN_p$, tomamos um vetor tangente $w \in T_p S_r$. Seja $\gamma(t)$ uma curva suave em $S_r$ tal que $\gamma(0) = p$ e $\gammap(0) = w$. Assim,
+Tomemos o vetor normal para fora, $\Nsup(p) = p/r$.
+Para obter a diferencial da aplicação de Gauss $d\Nsup_p$, tomamos um vetor tangente $w \in T_p S_r$. Seja $\gamma(t)$ uma curva suave em $S_r$ tal que $\gamma(0) = p$ e $\gammap(0) = w$. Assim,
 \begin{align*}
-dN_p(w) &= \left.\frac{d}{dt}\right|_{t=0} N(\gamma(t)) = \left.\frac{d}{dt}\right|_{t=0} \left( \frac{\gamma(t)}{r} \right) \\
+d\Nsup_p(w) &= \left.\frac{d}{dt}\right|_{t=0} \Nsup(\gamma(t)) = \left.\frac{d}{dt}\right|_{t=0} \left( \frac{\gamma(t)}{r} \right) \\
 &= \frac{1}{r} \gammap(0) = \frac{w}{r}.   
 \end{align*}
-Dessa forma, a diferencial $dN_p$ age no plano tangente como a multiplicação por $1/r$.
+Dessa forma, a diferencial $d\Nsup_p$ age no plano tangente como a multiplicação por $1/r$.
 Logo,
-$$\mathcal{W}_p(w) = -dN_p(w) = -\frac{w}{r}. $$
+$$\mathcal{W}_p(w) = -d\Nsup_p(w) = -\frac{w}{r}. $$
 Por fim, temos a Segunda Forma Fundamental 
 $$ \II(w) = \left\langle -\frac{w}{r}, w \right\rangle = -\frac{\|w\|^2}{r}.$$
 \end{exem}
 
 
-Vejamos como descrever a Segunda Forma Fundamental em termos de uma parametrização $\sigma:U\to W\subset S$, com $p = \sigma(u_0,v_0)$. Para isso, relacionamos as derivadas de $N$ com as segundas derivadas de $\sigma$.
+Vejamos como descrever a Segunda Forma Fundamental em termos de uma parametrização $\sigma:U\to W\subset S$, com $p = \sigma(u_0,v_0)$. Para isso, relacionamos as derivadas de $\Nsup$ com as segundas derivadas de $\sigma$.
 
-\begin{lema}\label{lem:segundaforma} Seja $N(u, v)$ o vetor normal unitário de $\sigma(u, v)$. Então: \begin{align*}
-N \cdot \sigma_{uu} &= -N_u \cdot \sigma_u, \\
-N\cdot \sigma_{uv} &= - N_u \cdot \sigma_v = -N_v \cdot \sigma_u,\\
-N \cdot \sigma_{vv}  & = -N_v \cdot \sigma_v. \end{align*}
+\begin{lema}\label{lem:segundaforma} Seja $\Nsup(u, v)$ o vetor normal unitário de $\sigma(u, v)$. Então: \begin{align*}
+\Nsup \cdot \sigma_{uu} &= -\Nsup_u \cdot \sigma_u, \\
+\Nsup\cdot \sigma_{uv} &= - \Nsup_u \cdot \sigma_v = -\Nsup_v \cdot \sigma_u,\\
+\Nsup \cdot \sigma_{vv}  & = -\Nsup_v \cdot \sigma_v. \end{align*}
 \end{lema}
-\begin{proof} O vetor normal unitário $N$ é ortogonal aos vetores base do plano tangente, $\sigma_u$ e $\sigma_v$. Assim, temos as seguintes identidades de produto escalar nulo: $$N \cdot \sigma_u = 0 \quad \text{e} \quad N \cdot \sigma_v = 0 $$
+\begin{proof} O vetor normal unitário $\Nsup$ é ortogonal aos vetores base do plano tangente, $\sigma_u$ e $\sigma_v$. Assim, temos as seguintes identidades de produto escalar nulo: $$\Nsup \cdot \sigma_u = 0 \quad \text{e} \quad \Nsup \cdot \sigma_v = 0 $$
 
-Derivando a primeira identidade em relação a $u$ obtemos: $$ (N \cdot \sigma_u)_u = N_u \cdot \sigma_u + N \cdot \sigma_{uu} = 0.$$ 
+Derivando a primeira identidade em relação a $u$ obtemos: $$ (\Nsup \cdot \sigma_u)_u = \Nsup_u \cdot \sigma_u + \Nsup \cdot \sigma_{uu} = 0.$$ 
 Segue que,
 $$
-N \cdot \sigma_{uu} = -N_u \cdot \sigma_u.
+\Nsup \cdot \sigma_{uu} = -\Nsup_u \cdot \sigma_u.
 $$
 As outras fórmulas são obtidas de maneira análoga.
 \end{proof}
@@ -103,27 +103,27 @@ O plano tangente $T_p S$ é gerado por $\sigma_u$ e $\sigma_v$ (Proposição \re
 Precisamos calcular a aplicação de Weingarten no vetor $w$. Seja $\gamma:(-\varepsilon,\varepsilon)\to S$ a curva em $S$ definida por $\gamma(t)=\sigma(at+u_0,bt+v_0)$, onde temos que $\gamma(0)=p$ e $\gammap(0)=w$.
 Assim,
 \begin{align*}
-    \mathcal{W}(w) &= -dN_p(\gammap(0)) = -(N\circ\gamma)'(0) = - \left.\frac{d}{dt}\right|_{t=0}N(at+u_0,bt+v_0) \\
-    & = - (a N_u + b N_v). 
+    \mathcal{W}(w) &= -d\Nsup_p(\gammap(0)) = -(\Nsup\circ\gamma)'(0) = - \left.\frac{d}{dt}\right|_{t=0}\Nsup(at+u_0,bt+v_0) \\
+    & = - (a \Nsup_u + b \Nsup_v). 
 \end{align*}
 
 Logo,
 \begin{align*}
-    \II_p(w) &= - (a N_u + b N_v)\cdot( a \sigma_u + b \sigma_v) \\
-    &= - (N_u\cdot \sigma_u) a^2 - (N_u\cdot \sigma_v) ab - (N_v\cdot \sigma_u) ab
-    -(N_v\cdot \sigma_v) b^2 \\
-    &= \langle N, \sigma_{uu}\rangle a^2 + 2 \langle N, \sigma_{uv}\rangle ab 
-    +\langle N, \sigma_{vv}\rangle b^2.
+    \II_p(w) &= - (a \Nsup_u + b \Nsup_v)\cdot( a \sigma_u + b \sigma_v) \\
+    &= - (\Nsup_u\cdot \sigma_u) a^2 - (\Nsup_u\cdot \sigma_v) ab - (\Nsup_v\cdot \sigma_u) ab
+    -(\Nsup_v\cdot \sigma_v) b^2 \\
+    &= \langle \Nsup, \sigma_{uu}\rangle a^2 + 2 \langle \Nsup, \sigma_{uv}\rangle ab 
+    +\langle \Nsup, \sigma_{vv}\rangle b^2.
 \end{align*}
 
 \begin{defic} \label{def:coeficientes_efg} Os \defsymbol{e, f, g}{coeficientes da Segunda Forma Fundamental}\textbf{coeficientes da Segunda Forma Fundamental}\index{Coeficientes da Segunda Forma Fundamental} $e(u,v), f(u,v), g(u,v)$ para a parametrização $\sigma(u, v)$ são definidos como: 
-\begin{itemize} \item $e = N\cdot \sigma_{uu}$;
-\item $f = N\cdot \sigma_{uv} $;
-\item $g = N\cdot \sigma_{vv} $.
+\begin{itemize} \item $e = \Nsup\cdot \sigma_{uu}$;
+\item $f = \Nsup\cdot \sigma_{uv} $;
+\item $g = \Nsup\cdot \sigma_{vv} $.
 \end{itemize}
 \end{defic}
 
-Os coeficientes $e, f$ e $g$ são suaves, pois $N$ e $\sigma$ são suaves.
+Os coeficientes $e, f$ e $g$ são suaves, pois $\Nsup$ e $\sigma$ são suaves.
 
 Lembre que $du: T_p S \to \mathbb{R}$ e $dv: T_p S \to \mathbb{R}$ são as funções lineares da equação \eqref{eq:primeira_forma_diferencial}: para $w = a \sigma_u + b \sigma_v$, temos 
 \begin{equation*}
@@ -149,7 +149,7 @@ Primeiramente, calculamos as derivadas parciais de primeira ordem:
 \sigma_v &= (-x \sen v, x \cos v, 0).
 \end{align*}
 
-Para encontrar o vetor normal unitário $N$, calculamos o produto vetorial $\sigma_u \times \sigma_v$:
+Para encontrar o vetor normal unitário $\Nsup$, calculamos o produto vetorial $\sigma_u \times \sigma_v$:
 \begin{align*}
 \sigma_u \times \sigma_v &= \begin{vmatrix} e_1 & e_2 & e_3 \\ x' \cos v & x' \sen v & z' \\ -x \sen v & x \cos v & 0 \end{vmatrix} \\
 &= (0 - z' x \cos v, - (0 - z' (-x \sen v)), x' x \cos^2 v - (-x' x \sen^2 v)) \\
@@ -165,7 +165,7 @@ A norma deste vetor é dada por:
 
 Logo, o vetor normal unitário é:
 \begin{align*}
-N &= \frac{\sigma_u \times \sigma_v}{\| \sigma_u \times \sigma_v \|} \\
+\Nsup &= \frac{\sigma_u \times \sigma_v}{\| \sigma_u \times \sigma_v \|} \\
 %&= \frac{(-x z' \cos v,\,-x z' \sin v,\,x x')}{x} \\
 &= (-z' \cos v,\,-z' \sen v,\,x').
 \end{align*}
@@ -177,9 +177,9 @@ As segundas derivadas da parametrização são: \begin{align*} \sigma_{uu} &= (x
 \sigma_{uv} &= (-x' \sen v, x' \cos v, 0), \\
 \sigma_{vv} &= (-x \cos v, -x \sen v, 0). \end{align*}
 
-Calculando os coeficientes $e,f,g$: \begin{align*} e &= \sigma_{uu} \cdot N = x' z'' - x'' z' \\ 
-f &= \sigma_{uv} \cdot N = 0 \\ 
-g &= \sigma_{vv} \cdot N = x z'. \end{align*} Portanto, a Segunda Forma Fundamental é 
+Calculando os coeficientes $e,f,g$: \begin{align*} e &= \sigma_{uu} \cdot \Nsup = x' z'' - x'' z' \\ 
+f &= \sigma_{uv} \cdot \Nsup = 0 \\ 
+g &= \sigma_{vv} \cdot \Nsup = x z'. \end{align*} Portanto, a Segunda Forma Fundamental é 
 \begin{align*}
 \II &= (x' z'' - x'' z')\,du^2 + x z'\,dv^2. \qedhere
 \end{align*}
@@ -207,15 +207,15 @@ Sejam $(a,b)\in\mathbb{R}^2$ e $w = a \sigma_u+b\sigma_v \in T_pS$, onde $p=\sig
 \end{align*}
 onde $\lim_{h \to 0} \frac{\|\varepsilon(h)\|}{h^2} = 0$. 
 
-Considere o desvio $d(h)$, definido como a projeção ortogonal do vetor deslocamento sobre a direção normal à superfície $N(p)$. Assim:
+Considere o desvio $d(h)$, definido como a projeção ortogonal do vetor deslocamento sobre a direção normal à superfície $\Nsup(p)$. Assim:
 \begin{align*}
-    d(h) &= (\sigma(u+ha, v+hb) - \sigma(u,v)) \cdot N \\
+    d(h) &= (\sigma(u+ha, v+hb) - \sigma(u,v)) \cdot \Nsup \\
     %&= h w \cdot N + \frac{h^2}{2}(a^2\sigma_{uu} + 2ab\sigma_{uv} + b^2\sigma_{vv}) \cdot N + \varepsilon(h) \cdot N \\
-    &= \frac{h^2}{2} (e a^2 + 2f ab + g b^2) + \varepsilon(h) \cdot N\\
-    &= \frac{h^2}{2} \II(w) + \varepsilon(h) \cdot N.
+    &= \frac{h^2}{2} (e a^2 + 2f ab + g b^2) + \varepsilon(h) \cdot \Nsup\\
+    &= \frac{h^2}{2} \II(w) + \varepsilon(h) \cdot \Nsup.
 \end{align*}
 
-Como $|\varepsilon(h) \cdot N|\leq \|\varepsilon(h)\|\|N\|=\|\varepsilon(h)\|$, então:
+Como $|\varepsilon(h) \cdot \Nsup|\leq \|\varepsilon(h)\|\|\Nsup\|=\|\varepsilon(h)\|$, então:
 %Reconhecendo a expressão da Segunda Forma Fundamental $I\!I_p(w)$ e dividindo por $h^2$:
 \begin{equation*}
     \lim_{h \to 0} \frac{d(h)}{h^2} = \frac{1}{2} \II_p(w).
@@ -228,11 +228,11 @@ Como $|\varepsilon(h) \cdot N|\leq \|\varepsilon(h)\|\|N\|=\|\varepsilon(h)\|$, 
 
 Uma curva contida em uma superfície curva é obrigada a se curvar junto com ela. A curvatura normal mede essa parte da curvatura da curva, que vem da superfície.
 
-Seja $\gamma(t)$ uma curva regular contida em $S$. O vetor velocidade $\gamma'(t)$ é sempre ortogonal a $N(\gamma(t))$. Derivando a identidade $ \gamma'(t) \cdot N(\gamma(t))  = 0$ em relação a $t$, obtemos:
-\[  \gamma''(t)\cdot  N  +  \gamma'(t)\cdot dN_{\gamma(t)}(\gamma'(t))  = 0. \]
+Seja $\gamma(t)$ uma curva regular contida em $S$. O vetor velocidade $\gamma'(t)$ é sempre ortogonal a $\Nsup(\gamma(t))$. Derivando a identidade $ \gamma'(t) \cdot \Nsup(\gamma(t))  = 0$ em relação a $t$, obtemos:
+\[  \gamma''(t)\cdot  \Nsup  +  \gamma'(t)\cdot d\Nsup_{\gamma(t)}(\gamma'(t))  = 0. \]
 
 Logo, a componente normal da aceleração é
-\[  \gamma''(t)\cdot N  = - dN_{\gamma(t)}(\gamma'(t))\cdot \gamma'(t). \]
+\[  \gamma''(t)\cdot \Nsup  = - d\Nsup_{\gamma(t)}(\gamma'(t))\cdot \gamma'(t). \]
 
 O lado direito só depende do ponto e do vetor velocidade. Portanto, todas as curvas de $S$ que passam por $p$ com a mesma velocidade têm a mesma componente normal da aceleração. 
 
@@ -240,9 +240,9 @@ Como esse número não depende da curva escolhida, ele define uma curvatura da p
 
 \begin{defic}[Curvatura Normal]\index{Curvatura!normal}
 Seja $w \in T_pS$ um vetor tangente unitário a uma superfície $S$ em um ponto $p$. A \defsymbol{k_n(w)}{curvatura normal na direção $w$}\textbf{curvatura normal} de $S$ na direção de $w$, denotada por $k_n(w)$, é o valor da Segunda Forma Fundamental nessa direção:
-\[ k_n(w) = \II_p(w) = -\langle dN_p(w), w \rangle. \]
+\[ k_n(w) = \II_p(w) = -\langle d\Nsup_p(w), w \rangle. \]
 De forma equivalente, se $\gamma(s)$ é qualquer curva p.p.c.a. em $S$ com $\gamma(0)=p$ e $\gamma'(0) = w$, a curvatura normal é a componente normal da sua aceleração:
-\[ k_n(w) = \gamma''(0)\cdot N(p). \]
+\[ k_n(w) = \gamma''(0)\cdot \Nsup(p). \]
 \end{defic}
 
 \begin{center}
@@ -252,7 +252,7 @@ De forma equivalente, se $\gamma(s)$ é qualquer curva p.p.c.a. em $S$ com $\gam
     \draw[->,thick] (-0.075,-0.054) -- (0.964,-0.317);
     \node[below right=-1pt] at (0.964,-0.317) {$\gamma'$};
     \draw[->,thick] (-0.075,-0.054) -- (-0.041,1.543);
-    \node[above] at (-0.041,1.543) {$N$};
+    \node[above] at (-0.041,1.543) {$\Nsup$};
     \draw[maincolor!45,densely dashed] (-0.062,0.553) -- (0.747,1.110);
     \draw[maincolor,line width=1.8pt] (-0.075,-0.054) -- (-0.062,0.553);
     \node[left] at (-0.067,0.310) {$k_n$};
@@ -265,17 +265,17 @@ De forma equivalente, se $\gamma(s)$ é qualquer curva p.p.c.a. em $S$ com $\gam
     \node[right] at (2.391,1.107) {$S$};
 \end{tikzpicture}
 
-\nopagebreak\small Para uma curva p.p.c.a., a curvatura normal $k_n$ é a componente de $\gamma''$ na direção de $N$.
+\nopagebreak\small Para uma curva p.p.c.a., a curvatura normal $k_n$ é a componente de $\gamma''$ na direção de $\Nsup$.
 \end{center}
 
-Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas Equações de Frenet-Serret (Proposição \ref{prop:frenet_serret}) como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal\defsymbol{N_\gamma}{normal principal de uma curva $\gamma$ em uma superfície}{} em $p$. Assim:
-$$ k_n(w) = \gammap' \cdot N = \kappa N_\gamma \cdot N. $$
+Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas Equações de Frenet-Serret (Proposição \ref{prop:frenet_serret}) como $\gammap' = \kappa \Ncurva$, onde $\kappa$ é a curvatura da curva e $\Ncurva$ é seu vetor normal principal em $p$. Assim:
+$$ k_n(w) = \gammap' \cdot \Nsup = \kappa \Ncurva \cdot \Nsup. $$
 
-Se $\theta$ for o ângulo entre o vetor normal da curva, $N_\gamma$, e o vetor normal da superfície, $N$, em $p$, então o produto escalar é $N_\gamma \cdot N = \cos\theta$. Isso nos leva à relação:
+Se $\theta$ for o ângulo entre o vetor normal da curva, $\Ncurva$, e o vetor normal da superfície, $\Nsup$, em $p$, então o produto escalar é $\Ncurva \cdot \Nsup = \cos\theta$. Isso nos leva à relação:
 $$ k_n(w) = \kappa \cos\theta. $$
 
 A curvatura normal não muda se trocarmos $w$ por $-w$:
-\[ k_n(-w) = \II_p(-w) = -\langle dN_p(-w), -w \rangle = -\langle dN_p(w), w \rangle = k_n(w).\]
+\[ k_n(-w) = \II_p(-w) = -\langle d\Nsup_p(-w), -w \rangle = -\langle d\Nsup_p(w), w \rangle = k_n(w).\]
 
 Logo, ela depende apenas da \textit{reta tangente} em $p$. Isto prova o seguinte teorema:
 
@@ -287,7 +287,7 @@ Todas as curvas parametrizadas por comprimento de arco em uma superfície $S$ qu
 Para visualizar $k_n(w)$, cortamos a superfície por um plano.
 
 \begin{defic}[Seção Normal]\index{Seção normal}
-Dada uma direção tangente unitária $w \in T_pS$, a \textbf{seção normal} é a curva plana formada pela interseção da superfície $S$ com o plano que contém o ponto $p$ e é gerado pelos vetores $w$ e $N(p)$.
+Dada uma direção tangente unitária $w \in T_pS$, a \textbf{seção normal} é a curva plana formada pela interseção da superfície $S$ com o plano que contém o ponto $p$ e é gerado pelos vetores $w$ e $\Nsup(p)$.
 \end{defic}
 
 \begin{center}
@@ -303,17 +303,17 @@ Dada uma direção tangente unitária $w \in T_pS$, a \textbf{seção normal} é
     \draw[accentcolor!70] (-2.063,0.362) -- (-2.063,-0.728);
     \draw[accentcolor,very thick] plot coordinates {(-1.770,0.646) (-1.556,0.515) (-1.325,0.390) (-1.112,0.289) (-0.898,0.203) (-0.685,0.132) (-0.454,0.070) (-0.240,0.029) (-0.009,0.001) (0.205,-0.010) (0.436,-0.006) (0.667,0.016) (0.880,0.051) (1.094,0.100) (1.325,0.170) (1.556,0.257) (1.770,0.353)};
     \draw[->,thick] (0.000,0.000) -- (1.179,-0.098) node[below right=-1pt] {$w$};
-    \draw[->,thick] (0.000,0.000) -- (0.000,1.123) node[right] {$N$};
+    \draw[->,thick] (0.000,0.000) -- (0.000,1.123) node[right] {$\Nsup$};
     \fill (0.000,0.000) circle (1.4pt) node[below] {$p$};
     \node[right] at (2.322,1.130) {$S$};
 \end{tikzpicture}
 
-\nopagebreak\small A seção normal na direção $w$ é a interseção da superfície com o plano gerado por $w$ e $N$.
+\nopagebreak\small A seção normal na direção $w$ é a interseção da superfície com o plano gerado por $w$ e $\Nsup$.
 \end{center}
 
-A seção normal está contida no plano gerado por $w$ e $N(p)$, e a sua tangente em $p$ tem a direção de $w$. Assim, se a curvatura $\kappa$ da seção em $p$ não é nula, o seu vetor normal principal é $N_\gamma = \pm N$ em $p$. Portanto, $k_n(w)=\pm\kappa$: a curvatura normal é, a menos de sinal, a curvatura da seção normal.
+A seção normal está contida no plano gerado por $w$ e $\Nsup(p)$, e a sua tangente em $p$ tem a direção de $w$. Assim, se a curvatura $\kappa$ da seção em $p$ não é nula, o seu vetor normal principal é $\Ncurva = \pm \Nsup$ em $p$. Portanto, $k_n(w)=\pm\kappa$: a curvatura normal é, a menos de sinal, a curvatura da seção normal.
 
-O sinal de $k_n(w)$ diz para que lado a superfície se curva naquela direção. Se $k_n(w) > 0$, a seção normal se curva para o lado de $N$. Se $k_n(w) < 0$, ela se curva para o lado oposto. Se $k_n(w) = 0$, a seção normal tem curvatura nula em $p$, e a direção $w$ é chamada de \textbf{direção assintótica}\index{Direção assintótica}.
+O sinal de $k_n(w)$ diz para que lado a superfície se curva naquela direção. Se $k_n(w) > 0$, a seção normal se curva para o lado de $\Nsup$. Se $k_n(w) < 0$, ela se curva para o lado oposto. Se $k_n(w) = 0$, a seção normal tem curvatura nula em $p$, e a direção $w$ é chamada de \textbf{direção assintótica}\index{Direção assintótica}.
 
 % Podemos agora estabelecer a ligação geral entre a curvatura normal $k_n$ e a curvatura escalar $\kappa$ de uma curva qualquer $\gamma(s)$ contida na superfície. Usando a equação de Frenet $\gamma''(s) = \kappa N_\gamma$ e substituindo na fórmula da curvatura normal:
 % \[ k_n(w) =  \gamma''\cdot  N = \kappa (N_\gamma\cdot N).\]
@@ -387,7 +387,7 @@ O sinal de $k_n(w)$ diz para que lado a superfície se curva naquela direção. 
 % Em suma, a magnitude da curvatura normal de uma superfície em uma direção é precisamente a curvatura da interseção que se obtém ao cortar a superfície com um plano vertical naquela direção.
 
 \begin{exem}
-Considere a superfície formada pela rotação da curva $z = x^4$ ao redor do eixo $z$. Em $p = (0, 0, 0)$, o plano tangente é o plano $xy$ e o vetor normal $N(p)$ é paralelo ao eixo $z$. Assim, toda seção normal em $p$ é obtida da curva $z = x^4$ por rotação e tem curvatura zero em $p$. Logo, $k_n(w)=0$ em todas as direções, e a Segunda Forma Fundamental em $p$ é nula. Como $\mathcal W_p$ é determinada por $\II_p$, temos $dN_p = 0$, embora a superfície não seja um plano.
+Considere a superfície formada pela rotação da curva $z = x^4$ ao redor do eixo $z$. Em $p = (0, 0, 0)$, o plano tangente é o plano $xy$ e o vetor normal $\Nsup(p)$ é paralelo ao eixo $z$. Assim, toda seção normal em $p$ é obtida da curva $z = x^4$ por rotação e tem curvatura zero em $p$. Logo, $k_n(w)=0$ em todas as direções, e a Segunda Forma Fundamental em $p$ é nula. Como $\mathcal W_p$ é determinada por $\II_p$, temos $d\Nsup_p = 0$, embora a superfície não seja um plano.
 \end{exem}
 
 \begin{remark}[history]

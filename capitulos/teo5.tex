@@ -68,7 +68,7 @@ Em particular, os círculos geodésicos são ortogonais às geodésicas radiais.
 \[ \sqrt G\,\big|_{\rho=0}=0 \qquad\text{e}\qquad (\sqrt G)_\rho\,\big|_{\rho=0}=1. \]
 \end{prop}
 \begin{proof}
-Para $\theta$ fixo, $\rho\mapsto\sigma(\rho,\theta)=\gamma_{w_\theta}(\rho)$ é uma geodésica com velocidade $\|w_\theta\|=1$. Logo $E=\|\sigma_\rho\|^2=1$ e $\sigma_{\rho\rho}$ é paralelo a $N$. Assim,
+Para $\theta$ fixo, $\rho\mapsto\sigma(\rho,\theta)=\gamma_{w_\theta}(\rho)$ é uma geodésica com velocidade $\|w_\theta\|=1$. Logo $E=\|\sigma_\rho\|^2=1$ e $\sigma_{\rho\rho}$ é paralelo a $\Nsup$. Assim,
 \[ F_\rho=(\sigma_\rho\cdot\sigma_\theta)_\rho=\sigma_{\rho\rho}\cdot\sigma_\theta+\sigma_\rho\cdot\sigma_{\rho\theta}=0+\tfrac12(\sigma_\rho\cdot\sigma_\rho)_\theta=\tfrac12E_\theta=0, \]
 e $F$ não depende de $\rho$. Para calcular $F$, basta fazer $\rho\to0$. Seja $w_\theta^\perp=-\sen\theta\,e_1+\cos\theta\,e_2$, a derivada de $w_\theta$. Pela regra da cadeia,
 \begin{equation}\label{eq:sigma_theta}
@@ -123,9 +123,9 @@ Seja $L(\rho)$ o comprimento do círculo geodésico de centro $p$ e raio $\rho$.
 Seja $y(\rho)=\sqrt{G(\rho,\theta)}$, com $\theta$ fixo. Pelo Lema de Gauss (Proposição \ref{prop:lema_gauss}), $y$ é suave até $\rho=0$, com $y(0)=0$ e $y'(0)=1$. Pela Proposição \ref{prop:K_polares}, $y''=-Ky$, e derivando mais uma vez, $y'''=-K_\rho\,y-Ky'$. Logo
 \[ y''(0)=0 \qquad\text{e}\qquad y'''(0)=-K(p). \]
 Pela fórmula de Taylor,
-\[ \sqrt G=\rho-\frac{K(p)}{6}\rho^3+\eta(\rho,\theta), \qquad \lim_{\rho\to0}\frac{\eta(\rho,\theta)}{\rho^3}=0, \]
+\[ \sqrt G=\rho-\frac{K(p)}{6}\rho^3+\varepsilon(\rho,\theta), \qquad \lim_{\rho\to0}\frac{\varepsilon(\rho,\theta)}{\rho^3}=0, \]
 e o limite é uniforme em $\theta$, pois as derivadas de $\sqrt G$ são contínuas em $(\rho,\theta)$ e $\theta$ varia em um intervalo compacto. Integrando ao longo do círculo,
-\[ L(\rho)=\int_0^{2\pi}\sqrt G\,d\theta=2\pi\rho-\frac{\pi K(p)}{3}\rho^3+\int_0^{2\pi}\eta\,d\theta, \]
+\[ L(\rho)=\int_0^{2\pi}\sqrt G\,d\theta=2\pi\rho-\frac{\pi K(p)}{3}\rho^3+\int_0^{2\pi}\varepsilon\,d\theta, \]
 e basta isolar $K(p)$ e fazer $\rho\to0$.
 \end{proof}
 

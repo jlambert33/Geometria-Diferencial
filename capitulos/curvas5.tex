@@ -16,14 +16,14 @@ Se $\gamma: [a, b] \to \mathbb{R}^n$ é uma curva fechada parametrizada por comp
 
 \begin{exem} Considere uma circunferência de raio $r$ com parametrização dada por $\gamma(s) = (r \cos(s/r), r \sen(s/r))$ para $s \in [0, 2\pi r]$. Temos $\gamma(0) = (r, 0)$ e $\gamma(2\pi r) = (r, 0)$. Suas primeiras derivadas são $\gamma'(s) = (-\sen(s/r), \cos(s/r))$, o que nos dá $\gamma'(0) = (0, 1)$ e $\gamma'(2\pi r) = (0, 1)$. Todas as derivadas de ordem superior também coincidem nos pontos $0$ e $2\pi r$. Esta é uma curva fechada p.p.c.a. cujo comprimento é $\ell = 2\pi r$. \end{exem}
 
-\begin{defic}[Curvatura Total com Sinal]\index{Curvatura!total com sinal} Seja $\gamma: [0, \ell] \to \mathbb{R}^2$ uma curva plana fechada p.p.c.a. com comprimento $\ell$. A \defsymbol{K_s}{curvatura total com sinal}\textbf{curvatura total com sinal} de $\gamma$ é definida por: 
-$$ K_s = \int_0^\ell \ksinal(s) ds.$$ \end{defic}
+\begin{defic}[Curvatura Total com Sinal]\index{Curvatura!total com sinal} Seja $\gamma: [0, \ell] \to \mathbb{R}^2$ uma curva plana fechada p.p.c.a. com comprimento $\ell$. A \defsymbol{\Ksinal}{curvatura total com sinal}\textbf{curvatura total com sinal} de $\gamma$ é definida por: 
+$$ \Ksinal = \int_0^\ell \ksinal(s) ds.$$ \end{defic}
 
-\begin{prop} A curvatura total com sinal de uma curva plana fechada p.p.c.a. $\gamma: [0, \ell] \to \mathbb{R}^2$ é um múltiplo inteiro de $2\pi$. Ou seja, $$ K_s = 2n\pi, \quad n \in \mathbb{Z}.$$ %Este resultado expressa que a mudança líquida no ângulo do vetor tangente após percorrer a curva uma vez completa é um múltiplo de $2\pi$. 
+\begin{prop} A curvatura total com sinal de uma curva plana fechada p.p.c.a. $\gamma: [0, \ell] \to \mathbb{R}^2$ é um múltiplo inteiro de $2\pi$. Ou seja, $$ \Ksinal = 2n\pi, \quad n \in \mathbb{Z}.$$ %Este resultado expressa que a mudança líquida no ângulo do vetor tangente após percorrer a curva uma vez completa é um múltiplo de $2\pi$. 
 \end{prop}
 \begin{proof} Seja $\gamma$ uma curva p.p.c.a. em $\mathbb{R}^2$ com comprimento $\ell$. Conforme visto na Proposição \ref{prop:curvatura_com_sinal}, a curvatura com sinal $\ksinal(s)$ de uma curva p.p.c.a. é dada pela derivada da função ângulo $\varphi(s)$, ou seja, $\ksinal(s) = \varphi'(s)$.
-Assim, a curvatura total $K_s$ pode ser expressa como a integral da derivada do ângulo $\varphi(s)$:
-$$ K_s = \int_0^\ell \ksinal(s) ds = \int_0^\ell \varphi'(s) ds = \varphi(\ell) - \varphi(0).$$
+Assim, a curvatura total $\Ksinal$ pode ser expressa como a integral da derivada do ângulo $\varphi(s)$:
+$$ \Ksinal = \int_0^\ell \ksinal(s) ds = \int_0^\ell \varphi'(s) ds = \varphi(\ell) - \varphi(0).$$
 
 Como a curva é fechada, $\gamma'(0) = \gamma'(\ell)$. Como $\gamma'(s) = (\cos \varphi(s), \sen \varphi(s))$, isso significa que
 $$ (\cos \varphi(0), \sen \varphi(0)) = (\cos \varphi(\ell), \sen \varphi(\ell)).$$
@@ -34,22 +34,22 @@ Logo, os dois ângulos diferem por um múltiplo inteiro de $2\pi$:
 \end{equation*}
 \end{proof}
 
-O número inteiro $K_s/2\pi$ é o \textbf{índice de rotação}\index{Indice de rotação@Índice de rotação} da curva: o número de voltas completas que o vetor tangente dá ao longo dela, contadas com sinal.
+O número inteiro $\Ksinal/2\pi$ é o \textbf{índice de rotação}\index{Indice de rotação@Índice de rotação} da curva: o número de voltas completas que o vetor tangente dá ao longo dela, contadas com sinal.
 
 \begin{center}
 \begin{tikzpicture}[scale=1,>=stealth,line width=0.6pt,line join=round,line cap=round]
     \draw[maincolor,very thick] plot coordinates {(1.150,0.000) (1.141,0.155) (1.122,0.265) (1.093,0.366) (1.054,0.454) (1.006,0.525) (0.949,0.578) (0.884,0.610) (0.810,0.620) (0.729,0.608) (0.642,0.574) (0.549,0.520) (0.451,0.447) (0.348,0.358) (0.243,0.256) (0.136,0.145) (0.064,0.068) (0.027,0.029) (-0.009,-0.010) (-0.045,-0.049) (-0.082,-0.088) (-0.190,-0.202) (-0.366,-0.374) (-0.467,-0.460) (-0.564,-0.530) (-0.657,-0.581) (-0.715,-0.604) (-0.797,-0.620) (-0.872,-0.613) (-0.939,-0.585) (-0.979,-0.554) (-1.015,-0.514) (-1.062,-0.440) (-1.087,-0.382) (-1.109,-0.317) (-1.138,-0.174) (-1.150,-0.020) (-1.143,0.136) (-1.126,0.247) (-1.099,0.350) (-1.062,0.440) (-1.015,0.514) (-0.959,0.570) (-0.895,0.606) (-0.823,0.620) (-0.743,0.612) (-0.657,0.581) (-0.564,0.530) (-0.467,0.460) (-0.366,0.374) (-0.261,0.274) (-0.154,0.164) (-0.082,0.088) (-0.045,0.049) (-0.009,0.010) (0.027,-0.029) (0.064,-0.068) (0.100,-0.107) (0.208,-0.220) (0.383,-0.389) (0.484,-0.473) (0.549,-0.520) (0.642,-0.574) (0.701,-0.599) (0.757,-0.614) (0.810,-0.620) (0.884,-0.610) (0.949,-0.578) (0.988,-0.545) (1.023,-0.503) (1.068,-0.426) (1.093,-0.366) (1.114,-0.300) (1.141,-0.155) (1.150,-0.000)} -- cycle;
     \draw[maincolor,very thick,-{Stealth[length=7pt]}] (0.325,0.336) -- (0.281,0.294);
     \draw[maincolor,very thick,-{Stealth[length=7pt]}] (-0.325,0.336) -- (-0.281,0.294);
-    \node[] at (0.000,-1.900) {$K_s=0$};
+    \node[] at (0.000,-1.900) {$\Ksinal=0$};
     \draw[maincolor,very thick] plot coordinates {(4.377,0.000) (4.358,0.090) (4.342,0.133) (4.296,0.216) (4.268,0.254) (4.200,0.324) (4.163,0.355) (4.081,0.410) (3.994,0.454) (3.861,0.502) (3.733,0.532) (3.486,0.575) (3.402,0.600) (3.323,0.635) (3.125,0.754) (3.020,0.807) (2.901,0.851) (2.771,0.877) (2.635,0.879) (2.545,0.865) (2.501,0.854) (2.417,0.822) (2.378,0.801) (2.305,0.752) (2.272,0.724) (2.213,0.661) (2.145,0.555) (2.100,0.440) (2.076,0.322) (2.069,0.244) (2.070,0.129) (2.080,0.018) (2.097,-0.089) (2.120,-0.195) (2.149,-0.299) (2.188,-0.401) (2.221,-0.467) (2.261,-0.531) (2.307,-0.591) (2.361,-0.646) (2.422,-0.694) (2.489,-0.735) (2.561,-0.768) (2.637,-0.792) (2.716,-0.807) (2.834,-0.812) (2.911,-0.807) (2.986,-0.795) (3.092,-0.770) (3.376,-0.689) (3.781,-0.619) (3.912,-0.581) (4.001,-0.546) (4.087,-0.501) (4.168,-0.446) (4.239,-0.381) (4.299,-0.306) (4.343,-0.224) (4.371,-0.136) (4.380,-0.046) (4.377,-0.000)} -- cycle;
     \draw[maincolor,very thick,-{Stealth[length=7pt]}] (3.450,0.584) -- (3.393,0.603);
     \draw[maincolor,very thick,-{Stealth[length=7pt]}] (2.734,-0.808) -- (2.794,-0.812);
-    \node[] at (3.100,-1.900) {$K_s=2\pi$};
+    \node[] at (3.100,-1.900) {$\Ksinal=2\pi$};
     \draw[maincolor,very thick] plot coordinates {(7.400,0.000) (7.388,0.189) (7.366,0.313) (7.333,0.434) (7.290,0.552) (7.237,0.665) (7.174,0.773) (7.102,0.875) (7.023,0.969) (6.935,1.056) (6.841,1.134) (6.741,1.203) (6.636,1.263) (6.527,1.312) (6.415,1.352) (6.301,1.381) (6.186,1.399) (6.072,1.408) (5.958,1.406) (5.846,1.394) (5.737,1.372) (5.632,1.341) (5.531,1.301) (5.436,1.253) (5.348,1.197) (5.266,1.134) (5.191,1.065) (5.094,0.953) (5.040,0.873) (4.995,0.789) (4.958,0.704) (4.920,0.574) (4.902,0.445) (4.903,0.319) (4.922,0.200) (4.957,0.089) (4.972,0.055) (4.988,0.021) (5.006,-0.010) (5.068,-0.097) (5.139,-0.169) (5.191,-0.208) (5.245,-0.240) (5.300,-0.264) (5.356,-0.282) (5.411,-0.292) (5.465,-0.295) (5.518,-0.292) (5.568,-0.281) (5.614,-0.265) (5.676,-0.231) (5.711,-0.202) (5.741,-0.168) (5.765,-0.132) (5.790,-0.073) (5.798,-0.031) (5.798,0.031) (5.790,0.073) (5.775,0.113) (5.741,0.168) (5.694,0.217) (5.636,0.255) (5.568,0.281) (5.492,0.294) (5.411,0.292) (5.328,0.274) (5.245,0.240) (5.165,0.189) (5.114,0.146) (5.046,0.070) (5.006,0.010) (4.988,-0.021) (4.972,-0.055) (4.957,-0.089) (4.931,-0.162) (4.907,-0.278) (4.900,-0.361) (4.902,-0.445) (4.912,-0.531) (4.931,-0.618) (4.958,-0.704) (4.995,-0.789) (5.040,-0.873) (5.124,-0.992) (5.191,-1.065) (5.266,-1.134) (5.391,-1.226) (5.483,-1.278) (5.581,-1.322) (5.737,-1.372) (5.901,-1.401) (6.072,-1.408) (6.244,-1.391) (6.359,-1.368) (6.527,-1.312) (6.636,-1.263) (6.792,-1.170) (6.889,-1.096) (7.023,-0.969) (7.102,-0.875) (7.206,-0.720) (7.264,-0.609) (7.333,-0.434) (7.366,-0.313) (7.394,-0.126) (7.400,-0.000)} -- cycle;
     \draw[maincolor,very thick,-{Stealth[length=7pt]}] (6.210,1.396) -- (6.150,1.403);
     \draw[maincolor,very thick,-{Stealth[length=7pt]}] (5.047,-0.883) -- (5.080,-0.933);
-    \node[] at (6.200,-1.900) {$K_s=4\pi$};
+    \node[] at (6.200,-1.900) {$\Ksinal=4\pi$};
 \end{tikzpicture}
 
 \nopagebreak\small Curvas fechadas com curvatura total com sinal $0$, $2\pi$ e $4\pi$. O índice de rotação é $0$, $1$ e $2$, respectivamente.

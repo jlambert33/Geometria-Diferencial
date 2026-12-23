@@ -41,17 +41,17 @@ Seja $S$ uma superfície conexa e totalmente umbílica. Então $S$ tem curvatura
 \begin{proof}
 Em cada ponto $p$, temos $\mathcal W_p(w) = k(p)\, w$. A função $k$ é suave, pois $k=H$, a curvatura média. Mostraremos que ela é constante. Seja $\sigma: U \to S$ uma parametrização, com $U$ conexo. Então
 \begin{align*}
--N_u &= \mathcal{W}(\sigma_u) = k(p) \sigma_u, \\
--N_v &= \mathcal{W}(\sigma_v) = k(p) \sigma_v.
+-\Nsup_u &= \mathcal{W}(\sigma_u) = k(p) \sigma_u, \\
+-\Nsup_v &= \mathcal{W}(\sigma_v) = k(p) \sigma_v.
 \end{align*}
 
 Derivando a primeira equação em relação a $v$ e a segunda em relação a $u$,
 \begin{align*}
--N_{uv} &= k_v \sigma_u + k \sigma_{uv}, \\
--N_{vu} &= k_u \sigma_v + k \sigma_{vu}.
+-\Nsup_{uv} &= k_v \sigma_u + k \sigma_{uv}, \\
+-\Nsup_{vu} &= k_u \sigma_v + k \sigma_{vu}.
 \end{align*}
 
-Como $N_{uv}=N_{vu}$ e $\sigma_{uv}=\sigma_{vu}$,
+Como $\Nsup_{uv}=\Nsup_{vu}$ e $\sigma_{uv}=\sigma_{vu}$,
 $$k_v \sigma_u = k_u \sigma_v.$$
 Os vetores $\sigma_u$ e $\sigma_v$ são linearmente independentes. Logo $k_u = k_v = 0$, e $k$ é constante em $\sigma(U)$. Como $S$ é conexa, $k$ é constante em $S$, e $K=k^2 \geqslant 0$ também é.
 \end{proof}
@@ -70,24 +70,24 @@ Seja $S$ uma superfície conexa e totalmente umbílica. Então $S$ é um aberto 
 \begin{proof}
 Pela Proposição \ref{prop:umbilica_constante}, as curvaturas principais são constantes e iguais a $k=k_1=k_2$.
 
-\textbf{Caso $k = 0$.} Então $N_u = N_v = 0$.
+\textbf{Caso $k = 0$.} Então $\Nsup_u = \Nsup_v = 0$.
 
 %Logo, o campo normal unitário $N$ é um vetor constante em $S$. 
-Consideramos a função escalar $f: S \to \mathbb{R}$ dada por $f(p) = p \cdot N$. Se $p = \sigma(u, v)$, derivamos $f$ em relação aos parâmetros $u$ e $v$:
+Consideramos a função escalar $f: S \to \mathbb{R}$ dada por $f(p) = p \cdot \Nsup$. Se $p = \sigma(u, v)$, derivamos $f$ em relação aos parâmetros $u$ e $v$:
 \begin{align*}
-    f_u &= \sigma_u \cdot N + \sigma\cdot N_u = 0, \\
-    f_v &= \sigma_v \cdot N +\sigma\cdot N_v = 0.
+    f_u &= \sigma_u \cdot \Nsup + \sigma\cdot \Nsup_u = 0, \\
+    f_v &= \sigma_v \cdot \Nsup +\sigma\cdot \Nsup_v = 0.
 \end{align*}
 
-Como $N_u=N_v=0$ e $S$ é conexa, $N$ é constante, $N=N_0$. Pelo mesmo motivo, $f$ é constante, ou seja, $p \cdot N_0 = c$ para alguma constante $c \in \mathbb{R}$.
-Como $N_0$ é um vetor fixo, esta é a equação de um plano. Assim, $S$ é um aberto deste plano.
+Como $\Nsup_u=\Nsup_v=0$ e $S$ é conexa, $\Nsup$ é constante, $\Nsup=\Nsup_0$. Pelo mesmo motivo, $f$ é constante, ou seja, $p \cdot \Nsup_0 = c$ para alguma constante $c \in \mathbb{R}$.
+Como $\Nsup_0$ é um vetor fixo, esta é a equação de um plano. Assim, $S$ é um aberto deste plano.
 
-\textbf{Caso $k\neq 0$.} Se $S$ é um pedaço de esfera, o centro é obtido partindo de um ponto e andando $1/k$ na direção de $N$. Considere, então,
-$$a = \sigma + \frac{1}{k} N.$$
+\textbf{Caso $k\neq 0$.} Se $S$ é um pedaço de esfera, o centro é obtido partindo de um ponto e andando $1/k$ na direção de $\Nsup$. Considere, então,
+$$a = \sigma + \frac{1}{k} \Nsup.$$
 Este vetor não depende do ponto, pois
-$$a_u = \sigma_u + \frac{1}{k} N_u = \sigma_u +\frac{1}{k} (-k\sigma_u) = 0.$$
+$$a_u = \sigma_u + \frac{1}{k} \Nsup_u = \sigma_u +\frac{1}{k} (-k\sigma_u) = 0.$$
 Analogamente, $a_v = 0$. Como $S$ é conexa, $a$ é constante em $S$. Além disso,
-$$\|\sigma(u, v) - a\| = \left\| -\frac{1}{k} N(u, v) \right\| = \frac{1}{|k|}.$$
+$$\|\sigma(u, v) - a\| = \left\| -\frac{1}{k} \Nsup(u, v) \right\| = \frac{1}{|k|}.$$
 
 Todos os pontos de $S$ estão à distância $1/|k|$ de $a$. Portanto, $S$ é um aberto da esfera de centro $a$ e raio $1/|k|$.
 \end{proof}
@@ -109,7 +109,7 @@ Considere a função contínua $f: S \to \mathbb{R}$, $f(q) = \|q\|^2$. Como $S$
     \draw[thick,maincolor,fill=maincolor!10] plot[domain=0:360,samples=91] ({1.8*(.72+.16*cos(\x)+.12*cos(3*\x))*cos(\x+30)},{1.8*(.72+.16*cos(\x)+.12*cos(3*\x))*sin(\x+30)});
     \draw[gray] (0,0) -- (1.559,.9) node[pos=.5,above=-1pt,black] {$r$};
     \draw[gray] ({1.559-.45},{.9+.779}) -- ({1.559+.45},{.9-.779}) node[right,black] {$T_pS$};
-    \draw[->,thick,accentcolor] (1.559,.9) -- ({1.559+.65},{.9+.375}) node[right] {$N=p/r$};
+    \draw[->,thick,accentcolor] (1.559,.9) -- ({1.559+.65},{.9+.375}) node[right] {$\Nsup=p/r$};
     \fill (0,0) circle (1.3pt) node[below left] {$0$};
     \fill (1.559,.9) circle (1.5pt) node[below left=1pt and -1pt] {$p$};
     \node[maincolor] at (-.45,.5) {$S$};
@@ -122,12 +122,12 @@ Considere a função contínua $f: S \to \mathbb{R}$, $f(q) = \|q\|^2$. Como $S$
 Seja $w\in T_pS$ unitário, e seja $\gamma(t)$ uma curva em $S$, parametrizada por comprimento de arco, com $\gamma(0) = p$ e $\gammap(0) = w$. A função $f\circ\gamma$ tem um máximo em $t=0$. Logo,
 $$ (f\circ\gamma)'(0) = 0 \quad \text{e} \quad (f\circ\gamma)''(0) \le 0. $$
 
-Como $f\circ\gamma = \gamma \cdot \gamma$, a primeira derivada é $2\gammap \cdot \gamma$. Em $t=0$, isso dá $w \cdot p=0$. Como $w$ é arbitrário, $p$ é ortogonal a $T_pS$, e $N(p) = p/r$ é um vetor normal unitário em $p$.
+Como $f\circ\gamma = \gamma \cdot \gamma$, a primeira derivada é $2\gammap \cdot \gamma$. Em $t=0$, isso dá $w \cdot p=0$. Como $w$ é arbitrário, $p$ é ortogonal a $T_pS$, e $\Nsup(p) = p/r$ é um vetor normal unitário em $p$.
 
 A segunda derivada é $2\gamma'' \cdot \gamma + 2\gammap \cdot \gammap$. Em $t=0$, como $\|\gammap\|=1$,
 $$ 0 \ge (f\circ\gamma)''(0) = 2\left(\gamma''(0)\cdot p+1\right), \qquad\text{ou seja,}\qquad \gamma''(0)\cdot p \le -1. $$
 A curvatura normal na direção $w$ é, então,
-$$ k_n(w) =\gamma''(0) \cdot N(p) = \frac{1}{r}\, \gamma''(0)\cdot p\leqslant -\frac{1}{r}.$$
+$$ k_n(w) =\gamma''(0) \cdot \Nsup(p) = \frac{1}{r}\, \gamma''(0)\cdot p\leqslant -\frac{1}{r}.$$
 
 %Como $m \cdot \gammap'(0) \le -1$, concluímos que $k_n(w) \le -1/r$.
 
@@ -181,7 +181,7 @@ Se $S$ é uma superfície compacta e conexa com curvatura gaussiana $K$ constant
 \begin{proof}
 Pelo Teorema \ref{teo:compacta_curvatura}, há um ponto com $K > 0$. Como $K$ é constante, $K>0$ em toda a superfície.
 
-Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $S$. Como $k_1k_2=K>0$ (Proposição \ref{prop:K_H_principais}), elas nunca se anulam e, como $S$ é conexa, têm sinal constante. Trocando $N$ por $-N$, se necessário, podemos supor que são positivas. Seja $p \in S$ um ponto em que $k_1$ é máxima, que existe porque $S$ é compacta. Como $k_2 = K/k_1$, a função $k_2$ é mínima no mesmo ponto.
+Sejam $k_1\geq k_2$ as curvaturas principais, que são funções contínuas em $S$. Como $k_1k_2=K>0$ (Proposição \ref{prop:K_H_principais}), elas nunca se anulam e, como $S$ é conexa, têm sinal constante. Trocando $\Nsup$ por $-\Nsup$, se necessário, podemos supor que são positivas. Seja $p \in S$ um ponto em que $k_1$ é máxima, que existe porque $S$ é compacta. Como $k_2 = K/k_1$, a função $k_2$ é mínima no mesmo ponto.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15,>=stealth]
