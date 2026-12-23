@@ -227,6 +227,47 @@ No item b), prove que $\frac{d}{ds}\det(\gamma, \Nsinal)=1-\ksinal \det(\gamma, 
 
 %\end{multicols*}
 
+\begin{exer}\label{exer:forma_local}
+\textbf{(Forma local de uma curva)}\index{Curva!forma local} Seja $\gamma$ uma curva em $\mathbb{R}^3$, parametrizada por comprimento de arco, com $\kappa(0)>0$. Escolha as coordenadas de modo que $\gamma(0)=0$ e que $T(0)$, $N(0)$ e $B(0)$ sejam os vetores $e_1$, $e_2$ e $e_3$. Escreva $\gamma(s)=(x(s),y(s),z(s))$ e denote por $\kappa$, $\kappa'$ e $\tau$ os valores em $s=0$.
+\begin{enumerate}[a)]
+    \item Mostre que, a menos de termos de ordem maior que $3$ em $s$,
+    \[ x(s)= s-\frac{\kappa^2}{6}s^3,\qquad y(s)=\frac{\kappa}{2}s^2+\frac{\kappa'}{6}s^3,\qquad z(s)=\frac{\kappa\tau}{6}s^3. \]
+    \item Suponha $\tau\neq0$. Usando apenas o primeiro termo de cada coordenada, identifique as projeções da curva nos planos $xy$ (osculador), $xz$ e $yz$ (normal).
+    \item Quando $s$ cresce e passa por $0$, a curva atravessa o plano osculador. Em que sentido, conforme o sinal de $\tau$?
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=.95,>=stealth]
+    \begin{scope}[shift={(0,0)}]
+        \draw[->,maincolor!45] (-1.3,0) -- (1.4,0) node[right,black] {$T$};
+        \draw[->,maincolor!45] (0,-.9) -- (0,1.3) node[above,black] {$N$};
+        \draw[very thick,maincolor] plot[domain=-1.15:1.15,samples=60] (\x,{.8*\x*\x});
+        \fill[accentcolor] (0,0) circle (1.5pt);
+        \node at (0,-1.4) {plano $xy$};
+    \end{scope}
+    \begin{scope}[shift={(4,0)}]
+        \draw[->,maincolor!45] (-1.3,0) -- (1.4,0) node[right,black] {$T$};
+        \draw[->,maincolor!45] (0,-.9) -- (0,1.3) node[above,black] {$B$};
+        \draw[very thick,maincolor] plot[domain=-1.15:1.15,samples=60] (\x,{.55*\x*\x*\x});
+        \fill[accentcolor] (0,0) circle (1.5pt);
+        \node at (0,-1.4) {plano $xz$};
+    \end{scope}
+    \begin{scope}[shift={(8,0)}]
+        \draw[->,maincolor!45] (-1.3,0) -- (1.4,0) node[right,black] {$N$};
+        \draw[->,maincolor!45] (0,-.9) -- (0,1.3) node[above,black] {$B$};
+        \draw[very thick,maincolor] plot[domain=-1.15:1.15,samples=60] ({.8*\x*\x},{.55*\x*\x*\x});
+        \fill[accentcolor] (0,0) circle (1.5pt);
+        \node at (0,-1.4) {plano $yz$};
+    \end{scope}
+\end{tikzpicture}
+
+\nopagebreak\small As três projeções, perto do ponto, de uma curva com $\tau>0$.
+\end{center}
+\begin{hint}
+No item a), use a fórmula de Taylor e as Equações de Frenet-Serret para escrever as derivadas segunda e terceira de $\gamma$ em $s=0$ no triedro.
+\end{hint}
+\end{exer}
+
 \begin{exer}
     Mostre que o limaçon $\gamma(t) = ((1+2\cos t)\cos t, (1+2\cos t)\sen t)$, para $t\in\R$, tem apenas dois vértices. Por que isto não contradiz o Teorema dos Quatro Vértices (Teorema \ref{teo:quatro_vertices})?
 \end{exer}
