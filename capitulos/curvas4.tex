@@ -3,7 +3,7 @@
 Como no plano, a curvatura de uma curva em $\R^3$ mede a rapidez com que o vetor tangente unitário muda de direção. No espaço, há um segundo comportamento a medir: a curva pode sair do plano em que está se curvando. Essa medida é a torção.
 
 \begin{defic}[Curvatura]\index{Curvatura}
-    Seja $\gamma(s)$ uma curva parametrizada por comprimento de arco (p.p.c.a.). A \textbf{curvatura} $\kappa(s)$ de $\gamma$ no ponto $\gamma(s)$ é a norma da sua aceleração:
+    Seja $\gamma(s)$ uma curva parametrizada por comprimento de arco (p.p.c.a.). A \defsymbol{\kappa(s)}{curvatura de uma curva no espaço}\textbf{curvatura} $\kappa(s)$ de $\gamma$ no ponto $\gamma(s)$ é a norma da sua aceleração:
     \[
         \kappa(s) = \|\gamma''(s)\|.
     \]
@@ -21,7 +21,7 @@ já definimos o vetor tangente unitário $T(s) = \gamma'(s)$. Assim, a curvatura
 Quando a curvatura não se anula, a direção da aceleração define um segundo vetor unitário.
 \begin{defic}[Vetor normal principal]\index{Vetor!normal principal}
 %Seja $\gamma(s)$ uma curva p.p.c.a com $\kappa(s)>0$ para todo $s$.
-O \textbf{vetor normal principal} $N(s)$ de uma curva $\gamma(s)$ p.p.c.a. é dado por
+O \defsymbol{N(s)}{vetor normal principal de uma curva}\textbf{vetor normal principal} $N(s)$ de uma curva $\gamma(s)$ p.p.c.a. é dado por
 \begin{equation*}
 N(s) = \frac{1}{\kappa(s)} T'(s).
 \end{equation*}
@@ -31,7 +31,7 @@ Como $\|T'(s)\| = \kappa(s)$, temos $\|N(s)\| = 1$. E, como $T'(s)$ é perpendic
 
 Falta um vetor para completar uma base ortonormal de $\mathbb{R}^3$.
 \begin{defic}[Vetor binormal]\index{Vetor!binormal}
-O \textbf{vetor binormal} $B(s)$ é definido como o produto vetorial do vetor tangente unitário e do vetor normal principal:
+O \defsymbol{B(s)}{vetor binormal}\textbf{vetor binormal} $B(s)$ é definido como o produto vetorial do vetor tangente unitário e do vetor normal principal:
 \begin{equation*}
 B(s) = T(s) \times N(s).
 \end{equation*}
@@ -82,7 +82,7 @@ Logo, $B'(s)$ também é perpendicular a $T(s)$ e, portanto, é um múltiplo de 
 % B'(s) = -\tau(s)N(s).
 % \end{equation*}
 \begin{defic}[Torção]\index{Torção}
-A \textbf{torção} $\tau(s)$ de uma curva $\gamma(s)$ p.p.c.a. é definida pelo escalar que satisfaz
+A \defsymbol{\tau(s)}{torção}\textbf{torção} $\tau(s)$ de uma curva $\gamma(s)$ p.p.c.a. é definida pelo escalar que satisfaz
 $$B'(s) = -\tau(s)N(s).$$
 A torção está definida quando $\kappa(s) \neq 0$. 
 \end{defic}

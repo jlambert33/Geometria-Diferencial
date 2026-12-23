@@ -137,11 +137,11 @@ Como $N$ é unitário, então $N(p)$ está restrito à esfera unitária $S^2$.
 
 Por definição, a aplicação de Gauss é diferenciável. A diferencial $dN_p: T_p S \to T_{N(p)} S^2$ mede a taxa de variação do vetor normal. Observe que ambos $T_{N(p)} S^2$ e $T_p S$ são subespaços vetoriais de $\mathbb{R}^3$ ortogonais a $N(p)$. Então, $T_{N(p)} S^2$ pode ser identificado com $T_p S$, e a diferencial $dN_p$ atua como uma transformação linear $dN_p: T_p S \to T_p S$.
 
-\begin{defic}[Aplicação de Weingarten]\index{Aplicação!de Weingarten} A \textbf{aplicação de Weingarten} $\mathcal{W}_p$ de $S$ em $p$ é definida por
+\begin{defic}[Aplicação de Weingarten]\index{Aplicação!de Weingarten} A \defsymbol{\mathcal{W}_p}{aplicação de Weingarten}\textbf{aplicação de Weingarten} $\mathcal{W}_p$ de $S$ em $p$ é definida por
 $$\mathcal{W}_p = -dN_p.$$ \end{defic}
 
 A aplicação de Weingarten é uma transformação linear no espaço tangente $T_p S$. A partir dela, definimos a Segunda Forma Fundamental:
-\begin{defic}[Segunda Forma Fundamental] A \textbf{Segunda Forma Fundamental}\index{Forma Fundamental!Segunda} de $S$ em $p$ é a função $\II_p: T_p S\to \R$ definida por
+\begin{defic}[Segunda Forma Fundamental] A \defsymbol{\II_p}{Segunda Forma Fundamental}\textbf{Segunda Forma Fundamental}\index{Forma Fundamental!Segunda} de $S$ em $p$ é a função $\II_p: T_p S\to \R$ definida por
 $$ \II_p(w) = \langle \mathcal{W}_p(w), w \rangle_p, $$
 onde $\langle \cdot, \cdot \rangle_p$ representa o produto interno do espaço euclidiano restrito ao plano tangente. \end{defic}
 
@@ -202,7 +202,7 @@ Logo,
     +\langle N, \sigma_{vv}\rangle b^2.
 \end{align*}
 
-\begin{defic} \label{def:coeficientes_efg} Os \textbf{coeficientes da Segunda Forma Fundamental}\index{Coeficientes da Segunda Forma Fundamental} $e(u,v), f(u,v), g(u,v)$ para a parametrização $\sigma(u, v)$ são definidos como: 
+\begin{defic} \label{def:coeficientes_efg} Os \defsymbol{e, f, g}{coeficientes da Segunda Forma Fundamental}\textbf{coeficientes da Segunda Forma Fundamental}\index{Coeficientes da Segunda Forma Fundamental} $e(u,v), f(u,v), g(u,v)$ para a parametrização $\sigma(u, v)$ são definidos como: 
 \begin{itemize} \item $e = N\cdot \sigma_{uu}$;
 \item $f = N\cdot \sigma_{uv} $;
 \item $g = N\cdot \sigma_{vv} $.
@@ -325,7 +325,7 @@ Esta equação nos diz que a projeção da aceleração da curva na direção no
 Como esta propriedade é intrínseca à direção e ao ponto (e não à curva específica), podemos utilizá-la para definir formalmente a curvatura da própria superfície.
 
 \begin{defic}[Curvatura Normal]\index{Curvatura!normal}
-Seja $w \in T_pS$ um vetor tangente unitário a uma superfície $S$ num ponto $p$. A \textbf{curvatura normal} de $S$ na direção de $w$, denotada por $k_n(w)$, é o valor assumido pela Segunda Forma Fundamental nessa direção:
+Seja $w \in T_pS$ um vetor tangente unitário a uma superfície $S$ num ponto $p$. A \defsymbol{k_n(w)}{curvatura normal na direção $w$}\textbf{curvatura normal} de $S$ na direção de $w$, denotada por $k_n(w)$, é o valor assumido pela Segunda Forma Fundamental nessa direção:
 \[ k_n(w) = \II_p(w) = -\langle dN_p(w), w \rangle. \]
 De forma equivalente, se $\gamma(s)$ é qualquer curva na superfície parametrizada por comprimento de arco passando por $p$ com vetor tangente $\gamma'(0) = w$, a curvatura normal é exatamente a componente normal da sua aceleração:
 \[ k_n(w) = \gamma''(0)\cdot N(p). \]
@@ -356,7 +356,7 @@ De forma equivalente, se $\gamma(s)$ é qualquer curva na superfície parametriz
 \end{tikzpicture}
 \end{center}
 
-Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas fórmulas de Frenet como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal em $p$. Assim:
+Agora, considere uma curva $\gamma(s)$ parametrizada por comprimento de arco (p.p.c.a.) tal que, em $s=0$, ela passa por $p$ com vetor tangente unitário $\gammap(0) = w$. O vetor aceleração desta curva em $p$ é dado pelas fórmulas de Frenet como $\gammap' = \kappa N_\gamma$, onde $\kappa$ é a curvatura da curva e $N_\gamma$ é seu vetor normal principal\defsymbol{N_\gamma}{normal principal de uma curva $\gamma$ em uma superfície}{} em $p$. Assim:
 $$ k_n(w) = \gammap' \cdot N = \kappa N_\gamma \cdot N. $$
 
 Se $\theta$ for o ângulo entre o vetor normal da curva, $N_\gamma$, e o vetor normal da superfície, $N$, em $p$, então o produto escalar é $N_\gamma \cdot N = \cos\theta$. Isso nos leva à relação:

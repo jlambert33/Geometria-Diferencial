@@ -26,7 +26,7 @@ Sejam $A \subset \R^m$ e $B \subset \R^n$ subconjuntos. Uma aplicação $F: A \t
 
 Dado um subconjunto $S \subset \mathbb{R}^3$ e um ponto $p \in S$, uma \textbf{vizinhança} de $p$ em $S$ é um conjunto $W \subset S$ da forma $W = S \cap V$, onde $V$ é um conjunto aberto do espaço $\mathbb{R}^3$.
 
-\begin{defic}[Superfície Regular e Parametrização] Um subconjunto $S \subset \mathbb{R}^3$ é uma \textbf{superfície regular}\index{Superfície!regular} se, para cada ponto $p \in S$, existir uma vizinhança $W$ de $p$ em $S$, um conjunto aberto $U \subset \mathbb{R}^2$ cujos pontos denotamos por $(u,v)$, e uma aplicação $\sigma: U \rightarrow W$ tal que:
+\begin{defic}[Superfície Regular e Parametrização] Um subconjunto $S \subset \mathbb{R}^3$ é uma \defsymbol{S}{superfície regular}\defsymbol{\sigma(u,v)}{parametrização de uma superfície}\textbf{superfície regular}\index{Superfície!regular} se, para cada ponto $p \in S$, existir uma vizinhança $W$ de $p$ em $S$, um conjunto aberto $U \subset \mathbb{R}^2$ cujos pontos denotamos por $(u,v)$, e uma aplicação $\sigma: U \rightarrow W$ tal que:
 \begin{enumerate}
 \item $\sigma$ é suave;
 
@@ -658,7 +658,7 @@ Agora, se tomarmos uma parametrização regular existente  e aplicarmos um difeo
 \begin{defic}[Reparametrização]
 Seja $\sigma: U \to W$ uma parametrização regular de uma superfície $S$. Se $\Phi: \tilde{U} \to U$ é um difeomorfismo entre conjuntos abertos de $\mathbb{R}^2$, a composição
 \[ \tilde{\sigma} = \sigma \circ \Phi: \tilde{U} \to W \]
-é chamada de \textbf{reparametrização}\index{Reparametrização} de $\sigma$ através de $\Phi$.
+é chamada de \defsymbol{\Phi}{reparametrização de uma superfície, mudança de parâmetros}\textbf{reparametrização}\index{Reparametrização} de $\sigma$ através de $\Phi$.
 \end{defic}
 
 Precisamos garantir que a reparametrização construa uma nova parametrização regular.

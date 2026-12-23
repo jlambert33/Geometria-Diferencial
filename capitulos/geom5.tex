@@ -6,7 +6,7 @@ A curvatura gaussiana e a curvatura média são as medidas fundamentais da curva
 
 % O Mapa de Weingarten $W_{p, S}: T_p S \to T_p S$ é uma transformação linear que descreve a taxa de variação do vetor normal unitário $N$.
 
-\begin{defic}[Curvaturas gaussiana e média]\index{Curvatura!gaussiana}\index{Curvatura!média} Seja $\mathcal{W}$ a aplicação de Weingarten de uma superfície orientada $S$ em um ponto $p$. A \textbf{curvatura gaussiana} $K$ e a \textbf{curvatura média} $H$ de $S$ em $p$ são definidas por
+\begin{defic}[Curvaturas gaussiana e média]\index{Curvatura!gaussiana}\index{Curvatura!média} Seja $\mathcal{W}$ a aplicação de Weingarten de uma superfície orientada $S$ em um ponto $p$. A \defsymbol{K}{curvatura gaussiana}\textbf{curvatura gaussiana} $K$ e a \defsymbol{H}{curvatura média}\textbf{curvatura média} $H$ de $S$ em $p$ são definidas por
 \begin{align*} K &= \det(\mathcal{W}), \\
 H &= \frac{1}{2} \tr(\mathcal{W}).
 \end{align*} \end{defic}
@@ -19,7 +19,7 @@ $$
 Assim, a curvatura gaussiana $K$ é independente da escolha da orientação da superfície. A curvatura média $H$, no entanto, muda de sinal se a orientação for revertida.
 
 Para calcular $K$ e $H$ na prática, precisamos da representação matricial da aplicação de Weingarten $\mathcal W$ em relação à base local $\{\sigma_u, \sigma_v\}$ do plano tangente $T_p S$.
-Sejam $A_\I$ e $A_{\II}$ as matrizes que representam as Formas Fundamentais:
+Sejam $A_\I$ e $A_{\II}$\defsymbol{A_\I,\ A_{\II}}{matrizes das formas fundamentais}{} as matrizes que representam as Formas Fundamentais:
 $$ A_\I = \begin{pmatrix} E & F \\ F & G \end{pmatrix} \quad \text{e} \quad A_{\II} = \begin{pmatrix} e & f \\ f & g \end{pmatrix}. $$
 
 O determinante de $A_\I$ é $\det(A_\I) = EG - F^2$, e este valor é sempre positivo para uma superfície regular, o que garante que $A_\I$ é invertível.

@@ -8,7 +8,7 @@ A curvatura mede o quanto uma curva se desvia de uma reta. No plano, há uma inf
 Seja $\gamma: I \to \mathbb{R}^2$ uma curva plana parametrizada por comprimento de arco (p.p.c.a.). A velocidade da curva em cada ponto define o \textbf{vetor tangente unitário}\index{Vetor!tangente unitário}:
 \[ T(s) = \gamma'(s). \]
 
-Como estamos no plano, existe uma única maneira (a menos de sinal) de escolher um vetor ortogonal a $T(s)$ para formar uma base. Definimos o \textbf{vetor normal com sinal}\index{Vetor!normal com sinal} $\Nsinal(s)$ como a rotação de $T(s)$ em $90^\circ$ no sentido anti-horário. Se $T(s) = (x(s), y(s))$, então:
+Como estamos no plano, existe uma única maneira (a menos de sinal) de escolher um vetor ortogonal a $T(s)$ para formar uma base. Definimos o \defsymbol{\Nsinal(s)}{vetor normal com sinal de uma curva plana}\textbf{vetor normal com sinal}\index{Vetor!normal com sinal} $\Nsinal(s)$ como a rotação de $T(s)$ em $90^\circ$ no sentido anti-horário. Se $T(s) = (x(s), y(s))$, então:
 \[\Nsinal(s) = (-y(s), x(s)). \]
 
 O conjunto $\{T(s), \Nsinal(s)\}$ forma uma base ortonormal com orientação positiva em cada ponto da curva, denominado referencial móvel planar.
@@ -18,7 +18,7 @@ O conjunto $\{T(s), \Nsinal(s)\}$ forma uma base ortonormal com orientação pos
 Como a curva é p.p.c.a., $T(s)\cdot T(s) = 1$. Derivando, $ T'(s)\cdot T(s)  = 0$: a aceleração $T'(s) = \gamma''(s)$ é ortogonal a $T(s)$. No plano, isso significa que ela é um múltiplo de $\Nsinal(s)$.
 
 \begin{defic}[Curvatura com sinal]\index{Curvatura!com sinal}
-A \textbf{curvatura com sinal} $\ksinal(s)$ de uma curva p.p.c.a. $\gamma$ no ponto $\gamma(s)$ é o escalar definido pela relação:
+A \defsymbol{\ksinal(s)}{curvatura com sinal de uma curva plana}\textbf{curvatura com sinal} $\ksinal(s)$ de uma curva p.p.c.a. $\gamma$ no ponto $\gamma(s)$ é o escalar definido pela relação:
 \[ \gamma''(s) = \ksinal(s) \Nsinal(s). \]
 \end{defic}
 Fazendo o produto escalar com $\Nsinal(s)$, obtém-se $\ksinal(s)=\gamma''(s)\cdot \Nsinal(s)$. O sinal de $\ksinal(s)$ indica para que lado a curva vira:
@@ -487,7 +487,7 @@ Substituindo o determinante e a velocidade na fórmula da curvatura, obtemos:
 Outra maneira de entender a curvatura com sinal é medir o ângulo que o vetor tangente faz com uma direção fixa. A curvatura é a velocidade com que esse ângulo varia.
 
 \begin{defic}[Função ângulo]
-    A \textbf{função ângulo}\index{Função!ângulo} de uma curva p.p.c.a. $\gamma(s)$ em $\mathbb{R}^2$ é uma função $\varphi:I\to\R$ suave dada por
+    A \defsymbol{\varphi(s)}{função ângulo de uma curva plana}\textbf{função ângulo}\index{Função!ângulo} de uma curva p.p.c.a. $\gamma(s)$ em $\mathbb{R}^2$ é uma função $\varphi:I\to\R$ suave dada por
     $$\gamma'(s)=(\cos\varphi(s),\sen\varphi(s)),$$
     com condição $\varphi(s_0)=\varphi_0$.
 \end{defic}

@@ -46,7 +46,7 @@ $$\sum_{i=0}^{k-1} \|\gamma(t_{i+1}) - \gamma(t_i)\| \cong \sum_{i=0}^{k-1} \|\g
 Esta é uma soma de Riemann. O seu limite, quando $\Delta t \to 0$, é a integral que define o comprimento de arco.
 
 \begin{defic}[Comprimento de arco]\index{Comprimento de arco}
-    O \textbf{comprimento de arco} da curva $\gamma: I \to \mathbb{R}^n$ de um ponto $t_0 \in I$ até um ponto $t \in I$ é dado por:
+    O \defsymbol{s(t)}{comprimento de arco}\textbf{comprimento de arco} da curva $\gamma: I \to \mathbb{R}^n$ de um ponto $t_0 \in I$ até um ponto $t \in I$ é dado por:
 $$ s(t) = \int_{t_0}^{t} \|\gammap(u)\| du.$$
 onde $\gammap(u)$ é o vetor tangente à curva no ponto $\gamma(u)$
 \end{defic}
@@ -138,7 +138,7 @@ Ou seja, o próprio parâmetro mede o comprimento percorrido. Por isso, ele cost
 Uma mesma curva de nível pode ter várias parametrizações, como a parábola $y=x^2$ da aula anterior. Esta seção descreve a relação entre elas e responde a uma pergunta: quando uma curva pode ser parametrizada por comprimento de arco?
 
 \begin{defic}[Reparametrização]\index{Reparametrização}
-    Uma curva parametrizada $\tilde{\gamma}: \tilde{I} \to \mathbb{R}^n$ é uma \textbf{reparametrização} de uma curva parametrizada $\gamma: I \to \mathbb{R}^n$ se existe um mapa $\phi: \tilde{I} \to I$ suave e bijetivo tal que sua inversa $\phi^{-1}$ é suave e $\tilde{\gamma}(\tilde{t}) = \gamma(\phi(\tilde{t}))$ para todo $\tilde{t} \in \tilde{I}$.
+    Uma curva parametrizada $\tilde{\gamma}: \tilde{I} \to \mathbb{R}^n$ é uma \defsymbol{\phi}{reparametrização de uma curva}\textbf{reparametrização} de uma curva parametrizada $\gamma: I \to \mathbb{R}^n$ se existe um mapa $\phi: \tilde{I} \to I$ suave e bijetivo tal que sua inversa $\phi^{-1}$ é suave e $\tilde{\gamma}(\tilde{t}) = \gamma(\phi(\tilde{t}))$ para todo $\tilde{t} \in \tilde{I}$.
 \end{defic}
 
 Aplicando a regra da cadeia à identidade da composição $\phi^{-1}(\phi(\tilde{t})) = \tilde{t}$, obtemos:
