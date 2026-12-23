@@ -1,8 +1,6 @@
 \chapter{Superfícies orientáveis}
 
-Esta aula é dedicada ao estudo da orientação de superfícies, um conceito que permite estabelecer uma coerência na escolha do vetor normal unitário $N$ ao longo de toda a superfície. Esta escolha, quando possível, será importante para o estudo das curvaturas.
-
-O plano tangente $T_p S$ de uma superfície em um ponto $p \in S$ é completamente determinado se for conhecido um vetor normal unitário.
+Em cada ponto de uma superfície, há dois vetores normais unitários, um oposto ao outro. Orientar a superfície é escolher um deles em cada ponto, de modo que a escolha varie continuamente. Nem sempre isso é possível, e a faixa de Möbius é o exemplo mais conhecido. As curvaturas das próximas aulas são definidas a partir dessa escolha.
 
 % \begin{defic}[Campo de vetores]\index{Campo de vetores}
 %     Dado uma superfície regular $S\subset \R^3$, um \textbf{campo de vetores} em $S$ é uma aplicação diferenciável $X:S\to \R^3$. Dizemos que $X$ é:
@@ -73,87 +71,77 @@ Fazendo isso para todas as parametrizações, teremos que a mudança de parâmet
 \begin{defic}[Orientação]\index{Orientação} Dada uma superfície regular $S$, uma \defsymbol{N(p)}{normal unitário de uma superfície orientada}\textbf{orientação} de $S$ é a escolha de um campo de vetores normal unitário $N: S \rightarrow \mathbb{R}^3$.
 \end{defic} 
 
-\begin{exem} A esfera $S$ de raio $r>0$ centrada na origem é orientável. Dado $p\in S$, o vetor posição $p$ é normal ao plano tangente $T_p S_r$ e podemos definir o campo de vetores normal unitário $N:S\to \R^3$ por
+\begin{exem} A esfera $S_r$ de raio $r>0$ centrada na origem é orientável. Dado $p\in S_r$, o vetor posição $p$ é normal ao plano tangente $T_p S_r$ e podemos definir o campo de vetores normal unitário $N:S_r\to \R^3$ por
 \begin{equation*}
     N(p) = \frac{1}{r}p.
 \end{equation*}
-A outra orientação da esfera é a aplicação $\tilde{N}:S\to \R^3$ da forma
+A outra orientação da esfera é
 \begin{equation*}
     \tilde N(p) = -\frac{1}{r}p.
 \end{equation*}
 \end{exem}
 
-A não orientabilidade é comprovada pela impossibilidade de se definir um campo de vetores normal unitário $N$ contínuo (ou diferenciável) em toda a superfície.
+Para mostrar que uma superfície não é orientável, mostra-se que não existe um campo normal unitário contínuo em toda ela.
 
 \begin{exem}[Faixa de Möbius]\label{exem:mobius}\index{Faixa de Möbius}
 % A Faixa de Möbius é construída ao considerarmos um segmento de reta $l$ de comprimento 1, que gira ao redor de seu ponto médio $p$ enquanto $p$ se move em um círculo $C$. O segmento $l$ executa uma rotação de $180^\circ$ (meia-volta) sobre seu ponto médio no momento em que $p$ completa uma volta em $C$.
 A Faixa de Möbius é um exemplo de uma superfície não-orientável. Geometricamente, a Faixa de Möbius é obtida pela rotação de um segmento de reta de comprimento 1 em torno de seu ponto médio $p$, enquanto $p$ se move ao longo de um círculo. O segmento faz uma meia-volta ($180^\circ$) sobre seu ponto médio quando $p$ completa uma volta no círculo.
 
 \begin{center}
-    \begin{tikzpicture}
-\begin{axis}[
-    hide axis,
-    view={40}{40}
-]
-\addplot3 [
-    surf,
-    % --- REMOVA AS OPÇÕES DE GRADIENTE ---
-    % shader=faceted interp,
-    % point meta=x,
-    % colormap/greenyellow,
-    % --- OPÇÕES CORRIGIDAS PARA COR SÓLIDA ---
-    fill=gray,              % Define a cor de preenchimento
-    faceted color=gray,    % FORÇA a cor das linhas da malha para 
-    fill opacity=0.5, % Opacidade para um visual melhor (opcional)preto
-    % -----------------------------------------
-    samples=40,
-    samples y=5,
-    z buffer=sort,
-    domain=0:360,
-    y domain=-0.5:0.5
-] (
-    {(1+0.5*y*cos(x/2)))*cos(x)},
-    {(1+0.5*y*cos(x/2)))*sin(x)},
-    {0.5*y*sin(x/2)});
-
-\addplot3 [
-    samples=50,
-    domain=-145:180, % The domain needs to be adjusted manually, depending on the camera angle, unfortunately
-    samples y=0,
-    thick
-] (
-    {cos(x)},
-    {sin(x)},
-    {0});
-\addplot3 [
-    samples=10,
-    domain=180:215, % The domain needs to be adjusted manually, depending on the camera angle, unfortunately
-    samples y=0,
-    thick, dashed
-] (
-    {cos(x)},
-    {sin(x)},
-    {0});
-\addplot3 [
-    samples=2,
-    domain=0:0.25, % The domain needs to be adjusted manually, depending on the camera angle, unfortunately
-    samples y=0,
-    thick, red
-] (
-    {-1},
-    {0},
-    {x});
-\addplot3 [
-    samples=2,
-    domain=-0.25:0, % The domain needs to be adjusted manually, depending on the camera angle, unfortunately
-    samples y=0,
-    thick, red, dashed
-] (
-    {-1},
-    {0},
-    {x});
-\end{axis}
+    \begin{tikzpicture}[scale=1.1,line join=round,line cap=round]
+        \fill[maincolor!10,even odd rule] plot coordinates {(-2.510,0.443) (-2.509,0.530) (-2.489,0.617) (-2.450,0.702) (-2.392,0.785) (-2.316,0.864) (-2.223,0.941) (-2.113,1.012) (-1.986,1.078) (-1.844,1.138) (-1.689,1.192) (-1.520,1.238) (-1.340,1.276) (-1.150,1.306) (-0.951,1.328) (-0.746,1.340) (-0.535,1.344) (-0.321,1.338) (-0.104,1.322) (0.113,1.298) (0.474,1.235) (0.670,1.290) (0.859,1.324) (0.955,1.333) (1.146,1.338) (1.332,1.321) (1.507,1.282) (1.589,1.254) (1.737,1.183) (1.801,1.139) (1.858,1.091) (1.907,1.037) (1.946,0.980) (1.976,0.918) (2.049,0.672) (2.123,0.503) (2.184,0.404) (2.281,0.289) (2.358,0.179) (2.420,0.068) (2.466,-0.043) (2.496,-0.154) (2.510,-0.263) (2.509,-0.369) (2.493,-0.473) (2.462,-0.574) (2.418,-0.670) (2.361,-0.761) (2.292,-0.847) (2.212,-0.927) (2.122,-1.000) (2.023,-1.067) (1.916,-1.127) (1.802,-1.180) (1.682,-1.226) (1.558,-1.264) (1.430,-1.295) (1.169,-1.334) (0.906,-1.344) (0.777,-1.338) (0.526,-1.307) (0.292,-1.252) (0.182,-1.216) (-0.020,-1.130) (-0.197,-1.027) (-0.418,-0.856) (-0.559,-0.759) (-0.839,-0.600) (-1.035,-0.504) (-1.317,-0.383) (-1.886,-0.168) (-2.019,-0.107) (-2.138,-0.040) (-2.242,0.032) (-2.330,0.109) (-2.402,0.189) (-2.456,0.272) (-2.492,0.357) (-2.510,0.443)} -- cycle plot coordinates {(0.231,1.135) (0.151,1.093) (0.001,1.001) (-0.198,0.843) (-0.366,0.668) (-0.501,0.479) (-0.573,0.346) (-0.629,0.209) (-0.668,0.069) (-0.681,-0.002) (-0.693,-0.146) (-0.692,-0.218) (-0.685,-0.291) (-0.661,-0.403) (-0.485,-0.406) (-0.290,-0.400) (0.096,-0.366) (0.467,-0.303) (0.644,-0.261) (0.975,-0.159) (1.126,-0.100) (1.267,-0.036) (1.397,0.032) (1.515,0.102) (1.621,0.176) (1.714,0.252) (1.794,0.328) (1.862,0.406) (1.916,0.484) (1.968,0.592) (1.818,0.704) (1.667,0.798) (1.504,0.886) (1.329,0.968) (1.144,1.043) (0.950,1.110) (0.681,1.186) (0.573,1.205) (0.482,1.213) (0.392,1.203) (0.231,1.135)} -- cycle;
+        \draw[maincolor!45,thin] plot coordinates {(0.755,1.168) (0.628,1.198) (0.525,1.212) (0.438,1.212) (0.370,1.197)};
+        \draw[maincolor!45,thin] plot coordinates {(-0.314,-0.938) (-0.332,-0.923)};
+        \draw[maincolor!30,thin] plot coordinates {(2.240,-0.901) (2.003,0.735)};
+        \draw[maincolor!30,thin] plot coordinates {(2.449,-0.606) (1.957,0.959)};
+        \draw[maincolor!30,thin] plot coordinates {(2.510,-0.263) (2.074,0.600)};
+        \draw[maincolor!15,thin] plot coordinates {(2.074,0.600) (1.965,0.816)};
+        \draw[maincolor!30,thin] plot coordinates {(1.965,0.816) (1.801,1.139)};
+        \draw[maincolor!30,thin] plot coordinates {(2.401,0.105) (2.143,0.462)};
+        \draw[maincolor!15,thin] plot coordinates {(2.143,0.462) (1.950,0.729)};
+        \draw[maincolor!30,thin] plot coordinates {(1.950,0.729) (1.563,1.264)};
+        \draw[maincolor!15,thin] plot coordinates {(2.117,0.468) (1.922,0.667)};
+        \draw[maincolor!30,thin] plot coordinates {(1.922,0.667) (1.271,1.329)};
+        \draw[maincolor!30,thin] plot coordinates {(1.667,0.798) (0.955,1.333)};
+        \draw[maincolor!15,thin] plot coordinates {(1.080,1.066) (0.979,1.116)};
+        \draw[maincolor!30,thin] plot coordinates {(0.979,1.116) (0.639,1.283)};
+        \draw[maincolor!30,thin] plot coordinates {(0.399,1.251) (0.342,1.185)};
+        \draw[maincolor!30,thin] plot coordinates {(-0.320,1.338) (0.074,1.048)};
+        \draw[maincolor!30,thin] plot coordinates {(-1.018,1.322) (-0.157,0.880)};
+        \draw[maincolor!30,thin] plot coordinates {(-1.634,1.208) (-0.349,0.688)};
+        \draw[maincolor!30,thin] plot coordinates {(-2.113,1.012) (-0.501,0.479)};
+        \draw[maincolor!30,thin] plot coordinates {(-2.413,0.757) (-0.612,0.255)};
+        \draw[maincolor!30,thin] plot coordinates {(-2.512,0.472) (-0.677,0.021)};
+        \draw[maincolor!30,thin] plot coordinates {(-2.402,0.189) (-0.692,-0.218)};
+        \draw[maincolor!30,thin] plot coordinates {(-2.100,-0.063) (-0.870,-0.398)};
+        \draw[maincolor!15,thin] plot coordinates {(-0.870,-0.398) (-0.647,-0.459)};
+        \draw[maincolor!30,thin] plot coordinates {(-1.636,-0.257) (-1.297,-0.391)};
+        \draw[maincolor!15,thin] plot coordinates {(-1.297,-0.391) (-0.534,-0.693)};
+        \draw[maincolor!30,thin] plot coordinates {(-1.058,-0.374) (-0.347,-0.910)};
+        \draw[maincolor!30,thin] plot coordinates {(-0.420,-0.405) (-0.082,-1.097)};
+        \draw[maincolor!30,thin] plot coordinates {(0.221,-0.348) (0.255,-1.241)};
+        \draw[maincolor!30,thin] plot coordinates {(0.814,-0.213) (0.650,-1.326)};
+        \draw[maincolor!30,thin] plot coordinates {(1.312,-0.014) (1.081,-1.340)};
+        \draw[maincolor!30,thin] plot coordinates {(1.685,0.226) (1.516,-1.275)};
+        \draw[maincolor,thick] plot coordinates {(1.916,0.484) (1.968,0.587) (1.997,0.688) (2.004,0.784) (1.983,0.898) (1.945,0.981) (1.874,1.075) (1.799,1.141) (1.687,1.211) (1.558,1.266) (1.416,1.305) (1.265,1.329) (1.107,1.338) (0.947,1.333) (0.787,1.313) (0.630,1.281) (0.449,1.226) (0.304,1.169) (0.168,1.102) (0.040,1.026) (-0.078,0.944) (-0.187,0.854) (-0.285,0.759) (-0.374,0.659) (-0.467,0.533) (-0.545,0.401) (-0.598,0.289) (-0.641,0.173) (-0.671,0.055) (-0.689,-0.064) (-0.693,-0.185) (-0.683,-0.306) (-0.657,-0.427)};
+        \draw[maincolor!45,densely dashed] plot coordinates {(-0.657,-0.427) (-0.603,-0.570) (-0.523,-0.709) (-0.416,-0.842) (-0.306,-0.945)};
+        \draw[maincolor,thick] plot coordinates {(-0.306,-0.945) (-0.203,-1.022) (-0.088,-1.094) (0.038,-1.158) (0.176,-1.214) (0.324,-1.261) (0.480,-1.298) (0.645,-1.325) (0.772,-1.338) (0.945,-1.344) (1.077,-1.341) (1.253,-1.325) (1.385,-1.304) (1.556,-1.265) (1.681,-1.226) (1.840,-1.164) (1.952,-1.108) (2.057,-1.045) (2.154,-0.976) (2.241,-0.899) (2.318,-0.817) (2.383,-0.729) (2.435,-0.636) (2.475,-0.538) (2.500,-0.435) (2.511,-0.330) (2.506,-0.222) (2.486,-0.112) (2.450,-0.000) (2.398,0.111) (2.330,0.222) (2.246,0.332) (2.181,0.405)};
+        \draw[maincolor!45,densely dashed] plot coordinates {(2.181,0.405) (2.031,0.545) (1.901,0.647) (1.706,0.775) (1.545,0.865)};
+        \draw[maincolor,thick] plot coordinates {(1.545,0.865) (1.251,1.001)};
+        \draw[maincolor!45,densely dashed] plot coordinates {(1.251,1.001) (1.061,1.073) (0.863,1.137) (0.658,1.194) (0.447,1.242)};
+        \draw[maincolor,thick] plot coordinates {(0.447,1.242) (0.232,1.280) (-0.058,1.318) (-0.348,1.339) (-0.633,1.343) (-0.911,1.331) (-1.178,1.303) (-1.428,1.259) (-1.659,1.201) (-1.868,1.129) (-2.051,1.046) (-2.206,0.953) (-2.331,0.851) (-2.424,0.742) (-2.484,0.629) (-2.501,0.572) (-2.510,0.514) (-2.511,0.456) (-2.496,0.369) (-2.475,0.311) (-2.429,0.227) (-2.365,0.145) (-2.284,0.066) (-2.186,-0.008) (-2.073,-0.078) (-1.946,-0.142) (-1.805,-0.200) (-1.652,-0.252) (-1.488,-0.297) (-1.316,-0.334) (-1.136,-0.364) (-0.949,-0.386) (-0.758,-0.400) (-0.564,-0.406) (-0.369,-0.404) (0.020,-0.375) (0.397,-0.317) (0.751,-0.231) (0.916,-0.179) (1.071,-0.122) (1.217,-0.060) (1.352,0.007) (1.475,0.077) (1.585,0.150) (1.683,0.225) (1.768,0.302) (1.840,0.380) (1.916,0.484)};
+        \draw[maincolor,thick] plot coordinates {(1.993,0.863) (2.034,0.714) (2.081,0.590) (2.141,0.471) (2.205,0.378)};
+        \draw[maincolor,thick] plot coordinates {(-0.332,-0.923) (-0.446,-0.836) (-0.592,-0.739) (-0.749,-0.647) (-0.900,-0.569) (-1.299,-0.391) (-1.761,-0.216)};
+        \draw[maincolor,semithick] plot coordinates {(1.916,-0.322) (2.034,-0.205) (2.122,-0.081) (2.179,0.047) (2.203,0.179) (2.202,0.258) (2.190,0.337) (2.142,0.467) (2.063,0.593) (1.954,0.712) (1.816,0.822) (1.652,0.922) (1.465,1.009) (1.214,1.096) (0.988,1.151) (0.749,1.191) (0.504,1.213) (0.254,1.218) (0.006,1.206) (-0.238,1.177) (-0.472,1.131) (-0.692,1.069) (-0.896,0.992) (-1.078,0.902) (-1.237,0.800) (-1.370,0.688) (-1.473,0.568) (-1.546,0.441) (-1.574,0.363) (-1.591,0.284) (-1.592,0.152) (-1.561,0.021) (-1.498,-0.107) (-1.403,-0.229) (-1.280,-0.344)};
+        \draw[maincolor!45,densely dashed] plot coordinates {(-1.280,-0.344) (-1.128,-0.449) (-0.953,-0.543)};
+        \draw[maincolor,semithick] plot coordinates {(-0.953,-0.543) (-0.796,-0.609) (-0.627,-0.666) (-0.448,-0.713) (-0.261,-0.749) (-0.018,-0.780) (0.180,-0.793) (0.380,-0.794) (0.578,-0.784) (0.774,-0.764) (0.965,-0.732) (1.148,-0.690) (1.364,-0.624) (1.524,-0.560) (1.670,-0.488) (1.801,-0.408) (1.916,-0.322)};
+        \draw[accentcolor,very thick] plot coordinates {(1.916,-1.127) (1.916,0.484)};
+        \fill[accentcolor] (1.916,-0.322) circle (1.8pt);
+         \node[below right] at (1.916,-0.322) {$p$};
+        \node[accentcolor,left] at (1.916,-0.837) {$l$};
 \end{tikzpicture}
+
+\nopagebreak\small Faixa de Möbius: o segmento $l$, na posição inicial, e o círculo percorrido pelo seu ponto médio $p$.
 \end{center}
 
 Para construir a parametrização, assumimos a seguinte configuração inicial:
@@ -188,7 +176,45 @@ $$\lim_{\theta \to 2\pi^-} N_{\sigma} = (1, 0, 0).$$
 
 Suponha que existisse um campo normal unitário contínuo $N$ em $S$. Como $U$ é conexo, teríamos $N=N_\sigma$ em todo $\sigma(U)$ ou $N=-N_\sigma$ em todo $\sigma(U)$. Em qualquer dos casos, os limites acima dariam dois valores diferentes para $N(\sigma(0,0))$, o que é uma contradição. Logo, a Faixa de Möbius não é orientável.
 
-Clique no link abaixo para visualizar o vetor normal da faixa de Möbius ao longo de sua curva central. Note que, ao percorrer a faixa, o vetor retorna ao ponto inicial apontando na direção oposta.
+Ao percorrer o círculo central, o vetor normal volta ao ponto inicial apontando para o lado oposto.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,line width=0.6pt,line join=round,scale=1.1,line cap=round]
+    \fill[maincolor!10,even odd rule] plot coordinates {(-2.510,0.443) (-2.509,0.530) (-2.489,0.617) (-2.450,0.702) (-2.392,0.785) (-2.316,0.864) (-2.223,0.941) (-2.113,1.012) (-1.986,1.078) (-1.844,1.138) (-1.689,1.192) (-1.520,1.238) (-1.340,1.276) (-1.150,1.306) (-0.951,1.328) (-0.746,1.340) (-0.535,1.344) (-0.321,1.338) (-0.104,1.322) (0.113,1.298) (0.474,1.235) (0.670,1.290) (0.859,1.324) (0.955,1.333) (1.146,1.338) (1.332,1.321) (1.507,1.282) (1.589,1.254) (1.737,1.183) (1.801,1.139) (1.858,1.091) (1.907,1.037) (1.946,0.980) (1.976,0.918) (2.049,0.672) (2.123,0.503) (2.184,0.404) (2.281,0.289) (2.358,0.179) (2.420,0.068) (2.466,-0.043) (2.496,-0.154) (2.510,-0.263) (2.509,-0.369) (2.493,-0.473) (2.462,-0.574) (2.418,-0.670) (2.361,-0.761) (2.292,-0.847) (2.212,-0.927) (2.122,-1.000) (2.023,-1.067) (1.916,-1.127) (1.802,-1.180) (1.682,-1.226) (1.558,-1.264) (1.430,-1.295) (1.169,-1.334) (0.906,-1.344) (0.777,-1.338) (0.526,-1.307) (0.292,-1.252) (0.182,-1.216) (-0.020,-1.130) (-0.197,-1.027) (-0.418,-0.856) (-0.559,-0.759) (-0.839,-0.600) (-1.035,-0.504) (-1.317,-0.383) (-1.886,-0.168) (-2.019,-0.107) (-2.138,-0.040) (-2.242,0.032) (-2.330,0.109) (-2.402,0.189) (-2.456,0.272) (-2.492,0.357) (-2.510,0.443)} -- cycle plot coordinates {(0.231,1.135) (0.151,1.093) (0.001,1.001) (-0.198,0.843) (-0.366,0.668) (-0.501,0.479) (-0.573,0.346) (-0.629,0.209) (-0.668,0.069) (-0.681,-0.002) (-0.693,-0.146) (-0.692,-0.218) (-0.685,-0.291) (-0.661,-0.403) (-0.485,-0.406) (-0.290,-0.400) (0.096,-0.366) (0.467,-0.303) (0.644,-0.261) (0.975,-0.159) (1.126,-0.100) (1.267,-0.036) (1.397,0.032) (1.515,0.102) (1.621,0.176) (1.714,0.252) (1.794,0.328) (1.862,0.406) (1.916,0.484) (1.968,0.592) (1.818,0.704) (1.667,0.798) (1.504,0.886) (1.329,0.968) (1.144,1.043) (0.950,1.110) (0.681,1.186) (0.573,1.205) (0.482,1.213) (0.392,1.203) (0.231,1.135)} -- cycle;
+    \draw[maincolor!45,thin] plot coordinates {(0.755,1.168) (0.628,1.198) (0.525,1.212) (0.438,1.212) (0.370,1.197)};
+    \draw[maincolor!45,thin] plot coordinates {(-0.314,-0.938) (-0.332,-0.923)};
+    \draw[maincolor,thick] plot coordinates {(1.916,0.484) (1.968,0.587) (1.997,0.688) (2.004,0.784) (1.983,0.898) (1.945,0.981) (1.874,1.075) (1.799,1.141) (1.687,1.211) (1.558,1.266) (1.416,1.305) (1.265,1.329) (1.107,1.338) (0.947,1.333) (0.787,1.313) (0.630,1.281) (0.449,1.226) (0.304,1.169) (0.168,1.102) (0.040,1.026) (-0.078,0.944) (-0.187,0.854) (-0.285,0.759) (-0.374,0.659) (-0.467,0.533) (-0.545,0.401) (-0.598,0.289) (-0.641,0.173) (-0.671,0.055) (-0.689,-0.064) (-0.693,-0.185) (-0.683,-0.306) (-0.657,-0.427)};
+    \draw[maincolor!45,densely dashed] plot coordinates {(-0.657,-0.427) (-0.603,-0.570) (-0.523,-0.709) (-0.416,-0.842) (-0.306,-0.945)};
+    \draw[maincolor,thick] plot coordinates {(-0.306,-0.945) (-0.203,-1.022) (-0.088,-1.094) (0.038,-1.158) (0.176,-1.214) (0.324,-1.261) (0.480,-1.298) (0.645,-1.325) (0.772,-1.338) (0.945,-1.344) (1.077,-1.341) (1.253,-1.325) (1.385,-1.304) (1.556,-1.265) (1.681,-1.226) (1.840,-1.164) (1.952,-1.108) (2.057,-1.045) (2.154,-0.976) (2.241,-0.899) (2.318,-0.817) (2.383,-0.729) (2.435,-0.636) (2.475,-0.538) (2.500,-0.435) (2.511,-0.330) (2.506,-0.222) (2.486,-0.112) (2.450,-0.000) (2.398,0.111) (2.330,0.222) (2.246,0.332) (2.181,0.405)};
+    \draw[maincolor!45,densely dashed] plot coordinates {(2.181,0.405) (2.031,0.545) (1.901,0.647) (1.706,0.775) (1.545,0.865)};
+    \draw[maincolor,thick] plot coordinates {(1.545,0.865) (1.251,1.001)};
+    \draw[maincolor!45,densely dashed] plot coordinates {(1.251,1.001) (1.061,1.073) (0.863,1.137) (0.658,1.194) (0.447,1.242)};
+    \draw[maincolor,thick] plot coordinates {(0.447,1.242) (0.232,1.280) (-0.058,1.318) (-0.348,1.339) (-0.633,1.343) (-0.911,1.331) (-1.178,1.303) (-1.428,1.259) (-1.659,1.201) (-1.868,1.129) (-2.051,1.046) (-2.206,0.953) (-2.331,0.851) (-2.424,0.742) (-2.484,0.629) (-2.501,0.572) (-2.510,0.514) (-2.511,0.456) (-2.496,0.369) (-2.475,0.311) (-2.429,0.227) (-2.365,0.145) (-2.284,0.066) (-2.186,-0.008) (-2.073,-0.078) (-1.946,-0.142) (-1.805,-0.200) (-1.652,-0.252) (-1.488,-0.297) (-1.316,-0.334) (-1.136,-0.364) (-0.949,-0.386) (-0.758,-0.400) (-0.564,-0.406) (-0.369,-0.404) (0.020,-0.375) (0.397,-0.317) (0.751,-0.231) (0.916,-0.179) (1.071,-0.122) (1.217,-0.060) (1.352,0.007) (1.475,0.077) (1.585,0.150) (1.683,0.225) (1.768,0.302) (1.840,0.380) (1.916,0.484)};
+    \draw[maincolor,thick] plot coordinates {(1.993,0.863) (2.034,0.714) (2.081,0.590) (2.141,0.471) (2.205,0.378)};
+    \draw[maincolor,thick] plot coordinates {(-0.332,-0.923) (-0.446,-0.836) (-0.592,-0.739) (-0.749,-0.647) (-0.900,-0.569) (-1.299,-0.391) (-1.761,-0.216)};
+    \draw[maincolor,semithick] plot coordinates {(1.916,-0.322) (2.034,-0.205) (2.122,-0.081) (2.179,0.047) (2.203,0.179) (2.202,0.258) (2.190,0.337) (2.142,0.467) (2.063,0.593) (1.954,0.712) (1.816,0.822) (1.652,0.922) (1.465,1.009) (1.214,1.096) (0.988,1.151) (0.749,1.191) (0.504,1.213) (0.254,1.218) (0.006,1.206) (-0.238,1.177) (-0.472,1.131) (-0.692,1.069) (-0.896,0.992) (-1.078,0.902) (-1.237,0.800) (-1.370,0.688) (-1.473,0.568) (-1.546,0.441) (-1.574,0.363) (-1.591,0.284) (-1.592,0.152) (-1.561,0.021) (-1.498,-0.107) (-1.403,-0.229) (-1.280,-0.344)};
+    \draw[maincolor!45,densely dashed] plot coordinates {(-1.280,-0.344) (-1.128,-0.449) (-0.953,-0.543)};
+    \draw[maincolor,semithick] plot coordinates {(-0.953,-0.543) (-0.796,-0.609) (-0.627,-0.666) (-0.448,-0.713) (-0.261,-0.749) (-0.018,-0.780) (0.180,-0.793) (0.380,-0.794) (0.578,-0.784) (0.774,-0.764) (0.965,-0.732) (1.148,-0.690) (1.364,-0.624) (1.524,-0.560) (1.670,-0.488) (1.801,-0.408) (1.916,-0.322)};
+    \draw[->,accentcolor!45,densely dashed] (1.935,-0.305) -- (1.206,-0.081);
+    \draw[->,accentcolor!45,densely dashed] (2.204,0.193) -- (1.385,0.009);
+    \draw[->,accentcolor!75] (1.970,0.696) -- (1.327,0.145);
+    \draw[->,accentcolor!75] (1.295,1.071) -- (0.983,0.288);
+    \draw[->,accentcolor!75] (0.358,1.218) -- (0.346,0.369);
+    \draw[->,accentcolor!45,densely dashed] (-0.593,1.099) -- (-0.490,0.301);
+    \draw[->,accentcolor!45,densely dashed] (-1.307,0.745) -- (-1.307,0.025);
+    \draw[->,accentcolor!45,densely dashed] (-1.594,0.250) -- (-1.813,-0.442);
+    \draw[->,accentcolor!75] (-1.379,-0.255) -- (-1.754,-0.984);
+    \draw[->,accentcolor!75] (-0.719,-0.637) -- (-1.041,-1.416);
+    \draw[->,accentcolor!75] (0.213,-0.794) -- (0.177,-1.547);
+    \draw[->,accentcolor!75] (1.168,-0.685) -- (1.541,-1.264);
+    \draw[->,accentcolor,very thick] (1.895,-0.339) -- (2.607,-0.592);
+    \fill (1.916,-0.322) circle (1.3pt);
+    \node[left] at (1.206,-0.081) {\small$\theta\to0^+$};
+    \node[right] at (2.607,-0.592) {\small$\theta\to2\pi^-$};
+\end{tikzpicture}
+
+\nopagebreak\small O normal $N_\sigma$ ao longo do círculo central. Em $p$, os limites para $\theta\to0^+$ e $\theta\to2\pi^-$ são opostos.
+\end{center}
 
 \geogebra{https://www.geogebra.org/m/ecqhub97}{Faixa de Möbius.}
 
@@ -235,7 +261,7 @@ Se $\lambda(p) = -1$ para todo $p \in S$, então $N_2(p) = -N_1(p)$. As duas ori
 Assim, $S$ possui a orientação $N$ e a orientação $-N$.
 \end{proof}
 
-O seguinte teorema é o análogo ao Teorema da Curva de Jordan para Superfícies regulares.
+O próximo teorema é o análogo do Teorema da Curva de Jordan para superfícies.
 
 \begin{teo}[\emph{Topologia}]%[Análogo ao Teorema da Curva de Jordan para Superfícies]
 \label{thm:separacao_espaco}
@@ -246,7 +272,7 @@ Seja $S \subset \mathbb{R}^3$ uma superfície regular compacta e conexa. Então,
 \end{enumerate}
 \end{teo}
 
-Este é um resultado topológico profundo e não trivial, cuja demonstração está além do escopo de nosso texto. 
+A demonstração é feita em cursos de topologia. 
 %Ele generaliza a ideia de que uma curva fechada simples no plano o divide em uma parte ``de dentro'' e uma parte ``de fora''.
 
 \begin{coro}
@@ -257,7 +283,7 @@ Toda superfície regular compacta\index{Superfície!compacta} em $\mathbb{R}^3$ 
 \begin{proof}
 A orientabilidade de uma superfície $S$ equivale à existência de um campo de vetores normal unitário sobre $S$.
 
-Pelo Teorema~\ref{thm:separacao_espaco}, uma componente conexa da superfície compacta $S$ separa o $\mathbb{R}^3$ em um interior e um exterior. Isso nos permite fazer uma escolha  para a direção do campo de vetores normal unitário nesta componente conexa. Para cada ponto ${p} \in S$, podemos definir o vetor normal unitário ${N}({p})$ como aquele que aponta para o exterior de $S$.
+Pelo Teorema~\ref{thm:separacao_espaco}, cada componente conexa de $S$ separa $\mathbb{R}^3$ em um interior e um exterior. Para cada ponto ${p} \in S$, podemos definir o vetor normal unitário ${N}({p})$ como aquele que aponta para o exterior da componente que contém $p$.
 
 %Esta escolha define um campo ${N}: S \to \mathbb{R}^3$ que é contínuo e nunca se anula. Portanto, a superfície $S$ é orientável.
 %De fato, é essa construção que fundamenta a noção de "vetor normal exterior" utilizada em cursos de cálculo para a aplicação de teoremas como o de Gauss.

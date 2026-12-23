@@ -1,12 +1,8 @@
 \chapter{O que é uma superfície regular?}
 
-Nesta aula, faremos a transição do estudo de curvas para o de superfícies regulares em $\mathbb{R}^3$. Diferente das curvas, que são objetos unidimensionais, as superfícies são bidimensionais. Intuitivamente, uma superfície é um conjunto que, ao redor de qualquer um de seus pontos, se ``aproxima'' de uma parte de um plano e que seja suficientemente suave.
-Para formalizar esta noção e permitir o uso das ferramentas do cálculo, introduzimos o conceito de superfície regular através de parametrizações.
+Uma curva é percorrida com um parâmetro. Uma superfície precisa de dois. Perto de cada um dos seus pontos, ela se parece com um pedaço do plano, que foi curvado sem rasgar nem formar bicos. A definição de superfície regular torna esta ideia precisa: cada ponto deve ter uma vizinhança descrita por uma boa parametrização.
 
-%\section{Funções diferenciáveis em \texorpdfstring{$\R^n$}{Rn}}
-%-------------------------------------------------------------------
-
-Para formalizar essa estrutura por meio de parametrizações, precisamos estabelecer de antemão as noções de diferenciabilidade e de isomorfismo topológico.
+Para dizer o que é uma boa parametrização, são necessárias duas noções: a de aplicação suave e a de homeomorfismo.
 
 \begin{defic}%[Função Suave em espaços euclidianos]
 Seja $U \subset \R^m$ um subconjunto aberto. Uma aplicação $F: U \to \R^n$, escrita em coordenadas como
@@ -16,7 +12,7 @@ $$F(x_1, \dots, x_m) = (f_1(x_1, \dots, x_m), \dots, f_n(x_1, \dots, x_m)),$$
 de qualquer ordem existem e são contínuas em $U$.
 \end{defic}
 
-Neste texto, utilizaremos frequentemente a notação compacta $(f_i)_{x_j}$ para denotar a derivada parcial $\frac{\partial f_i}{\partial x_j}$.
+A derivada parcial $\frac{\partial f_i}{\partial x_j}$ também é denotada por $(f_i)_{x_j}$.
 
 \begin{defic}[Homeomorfismo]
 Sejam $A \subset \R^m$ e $B \subset \R^n$ subconjuntos. Uma aplicação $F: A \to B$ é um \textbf{homeomorfismo} se for uma bijeção contínua cuja inversa $F^{-1}: B \to A$ também seja contínua.
@@ -56,54 +52,56 @@ A aplicação $\sigma$ é chamada de \textbf{parametrização regular}\index{Par
 \begin{defic}[Atlas]\index{Atlas}
     Uma coleção de parametrizações regulares que cobrem $S$ é chamada de um \textbf{atlas} de $S$.
 \end{defic}
-A condição de regularidade é importante, pois garante que em cada ponto da imagem da parametrização, os vetores $\sigma_u$ e $\sigma_v$ formam uma base para o plano tangente que será estudado em breve.
+A condição de regularidade garante que os vetores $\sigma_u$ e $\sigma_v$ geram um plano em cada ponto. Ele será o plano tangente, estudado na Aula \ref{ch:tangentes}.
 
 \begin{center}
     \tdplotsetmaincoords{70}{125}
-    \begin{tikzpicture}[scale=1]
-\begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$u$} ;
-
-        \draw[->, looseness=.7] (2,1) to[bend left] node[midway,above] {$\sigma$}(6,2);
-        
-    \end{scope}
-    %\draw [fill=gray,opacity=1,fill opacity=0.5] (1,.5) circle (.8);
-    %\draw [fill=gray!40, draw=black, thick]
-% (0.5,0.3) .. controls (0.2,1) and (0.8,1.8) .. (1.5,2)
-% .. controls (2,1.8) and (2.5,1) .. (2,0.5)
-% .. controls (1.5,0) and (0.8,0) .. (0.5,0.3);
-
-    \draw [fill=gray,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-
-
-
-    \node at (1.8,1.5) {$U$};
-    %\filldraw (1,1) circle (1pt) node[right] {$(u_0,v_0)$};
-
-\begin{scope}[shift={(8,1.5)}, scale=1, tdplot_main_coords]
-    \draw[thick,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[above] {$S$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  %\draw [fill=gray,opacity=1,fill opacity=0.5] (0,0,0) circle (1);
-  \begin{scope}[shift={(1.4,.9)}, scale=1.6, rotate=180]
-      \draw [fill=gray,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  %\draw [fill=black!30] plot [smooth cycle] coordinates {  (-1,-.6)(-.6,.5)(1,1)(.5,-.4)};
-  \filldraw (0,0,0) circle (1pt) node[right] {$p$};
-  \node at (-1,1.35) {\small$W$};
-\end{scope}
+    \begin{tikzpicture}[>=stealth,line width=0.6pt,line join=round]
+    \draw[->] (-1.40,-1.15) -- (1.35,-1.15) node[below] {$u$};
+    \draw[->] (-1.15,-1.40) -- (-1.15,1.30) node[left] {$v$};
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(0.937,0.000) (0.880,0.125) (0.801,0.232) (0.711,0.321) (0.576,0.425) (0.292,0.619) (0.162,0.695) (0.065,0.734) (0.013,0.749) (-0.095,0.764) (-0.150,0.764) (-0.261,0.748) (-0.315,0.732) (-0.419,0.687) (-0.468,0.658) (-0.560,0.590) (-0.682,0.466) (-0.785,0.321) (-0.840,0.212) (-0.881,0.094) (-0.894,0.032) (-0.903,-0.096) (-0.885,-0.223) (-0.865,-0.284) (-0.838,-0.343) (-0.804,-0.397) (-0.763,-0.446) (-0.717,-0.490) (-0.665,-0.528) (-0.553,-0.583) (-0.494,-0.601) (-0.378,-0.620) (-0.267,-0.622) (-0.032,-0.611) (0.055,-0.618) (0.311,-0.658) (0.436,-0.662) (0.568,-0.643) (0.634,-0.623) (0.698,-0.595) (0.758,-0.559) (0.813,-0.515) (0.860,-0.464) (0.900,-0.406) (0.931,-0.343) (0.952,-0.276) (0.963,-0.207) (0.964,-0.137) (0.955,-0.068) (0.937,-0.000)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(-0.900,-0.132) (-0.900,-0.018)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.600,-0.563) (-0.600,0.554)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.498,-0.600) (0.687,-0.600)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.300,-0.622) (-0.300,0.737)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.858,-0.300) (0.944,-0.300)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.000,-0.613) (-0.000,0.751)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.898,-0.000) (0.937,-0.000)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.300,-0.657) (0.300,0.614)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.796,0.300) (0.734,0.300)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.600,-0.633) (0.600,0.407)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.547,0.600) (0.321,0.600)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.900,-0.406) (0.900,0.086)};
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(3.189,-0.619) (3.298,-0.590) (3.515,-0.553) (3.623,-0.544) (3.841,-0.544) (3.949,-0.552) (4.166,-0.585) (4.383,-0.639) (4.600,-0.712) (4.926,-0.855) (5.143,-0.970) (5.360,-1.100) (5.577,-1.242) (5.794,-1.396) (6.011,-1.560) (6.337,-1.822) (6.568,-1.313) (6.741,-0.972) (6.972,-0.572) (7.087,-0.396) (7.203,-0.236) (7.376,-0.026) (7.491,0.095) (7.607,0.200) (7.722,0.289) (7.838,0.362) (8.011,0.442) (7.577,0.787) (7.359,0.946) (7.142,1.095) (6.925,1.231) (6.708,1.353) (6.383,1.508) (6.165,1.591) (5.948,1.655) (5.731,1.698) (5.623,1.712) (5.406,1.723) (5.297,1.720) (5.080,1.696) (4.972,1.674) (4.863,1.646) (4.632,1.446) (4.517,1.333) (4.344,1.146) (4.113,0.865) (3.882,0.548) (3.651,0.195) (3.420,-0.194) (3.189,-0.619)} -- cycle;
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(6.552,0.174) (6.561,0.237) (6.561,0.301) (6.553,0.363) (6.519,0.482) (6.442,0.637) (6.258,0.913) (6.173,1.018) (6.062,1.116) (5.969,1.171) (5.916,1.194) (5.801,1.230) (5.739,1.241) (5.611,1.252) (5.415,1.236) (5.222,1.188) (5.037,1.113) (4.861,1.011) (4.756,0.930) (4.709,0.885) (4.631,0.791) (4.602,0.743) (4.568,0.645) (4.564,0.598) (4.570,0.552) (4.584,0.508) (4.608,0.468) (4.640,0.430) (4.724,0.366) (4.774,0.340) (4.882,0.297) (5.147,0.226) (5.237,0.195) (5.322,0.154) (5.560,-0.001) (5.685,-0.070) (5.830,-0.128) (5.908,-0.148) (5.987,-0.162) (6.068,-0.166) (6.147,-0.162) (6.223,-0.148) (6.295,-0.124) (6.360,-0.091) (6.417,-0.050) (6.466,-0.001) (6.504,0.053) (6.533,0.112) (6.552,0.174)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(4.615,0.764) (4.677,0.850)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.687,0.391) (4.842,0.631) (4.991,0.841) (5.139,1.033) (5.290,1.208)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.771,0.341) (5.048,0.272) (5.200,0.221) (5.352,0.161) (5.657,0.019) (5.973,-0.159)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.959,0.274) (5.147,0.568) (5.322,0.815) (5.511,1.050) (5.693,1.247)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.567,0.633) (4.778,0.618) (4.981,0.584) (5.210,0.526) (5.438,0.448) (5.666,0.351) (5.895,0.237) (6.149,0.093) (6.397,-0.064)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.269,0.181) (5.452,0.468) (5.640,0.733) (5.829,0.965) (6.005,1.151)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.688,0.863) (4.889,0.853) (5.118,0.820) (5.346,0.765) (5.575,0.689) (5.803,0.594) (6.057,0.470) (6.311,0.326) (6.552,0.174)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.550,0.005) (5.716,0.274) (5.891,0.529) (6.067,0.753) (6.236,0.942)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.954,1.069) (5.127,1.053) (5.305,1.023) (5.483,0.979) (5.686,0.914) (5.889,0.835) (6.092,0.741) (6.295,0.634) (6.507,0.510)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.867,-0.138) (6.007,0.090) (6.142,0.292) (6.290,0.492) (6.429,0.658)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.368,1.227) (5.569,1.184) (5.797,1.115) (6.025,1.027) (6.250,0.923)};
+    \draw[maincolor!55,very thin] plot coordinates {(6.295,-0.124) (6.433,0.085) (6.561,0.260)};
+    \fill (0.300,0.000) circle (1.3pt);
+    \fill (5.905,0.547) circle (1.3pt) node[above right=-2pt] {\small$p$};
+    \node[] at (0.950,0.850) {$U$};
+    \node[] at (5.822,-0.589) {$W$};
+    \node[right] at (8.011,0.442) {$S$};
+    \draw[->] (1.3,1) to[bend left=22] node[above] {$\sigma$} (3.7,1.05);
 \end{tikzpicture}
+
+\nopagebreak\small Uma parametrização $\sigma$ leva o aberto $U$ do plano, com a sua malha, na vizinhança coordenada $W$ de $p$ em $S$.
 \end{center}
 
 \begin{exem} Um plano $P$ em $\mathbb{R}^3$ é o exemplo mais simples de uma superfície regular. Seja $p$ um ponto no plano e $\{a, b\}$ uma base ortonormal de vetores paralelos a ele. A aplicação $\sigma: \mathbb{R}^2 \to P$ dada por
 $$\sigma(u,v) = p + ua + vb$$
-é uma parametrização que cobre todo o plano. Vejamos que satisfaz as condições: 
+é uma parametrização que cobre todo o plano. As três condições são satisfeitas: 
 \begin{enumerate}
-    \item A aplicação $\sigma$ é claramente suave.
+    \item A aplicação $\sigma$ é suave, pois as suas coordenadas são polinômios de grau $1$.
     
     \item Dado um ponto arbitrário $x$ no plano, a função inversa $\sigma^{-1}:P\to \R^2$ é obtida a partir da projeção do vetor $x-p$ em cada um dos vetores $a$, $b$ e pode ser escrita como
 \begin{equation*}
@@ -118,44 +116,32 @@ $$\sigma(u,v) = p + ua + vb$$
 Para obter um homeomorfismo, restringimos o domínio. Se tomarmos $U = \{(u,v) \in \mathbb{R}^2 \mid 0 < v < 2\pi\}$, a aplicação $\sigma|_U$ é um homeomorfismo, mas sua imagem não cobre todo o cilindro $S$ (exclui a reta $\{(1,0,z)\}$). Para cobrir todo o cilindro, precisamos de um atlas com pelo menos mais uma parametrização, por exemplo, $\sigma|_{\tilde{U}}$, onde $\tilde{U} = \{(u,v) \in \mathbb{R}^2 \mid -\pi < v < \pi\}$. Juntas, as imagens de $\sigma|_U$ e $\sigma|_{\tilde{U}}$ cobrem todo o cilindro, mostrando que ele é uma superfície regular.
 \begin{center}
     \begin{tikzpicture}[line width=0.6pt,>=stealth]
-    \tdplotsetmaincoords{75}{135} % Define o ângulo de visão 3D
-    \begin{scope}[shift={(-1.5,0)}, tdplot_main_coords]
-        % Eixos do R^3
-        %\draw[->] (-2,0,0) -- (2,0,0) node[anchor=north east]{$x$};
-        %\draw[->] (0,-2,0) -- (0,2,0) node[anchor=west]{$y$};
-        %\draw[->] (0,0,-2) -- (0,0,2) node[anchor=south]{$z$};
-
-        % O cone S
-        % Desenhamos elipses para as bordas superior e inferior da interseção
-        \draw[thick] (0,0,1.414) circle (1);
-        \draw[thick] (-.707, .707,-1.414) arc (135:-45:1);
-        \draw[dashed, thick] (-.707, .707,-1.414) arc (135:315:1);
-        % Linhas laterais do cone
-        %\draw[thick] (-1, 0, 1.414) -- (1, 0, -1.414);
-        \draw[thick] (.707, -.707, 1.414) -- (.707, -.707, -1.414);
-        \draw[thick] (-.707, .707, -1.414) -- (-.707, .707, 1.414);
-        \draw[red, dotted, thick] (1, 0, -1.414) -- (1, 0, 1.414);       
+    \tdplotsetmaincoords{75}{135}
+    \begin{scope}[shift={(-1.7,0)}, tdplot_main_coords]
+        \fill[maincolor!10] (.707,-.707,1.414) -- (.707,-.707,-1.414) arc (-45:135:1) -- (-.707,.707,1.414) arc (135:315:1) -- cycle;
+        \fill[maincolor!4] (0,0,1.414) circle (1);
+        \draw[maincolor!45,densely dashed] (-.707,.707,-1.414) arc (135:315:1);
+        \draw[maincolor,thick] (0,0,1.414) circle (1);
+        \draw[maincolor,thick] (-.707,.707,-1.414) arc (135:-45:1);
+        \draw[maincolor,thick] (.707,-.707,1.414) -- (.707,-.707,-1.414);
+        \draw[maincolor,thick] (-.707,.707,-1.414) -- (-.707,.707,1.414);
+        \draw[accentcolor,very thick,densely dotted] (1,0,-1.414) -- (1,0,1.414);
     \end{scope}
-    \begin{scope}[shift={(1.5,0)}, tdplot_main_coords]
-        % Eixos do R^3
-        %\draw[->] (-2,0,0) -- (2,0,0) node[anchor=north east]{$x$};
-        %\draw[->] (0,-2,0) -- (0,2,0) node[anchor=west]{$y$};
-        %\draw[->] (0,0,-2) -- (0,0,2) node[anchor=south]{$z$};
-
-        % O cone S
-        % Desenhamos elipses para as bordas superior e inferior da interseção
-        \draw[thick] (0,0,1.414) circle (1);
-        \draw[thick] (-.707, .707,-1.414) arc (135:-45:1);
-        \draw[dashed, thick] (-.707, .707,-1.414) arc (135:315:1);
-        % Linhas laterais do cone
-        %\draw[thick] (-1, 0, 1.414) -- (1, 0, -1.414);
-        \draw[thick] (.707, -.707, 1.414) -- (.707, -.707, -1.414);
-        \draw[thick] (-.707, .707, -1.414) -- (-.707, .707, 1.414);
-        \draw[red, dotted, thick] (-1, 0, -1.414) -- (-1, 0, 1.414);       
+    \begin{scope}[shift={(1.7,0)}, tdplot_main_coords]
+        \fill[maincolor!10] (.707,-.707,1.414) -- (.707,-.707,-1.414) arc (-45:135:1) -- (-.707,.707,1.414) arc (135:315:1) -- cycle;
+        \fill[maincolor!4] (0,0,1.414) circle (1);
+        \draw[accentcolor!60,very thick,densely dotted] (-1,0,-1.414) -- (-1,0,1.414);
+        \draw[maincolor!45,densely dashed] (-.707,.707,-1.414) arc (135:315:1);
+        \draw[maincolor,thick] (0,0,1.414) circle (1);
+        \draw[maincolor,thick] (-.707,.707,-1.414) arc (135:-45:1);
+        \draw[maincolor,thick] (.707,-.707,1.414) -- (.707,-.707,-1.414);
+        \draw[maincolor,thick] (-.707,.707,-1.414) -- (-.707,.707,1.414);
     \end{scope}
-    \node at (-1.5,2) {$\sigma|_U$};
-    \node at (1.5,2) {$\sigma|_{\tilde U}$};
+    \node at (-1.7,2) {$\sigma|_U$};
+    \node at (1.7,2) {$\sigma|_{\tilde U}$};
 \end{tikzpicture}
+
+\nopagebreak\small O cilindro coberto por duas parametrizações. Cada uma deixa de fora a reta pontilhada.
 \end{center}
 \end{exem}
 
@@ -350,7 +336,7 @@ Para obter um homeomorfismo, restringimos o domínio. Se tomarmos $U = \{(u,v) \
 \begin{exem}
 A \textbf{esfera unitária}\index{Esfera unitária} $S^2 = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2+z^2=1\}$ é uma superfície regular. No entanto, ela não pode ser coberta por uma única parametrização regular. 
 
-Uma abordagem clássica e direta para construir um atlas é parametrizar a esfera como união de gráficos locais. Projetando $S^2$ nos planos coordenados, obtemos seis vizinhanças naturais (os seis hemisférios abertos). O domínio comum para essas parametrizações é o disco aberto unitário $U = \{(u,v) \in \mathbb{R}^2 \mid u^2 + v^2 < 1\}$. As seis cartas são definidas por:
+Uma maneira de construir um atlas é ver a esfera como união de gráficos. Projetando $S^2$ nos planos coordenados, obtemos seis hemisférios abertos. O domínio de todas as parametrizações é o disco aberto unitário $U = \{(u,v) \in \mathbb{R}^2 \mid u^2 + v^2 < 1\}$. As seis cartas são definidas por:
 
 \begin{itemize}
     \item Hemisférios superior e inferior ($z > 0$ e $z < 0$):
@@ -363,47 +349,40 @@ Uma abordagem clássica e direta para construir um atlas é parametrizar a esfer
 
 Como cada componente é suave no disco $U$ e constitui o gráfico de uma função escalar, estas aplicações são parametrizações regulares. Como todo ponto $p \in S^2$ possui pelo menos uma coordenada não nula, estas seis cartas cobrem a esfera inteira.
 
-Embora o atlas dos hemisférios seja intuitivo, podemos otimizar a cobertura de $S^2$. Uma forma de construir um atlas com apenas duas cartas é usar a \textbf{projeção estereográfica}\index{Projeção!estereográfica}. A projeção a partir do polo norte $N=(0,0,1)$ define uma parametrização regular $\sigma_N$ entre o plano $\mathbb{R}^2$ e $S^2 - \{(0,0,1)\}$. Adicionando uma segunda projeção $\sigma_S$, a partir do polo sul, cobrimos toda a esfera.
+É possível construir um atlas com apenas duas cartas, usando a \textbf{projeção estereográfica}\index{Projeção!estereográfica}. A projeção a partir do polo norte $N=(0,0,1)$ define uma parametrização regular $\sigma_N$ entre o plano $\mathbb{R}^2$ e $S^2 - \{(0,0,1)\}$. Adicionando uma segunda projeção $\sigma_S$, a partir do polo sul, cobrimos toda a esfera.
 
 \begin{center}
-\begin{tikzpicture}[scale=1.5]
-    \tdplotsetmaincoords{75}{135}
-    \begin{scope}[shift={(0,0)}, tdplot_main_coords, line width=0.6pt,>=stealth]
-        % Eixos do R^3
-        \draw[->] (-1.5,0,0) -- (2,0,0) node[anchor=north east]{$x$};
-        \draw[->] (0,-2,0) -- (0,2,0) node[anchor=west]{$y$};
-        \draw[->] (0,0,-1.2) -- (0,0,1.5) node[right]{$z$};
-
-        \draw[domain=0:2*pi, samples=50, thick] plot ({(1*cos(\x r)*cos(-45)}, {(1*cos(\x r)*sin(-45)}, {sin(\x r)});
-
-        % O cone S (Aqui o comentário original do seu código indica cone, mas o traçado é da esfera)
-        \draw[thick] ({-.707*1}, {.707*1},0) arc (135:-45:1); 
-        \draw[dashed, thick] ({-.707*1}, {.707*1},0) arc (135:315:1);
-        
-        \coordinate (p) at ({(1*cos(45)*cos(70)}, {(1*cos(45)*sin(70)}, {sin(45)});     
-        \coordinate (q) at ({(1*cos(45)*cos(70)/(1-sin(45))}, {(1*cos(45)*sin(70)/(1-sin(45)}, 0);
-
-        \coordinate (p1) at ({(1*cos(-30)*cos(30)}, {(1*cos(-30)*sin(30)}, {sin(-30)});     
-        \coordinate (q1) at ({(1*cos(-30)*cos(30)/(1-sin(-30))}, {(1*cos(-30)*sin(30)/(1-sin(-30)}, 0);
-
-        \draw[dashed,red] (0,0,1) to (p);
-        \draw[red] (p) to (q);
-        \draw[dashed,red] (0,0,1) to (p1);
-        
-        \fill (p) circle (1.0pt); 
-        \fill (q) circle (1.0pt);
-        \fill (p1) circle (1.0pt); 
-        \fill (q1) circle (1.0pt);
-        \fill (0, 0, 1) circle (1.5pt) node[above left] {$N$};
-    \end{scope}
+\begin{tikzpicture}[scale=1.75,line width=0.6pt,line join=round]
+    % parte da esfera abaixo do plano
+    \fill[maincolor!10] (0,0) circle (1);
+    \draw[maincolor!55,densely dashed] (-1,0) arc (180:360:1);
+    \draw[accentcolor!60,densely dashed] (-0.606,-0.632) -- (-0.426,-0.166);
+    \fill[maincolor!60] (-0.606,-0.632) circle (.9pt) node[left,black] {\small$p'$};
+    % plano z=0
+    \draw[accentcolor!60,fill=accentcolor,fill opacity=.12] (-2.75,-.8) -- (1.95,-.8) -- (2.75,.8) -- (-1.95,.8) -- cycle;
+    \node[accentcolor] at (-2.2,-.63) {\small$z=0$};
+    % parte acima do plano
+    \fill[maincolor!14] (-1,0) arc (180:0:1) arc (0:-180:1 and .35) -- cycle;
+    \draw[maincolor!45,densely dashed] (1,0) arc (0:180:1 and .35);
+    \draw[maincolor] (-1,0) arc (180:360:1 and .35);
+    \draw[maincolor,thick] (-1,0) arc (180:0:1);
+    \draw[accentcolor!80,densely dashed] (0.000,0.937) -- (-0.426,-0.166);
+    \draw[accentcolor!80,densely dashed] (0.000,0.937) -- (0.561,0.292);
+    \draw[accentcolor,thick] (0.561,0.292) -- (1.232,-0.479);
+    \fill (-0.426,-0.166) circle (.9pt) node[right] {\small$\pi_N(p')$};
+    \fill (0.561,0.292) circle (.9pt) node[right] {\small$p$};
+    \fill (1.232,-0.479) circle (.9pt) node[right] {\small$\pi_N(p)$};
+    \fill (0.000,0.937) circle (1.1pt) node[above] {$N$};
 \end{tikzpicture}
+
+\nopagebreak\small Projeção estereográfica a partir do polo norte: cada ponto da esfera é levado ao ponto em que a reta por $N$ corta o plano $z=0$.
 \end{center}
 % Outra parametrização comum é a de coordenadas esféricas: 
 % \[ \sigma(\theta, \phi) = (\cos \theta \cos\phi, \cos \theta \sen\phi, \sen \theta) \] 
 % Para que esta parametrização seja regular, restringimos o domínio a $U = \{(\theta, \phi) \mid -\pi/2 < \theta < \pi/2, \; 0 < \phi < 2\pi\}$. Neste domínio, $\sigma$ é um homeomorfismo sobre sua imagem e o produto vetorial $\sigma_\theta \times \sigma_\phi$ tem norma $|\cos\theta|$, que é não nula em $U$. Para cobrir toda a esfera, necessitamos de pelo menos mais uma parametrização.
 \end{exem}
 
-Para a análise do próximo exemplo, recorreremos a algumas propriedades topológicas fundamentais de conjuntos em espaços euclidianos.
+O próximo exemplo usa a noção de conjunto conexo.
 
 \begin{defic}[Conexidade por caminhos]\index{Conjunto!conexo por caminhos}
 Um subconjunto $A \subset \R^n$ é \textbf{conexo por caminhos} se, para quaisquer dois pontos $p, q \in A$, existe um caminho contínuo $\gamma: [a, b] \to A$ tal que $\gamma(a) = p$ e $\gamma(b) = q$.
@@ -413,13 +392,13 @@ Um subconjunto $A \subset \R^n$ é \textbf{conexo por caminhos} se, para quaisqu
 Um subconjunto $A \subset \R^n$ é \textbf{conexo} se, dados conjuntos abertos $U, V \subset \R^n$ tais que $A \subset U \cup V$ e $A \cap U \cap V = \emptyset$, tivermos $A \cap U = \emptyset$ ou $A \cap V = \emptyset$.
 \end{defic}
 
-Todo conjunto conexo por caminhos é conexo. A recíproca, no entanto, não é verdadeira em geral. A importância da conexidade para o estudo de superfícies baseia-se no fato de ser um invariante topológico, conforme assegura o próximo resultado.
+Todo conjunto conexo por caminhos é conexo. A recíproca, no entanto, não é verdadeira em geral. A conexidade é preservada por aplicações contínuas e, em particular, por homeomorfismos.
 
 \begin{prop}[Invariância Topológica da Conexidade -- \emph{Análise no $\R^n$}]
 Seja $F: A \subset \R^n \to \R^m$ uma aplicação contínua. Se $A$ é um conjunto conexo (respectivamente, conexo por caminhos), então a sua imagem $F(A)$ é conexa (respectivamente, conexa por caminhos).
 \end{prop}
 
-\begin{exem}O \textbf{cone}\index{Cone} $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=z^2\}$ não é uma superfície regular devido ao seu vértice na origem. Vejamos que qualquer vizinhança do vértice não é homeomorfa a um disco aberto em $\mathbb{R}^2$.
+\begin{exem}O \textbf{cone}\index{Cone} $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=z^2\}$ não é uma superfície regular, por causa do vértice na origem. A ideia é que retirar o vértice separa o cone em duas partes, e retirar um ponto não separa um disco.
 
 Suponha, por absurdo, que o cone seja uma superfície. Então, deve existir uma vizinhança $W \subset S$ contendo o vértice $p$, um aberto $U \subset \mathbb{R}^2$ e um homeomorfismo $\sigma: U \to W$.
 Se $\sigma: U \to W$ é um homeomorfismo, então a aplicação restrita $\sigma|_{U - \{a\}}: U - \{a\} \to W - \{p\}$ também é um homeomorfismo, onde $a = \sigma^{-1}(p)$ é o ponto em $U$ que corresponde ao vértice.
@@ -432,67 +411,38 @@ Como um homeomorfismo preserva conexidade por caminhos, temos uma contradição.
 
 \begin{center}
     \begin{tikzpicture}[scale=0.9, line width=0.6pt,>=stealth]
-
-    \begin{scope}[shift={(-5,0)}]
-        % Eixos do R^2
+    \begin{scope}[shift={(-4.2,0)}]
+        \fill[maincolor!10] (0,0) circle (1.3);
         \draw[->] (-2,-1) -- (2,-1) node[right] {$u$};
         \draw[->] (-1,-2) -- (-1,2) node[above] {$v$};
-
-        % O aberto U (disco)
-        \draw[dashed, thick] (0,0) circle (1.3);
-        \node at (1.5, 1.5) {$U-\{a\}$};
-        
-        % O ponto 'a' no centro
-        \fill[fill=white, draw=black] (0,0) circle (2pt) node[below left] {$a$};
-
-        % Caminho contínuo entre p1 e p2 que não passa por 'a'
-        \draw[red, thick] (0.5, .7) to[out=270, in=30] (-0.6, -0.9);\
-        % Dois pontos p1 e p2 em U \ {a}
-        \fill (0.5, .7) circle (1.5pt) node[above] {};
-        \fill (-0.6, -0.9) circle (1.5pt) node[below] {};
-        
-        
+        \draw[maincolor,thick,densely dashed] (0,0) circle (1.3);
+        \node at (1.6,1.4) {$U-\{a\}$};
+        \draw[accentcolor,thick] (0.5,.7) to[out=270,in=30] (-0.6,-0.85);
+        \draw[fill=white] (0,0) circle (2pt) node[below left] {$a$};
+        \fill (0.5,.7) circle (1.5pt);
+        \fill (-0.6,-0.85) circle (1.5pt);
     \end{scope}
-
-    % ===================================================================
-    % 2. CENA DA DIREITA: A IMAGEM no R^3
-    % ===================================================================
-    \tdplotsetmaincoords{75}{135} % Define o ângulo de visão 3D
-    \begin{scope}[shift={(3.5,0)}, tdplot_main_coords]
-        % Eixos do R^3
-        %\draw[->] (-2,0,0) -- (2,0,0) node[anchor=north east]{$x$};
-        %\draw[->] (0,-2,0) -- (0,2,0) node[anchor=west]{$y$};
-        %\draw[->] (0,0,-2) -- (0,0,2) node[anchor=south]{$z$};
-
-        % O cone S
-        % Desenhamos elipses para as bordas superior e inferior da interseção
-        \draw[thick] (0,0,1.414) circle (1);
-        \draw[thick] (-.707, .707,-1.414) arc (135:-45:1);
-        \draw[dashed, thick] (-.707, .707,-1.414) arc (135:315:1);
-        % Linhas laterais do cone
-        %\draw[thick] (-1, 0, 1.414) -- (1, 0, -1.414);
-        \draw[thick] (.707, -.707, 1.414) -- (-.707, .707, -1.414);
-        \draw[thick] (.707, -.707, -1.414) -- (-.707, .707, 1.414);
-        %\draw[thick] (0, 1, 1.414) -- (0, -1, -1.414);
-        %\draw[thick] (0, -1, 1.414) -- (0, 1, -1.414);
-        \node at (1.5,-1.5,1.5) {$W-\{p\}$};
-
-        \draw[red, thick] (0.8, .4, -.7) to[out=0, in=290] (0,0,0);
-        \draw[red, thick] (0,0,0) to[out=100, in=200] (0, 0.4, 1);
-        % O vértice v
-        \fill[fill=white, draw=black] (0,0) circle (2pt) node[left] {$p$};
-        
-        % Pontos correspondentes a p1 e p2
-        \fill (0, 0.4, 1) circle (1.5pt) node[right] {}; % Folha superior
-        \fill (0.8, .4, -.7) circle (1.5pt) node[left] {}; % Folha inferior
-        
+    \tdplotsetmaincoords{75}{135}
+    \begin{scope}[shift={(3,0)}, tdplot_main_coords]
+        \fill[maincolor!10] (0,0,0) -- (-.707,.707,1.414) arc (135:-45:1) -- cycle;
+        \fill[maincolor!4] (0,0,1.414) circle (1);
+        \fill[maincolor!10] (0,0,0) -- (-.707,.707,-1.414) arc (135:-45:1) -- cycle;
+        \draw[maincolor!45,densely dashed] (-.707,.707,-1.414) arc (135:315:1);
+        \draw[maincolor,thick] (0,0,1.414) circle (1);
+        \draw[maincolor,thick] (-.707,.707,-1.414) arc (135:-45:1);
+        \draw[maincolor,thick] (.707,-.707,1.414) -- (-.707,.707,-1.414);
+        \draw[maincolor,thick] (.707,-.707,-1.414) -- (-.707,.707,1.414);
+        \node at (1.7,-1.5,1.4) {$W-\{p\}$};
+        \draw[accentcolor,thick] (0.8,.4,-1.15) to[out=80,in=290] (0,0,0);
+        \draw[accentcolor,thick] (0,0,0) to[out=70,in=250] (0.35,0.55,1.05);
+        \draw[fill=white] (0,0,0) circle (2pt) node[left=2pt] {$p$};
+        \fill (0.35,0.55,1.05) circle (1.5pt);
+        \fill (0.8,.4,-1.15) circle (1.5pt);
     \end{scope}
-    \draw[->, thick] (-2, 0) 
-        to[out=20, in=160] (1.5,0); 
-        %node[midway, above=2mm] {$\sigma$};
-
-    
+    \draw[->,thick] (-1.6,0) to[out=20,in=160] node[above] {$\sigma$} (1.2,0);
 \end{tikzpicture}
+
+\nopagebreak\small Sem o ponto $a$, o disco continua conexo. Sem o vértice $p$, a vizinhança do cone se separa em duas partes: todo caminho entre as folhas passa por $p$.
 \end{center}
 
 No entanto, se removermos o vértice, o conjunto $S - \{(0,0,0)\}$ é uma superfície regular. Podemos cobri-lo com um atlas de duas parametrizações, uma para a folha superior ($z>0$) e outra para a inferior ($z<0$):
@@ -501,7 +451,7 @@ No entanto, se removermos o vértice, o conjunto $S - \{(0,0,0)\}$ é uma superf
 
 \section{Mudança de parâmetros}
 
-Seja $S$ uma superfície regular. É comum que um mesmo ponto $p \in S$ pertença a duas vizinhanças coordenadas distintas, digamos $W = \sigma(U)$ e $\tilde{W} = \tilde{\sigma}(\tilde{U})$, dadas por parametrizações regulares $\sigma$ e $\tilde{\sigma}$. Se a interseção $W \cap \tilde{W}$ for não vazia, os conjuntos $\sigma^{-1}(W \cap \tilde{W}) \subset U$ e $\tilde{\sigma}^{-1}(W \cap \tilde{W}) \subset \tilde{U}$ são abertos em $\mathbb{R}^2$, pois as parametrizações são contínuas. Neste caso, definimos o mapa de \textbf{mudança de parâmetros}\index{Mudança de parâmetros} como a aplicação
+Um mesmo ponto $p$ de uma superfície regular $S$ pode pertencer a duas vizinhanças coordenadas distintas, digamos $W = \sigma(U)$ e $\tilde{W} = \tilde{\sigma}(\tilde{U})$, dadas por parametrizações regulares $\sigma$ e $\tilde{\sigma}$. Se a interseção $W \cap \tilde{W}$ for não vazia, os conjuntos $\sigma^{-1}(W \cap \tilde{W}) \subset U$ e $\tilde{\sigma}^{-1}(W \cap \tilde{W}) \subset \tilde{U}$ são abertos em $\mathbb{R}^2$, pois as parametrizações são contínuas. Neste caso, definimos o mapa de \textbf{mudança de parâmetros}\index{Mudança de parâmetros} como a aplicação
 \[ \Phi = \sigma^{-1} \circ \tilde{\sigma}: \tilde{\sigma}^{-1}(W \cap \tilde{W}) \longrightarrow \sigma^{-1}(W \cap \tilde{W}). \]
 
 %Podemos perceber que um ponto $p$ de uma superfície regular pode pertencer à imagem de duas parametrizações regulares distintas, $\sigma: U \rightarrow W$ e $\tilde{\sigma}: \tilde{U} \rightarrow \tilde{W}$. Na região de interseção, elas estão relacionadas pelo mapa de mudança de parâmetros. 
@@ -513,80 +463,82 @@ Seja $S$ uma superfície regular. É comum que um mesmo ponto $p \in S$ pertenç
 \tdplotsetmaincoords{70}{125}
 
 \begin{center}
-\begin{tikzpicture}[scale=1.2]
-    \begin{scope}
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$u$} ;
-
-        \draw[->, looseness=.7] (1,1.7) to[bend left] node[midway,above] {$\sigma$}(2.7,4);
-        \draw[->] (6,.7) to node[midway,above] {$\Phi =\sigma^{-1}\circ\tilde\sigma$} (3,.7);
-    \end{scope}
-    %\draw [fill=gray,opacity=1,fill opacity=0.5] (1,.5) circle (.8);
-    %\draw [fill=gray!40, draw=black, thick]
-% (0.5,0.3) .. controls (0.2,1) and (0.8,1.8) .. (1.5,2)
-% .. controls (2,1.8) and (2.5,1) .. (2,0.5)
-% .. controls (1.5,0) and (0.8,0) .. (0.5,0.3);
-
-    \draw [fill=gray,opacity=1,fill opacity=0.5]
-    (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-    \draw[fill=gray,opacity=1,fill opacity=0.5] (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1,.4) and (1,.9) .. (1.27,1.31) -- cycle;
-    \node at (1.8,1.5) {$U$};
-    %\filldraw (1,1) circle (1pt) node[right] {$(u_0,v_0)$};
-    \end{scope}
-    
-    \begin{scope}[shift={(6.5,0)}]
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$\tilde v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$\tilde u$} ;
-
-        \draw[->, looseness=.7] (1,1.7) to[bend right] node[midway,above] {$\tilde \sigma$}(-1,4);
-    \end{scope}
-    %\draw [fill=gray,opacity=1,fill opacity=0.5] (1,.5) circle (.8);
-    %\draw [fill=gray!40, draw=black, thick]
-% (0.5,0.3) .. controls (0.2,1) and (0.8,1.8) .. (1.5,2)
-% .. controls (2,1.8) and (2.5,1) .. (2,0.5)
-% .. controls (1.5,0) and (0.8,0) .. (0.5,0.3);
-
-    \begin{scope}[shift={(1,1.5)}, rotate=230]
-        \draw [fill=gray,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-    
-        \draw [fill=gray,opacity=1,fill opacity=0.5] (0.15,0.13) .. controls (.4,.4) and (1.1,.6) ..(1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) -- cycle;
-    \end{scope}
-
-    \node at (1.4,1.5) {$\tilde U$};
-    %\filldraw (1,1) circle (1pt) node[right] {$(u_0,v_0)$};
-    
-    \end{scope}
-
-\begin{scope}[shift={(4,4)}, scale=1, tdplot_main_coords]
-    \draw[thick,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[above] {$S$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  %\draw [fill=gray,opacity=1,fill opacity=0.5] (0,0,0) circle (1);
-  \begin{scope}[shift={(1.2,.7)}, scale=1.3, rotate=200]
-      \draw [fill=gray,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  \begin{scope}[shift={(-1.2,-.2)}, scale=1.3, rotate=0]
-      \draw [fill=gray,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  %\draw [fill=black!30] plot [smooth cycle] coordinates {  (-1,-.6)(-.6,.5)(1,1)(.5,-.4)};
- % \filldraw (0,0,0) circle (1pt) node[right] {$p$};
-  \node at (1.2,-.4) {\small$W$};
-  \node at (-1,.8) {\small$\tilde W$};
-\end{scope}
+\begin{tikzpicture}[>=stealth,line width=0.6pt,line join=round,scale=.95]
+    \draw[->] (-0.95,-1.10) -- (1.70,-1.10) node[below] {$u$};
+    \draw[->] (-0.70,-1.35) -- (-0.70,1.25) node[left] {$v$};
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(1.314,0.000) (1.258,0.122) (1.181,0.226) (1.093,0.313) (0.961,0.414) (0.685,0.604) (0.558,0.677) (0.413,0.730) (0.308,0.745) (0.254,0.745) (0.146,0.729) (0.093,0.714) (-0.008,0.670) (-0.146,0.575) (-0.265,0.455) (-0.365,0.313) (-0.419,0.207) (-0.459,0.091) (-0.472,0.031) (-0.480,-0.094) (-0.463,-0.218) (-0.444,-0.277) (-0.384,-0.387) (-0.299,-0.478) (-0.249,-0.515) (-0.139,-0.569) (-0.082,-0.586) (0.032,-0.604) (0.139,-0.606) (0.368,-0.596) (0.453,-0.603) (0.703,-0.642) (0.825,-0.645) (0.954,-0.627) (1.080,-0.580) (1.139,-0.545) (1.192,-0.502) (1.239,-0.452) (1.278,-0.396) (1.308,-0.334) (1.328,-0.269) (1.339,-0.202) (1.339,-0.134) (1.331,-0.066) (1.314,-0.000)} -- cycle;
+    \draw[draw=none,fill=maincolor,fill opacity=.22] plot coordinates {(0.645,0.630) (1.005,0.383) (1.138,0.272) (1.221,0.177) (1.258,0.122) (1.314,0.000) (1.331,-0.066) (1.339,-0.134) (1.339,-0.202) (1.328,-0.269) (1.308,-0.334) (1.278,-0.396) (1.239,-0.452) (1.192,-0.502) (1.139,-0.545) (1.080,-0.580) (0.954,-0.627) (0.825,-0.645) (0.747,-0.645) (0.736,-0.632) (0.680,-0.544) (0.637,-0.453) (0.590,-0.314) (0.526,-0.075) (0.503,0.031) (0.489,0.147) (0.489,0.271) (0.497,0.335) (0.533,0.461) (0.562,0.521) (0.598,0.577) (0.645,0.630)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(-0.360,-0.416) (-0.360,0.321)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.100,-0.580) (-0.100,0.611)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.160,-0.605) (0.160,0.732)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.420,-0.599) (0.420,0.728)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.328,-0.450) (1.240,-0.450)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.680,-0.639) (0.680,0.607)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.468,-0.190) (1.339,-0.190)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.940,-0.630) (0.940,0.429)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.463,0.070) (1.285,0.070)};
+    \draw[maincolor!55,very thin] plot coordinates {(1.200,-0.494) (1.200,0.203)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.354,0.330) (1.072,0.330)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.127,0.590) (0.706,0.590)};
+    \draw[->] (5.85,-1.10) -- (8.50,-1.10) node[below] {$\tilde u$};
+    \draw[->] (6.10,-1.35) -- (6.10,1.25) node[left] {$\tilde v$};
+    \draw[accentcolor!80!maincolor,semithick,fill=accentcolor,fill opacity=.1] plot coordinates {(7.902,0.476) (7.853,0.515) (7.746,0.573) (7.690,0.592) (7.578,0.612) (7.471,0.614) (7.242,0.606) (7.012,0.626) (6.900,0.626) (6.777,0.608) (6.712,0.589) (6.582,0.528) (6.520,0.486) (6.462,0.437) (6.410,0.381) (6.365,0.320) (6.329,0.255) (6.303,0.188) (6.286,0.120) (6.280,0.053) (6.284,-0.012) (6.298,-0.075) (6.320,-0.133) (6.349,-0.188) (6.383,-0.237) (6.465,-0.323) (6.555,-0.394) (6.645,-0.453) (6.950,-0.632) (7.095,-0.698) (7.253,-0.740) (7.360,-0.750) (7.413,-0.748) (7.465,-0.741) (7.563,-0.716) (7.608,-0.697) (7.692,-0.649) (7.768,-0.591) (7.836,-0.524) (7.898,-0.449) (7.956,-0.366) (8.007,-0.273) (8.048,-0.168) (8.074,-0.052) (8.079,0.010) (8.074,0.137) (8.061,0.200) (8.016,0.323) (7.984,0.379) (7.902,0.476)} -- cycle;
+    \draw[draw=none,fill=maincolor,fill opacity=.22] plot coordinates {(6.287,0.124) (6.620,0.196) (6.724,0.212) (6.838,0.221) (6.959,0.215) (7.020,0.203) (7.142,0.158) (7.199,0.124) (7.251,0.083) (7.299,0.034) (7.340,-0.022) (7.374,-0.082) (7.400,-0.147) (7.417,-0.214) (7.426,-0.283) (7.425,-0.351) (7.416,-0.417) (7.399,-0.479) (7.345,-0.592) (7.270,-0.685) (7.216,-0.733) (7.199,-0.730) (7.095,-0.698) (6.950,-0.632) (6.600,-0.425) (6.465,-0.323) (6.383,-0.237) (6.349,-0.188) (6.320,-0.133) (6.298,-0.075) (6.284,-0.012) (6.280,0.053) (6.287,0.124)} -- cycle;
+    \draw[accentcolor!75,very thin] plot coordinates {(6.540,-0.383) (6.540,0.500)};
+    \draw[accentcolor!75,very thin] plot coordinates {(7.006,-0.660) (7.675,-0.660)};
+    \draw[accentcolor!75,very thin] plot coordinates {(6.800,-0.547) (6.800,0.613)};
+    \draw[accentcolor!75,very thin] plot coordinates {(6.564,-0.400) (7.933,-0.400)};
+    \draw[accentcolor!75,very thin] plot coordinates {(7.060,-0.684) (7.060,0.622)};
+    \draw[accentcolor!75,very thin] plot coordinates {(6.323,-0.140) (8.055,-0.140)};
+    \draw[accentcolor!75,very thin] plot coordinates {(7.320,-0.748) (7.320,0.607)};
+    \draw[accentcolor!75,very thin] plot coordinates {(6.286,0.120) (8.075,0.120)};
+    \draw[accentcolor!75,very thin] plot coordinates {(7.580,-0.708) (7.580,0.611)};
+    \draw[accentcolor!75,very thin] plot coordinates {(6.409,0.380) (7.983,0.380)};
+    \draw[accentcolor!75,very thin] plot coordinates {(7.840,-0.519) (7.840,0.524)};
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(0.496,2.696) (0.636,2.743) (0.776,2.780) (0.915,2.808) (1.055,2.826) (1.195,2.836) (1.335,2.838) (1.474,2.831) (1.754,2.793) (2.033,2.726) (2.313,2.632) (2.453,2.575) (2.732,2.443) (3.012,2.289) (3.291,2.116) (3.571,1.924) (3.850,1.717) (4.130,1.497) (4.549,1.146) (4.698,1.501) (4.846,1.833) (5.069,2.288) (5.218,2.563) (5.366,2.816) (5.515,3.045) (5.664,3.252) (5.812,3.436) (5.961,3.597) (6.035,3.669) (6.184,3.796) (6.332,3.900) (6.407,3.944) (6.555,4.014) (6.704,4.061) (6.145,4.524) (5.865,4.738) (5.586,4.937) (5.306,5.120) (5.027,5.284) (4.747,5.427) (4.608,5.490) (4.328,5.598) (4.188,5.642) (3.909,5.709) (3.769,5.731) (3.490,5.753) (3.350,5.751) (3.210,5.742) (3.070,5.723) (2.931,5.695) (2.791,5.658) (2.651,5.611) (2.502,5.493) (2.280,5.293) (2.131,5.144) (1.982,4.983) (1.759,4.718) (1.462,4.322) (1.239,3.993) (1.091,3.758) (0.793,3.251) (0.496,2.696)} -- cycle;
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(4.220,4.231) (4.230,4.299) (4.230,4.367) (4.222,4.432) (4.183,4.555) (4.156,4.611) (4.094,4.712) (3.884,4.981) (3.787,5.079) (3.707,5.139) (3.660,5.166) (3.553,5.209) (3.493,5.226) (3.361,5.244) (3.290,5.246) (3.144,5.235) (3.069,5.223) (2.920,5.185) (2.699,5.102) (2.486,4.990) (2.286,4.855) (2.165,4.753) (2.111,4.700) (2.022,4.591) (1.989,4.538) (1.964,4.486) (1.950,4.436) (1.945,4.390) (1.952,4.347) (1.968,4.308) (1.995,4.273) (2.032,4.243) (2.128,4.196) (2.185,4.180) (2.309,4.157) (2.612,4.128) (2.716,4.110) (2.861,4.059) (3.086,3.951) (3.229,3.893) (3.394,3.849) (3.483,3.835) (3.574,3.828) (3.667,3.831) (3.757,3.842) (3.845,3.864) (3.926,3.895) (4.001,3.935) (4.067,3.983) (4.122,4.038) (4.166,4.099) (4.199,4.164) (4.220,4.231)} -- cycle;
+    \draw[accentcolor!80!maincolor,semithick,fill=accentcolor,fill opacity=.1] plot coordinates {(5.077,3.554) (5.088,3.623) (5.089,3.694) (5.081,3.764) (5.065,3.833) (5.016,3.964) (4.954,4.081) (4.814,4.319) (4.716,4.552) (4.663,4.658) (4.586,4.767) (4.536,4.820) (4.411,4.919) (4.338,4.961) (4.258,4.996) (4.173,5.024) (4.084,5.044) (3.994,5.054) (3.905,5.055) (3.817,5.047) (3.733,5.030) (3.654,5.005) (3.582,4.974) (3.517,4.936) (3.409,4.849) (3.330,4.752) (3.252,4.604) (3.201,4.461) (3.159,4.319) (3.127,4.168) (3.120,4.060) (3.123,4.004) (3.146,3.891) (3.166,3.834) (3.226,3.723) (3.311,3.620) (3.361,3.572) (3.473,3.485) (3.598,3.409) (3.731,3.343) (3.871,3.286) (4.018,3.237) (4.252,3.181) (4.415,3.163) (4.497,3.163) (4.658,3.182) (4.735,3.203) (4.807,3.233) (4.873,3.270) (4.932,3.315) (4.983,3.366) (5.024,3.424) (5.056,3.487) (5.077,3.554)} -- cycle;
+    \draw[draw=none,fill=maincolor,fill opacity=.22] plot coordinates {(3.822,5.047) (3.941,4.911) (4.094,4.712) (4.156,4.611) (4.205,4.496) (4.230,4.367) (4.230,4.299) (4.220,4.231) (4.199,4.164) (4.166,4.099) (4.122,4.038) (4.067,3.983) (4.001,3.935) (3.926,3.895) (3.845,3.864) (3.757,3.842) (3.667,3.831) (3.574,3.828) (3.483,3.835) (3.309,3.869) (3.136,3.929) (3.123,4.004) (3.121,4.115) (3.146,4.270) (3.234,4.556) (3.274,4.653) (3.330,4.752) (3.409,4.849) (3.517,4.936) (3.582,4.974) (3.654,5.005) (3.733,5.030) (3.822,5.047)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(1.962,4.324) (2.193,4.654) (2.428,4.955)};
+    \draw[maincolor!55,very thin] plot coordinates {(2.167,4.185) (2.361,4.478) (2.551,4.741) (2.741,4.980) (2.923,5.186)};
+    \draw[maincolor!55,very thin] plot coordinates {(2.461,4.142) (2.671,4.461) (2.893,4.767) (3.098,5.019) (3.309,5.246)};
+    \draw[maincolor!55,very thin] plot coordinates {(2.775,4.093) (2.996,4.431) (3.202,4.714) (3.408,4.965) (3.616,5.186)};
+    \draw[maincolor!55,very thin] plot coordinates {(1.978,4.296) (2.184,4.312) (2.423,4.308) (2.631,4.287) (2.870,4.242) (3.108,4.177) (3.346,4.094) (3.585,3.994) (3.847,3.865)};
+    \draw[maincolor!55,very thin] plot coordinates {(3.060,3.963) (3.259,4.275) (3.449,4.544) (3.655,4.803) (3.850,5.019)};
+    \draw[maincolor!55,very thin] plot coordinates {(1.975,4.509) (2.230,4.546) (2.468,4.555) (2.736,4.537) (3.005,4.492) (3.273,4.422) (3.541,4.328) (3.839,4.198) (4.130,4.049)};
+    \draw[maincolor!55,very thin] plot coordinates {(3.376,3.853) (3.537,4.109) (3.711,4.362) (3.886,4.590) (4.046,4.778)};
+    \draw[maincolor!55,very thin] plot coordinates {(2.146,4.734) (2.395,4.770) (2.633,4.779) (2.871,4.764) (3.140,4.722) (3.408,4.655) (3.676,4.563) (3.944,4.450) (4.230,4.307)};
+    \draw[maincolor!55,very thin] plot coordinates {(3.772,3.846) (3.990,4.172) (4.213,4.466)};
+    \draw[maincolor!55,very thin] plot coordinates {(2.441,4.963) (2.619,4.980) (2.828,4.983) (3.036,4.969) (3.245,4.938) (3.453,4.891) (3.692,4.820) (3.900,4.742) (4.142,4.636)};
+    \draw[maincolor!55,very thin] plot coordinates {(2.877,5.171) (3.112,5.164) (3.350,5.133) (3.618,5.074) (3.869,4.997)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.282,4.669) (4.362,4.947)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.126,4.158) (3.508,3.462)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.178,4.387) (4.601,4.747)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.270,4.643) (4.033,3.232)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.121,4.099) (4.736,4.504)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.509,4.931) (4.456,3.163)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.173,3.820) (4.858,4.239)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.816,5.047) (4.788,3.225)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.381,3.555) (5.017,3.961)};
+    \draw[accentcolor!75,very thin] plot coordinates {(4.171,5.025) (5.025,3.425)};
+    \draw[accentcolor!75,very thin] plot coordinates {(3.810,3.310) (5.088,3.641)};
+    \node[] at (1.350,0.950) {$U$};
+    \node[] at (8.300,0.950) {$\tilde U$};
+    \node[] at (2.041,3.619) {$W$};
+    \node[] at (4.035,2.691) {$\tilde W$};
+    \node[right] at (6.704,4.061) {$S$};
+    \draw[->] (.4,1.35) to[bend left=18] node[left] {$\sigma$} (1.75,3.3);
+    \draw[->] (7.2,1.35) to[bend right=18] node[right] {$\tilde\sigma$} (5.55,3.3);
+    \draw[->] (5.6,0) -- node[above] {$\Phi=\sigma^{-1}\circ\tilde\sigma$} (2.3,0);
 \end{tikzpicture}
+
+\nopagebreak\small A mudança de parâmetros $\Phi$ leva a parte escura de $\tilde U$ na parte escura de $U$. As duas correspondem a $W\cap\tilde W$.
 \end{center}
 
 % O próximo resultado depende do Teorema da Função Inversa, cujo enunciado recordamos a seguir.
 % \begin{teo}[Teorema da Função Inversa] Seja $F: U \to \mathbb{R}^n$ um mapa suave definido em um aberto $U \subset \mathbb{R}^n$. Suponha que, em um ponto $x_0 \in U$, a matriz Jacobiana $J(F)$ é invertível. Então, existe um aberto $V \subset \mathbb{R}^n$ contendo $y_0 = F(x_0)$ e um aberto $W' \subset U$ contendo $x_0$ tais que $F: W' \to V$ é um difeomorfismo suave. \end{teo}
 
-Como $\Phi$ é a composição de homeomorfismos, ela é um homeomorfismo entre abertos de $\mathbb{R}^2$. Geometricamente, isso garante a equivalência topológica entre as duas parametrizações.
-
-Para garantir que esta transição preserve a estrutura suave da superfície, precisaremos recorrer a alguns resultados do cálculo em $\mathbb{R}^n$.
+Como $\Phi$ é uma composição de homeomorfismos, ela é um homeomorfismo entre abertos de $\mathbb{R}^2$. Mas será preciso derivar funções definidas em $S$, e o resultado não pode depender da parametrização escolhida. Para isso, $\Phi$ também deve ser suave. A demonstração usa alguns resultados do cálculo em $\mathbb{R}^n$.
 
 \begin{defic}[Matriz Jacobiana]
 Para uma função suave $F: U \subset \R^m \to \R^n$, com $F(x_1, \dots, x_m) = (f_1(x_1, \dots, x_m), \dots, f_n(x_1, \dots, x_m))$, a \textbf{matriz Jacobiana} de $F$ em um ponto $p \in U$ é a matriz $n \times m$ dada por:
@@ -597,7 +549,7 @@ Para uma função suave $F: U \subset \R^m \to \R^n$, com $F(x_1, \dots, x_m) = 
 \frac{\partial f_n}{\partial x_1}(p) & \cdots & \frac{\partial f_n}{\partial x_m}(p) 
 \end{pmatrix} 
 \]
-A matriz Jacobiana nos informa como a função se comporta localmente e é a peça central dos principais teoremas do cálculo em várias variáveis.
+
 \end{defic}
 
 \begin{prop}[Regra da Cadeia -- \emph{Análise no $\R^n$}]
@@ -607,7 +559,7 @@ Sejam $F: U \subset \R^m \to V \subset \R^n$ e $G: V \to \R^p$ aplicações suav
 
 %O conceito de ``equivalência" no mundo das funções suaves é o difeomorfismo.
 
-A Regra da Cadeia permite calcular a derivada de uma composição de funções. Assim, se $F: U\subset \R^m \to V\subset\R^n$ e $G: V \to \R^p$, com ${y} = F({x})$ e ${z} = G({y})$, então %Para encontrar a taxa de variação de uma componente de saída $z_i$ em relação a uma variável de entrada $x_j$, devemos somar as influências de \textbf{todas} as $n$ variáveis intermediárias $y_k$:
+Em coordenadas, se $F: U\subset \R^m \to V\subset\R^n$ e $G: V \to \R^p$, com ${y} = F({x})$ e ${z} = G({y})$, então %Para encontrar a taxa de variação de uma componente de saída $z_i$ em relação a uma variável de entrada $x_j$, devemos somar as influências de \textbf{todas} as $n$ variáveis intermediárias $y_k$:
 \[
 \frac{\partial z_i}{\partial x_j} = \frac{\partial z_i}{\partial y_1}\frac{\partial y_1}{\partial x_j} + \frac{\partial z_i}{\partial y_2}\frac{\partial y_2}{\partial x_j} + \dots + \frac{\partial z_i}{\partial y_n}\frac{\partial y_n}{\partial x_j}.
 %= \sum_{k=1}^{n} \frac{\partial z_i}{\partial y_k} \frac{\partial y_k}{\partial x_j}
@@ -628,7 +580,7 @@ Sejam $U$ e $V$ subconjuntos abertos de $\R^n$ (note que a dimensão é a mesma)
 
 
 
-Para que possamos desenvolver o cálculo diferencial sobre a superfície de maneira consistente, a equivalência topológica não é suficiente. O resultado a seguir garante a suavidade da mudança de parâmetros.
+
 
 %Como $\sigma$ e $\tilde\sigma$ são homeomorfismos, claramente a mudança de parâmetros entre elas é um homeomorfismo. No entanto, usando o Teorema da Função Inversa, podemos verificar que este mapa é, na verdade, um difeomorfismo.
 
@@ -636,7 +588,7 @@ Para que possamos desenvolver o cálculo diferencial sobre a superfície de mane
 %Seja $S$ uma superfície regular. Se $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ são duas parametrizações regulares e suaves cujas imagens se sobrepõem, 
 O mapa de mudança de parâmetros $\Phi = \sigma^{-1} \circ \tilde{\sigma}$ é um difeomorfismo suave. \end{prop}
 \begin{proof}
-A demonstração baseia-se na aplicação do Teorema da Função Inversa para garantir a diferenciabilidade local da projeção das coordenadas. A demonstração completa encontra-se detalhada no Apêndice \ref{ap:mudanca_parametros}.\end{proof}
+A demonstração usa o Teorema da Função Inversa e está no Apêndice \ref{ap:mudanca_parametros}.\end{proof}
 % \begin{proof} 
 % Seja $p$ um ponto na interseção das imagens, ou seja, $p = \sigma(u_0, v_0) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. Denote $\sigma(u,v)=(x(u,v), y(u,v), z(u,v))$. Como $\sigma$ é regular, os vetores $\sigma_u = (x_u, y_u, z_u)$ e $\sigma_v = (x_v, y_v, z_v)$ são linearmente independentes em $(u_0, v_0)$. Isso significa que a matriz Jacobiana de $\sigma$:
 % $$ J(\sigma) = \begin{pmatrix} x_u & x_v \\ y_u & y_v \\ z_u & z_v \end{pmatrix} $$
@@ -653,7 +605,7 @@ A demonstração baseia-se na aplicação do Teorema da Função Inversa para ga
 % é suave, pois $F^{-1}$, $\pi$ e $\tilde{\sigma}$ são suaves. O mesmo argumento prova que $\Phi^{-1}$ é suave, concluindo que $\Phi$ é um difeomorfismo.
 % \end{proof}
 
-Agora, se tomarmos uma parametrização regular existente  e aplicarmos um difeomorfismo, buscamos obter uma nova parametrização regular. %Isso formaliza a noção clássica de "mudança de variáveis".
+No sentido contrário, compor uma parametrização regular com um difeomorfismo dá uma nova parametrização.
 
 \begin{defic}[Reparametrização]
 Seja $\sigma: U \to W$ uma parametrização regular de uma superfície $S$. Se $\Phi: \tilde{U} \to U$ é um difeomorfismo entre conjuntos abertos de $\mathbb{R}^2$, a composição
@@ -661,7 +613,7 @@ Seja $\sigma: U \to W$ uma parametrização regular de uma superfície $S$. Se $
 é chamada de \defsymbol{\Phi}{reparametrização de uma superfície, mudança de parâmetros}\textbf{reparametrização}\index{Reparametrização} de $\sigma$ através de $\Phi$.
 \end{defic}
 
-Precisamos garantir que a reparametrização construa uma nova parametrização regular.
+
 
 \begin{prop}\label{prop:reparametrizacao_regular} 
 Toda reparametrização de uma parametrização regular é também uma parametrização regular.
@@ -688,10 +640,10 @@ Como $\Phi$ é um difeomorfismo, possui inversa $\Phi^{-1}$ suave. Pela regra da
 em todos os pontos, concluindo a prova.
 \end{proof}
 
-Estes resultados garantem que a estrutura suave de uma superfície regular independe da carta escolhida, assegurando que as transições entre diferentes parametrizações regulares preservem a regularidade local.
+
 
 \begin{obs}
-As propriedades geométricas locais e globais das superfícies regulares independem da escolha particular do sistema de coordenadas. Desse modo, podemos selecionar a parametrização ou reparametrização que torne os cálculos algébricos mais tratáveis para o problema em questão.
+As propriedades geométricas de uma superfície não dependem da parametrização. Por isso, em cada problema, pode-se escolher a parametrização que torna as contas mais simples.
 \end{obs}
 
 % \begin{prop}\label{prop:reparametrizacao_regular} Seja $\sigma: U \to W$ uma parametrização regular e $\Phi: \tilde{U} \to U$ um difeomorfismo entre abertos de $\mathbb{R}^2$. Então a composição $\tilde{\sigma} = \sigma \circ \Phi: \tilde{U} \to W$ é também uma parametrização regular. 
@@ -721,7 +673,6 @@ As propriedades geométricas locais e globais das superfícies regulares indepen
 % %, desde que sejam definidas de forma apropriada.
 % \end{obs}
 
-\newpage
 \section{Exercícios}
 
 \begin{exer}
@@ -746,8 +697,8 @@ Considere o cilindro unitário $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=1\}$
 $$\sigma_1(u,v) = (\cos u, \sen u, v), \quad \text{com } U_1 = \{(u,v) \in \mathbb{R}^2 \mid 0 < u < 2\pi, v \in \mathbb{R}\}$$
 $$\sigma_2(x,z) = (x, \sqrt{1-x^2}, z), \quad \text{com } U_2 = \{(x,z) \in \mathbb{R}^2 \mid -1 < x < 1, z \in \mathbb{R}\}$$
 \begin{enumerate}[a)]
-    \item Determine o aberto $W = \sigma_1(U_1) \cap \sigma_2(U_2)$ em $S$ e identifique os respetivos domínios de interseção $\tilde{U}_1 = \sigma_1^{-1}(W)$ e $\tilde{U}_2 = \sigma_2^{-1}(W)$.
-    \item Obtenha explicitamente a expressão analítica do mapa de mudança de parâmetros $\Phi = \sigma_1^{-1} \circ \sigma_2: \tilde{U}_2 \to \tilde{U}_1$.
+    \item Determine o aberto $W = \sigma_1(U_1) \cap \sigma_2(U_2)$ em $S$ e identifique os domínios $\tilde{U}_1 = \sigma_1^{-1}(W)$ e $\tilde{U}_2 = \sigma_2^{-1}(W)$.
+    \item Obtenha a expressão da mudança de parâmetros $\Phi = \sigma_1^{-1} \circ \sigma_2: \tilde{U}_2 \to \tilde{U}_1$.
     \item Calcule a matriz jacobiana $J(\Phi)$ e comprove que $\det(J(\Phi)) \neq 0$ em todo o domínio $\tilde{U}_2$.
 \end{enumerate}
 \end{exer}

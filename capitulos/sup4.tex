@@ -1,19 +1,19 @@
-\chapter{Tangentes e Diferenciais em Superfícies}
+\chapter{Tangentes e Diferenciais em Superfícies}\label{ch:tangentes}
 
-Nesta aula, formalizaremos a noção de linearização para superfícies. O objetivo é estabelecer o plano tangente como a melhor aproximação linear local de uma superfície e construir a ferramenta da diferencial para estudar o comportamento de funções e aplicações entre superfícies.
+No Cálculo, a derivada aproxima uma função por uma aplicação linear. Para fazer o mesmo em superfícies, é preciso primeiro ter um espaço vetorial em cada ponto: o plano tangente. A diferencial de uma aplicação entre superfícies é, então, uma transformação linear entre planos tangentes.
 
 \section{Vetores e Planos Tangentes}
 %A seguir, definiremos formalmente o que significa um vetor ser tangente a uma superfície e introduziremos o conceito de plano tangente.
 
 %Seja $S$ uma superfície regular. Uma curva regular em $S$ é uma curva regular $\gamma:I\subset \R \to \R^3$ com $\gamma(t)\in S$ para todo $t\in I$.
 
-Sabemos que a derivada de uma curva em $\mathbb{R}^3$ fornece um vetor tangente à sua trajetória. Estenderemos este conceito restringindo as curvas à superfície.
+Os vetores tangentes a uma superfície são os vetores tangentes às curvas contidas nela.
 
 \begin{defic}[Vetor Tangente]\index{Vetor!tangente}
 Seja $S$ uma superfície regular. Um \textbf{vetor tangente} a $S$ em um ponto $p \in S$ é o vetor velocidade $\gamma'(0)$ de alguma curva diferenciável $\gamma: (-\varepsilon, \varepsilon) \to S$ tal que $\gamma(0) = p$.
 \end{defic}
 
-Em princípio, um ponto em uma superfície é cruzado por infinitas curvas, o que nos fornece uma infinidade de vetores tangentes. Reuniremos todos esses vetores em um único conjunto.
+
 
 \begin{defic}[Plano tangente]\index{Plano!tangente}
 O \defsymbol{T_pS}{plano tangente a $S$ em $p$}\textbf{plano tangente} $T_pS$ a uma superfície $S$ no ponto $p \in S$ é o conjunto de todos os vetores tangentes a $S$ em $p$, ou seja,
@@ -39,13 +39,13 @@ O \defsymbol{T_pS}{plano tangente a $S$ em $p$}\textbf{plano tangente} $T_pS$ a 
 % Assim, $w\in T_pS$ se, se somente se, existe $\gamma:(-\varepsilon,\varepsilon)\to S$ com $\gamma(0)=p$ e $\gammap(0)=w$.
 % \end{obs}
 
-A definição acima é puramente geométrica, mas não deixa explícito se o conjunto $T_pS$ possui estrutura algébrica (por exemplo, não é óbvio que a soma de dois vetores tangentes resulte em outro vetor tangente). A utilização de uma parametrização regular resolve esta questão.
+Pela definição, não é evidente que $T_pS$ seja um plano, nem que a soma de dois vetores tangentes seja um vetor tangente. Uma parametrização mostra que sim.
 
 Seja $\sigma: U \to W$ uma parametrização regular em torno de um ponto $p = \sigma(u_0, v_0)$. Se $\gamma(t) = \sigma(u(t), v(t))$ é uma curva regular em $S$ com $\gamma(0) = p$, a regra da cadeia estabelece que:
 \begin{equation*}
 \gammap(0) = u'(0)\sigma_u(u_0, v_0) + v'(0)\sigma_v(u_0, v_0).
 \end{equation*}
-Como $u'(0)$ e $v'(0)$ são números reais arbitrários que dependem da curva escolhida no plano de parâmetros, a equação acima indica que qualquer vetor tangente é uma combinação linear dos vetores $\sigma_u$ e $\sigma_v$.
+Logo, todo vetor tangente é uma combinação linear de $\sigma_u$ e $\sigma_v$.
 
 % Para compreender a estrutura do plano tangente, é útil considerar uma parametrização regular. Seja $\sigma: U \to W$ uma parametrização regular de uma superfície regular $S$ em torno de um ponto $p = \sigma(u_0, v_0)$. Se $\gamma(t) = \sigma(u(t), v(t))$ é uma curva regular em $S$ tal que $\gamma(0) = p$, então seu vetor tangente $\gammap(0)$ pode ser expresso, pela regra da cadeia, como
 % \begin{equation*}
@@ -53,54 +53,55 @@ Como $u'(0)$ e $v'(0)$ são números reais arbitrários que dependem da curva es
 % \end{equation*}
 
 \begin{center}
-\begin{tikzpicture}[scale=1]
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$u$} ;
-
-        \draw[->, looseness=.7] (2,1) to[bend left] node[midway,above] {$\sigma$}(6,2);
-        
-    \end{scope}
-    
-    \draw [fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-
-    %\node at (1.8,1.5) {$U$};
-    
-    \begin{scope}[shift={(1,.5)},rotate=45, scale=1]
-    \draw[thick,red] (0,0) arc (270:240:1);
-    \draw[thick,red] (0,0) arc (270:300:1);
-    \filldraw (0,0) circle (1pt) node[right] {\small $(u_0,v_0)$};
-    \end{scope}
-    %\filldraw (1,1) circle (1pt) node[right] {$(u_0,v_0)$};
-
-\begin{scope}[shift={(8,1.5)}, scale=1, tdplot_main_coords]
-    \draw[thick,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[above] {$S$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  %\draw [fill=red,opacity=1,fill opacity=0.5] (0,0,0) circle (1);
-  \begin{scope}[shift={(1.4,.9)}, scale=1.6, rotate=180]
-      \draw [dashed, fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  %\draw [fill=black!30] plot [smooth cycle] coordinates {  (-1,-.6)(-.6,.5)(1,1)(.5,-.4)};
-  \begin{scope}[rotate=0, scale=1.5]
-    \draw[thick, red] (0,0) arc (270:240:1) node[below] {$\gamma$};
-    \draw[thick, red] (0,0) arc (270:300:1);
-    %\filldraw (0,0) circle (1pt);% node[right] {$(u(t),v(t))$};
-    \draw[->,line width=0.6pt,>=stealth] (0,0) to (-.6,0);
-    \end{scope}
-    \filldraw (0,0,0) circle (1pt) node[above] {$p$};
-    \draw[fill=gray,opacity=1, fill opacity=0.25] (-1.6,-1.6,0) -- (-1.6,1.6,0) -- (1.6,1.6,0) -- (1.6,-1.6,0) -- cycle;
-  %\node at (-1,1.35) {\small$W\cap S$};
-\end{scope}
+\begin{tikzpicture}[>=stealth,line width=0.6pt,line join=round]
+    \draw[->] (-1.40,-1.15) -- (1.35,-1.15) node[below] {$u$};
+    \draw[->] (-1.15,-1.40) -- (-1.15,1.30) node[left] {$v$};
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(0.937,0.000) (0.880,0.125) (0.801,0.232) (0.711,0.321) (0.576,0.425) (0.292,0.619) (0.162,0.695) (0.065,0.734) (0.013,0.749) (-0.095,0.764) (-0.150,0.764) (-0.261,0.748) (-0.315,0.732) (-0.419,0.687) (-0.468,0.658) (-0.560,0.590) (-0.682,0.466) (-0.785,0.321) (-0.840,0.212) (-0.881,0.094) (-0.894,0.032) (-0.903,-0.096) (-0.885,-0.223) (-0.865,-0.284) (-0.838,-0.343) (-0.804,-0.397) (-0.763,-0.446) (-0.717,-0.490) (-0.665,-0.528) (-0.553,-0.583) (-0.494,-0.601) (-0.378,-0.620) (-0.267,-0.622) (-0.032,-0.611) (0.055,-0.618) (0.311,-0.658) (0.436,-0.662) (0.568,-0.643) (0.634,-0.623) (0.698,-0.595) (0.758,-0.559) (0.813,-0.515) (0.860,-0.464) (0.900,-0.406) (0.931,-0.343) (0.952,-0.276) (0.963,-0.207) (0.964,-0.137) (0.955,-0.068) (0.937,-0.000)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(-0.900,-0.132) (-0.900,-0.018)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.600,-0.563) (-0.600,0.554)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.498,-0.600) (0.687,-0.600)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.300,-0.622) (-0.300,0.737)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.858,-0.300) (0.944,-0.300)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.000,-0.613) (-0.000,0.751)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.898,-0.000) (0.937,-0.000)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.300,-0.657) (0.300,0.614)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.796,0.300) (0.734,0.300)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.600,-0.633) (0.600,0.407)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.547,0.600) (0.321,0.600)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.900,-0.406) (0.900,0.086)};
+    \draw[accentcolor,very thick] plot coordinates {(-0.570,-0.200) (-0.445,-0.077) (-0.354,-0.005) (-0.294,0.033) (-0.207,0.075) (-0.151,0.092) (-0.067,0.104) (-0.013,0.102) (0.066,0.083) (0.117,0.061) (0.168,0.031) (0.241,-0.029) (0.289,-0.079) (0.359,-0.170) (0.470,-0.360)};
+    \fill (0.000,0.100) circle (1.3pt);
+    \node[] at (0.950,0.850) {$U$};
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(3.275,-0.825) (3.398,-0.793) (3.643,-0.751) (3.766,-0.741) (4.011,-0.741) (4.134,-0.750) (4.379,-0.788) (4.625,-0.849) (4.870,-0.931) (4.993,-0.980) (5.238,-1.093) (5.483,-1.223) (5.729,-1.369) (5.974,-1.531) (6.220,-1.705) (6.465,-1.890) (6.833,-2.186) (7.029,-1.747) (7.290,-1.224) (7.420,-0.990) (7.551,-0.773) (7.681,-0.574) (7.812,-0.393) (7.942,-0.230) (8.073,-0.085) (8.268,0.100) (8.464,0.244) (8.595,0.317) (8.725,0.373) (8.234,0.764) (7.989,0.944) (7.744,1.111) (7.498,1.265) (7.253,1.404) (7.007,1.525) (6.885,1.579) (6.639,1.672) (6.394,1.744) (6.148,1.794) (6.026,1.810) (5.780,1.822) (5.658,1.819) (5.412,1.791) (5.290,1.766) (5.167,1.734) (4.906,1.509) (4.775,1.381) (4.580,1.169) (4.319,0.852) (4.058,0.494) (3.797,0.095) (3.536,-0.345) (3.275,-0.825)} -- cycle;
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(7.076,0.070) (7.086,0.142) (7.086,0.214) (7.077,0.285) (7.039,0.419) (6.952,0.594) (6.743,0.906) (6.648,1.024) (6.569,1.100) (6.523,1.135) (6.417,1.198) (6.357,1.224) (6.227,1.264) (6.157,1.277) (6.013,1.289) (5.939,1.287) (5.791,1.271) (5.573,1.217) (5.363,1.132) (5.165,1.017) (5.046,0.925) (4.993,0.875) (4.905,0.769) (4.872,0.713) (4.848,0.658) (4.833,0.603) (4.829,0.550) (4.835,0.498) (4.852,0.449) (4.878,0.403) (4.914,0.360) (5.009,0.288) (5.066,0.258) (5.188,0.210) (5.488,0.129) (5.590,0.094) (5.685,0.047) (5.955,-0.128) (6.096,-0.206) (6.260,-0.271) (6.348,-0.294) (6.438,-0.309) (6.529,-0.314) (6.618,-0.309) (6.705,-0.293) (6.785,-0.266) (6.859,-0.229) (6.924,-0.182) (6.979,-0.128) (7.022,-0.066) (7.055,0.000) (7.076,0.070)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(4.886,0.737) (4.956,0.834)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.968,0.316) (5.143,0.587) (5.311,0.825) (5.479,1.041) (5.649,1.240)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.063,0.260) (5.232,0.222) (5.376,0.181) (5.548,0.124) (5.720,0.056) (6.064,-0.105) (6.422,-0.306)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.276,0.184) (5.488,0.516) (5.686,0.795) (5.900,1.061) (6.105,1.283)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.832,0.589) (5.071,0.572) (5.300,0.534) (5.559,0.469) (5.817,0.380) (6.075,0.271) (6.333,0.142) (6.620,-0.021) (6.901,-0.199)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.626,0.078) (5.832,0.403) (6.046,0.703) (6.259,0.965) (6.458,1.175)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.969,0.849) (5.197,0.838) (5.455,0.801) (5.713,0.738) (5.971,0.653) (6.230,0.546) (6.517,0.405) (6.803,0.242) (7.076,0.070)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.943,-0.120) (6.131,0.183) (6.329,0.471) (6.527,0.725) (6.719,0.938)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.269,1.082) (5.466,1.064) (5.667,1.030) (5.867,0.981) (6.097,0.908) (6.327,0.817) (6.556,0.711) (6.786,0.591) (7.025,0.451)};
+    \draw[maincolor!55,very thin] plot coordinates {(6.302,-0.282) (6.460,-0.024) (6.612,0.204) (6.780,0.430) (6.937,0.618)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.738,1.261) (5.964,1.212) (6.223,1.135) (6.481,1.035) (6.735,0.917)};
+    \draw[maincolor!55,very thin] plot coordinates {(6.785,-0.266) (6.942,-0.030) (7.086,0.168)};
+    \draw[accentcolor!70,fill=accentcolor,fill opacity=.12] (3.951,0.296) -- (6.706,-0.758) -- (8.171,1.150) -- (5.416,2.204) -- cycle;
+    \draw[accentcolor,very thick] plot coordinates {(5.224,0.649) (5.443,0.730) (5.543,0.756) (5.682,0.779) (5.767,0.785) (5.883,0.778) (5.953,0.764) (6.047,0.730) (6.127,0.680) (6.172,0.638) (6.229,0.560) (6.259,0.500) (6.293,0.394) (6.309,0.314) (6.320,0.177) (6.320,0.074)};
+    \draw[->,very thick] (6.061,0.723) -- (6.883,0.285) node[above right=-2pt] {\small$\gamma'(0)$};
+    \fill (6.061,0.723) circle (1.3pt) node[above=1pt] {\small$p$};
+    \node[accentcolor,left=-1pt] at (5.336,0.694) {\small$\gamma$};
+    \node[accentcolor,above] at (5.416,2.204) {\small$p+T_pS$};
+    \node[right] at (8.725,0.373) {$S$};
+    \draw[->] (1.3,1) to[bend left=22] node[above] {$\sigma$} (3.6,1.2);
 \end{tikzpicture}
+
+\nopagebreak\small Uma curva em $U$, a curva $\gamma$ correspondente em $S$ e o seu vetor tangente $\gamma'(0)$, contido no plano tangente em $p$.
 \end{center}
 
  %Isso demonstra que $\gammap(0)$ é uma combinação linear dos vetores $\sigma_u$ e $\sigma_v$.
 
-O próximo resultado mostra que o conjunto $T_pS$ é, de fato, um subespaço vetorial bidimensional do $\mathbb{R}^3$.
+
 
 \begin{prop}\label{prop:geracao-plano-tangente}
 Seja $p \in S$ e $\sigma(u,v)$ uma parametrização regular com $\sigma(u_0, v_0) = p$. O conjunto $T_pS$ é um subespaço vetorial de $\mathbb{R}^3$ de dimensão dois, gerado pelos vetores $\sigma_u$ e $\sigma_v$ no ponto $(u_0, v_0)$. Ou seja, 
@@ -145,58 +146,54 @@ As \textbf{curvas de parâmetro}\index{Curva!de parâmetro} associadas a uma car
 % \end{defic}
 
 \begin{center}
-    \begin{tikzpicture}[scale=1]
-    \begin{scope}[->,line width=0.6pt,>=stealth]
-        \draw (0,-0.4) to (0,1.5) node[right] {$v$} ;
-        \draw (-0.4,0) to  (2.5,0) node[above] {$u$} ;
-
-        \draw[->, looseness=.7] (2,1) to[bend left] node[midway,above] {$\sigma$}(6,2);
-        
-    \end{scope}
-    
-    \draw [fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-
-    %\node at (1.8,1.5) {$U$};
-    
-    \begin{scope}[shift={(1,.5)},rotate=0, scale=1]
-    \draw[thick,red] (-.4,0) to (.4,0);
-    \draw[thick,blue] (0,-.4) to (0,.4);
-    \filldraw (0,0) circle (1pt); %node[right] {\small $(u_0,v_0)$};
-    \end{scope}
-    %\filldraw (1,1) circle (1pt) node[right] {$(u_0,v_0)$};
-
-\begin{scope}[shift={(8,1.5)}, scale=1, tdplot_main_coords]
-    \draw[thick,looseness=.6] (2,-2,-0.3)
-  to[bend left] (2,2,-0.3) node[above] {$S$}
-  to[bend left] coordinate (mp) (-2,2,-0.3)
-  to[bend right] (-2,-2,-0.3)
-  to[bend right] coordinate (mm) (2,-2,-0.3)
-  -- cycle;
-  %\draw [fill=red,opacity=1,fill opacity=0.5] (0,0,0) circle (1);
-  \begin{scope}[shift={(1.4,.9)}, scale=1.6, rotate=180]
-      \draw [fill=white,opacity=1,fill opacity=0.5]  (0.59,0.79) .. controls (0.86,0.96) and (0.91,1.39) .. (1.27,1.31) .. controls (1.63,1.24) and (1.66,0.73) .. (1.42,0.24) .. controls (1.17,-0.25) and (0.29,-0.21) .. (0.15,0.13) .. controls (0.02,0.47) and (0.32,0.62) .. (0.59,0.79) -- cycle ;
-  \end{scope}
-  %\draw [fill=black!30] plot [smooth cycle] coordinates {  (-1,-.6)(-.6,.5)(1,1)(.5,-.4)};
-  \begin{scope}[rotate=00, scale=1.5]
-    \draw[thick, blue] (0,0) arc (270:240:1);
-    \draw[thick, blue] (0,0) arc (270:300:1);
-    %\filldraw (0,0) circle (1pt);% node[right] {$(u(t),v(t))$};
-    \draw[->,line width=0.6pt,>=stealth] (0,0) to (-.6,0) node[right] {\small$\sigma_v$};
-    \end{scope}
-    \begin{scope}[rotate=-60, scale=1.5]
-    \draw[thick, red] (0,0) arc (270:240:1);
-    \draw[thick, red] (0,0) arc (270:300:1);
-    %\filldraw (0,0) circle (1pt);% node[right] {$(u(t),v(t))$};
-    \draw[->,line width=0.6pt,>=stealth] (0,0) to (-.6,0) node[right] {\small$\sigma_u$};
-    \end{scope}
-    \filldraw (0,0,0) circle (1pt); % node[above] {$p$};
-  %\node at (-1,1.35) {\small$W$};
-\end{scope}
+    \begin{tikzpicture}[>=stealth,line width=0.6pt,line join=round]
+    \draw[->] (-1.40,-1.15) -- (1.35,-1.15) node[below] {$u$};
+    \draw[->] (-1.15,-1.40) -- (-1.15,1.30) node[left] {$v$};
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(0.937,0.000) (0.880,0.125) (0.801,0.232) (0.711,0.321) (0.576,0.425) (0.292,0.619) (0.162,0.695) (0.065,0.734) (0.013,0.749) (-0.095,0.764) (-0.150,0.764) (-0.261,0.748) (-0.315,0.732) (-0.419,0.687) (-0.468,0.658) (-0.560,0.590) (-0.682,0.466) (-0.785,0.321) (-0.840,0.212) (-0.881,0.094) (-0.894,0.032) (-0.903,-0.096) (-0.885,-0.223) (-0.865,-0.284) (-0.838,-0.343) (-0.804,-0.397) (-0.763,-0.446) (-0.717,-0.490) (-0.665,-0.528) (-0.553,-0.583) (-0.494,-0.601) (-0.378,-0.620) (-0.267,-0.622) (-0.032,-0.611) (0.055,-0.618) (0.311,-0.658) (0.436,-0.662) (0.568,-0.643) (0.634,-0.623) (0.698,-0.595) (0.758,-0.559) (0.813,-0.515) (0.860,-0.464) (0.900,-0.406) (0.931,-0.343) (0.952,-0.276) (0.963,-0.207) (0.964,-0.137) (0.955,-0.068) (0.937,-0.000)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(-0.900,-0.132) (-0.900,-0.018)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.600,-0.563) (-0.600,0.554)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.498,-0.600) (0.687,-0.600)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.300,-0.622) (-0.300,0.737)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.858,-0.300) (0.944,-0.300)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.000,-0.613) (-0.000,0.751)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.898,-0.000) (0.937,-0.000)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.300,-0.657) (0.300,0.614)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.796,0.300) (0.734,0.300)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.600,-0.633) (0.600,0.407)};
+    \draw[maincolor!55,very thin] plot coordinates {(-0.547,0.600) (0.321,0.600)};
+    \draw[maincolor!55,very thin] plot coordinates {(0.900,-0.406) (0.900,0.086)};
+    \draw[accentcolor,very thick] plot coordinates {(-0.898,0.000) (0.937,0.000)};
+    \draw[maincolor,very thick] plot coordinates {(0.000,-0.613) (0.000,0.751)};
+    \fill (0.000,0.000) circle (1.3pt);
+    \node[] at (0.950,0.850) {$U$};
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(3.275,-0.825) (3.398,-0.793) (3.643,-0.751) (3.766,-0.741) (4.011,-0.741) (4.134,-0.750) (4.379,-0.788) (4.625,-0.849) (4.870,-0.931) (4.993,-0.980) (5.238,-1.093) (5.483,-1.223) (5.729,-1.369) (5.974,-1.531) (6.220,-1.705) (6.465,-1.890) (6.833,-2.186) (7.029,-1.747) (7.290,-1.224) (7.420,-0.990) (7.551,-0.773) (7.681,-0.574) (7.812,-0.393) (7.942,-0.230) (8.073,-0.085) (8.268,0.100) (8.464,0.244) (8.595,0.317) (8.725,0.373) (8.234,0.764) (7.989,0.944) (7.744,1.111) (7.498,1.265) (7.253,1.404) (7.007,1.525) (6.885,1.579) (6.639,1.672) (6.394,1.744) (6.148,1.794) (6.026,1.810) (5.780,1.822) (5.658,1.819) (5.412,1.791) (5.290,1.766) (5.167,1.734) (4.906,1.509) (4.775,1.381) (4.580,1.169) (4.319,0.852) (4.058,0.494) (3.797,0.095) (3.536,-0.345) (3.275,-0.825)} -- cycle;
+    \draw[maincolor,semithick,fill=maincolor,fill opacity=.16] plot coordinates {(7.076,0.070) (7.086,0.142) (7.086,0.214) (7.077,0.285) (7.039,0.419) (6.952,0.594) (6.743,0.906) (6.648,1.024) (6.569,1.100) (6.523,1.135) (6.417,1.198) (6.357,1.224) (6.227,1.264) (6.157,1.277) (6.013,1.289) (5.939,1.287) (5.791,1.271) (5.573,1.217) (5.363,1.132) (5.165,1.017) (5.046,0.925) (4.993,0.875) (4.905,0.769) (4.872,0.713) (4.848,0.658) (4.833,0.603) (4.829,0.550) (4.835,0.498) (4.852,0.449) (4.878,0.403) (4.914,0.360) (5.009,0.288) (5.066,0.258) (5.188,0.210) (5.488,0.129) (5.590,0.094) (5.685,0.047) (5.955,-0.128) (6.096,-0.206) (6.260,-0.271) (6.348,-0.294) (6.438,-0.309) (6.529,-0.314) (6.618,-0.309) (6.705,-0.293) (6.785,-0.266) (6.859,-0.229) (6.924,-0.182) (6.979,-0.128) (7.022,-0.066) (7.055,0.000) (7.076,0.070)} -- cycle;
+    \draw[maincolor!55,very thin] plot coordinates {(4.886,0.737) (4.956,0.834)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.968,0.316) (5.143,0.587) (5.311,0.825) (5.479,1.041) (5.649,1.240)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.063,0.260) (5.232,0.222) (5.376,0.181) (5.548,0.124) (5.720,0.056) (6.064,-0.105) (6.422,-0.306)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.276,0.184) (5.488,0.516) (5.686,0.795) (5.900,1.061) (6.105,1.283)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.832,0.589) (5.071,0.572) (5.300,0.534) (5.559,0.469) (5.817,0.380) (6.075,0.271) (6.333,0.142) (6.620,-0.021) (6.901,-0.199)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.626,0.078) (5.832,0.403) (6.046,0.703) (6.259,0.965) (6.458,1.175)};
+    \draw[maincolor!55,very thin] plot coordinates {(4.969,0.849) (5.197,0.838) (5.455,0.801) (5.713,0.738) (5.971,0.653) (6.230,0.546) (6.517,0.405) (6.803,0.242) (7.076,0.070)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.943,-0.120) (6.131,0.183) (6.329,0.471) (6.527,0.725) (6.719,0.938)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.269,1.082) (5.466,1.064) (5.667,1.030) (5.867,0.981) (6.097,0.908) (6.327,0.817) (6.556,0.711) (6.786,0.591) (7.025,0.451)};
+    \draw[maincolor!55,very thin] plot coordinates {(6.302,-0.282) (6.460,-0.024) (6.612,0.204) (6.780,0.430) (6.937,0.618)};
+    \draw[maincolor!55,very thin] plot coordinates {(5.738,1.261) (5.964,1.212) (6.223,1.135) (6.481,1.035) (6.735,0.917)};
+    \draw[maincolor!55,very thin] plot coordinates {(6.785,-0.266) (6.942,-0.030) (7.086,0.168)};
+    \draw[accentcolor,very thick] plot coordinates {(4.969,0.849) (5.197,0.838) (5.455,0.801) (5.713,0.738) (5.971,0.653) (6.230,0.546) (6.517,0.405) (6.803,0.242) (7.076,0.070)};
+    \draw[maincolor,very thick] plot coordinates {(5.626,0.078) (5.832,0.403) (6.046,0.703) (6.259,0.965) (6.458,1.175)};
+    \draw[->,accentcolor,line width=1.4pt] (6.000,0.642) -- (7.090,0.225) node[right=-1pt,black] {$\sigma_u$};
+    \draw[->,maincolor,line width=1.4pt] (6.000,0.642) -- (6.580,1.426) node[above left=-2pt,black] {$\sigma_v$};
+    \fill (6.000,0.642) circle (1.3pt) node[above left=0pt] {\small$p$};
+    \node[right] at (8.725,0.373) {$S$};
+    \draw[->] (1.3,1) to[bend left=22] node[above] {$\sigma$} (3.6,1.2);
 \end{tikzpicture}
+
+\nopagebreak\small As curvas de parâmetro que passam por $p$ e os seus vetores tangentes $\sigma_u$ e $\sigma_v$.
 \end{center}
 
 
-\begin{exem} Consideremos $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=1\}$, o cilindro  parametrizada por $\sigma(u,v) = (\cos u, \sen u, v)$. Os vetores tangentes às curvas coordenadas são
+\begin{exem} Consideremos $S = \{(x,y,z) \in \mathbb{R}^3 \mid x^2+y^2=1\}$, o cilindro parametrizado por $\sigma(u,v) = (\cos u, \sen u, v)$. Os vetores tangentes às curvas coordenadas são
 \begin{align*}
 \sigma_u &= (-\sen u, \cos u, 0), \\
 \sigma_v &= (0, 0, 1).
@@ -212,9 +209,7 @@ As \textbf{curvas de parâmetro}\index{Curva!de parâmetro} associadas a uma car
 
 \section{Diferencial de Funções e Aplicações}
 
-Com a estrutura de espaço vetorial do plano tangente estabelecida, podemos generalizar o conceito de derivada direcional. A ideia central é que a linearização de uma função ou aplicação geométrica em um ponto $p$ deve ser uma transformação linear operando estritamente sobre os vetores tangentes em $p$.
-
-Iniciaremos com o caso de funções escalares. Como os valores da função pertencem a $\mathbb{R}$, e o espaço tangente a $\mathbb{R}$ em qualquer ponto é naturalmente isomorfo ao próprio $\mathbb{R}$, a diferencial atuará como um funcional linear.
+A diferencial de uma função em um ponto $p$ generaliza a derivada direcional: ela diz com que velocidade a função varia quando se sai de $p$ na direção de um vetor tangente.
 
 \begin{defic}[Diferencial de uma função] \index{Diferencial!de uma função}
 Seja $f: S \to \mathbb{R}$ uma função diferenciável sobre uma superfície regular $S$ e $p \in S$. A \textbf{diferencial} de $f$ em $p$, denotada por $\dif{f}{p}$, é a aplicação linear $\dif{f}{p}: T_pS \to \mathbb{R}$ definida da seguinte forma: para qualquer vetor tangente $w \in T_pS$, se escolhermos uma curva suave $\gamma: (-\varepsilon, \varepsilon) \to S$ com $\gamma(0) = p$ e $\gamma'(0) = w$, então
@@ -223,7 +218,7 @@ Seja $f: S \to \mathbb{R}$ uma função diferenciável sobre uma superfície reg
 \end{equation*}
 \end{defic}
 
-Para que esta definição seja consistente, é necessário garantir que a operação não dependa da curva particular escolhida para representar o vetor $w$, e que a aplicação resultante preserve a estrutura de espaço vetorial.
+Há muitas curvas com o mesmo vetor tangente $w$. É preciso mostrar que o resultado não depende da curva escolhida e que a aplicação é linear.
 
 \begin{prop}
 A diferencial $\dif{f}{p}: T_pS \to \mathbb{R}$ de uma função diferenciável $f: S \to \mathbb{R}$ não depende da escolha da curva $\gamma$ e é, de fato, uma transformação linear.
@@ -239,20 +234,18 @@ Calculando a diferencial através desta curva, obtemos:
 &= \frac{d}{dt}\bigg|_{t=0} (f \circ \sigma)(u(t), v(t)) \\
 &= \frac{\partial (f \circ \sigma)}{\partial u}(u_0,v_0) \cdot a + \frac{\partial (f \circ \sigma)}{\partial v}(u_0,v_0) \cdot b.
 \end{align*}
-A expressão final depende exclusivamente das componentes $a$ e $b$ do vetor $w$ e das derivadas parciais da representação local $f \circ \sigma$. Logo, o resultado independe da curva $\gamma$ escolhida. 
-
-A linearidade de $\dif{f}{p}$ decorre imediatamente da linearidade da expressão algébrica em relação às componentes $(a,b)$. Em notação vetorial,
-$$\dif{f}{p}(w) = \nabla (f \circ \sigma)(u_0,v_0) \cdot (a,b),$$ o que caracteriza uma transformação linear de $\mathbb{R}^2$ em $\mathbb{R}$.
+A expressão só depende das componentes $a$ e $b$ do vetor $w$, e não da curva $\gamma$. Além disso,
+$$\dif{f}{p}(w) = \nabla (f \circ \sigma)(u_0,v_0) \cdot (a,b),$$ que é linear em $(a,b)$ e, portanto, em $w$.
 \end{proof}
 
 \begin{exem}[Diferencial da Função Altura] 
 Considere uma superfície regular $S$ e a função altura $f: S \to \mathbb{R}$ dada por $f(x,y,z) = z$, que sabemos ser diferenciável. Para calcular a ação de $\dif{f}{p}$ num vetor tangente $w \in T_pS$, tome uma curva $\gamma(t) = (x(t), y(t), z(t))$ em $S$ com $\gamma(0) = p$ e $\gamma'(0) = w = (w_1, w_2, w_3)$.
 Como $(f \circ \gamma)(t) = z(t)$, aplicando a definição obtemos:
 \[ \dif{f}{p}(w) = z'(0) = w_3 = w \cdot (0,0,1). \]
-A diferencial atua extraindo simplesmente a componente vertical do vetor tangente.
+A diferencial da altura é a componente vertical do vetor tangente.
 \end{exem}
 
-A extensão deste conceito para aplicações entre duas superfícies é direta.
+Para aplicações entre duas superfícies, a definição é a mesma.
 
 \begin{defic}[Diferencial de uma aplicação] \index{Diferencial!de uma aplicação}
 Seja $f: S_1 \to S_2$ uma aplicação diferenciável entre superfícies regulares, e seja $p \in S_1$. A \defsymbol{df_p}{diferencial de $f$ em $p$}\textbf{diferencial} de $f$ em $p$ é a aplicação linear $\dif{f}{p}: T_pS_1 \to T_{f(p)}S_2$ definida por: para todo $w \in T_pS_1$, se $w = \gamma'(0)$ para alguma curva suave $\gamma$ em $S_1$ com $\gamma(0) = p$, então
@@ -277,7 +270,7 @@ onde as derivadas da carta $\tilde{\sigma}$ são avaliadas em $(\tilde{u}_0, \ti
 
 Ademais, ao adotarmos as bases coordenadas $\{\sigma_u, \sigma_v\}$ e $\{\tilde{\sigma}_{\tilde{u}}, \tilde{\sigma}_{\tilde{v}}\}$, a representação matricial de $\dif{f}{p}$ é exatamente a matriz Jacobiana da representação local em $(u_0, v_0)$:
 \[ [\dif{f}{p}] = \begin{pmatrix} \alpha_u & \alpha_v \\ \beta_u & \beta_v \end{pmatrix} = J(\tilde{\sigma}^{-1} \circ f \circ \sigma). \]
-Por ser representada de forma única por uma matriz atuando sobre as coordenadas de $w$, $\dif{f}{p}$ é uma transformação linear.
+Em particular, $\dif{f}{p}$ é linear.
 \end{proof}
 
 \begin{exem}[Diferencial da Projeção Ortogonal]\index{Projeção!ortogonal} 
@@ -291,7 +284,7 @@ df_p(w) &= (f \circ \gamma)'(0) \\
 &= \frac{d}{dt}\bigg|_{t=0} \big(x(t), y(t),0\big) \\
 &= (x'(0), y'(0),0) = (w_1, w_2,0) = F(w).
 \end{align*}
-A diferencial desta projeção ortogonal atua projetando os vetores tangentes no plano $xy$.
+Ou seja, a diferencial projeta os vetores tangentes no plano $xy$.
 \end{exem}
 
 % \begin{exem}[Diferencial da Projeção Ortogonal] 
@@ -308,7 +301,7 @@ A diferencial desta projeção ortogonal atua projetando os vetores tangentes no
 % Geometricamente, a diferencial remove a componente vertical ($b\sigma_v$).
 % \end{exem}
 
-A diferencial herda propriedades fundamentais do cálculo, permitindo operar com aplicações compostas e inversas.
+A diferencial tem as mesmas propriedades da derivada em relação a composições e inversas.
 
 \begin{prop}\label{prop:prop-fundamentais-diferencial}
 Temos as seguintes propriedades para a diferencial:
@@ -320,12 +313,12 @@ Temos as seguintes propriedades para a diferencial:
 \end{enumerate}
 \end{prop}
 \begin{proof}
-A afirmação (1) é direta da definição. Para (2), seja $w = \gamma'(0) \in T_pS_1$. A curva imagem por $f_1$ é $\gamma_2 = f_1 \circ \gamma$, cujo vetor tangente em $f_1(p)$ é $\dif{f_1}{p}(w)$. A composição final resulta na curva $\gamma_3 = f_2 \circ \gamma_2 = (f_2 \circ f_1) \circ \gamma$. O vetor tangente a esta curva em $p$ é, por um lado, $\dif{(f_2 \circ f_1)}{p}(w)$ e, pelo outro, $\dif{f_2}{f_1(p)}(\gamma_2'(0)) = \dif{f_2}{f_1(p)}(\dif{f_1}{p}(w))$, provando a igualdade.
+A afirmação (1) é direta da definição. Para (2), seja $w = \gamma'(0) \in T_pS_1$. A curva imagem por $f_1$ é $\gamma_2 = f_1 \circ \gamma$, cujo vetor tangente em $f_1(p)$ é $\dif{f_1}{p}(w)$. A composição final resulta na curva $\gamma_3 = f_2 \circ \gamma_2 = (f_2 \circ f_1) \circ \gamma$. O vetor tangente a esta curva em $t=0$ é, por um lado, $\dif{(f_2 \circ f_1)}{p}(w)$ e, pelo outro, $\dif{f_2}{f_1(p)}(\gamma_2'(0)) = \dif{f_2}{f_1(p)}(\dif{f_1}{p}(w))$, provando a igualdade.
 
 Para (3), seja $g = f^{-1}$. Como $g \circ f = \mathrm{Id}_{S_1}$ e $f \circ g = \mathrm{Id}_{S_2}$, aplicamos a Regra da Cadeia em ambas as composições para obter $\dif{g}{f(p)} \circ \dif{f}{p} = \mathrm{Id}_{T_pS_1}$ e $\dif{f}{p} \circ \dif{g}{f(p)} = \mathrm{Id}_{T_{f(p)}S_2}$, o que garante que $\dif{f}{p}$ é um isomorfismo linear com inversa $(\dif{f}{p})^{-1} = \dif{g}{f(p)}$.
 \end{proof}
 
-A propriedade (3) acima admite uma volta local de extrema importância, caracterizando o análogo do Teorema da Função Inversa para as variedades bidimensionais.
+A propriedade (3) tem uma recíproca local, que é o Teorema da Função Inversa para superfícies.
 
 \begin{prop}[Teorema da Função Inversa para Superfícies]\index{Teorema!da Função Inversa para Superfícies} \label{prop:difeo_local}
 Sejam $S$ e $\tilde{S}$ superfícies e $f: S \to \tilde{S}$ uma aplicação diferenciável. A aplicação $f$ é um difeomorfismo local\index{Difeomorfismo!local} em $p \in S$ se, e somente se, a transformação linear $\dif{f}{p}: T_p S \to T_{f(p)} \tilde{S}$ for invertível.
@@ -340,7 +333,6 @@ Sabemos que a representação matricial da diferencial $\dif{f}{p}$ nas bases co
 Pelo Teorema da Função Inversa em  $\mathbb{R}^2$, a composição local é um difeomorfismo entre uma vizinhança aberta $V \subset U$ de $(u_0, v_0)$ e uma vizinhança $\tilde{V} \subset \tilde{U}$. Definindo os abertos na superfície como $O = \sigma(V)$ e $\tilde{O} = \tilde{\sigma}(\tilde{V})$, concluímos que a restrição $f|_{O} = \tilde{\sigma} \circ (\tilde{\sigma}^{-1} \circ f \circ \sigma) \circ \sigma^{-1}$ é a composição de difeomorfismos, sendo ela própria um difeomorfismo.
 \end{proof}
 
-\newpage
 \section{Exercícios}
 
 \begin{exer}
