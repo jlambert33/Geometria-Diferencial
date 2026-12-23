@@ -747,3 +747,42 @@ Por outro lado, por cada ponto e em cada direção passa uma única geodésica (
 \end{center}
 
 A hipótese de que a região é simples é necessária. No cilindro, em que $K=0$, os círculos horizontais são geodésicas fechadas e simples, mas não limitam uma região homeomorfa a um disco. Também no cilindro, uma geratriz e uma hélice que partem do mesmo ponto se encontram infinitas vezes.
+
+\section{Exercícios}
+
+\begin{exer}
+No toro $\sigma(u,v)=((a+b\cos u)\cos v,(a+b\cos u)\sen v,b\sen u)$, com $a>b>0$, a curvatura Gaussiana é
+\[ K=\frac{\cos u}{b(a+b\cos u)}. \]
+Calcule diretamente $\iint_S K\,dA$ e compare com o Teorema de Gauss-Bonnet.
+\end{exer}
+
+\begin{exer}
+Seja $R$ a calota da esfera de raio $r$ limitada pelo paralelo de latitude $\phi$ e que contém o polo norte. Calcule $\iint_R K\,dA$ e $\int_{\partial R}k_g\,ds$ e verifique o Teorema de Gauss-Bonnet para $R$. O valor de $|k_g|$ está no Exemplo \ref{exem:paralelos_esfera}.
+\end{exer}
+
+\begin{exer}
+Dois meridianos da esfera de raio $r$ fazem um ângulo $\alpha$ nos polos, com $0<\alpha<\pi$. Use o Teorema de Gauss-Bonnet para mostrar que a área do biângulo entre eles é $2\alpha r^2$.
+\end{exer}
+
+\begin{exer}
+Um \textbf{polígono geodésico}\index{Polígono geodésico} é uma região simples $P$ cuja fronteira é formada por $n$ arcos de geodésicas. Mostre que a soma dos seus ângulos internos é
+\[ (n-2)\pi+\iint_P K\,dA. \]
+Conclua que, em uma superfície com $K<0$, não existem retângulos, isto é, polígonos geodésicos com quatro ângulos retos.
+\end{exer}
+
+\begin{exer}
+Seja $S\subset\mathbb{R}^3$ uma superfície compacta, conexa e orientável com $K>0$ em todos os pontos.
+\begin{enumerate}[a)]
+    \item Mostre que $S$ é homeomorfa a uma esfera.
+    \item Mostre que duas geodésicas fechadas e simples de $S$ sempre se intersectam. \textit{Dica: se não se intersectassem, limitariam uma região homeomorfa a um cilindro, em que $\chi=0$.}
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Considere uma triangulação de uma superfície compacta, com $V$ vértices, $E$ arestas e $F$ faces.
+\begin{enumerate}[a)]
+    \item Mostre que $E=3(V-\chi)$.
+    \item Explique por que $E\leq\frac{V(V-1)}{2}$.
+    \item Conclua que toda triangulação do toro tem pelo menos $7$ vértices.
+\end{enumerate}
+\end{exer}

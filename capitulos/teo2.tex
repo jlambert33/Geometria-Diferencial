@@ -1,6 +1,6 @@
 \chapter{Geodésicas: a relação de Clairaut}\label{ch:geodesicas}
 
-Na Parte III, definimos geodésica por uma condição extrínseca, $\gamma''\parallel N$. Aqui usamos os símbolos de Christoffel (Aula~\ref{ch:teorema_egregium}) para escrevê-la como um sistema de equações diferenciais que depende só da Primeira Forma Fundamental. Segue que as geodésicas são invariantes por isometrias, o que nos dá um ponto de vista intrínseco. Em superfícies de revolução, essas equações se resumem a uma lei de conservação, a relação de Clairaut, que descreve o comportamento das geodésicas sem que seja preciso resolvê-las.
+Na Aula \ref{ch:geodesicas_extrinseca}, as geodésicas foram definidas por uma condição extrínseca, $\gamma''\parallel N$. Com os símbolos de Christoffel (Aula~\ref{ch:teorema_egregium}), essa condição se torna um sistema de equações diferenciais que só depende da Primeira Forma Fundamental. Por isso, as geodésicas são intrínsecas e preservadas por isometrias. Em superfícies de revolução, essas equações se resumem a uma lei de conservação, a relação de Clairaut, que descreve o comportamento das geodésicas sem que seja preciso resolvê-las.
 
 \section{As equações diferenciais das geodésicas}
 
@@ -31,45 +31,43 @@ Na Parte III, definimos geodésica por uma condição extrínseca, $\gamma''\par
 
 % ------
 
-Para determinar geodésicas explicitamente, é necessário expressar a aceleração $\gamma''(t)$ no referencial local da superfície e garantir que sua componente tangencial seja identicamente nula.
-
-Seja $\sigma(u,v)$ uma parametrização regular e $\gamma(t) = \sigma(u(t), v(t))$ uma curva na superfície. Pela regra da cadeia, o vetor velocidade é:
+Seja $\sigma(u,v)$ uma parametrização regular e $\gamma(t) = \sigma(u(t), v(t))$ uma curva na superfície. A curva é uma geodésica quando a componente tangencial de $\gamma''$ é nula. Para calculá-la, derivamos duas vezes. Pela regra da cadeia,
 \[ \gamma'(t) = \sigma_u u' + \sigma_v v'. \]
 
-Derivando novamente em relação a $t$, obtemos o vetor aceleração:
+Derivando novamente,
 \[ \gamma''(t) = \sigma_{uu} (u')^2 + 2\sigma_{uv} u'v' + \sigma_{vv} (v')^2 + \sigma_u u'' + \sigma_v v''. \]
 
-Para decompor esta expressão no referencial $\{\sigma_u, \sigma_v, N\}$, utilizamos as equações de Gauss (onde $e, f, g$ representam os coeficientes da Segunda Forma Fundamental):
+As derivadas segundas de $\sigma$ são dadas pelos símbolos de Christoffel:
 \begin{align*}
     \sigma_{uu} &= \Gamma_{11}^1 \sigma_u + \Gamma_{11}^2 \sigma_v + e N, \\
     \sigma_{uv} &= \Gamma_{12}^1 \sigma_u + \Gamma_{12}^2 \sigma_v + f N, \\
     \sigma_{vv} &= \Gamma_{22}^1 \sigma_u + \Gamma_{22}^2 \sigma_v + g N.
 \end{align*}
 
-Substituindo estas expressões na equação da aceleração e fatorando os termos nas direções de $\sigma_u$, $\sigma_v$ e $N$, obtemos:
+Substituindo e agrupando as componentes,
 \begin{align*}
     \gamma''(t) &= \left( \Gamma_{11}^1 (u')^2 + 2\Gamma_{12}^1 u'v' + \Gamma_{22}^1 (v')^2 + u'' \right) \sigma_u \\
                 &\quad + \left( \Gamma_{11}^2 (u')^2 + 2\Gamma_{12}^2 u'v' + \Gamma_{22}^2 (v')^2 + v'' \right) \sigma_v \\
                 &\quad + \left( e(u')^2 + 2fu'v' + g(v')^2 \right) N.
 \end{align*}
 
-A condição definidora de uma geodésica é que a sua aceleração seja puramente normal, o que implica que a componente tangencial projetada no plano gerado por $\{\sigma_u, \sigma_v\}$ seja nula. 
+Como $\sigma_u$ e $\sigma_v$ são linearmente independentes, a componente tangencial é nula quando os dois primeiros coeficientes são nulos. 
 %Como estes vetores são linearmente independentes, os coeficientes escalares de ambas as direções tangenciais devem anular-se simultaneamente.
 
 \begin{prop}[Equação da Geodésica]\index{Equação!da geodésica}
-Uma curva $\gamma(t) = \sigma(u(t), v(t))$ é uma geodésica se, e somente se, suas funções coordenadas satisfazem o seguinte sistema de equações diferenciais ordinárias de segunda ordem:
+Uma curva $\gamma(t) = \sigma(u(t), v(t))$ é uma geodésica se, e somente se,
 \begin{align*}
     u'' + \Gamma_{11}^1 (u')^2 + 2\Gamma_{12}^1 u'v' + \Gamma_{22}^1 (v')^2 &= 0, \\
     v'' + \Gamma_{11}^2 (u')^2 + 2\Gamma_{12}^2 u'v' + \Gamma_{22}^2 (v')^2 &= 0.
 \end{align*}
 \end{prop}
 
-Como os Símbolos de Christoffel dependem exclusivamente da Primeira Forma Fundamental, deduzimos que \textit{as geodésicas são um conceito intrínseco} da superfície. Um ser bidimensional vivendo na superfície poderia calcular as suas geodésicas efetuando apenas medições locais de distâncias.
+Como os símbolos de Christoffel só dependem de $E$, $F$ e $G$, \textit{as geodésicas são intrínsecas}: um habitante da superfície pode determiná-las medindo apenas comprimentos sobre ela.
 
-A teoria clássica das Equações Diferenciais Ordinárias (EDOs) garante a existência e unicidade local de soluções para este sistema, o que geometricamente se traduz no seguinte teorema fundamental:
+O teorema de existência e unicidade para equações diferenciais ordinárias, aplicado a esse sistema, tem a seguinte interpretação geométrica: conhecidos o ponto e a velocidade de partida, a geodésica está determinada.
 
 \begin{teo}[Existência e Unicidade Local]\label{teo:geodesica_unicidade}
-Dado um ponto $p \in S$ e um vetor tangente $w \in T_pS$ não nulo, existe $\varepsilon>0$ e uma única geodésica $\gamma: (-\varepsilon, \varepsilon) \to S$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$.
+Dado um ponto $p \in S$ e um vetor tangente $w \in T_pS$ não nulo, existem $\varepsilon>0$ e uma única geodésica $\gamma: (-\varepsilon, \varepsilon) \to S$ tal que $\gamma(0) = p$ e $\gamma'(0) = w$.
 \end{teo}
 
 % \begin{exem}[O Plano]
@@ -91,52 +89,54 @@ Considere o cilindro unitário parametrizado por $\sigma(u,v) = (\cos u, \sen u,
 % \end{exem}
 
 \begin{exem}[A esfera]
-Vimos no Exemplo \ref{exem:circulos_maximos} que todo círculo máximo da esfera $S^2_R$ é uma geodésica. O Teorema de Existência e Unicidade mostra que não há outras. De fato, dados um ponto $p \in S^2_R$ e um vetor tangente não nulo $w \in T_pS^2_R$, os vetores $p$ e $w$ são linearmente independentes e geram um único plano $\Pi$ passando pela origem. O círculo máximo $\Pi\cap S^2_R$, percorrido com velocidade constante $\|w\|$, é uma geodésica que passa por $p$ com velocidade $w$; pela unicidade, é a única. Portanto, os círculos máximos são todas as geodésicas da esfera, sem que seja preciso resolver o sistema não linear de equações diferenciais.
+Vimos no Exemplo \ref{exem:circulos_maximos} que todo círculo máximo da esfera $S^2_R$ é uma geodésica. O Teorema de Existência e Unicidade mostra que não há outras. De fato, dados um ponto $p \in S^2_R$ e um vetor tangente não nulo $w \in T_pS^2_R$, os vetores $p$ e $w$ são linearmente independentes e geram um único plano $\Pi$ passando pela origem. O círculo máximo $\Pi\cap S^2_R$, percorrido com velocidade constante $\|w\|$, é uma geodésica que passa por $p$ com velocidade $w$; pela unicidade, é a única. Portanto, os círculos máximos são todas as geodésicas da esfera. Não foi preciso resolver o sistema de equações.
 \end{exem}
 
 \begin{exem}[Semiplano de Poincaré \opcional]\label{exem:poincare}\index{Semiplano de Poincaré}
-Consideremos o semi-plano superior $H = \{(u,v) \in \mathbb{R}^2 \mid v > 0\}$ munido da métrica, cujos coeficientes da Primeira Forma Fundamental são dados por:
+O \textbf{semiplano de Poincaré} é o conjunto $H = \{(u,v) \in \mathbb{R}^2 \mid v > 0\}$ em que comprimentos e ângulos são medidos com
 \[ E(u,v) = \frac{1}{v^2}, \quad F(u,v) = 0, \quad G(u,v) = \frac{1}{v^2}. \]
 
-Como $F = 0$, a métrica é ortogonal e os Símbolos de Christoffel simplificam-se. As únicas derivadas parciais não nulas dos coeficientes são $E_v = G_v = -2/v^3$. Substituindo nas fórmulas para métricas ortogonais, obtemos os seguintes Símbolos de Christoffel:
+Os comprimentos são os do plano divididos por $v$: perto do eixo $u$, distâncias que parecem pequenas são grandes. Embora $H$ não tenha sido dado como uma superfície de $\mathbb{R}^3$, as equações das geodésicas só dependem de $E$, $F$ e $G$ e fazem sentido.
+
+As únicas derivadas não nulas são $E_v = G_v = -2/v^3$. Como $F=0$,
 \begin{align*}
     \Gamma_{11}^1 &= 0, & \Gamma_{11}^2 &= -\frac{E_v}{2G} = \frac{1}{v}, \\
     \Gamma_{12}^1 &= \frac{E_v}{2E} = -\frac{1}{v}, & \Gamma_{12}^2 &= 0, \\
     \Gamma_{22}^1 &= 0, & \Gamma_{22}^2 &= \frac{G_v}{2G} = -\frac{1}{v}.
 \end{align*}
 
-Substituindo estes símbolos no sistema geral de equações geodésicas, obtemos o seguinte sistema de EDOs não lineares acopladas:
+As equações das geodésicas são, então,
 \begin{align}
     u'' - \frac{2}{v} u' v' &= 0, \label{eq:poincare_u} \\
     v'' + \frac{1}{v} (u')^2 - \frac{1}{v} (v')^2 &= 0. \label{eq:poincare_v}
 \end{align}
 
-Para integrar este sistema, começamos pela equação (\ref{eq:poincare_u}). Se $u' = 0$ num instante, a unicidade de soluções garante que $u(t)$ é constante. Neste caso, a geodésica é uma \textit{semirreta vertical} $u = c_1$.
+Pela equação (\ref{eq:poincare_u}),
+\[ \left(\frac{u'}{v^2}\right)' = \frac{1}{v^2}\left(u''-\frac{2}{v}u'v'\right)=0, \]
+e $u' = c\, v^2$, com $c$ constante. Há dois casos.
 
-Assuma agora $u' \neq 0$. Podemos reescrever a equação (\ref{eq:poincare_u}) como:
-\[ \frac{u''}{u'} = 2 \frac{v'}{v} \implies \frac{d}{dt}(\ln u') = \frac{d}{dt}(2 \ln v) \]
-Integrando, obtemos $u' = c_1 v^2$, para alguma constante $c_1 \neq 0$.
+\textbf{Caso $c=0$.} A coordenada $u$ é constante, e a geodésica é uma \textit{semirreta vertical}.
 
-Para determinar a forma geométrica da curva no plano $(u,v)$, procuramos $v$ como função de $u$. Pela regra da cadeia, $\frac{dv}{du} = \frac{v'}{u'}$. Derivando novamente em relação a $u$:
+\textbf{Caso $c\neq0$.} Então $u'$ nunca se anula, e a curva pode ser escrita como o gráfico de $v$ em função de $u$, com $\frac{dv}{du} = \frac{v'}{u'}$. Derivando novamente,
 \[ \frac{d^2v}{du^2} = \frac{v'' u' - v' u''}{(u')^3} \]
-Substituindo $u''$ e $v''$ isolados das equações (\ref{eq:poincare_u}) e (\ref{eq:poincare_v}):
+Substituindo $u''$ e $v''$ pelas equações (\ref{eq:poincare_u}) e (\ref{eq:poincare_v}),
 \begin{align*}
     \frac{d^2v}{du^2} &= \frac{\left( \frac{(v')^2}{v} - \frac{(u')^2}{v} \right) u' - v' \left( \frac{2}{v} u' v' \right)}{(u')^3} \\
     &= \frac{-\frac{1}{v} (u')^3 - \frac{1}{v} u' (v')^2}{(u')^3} \\
     &= -\frac{1}{v} \left( 1 + \left(\frac{v'}{u'}\right)^2 \right) = -\frac{1}{v} \left( 1 + \left(\frac{dv}{du}\right)^2 \right).
 \end{align*}
-Esta equação diferencial de segunda ordem pode ser rearranjada numa forma exata notável:
+Multiplicando por $v$,
 \[ v \frac{d^2v}{du^2} + \left(\frac{dv}{du}\right)^2 + 1 = 0 \implies \frac{d}{du}\left( v \frac{dv}{du} \right) + 1 = 0. \]
-Integrando duas vezes em relação a $u$:
+Integrando duas vezes em relação a $u$,
 \begin{align*}
     v \frac{dv}{du} &= -u + A \\
     \frac{v^2}{2} &= -\frac{u^2}{2} + Au + B
 \end{align*}
-Multiplicando por 2 e completando o quadrado, obtemos:
+com $A$ e $B$ constantes. Multiplicando por 2 e completando o quadrado,
 \[ (u - A)^2 + v^2 = C^2, \]
-onde $C^2 = 2B + A^2$. 
+com $C^2 = 2B + A^2$. 
 
-Concluímos que as geodésicas não verticais do semi-plano hiperbólico são exatamente as \textit{semicircunferências com centro sobre o eixo} $u$.
+As geodésicas não verticais são as \textit{semicircunferências com centro no eixo} $u$.
 \begin{center}
     \begin{tikzpicture}[scale=0.5]
     \tkzInit[xmin=-.5, xmax=10, xstep=1, ymin=0,ymax=2.5]
@@ -176,26 +176,26 @@ Concluímos que as geodésicas não verticais do semi-plano hiperbólico são ex
 \end{center}
 \end{exem}
 
-Como vimos, as geodésicas são um conceito intrínseco da superfície. Uma consequência direta desta natureza intrínseca é que o comportamento geodésico é inalterado por deformações que preservem distâncias (isometrias).
+Como as geodésicas são intrínsecas, elas são preservadas por isometrias.
 
 \begin{prop}[Invariância por Isometrias Locais]\index{Isometria!invariância de geodésicas}
-Se $f: S_1 \to S_2$ é uma isometria local e $\gamma: I \to S_1$ é uma geodésica em $S_1$, então a curva imagem $\tilde{\gamma} = f \circ \gamma$ é uma geodésica em $S_2$.
+Se $f: S_1 \to S_2$ é uma isometria local e $\gamma: I \to S_1$ é uma geodésica, então $f \circ \gamma$ é uma geodésica de $S_2$.
 \end{prop}
 \begin{proof}
-Sendo $f$ uma isometria local, esta preserva os coeficientes da Primeira Forma Fundamental por definição. Consequentemente, preserva todos os Símbolos de Christoffel. Como o sistema de equações diferenciais que caracteriza as geodésicas depende de forma exclusiva destes símbolos, a curva $\tilde{\gamma}$ projetada em $S_2$ satisfaz exatamente o mesmo sistema de equações diferenciais que $\gamma$ em $S_1$. Portanto, $\tilde{\gamma}$ é, por definição, uma geodésica em $S_2$.
+Seja $\sigma$ uma parametrização de $S_1$, com domínio pequeno o bastante para que $\tilde\sigma=f\circ\sigma$ seja uma parametrização de $S_2$. Como $f$ é uma isometria local, $\sigma$ e $\tilde\sigma$ têm os mesmos coeficientes $E$, $F$ e $G$ e, portanto, os mesmos símbolos de Christoffel. Se $\gamma(t)=\sigma(u(t),v(t))$, então $f(\gamma(t))=\tilde\sigma(u(t),v(t))$. As funções $u(t)$ e $v(t)$ são as mesmas e satisfazem o mesmo sistema de equações.
 \end{proof}
 
 \section{Geodésicas em Superfícies de Revolução}
 
-Para o estudo de geodésicas numa superfície de revolução, a simetria rotacional permite-nos reduzir o sistema de equações diferenciais a uma lei de conservação fundamental conhecida como Relação de Clairaut.
+Em uma superfície de revolução, o sistema de equações pode ser trocado por uma relação simples entre a direção da geodésica e a distância ao eixo.
 
-Considere uma superfície de revolução parametrizada por
-\[ \sigma(u, v) = (x(u) \cos v, x(u) \sen v, z(u)) \]
-onde a curva geratriz $\alpha(u) = (x(u), 0, z(u))$ está parametrizada pelo comprimento de arco, isto é, $(x')^2 + (z')^2 = 1$. Os coeficientes da Primeira Forma Fundamental são $E = 1, F = 0$ e $G = x(u)^2$.
+Considere a parametrização
+\[ \sigma(u, v) = (x(u) \cos v, x(u) \sen v, z(u)), \qquad (x')^2 + (z')^2 = 1, \quad x>0, \]
+em que $E = 1$, $F = 0$ e $G = x(u)^2$.
 
-Utilizando as fórmulas para parametrizações ortogonais ($F=0$), os únicos Símbolos de Christoffel não nulos são:
-\[ \Gamma_{12}^2 = \Gamma_{21}^2 = \frac{x'}{x}, \quad \Gamma_{22}^1 = -x x'.\]
-Substituindo no sistema geral, as equações das geodésicas tornam-se:
+Os únicos símbolos de Christoffel não nulos são
+\[ \Gamma_{12}^2 = \Gamma_{21}^2 = \frac{x'}{x}, \quad \Gamma_{22}^1 = -x x',\]
+e as equações das geodésicas são
 \begin{align}
     u'' - x(u) x'(u) (v')^2 &= 0 \label{eq:geo_rev_u} \\
     v'' + \frac{2x'(u)}{x(u)} u' v' &= 0 \label{eq:geo_rev_v}
@@ -204,9 +204,9 @@ Substituindo no sistema geral, as equações das geodésicas tornam-se:
 Estas equações recuperam o que vimos no Exemplo \ref{exem:meridianos} sobre as curvas coordenadas:
 
 \begin{itemize}
-    \item \textbf{Meridianos ($v = v_0$):} Como $v' = v'' = 0$, a equação (\ref{eq:geo_rev_v}) é satisfeita identicamente e a equação (\ref{eq:geo_rev_u}) reduz-se a $u'' = 0$, o que é naturalmente satisfeito uma vez que a geratriz está parametrizada pelo comprimento de arco. Assim, \emph{todos os meridianos são geodésicas}.
-    
-    \item \textbf{Paralelos ($u = u_0$):} Se $u$ é constante, então $u' = u'' = 0$. A equação (\ref{eq:geo_rev_v}) exige $v'' = 0$ (velocidade angular constante). A equação (\ref{eq:geo_rev_u}) torna-se $-x(u_0) x'(u_0) (v')^2 = 0$. Para uma curva não degenerada ($v' \neq 0$), isto ocorre se, e somente se, $x'(u_0) = 0$. Ou seja, um paralelo é geodésica se, e somente se, \emph{o raio da superfície possui um ponto crítico} (máximo, mínimo ou ponto de inflexão com tangente horizontal).
+    \item \textbf{Meridianos} ($v = v_0$). A equação (\ref{eq:geo_rev_v}) vale, pois $v'=v''=0$, e a equação (\ref{eq:geo_rev_u}) se reduz a $u'' = 0$. Logo, \emph{todo meridiano percorrido com velocidade constante é uma geodésica}.
+
+    \item \textbf{Paralelos} ($u = u_0$). A equação (\ref{eq:geo_rev_v}) dá $v''=0$, e a equação (\ref{eq:geo_rev_u}) se reduz a $x(u_0)\, x'(u_0) (v')^2 = 0$. Como $x>0$ e $v'\neq0$, \emph{um paralelo é uma geodésica se, e somente se, $x'(u_0)=0$}.
 \end{itemize}
 \begin{center}
     \begin{tikzpicture}[scale=1.2]
@@ -237,72 +237,120 @@ Estas equações recuperam o que vimos no Exemplo \ref{exem:meridianos} sobre as
 \end{tikzpicture}
 \end{center}
 
-A equação (\ref{eq:geo_rev_v}) pode ser reescrita como uma derivada total:
-\[ \frac{d}{ds} (x^2 v') = x^2 v'' + 2x x' u' v' = x^2 \left( v'' + \frac{2x'}{x} u' v' \right) = 0 \]
-Integrando esta expressão, concluímos que $x^2 v' = c$, onde $c$ é uma constante ao longo de toda a geodésica. 
+Agora suponha que a geodésica está parametrizada pelo comprimento de arco. A equação (\ref{eq:geo_rev_v}) diz que uma certa quantidade é constante:
+\[ (x^2 v')' = x^2 v'' + 2x x' u' v' = x^2 \left( v'' + \frac{2x'}{x} u' v' \right) = 0. \]
+Logo $x^2 v' = c$ ao longo da geodésica. Para interpretar essa constante, seja $\beta$ o ângulo entre a geodésica e o meridiano que passa pelo mesmo ponto. O vetor unitário na direção do paralelo é $\sigma_v/x$, e
+\[ \sen \beta = \gamma'\cdot \frac{\sigma_v}{x} = \frac{1}{x} ( \sigma_u u' + \sigma_v v')\cdot \sigma_v = \frac{1}{x}\, x^2 v' = x v'. \]
+Portanto, $c=x^2v'=x\sen\beta$.
 
-Seja $\beta$ o ângulo entre a geodésica $\gamma$ e o meridiano (a curva $v = \text{constante}$). O vetor tangente unitário à geodésica é $T = \sigma_u u' + \sigma_v v'$. O vetor unitário na direção do paralelo (ortogonal ao meridiano) é $\frac{\sigma_v}{\|\sigma_v\|}$. O ângulo $\beta$ satisfaz:
-\[ \sen \beta = T\cdot \frac{\sigma_v}{\|\sigma_v\|} = \frac{1}{x} ( \sigma_u u' + \sigma_v v')\cdot \sigma_v = \frac{1}{x} (G v') = \frac{1}{x} (x^2 v') = x v' \]
-Multiplicando ambos os lados da igualdade por $x$, recuperamos a nossa constante de integração e obtemos uma lei de conservação geométrica:
-
-\begin{prop}[Relação de Clairaut]\index{Relação de Clairaut}
-Ao longo de qualquer geodésica numa superfície de revolução, o produto do raio da superfície pelo seno do ângulo que a geodésica faz com o meridiano local é constante:
-\[ x(u) \sen \beta = c \]
+\begin{prop}[Relação de Clairaut]\index{Relação de Clairaut}\label{prop:clairaut}
+Ao longo de uma geodésica de uma superfície de revolução, o produto da distância ao eixo pelo seno do ângulo com o meridiano é constante:
+\[ x \sen \beta = c. \]
 \end{prop}
 
-Esta relação descreve de forma muito elegante o comportamento qualitativo da trajetória. Se uma geodésica se desloca para uma região de menor raio ($x$ diminui), o ângulo $\beta$ tem de aumentar para manter o produto constante. Como $|\sen\beta|\leq 1$, ao longo da geodésica temos sempre $x\geq |c|$. Se a geodésica atingir um ponto em que $x = |c|$, então $|\sen \beta| = 1$, o que significa que ela é tangente ao paralelo que passa por esse ponto. Se esse paralelo não é uma geodésica ($x'\neq 0$ ali), a geodésica o toca e volta para as regiões de maior raio. Se ele é uma geodésica ($x'=0$ ali), então, pela unicidade das geodésicas, a geodésica é o próprio paralelo. Também pode acontecer de a geodésica se aproximar assintoticamente de um paralelo geodésico sem nunca atingi-lo, como veremos no exemplo do toro.
+A relação permite prever o caminho da geodésica. Quando ela se aproxima do eixo, $x$ diminui e $|\sen\beta|$ aumenta: a geodésica se inclina na direção do paralelo. Como $|\sen\beta|\leq 1$, ela nunca entra na região em que $x<|c|$. O que acontece quando ela chega a um ponto com $x=|c|$, em que $\beta=\pm\frac{\pi}{2}$, depende do paralelo que passa por ali:
+\begin{itemize}
+    \item se $x'\neq 0$, o paralelo não é uma geodésica. A curva o toca e volta para a região em que $x$ é maior;
+    \item se $x'=0$, o paralelo é uma geodésica, com o mesmo ponto e a mesma direção. Pela unicidade, a curva é o próprio paralelo.
+\end{itemize}
+No segundo caso, uma geodésica diferente do paralelo pode se aproximar dele indefinidamente, mas nunca o alcança. O exemplo a seguir mostra todas essas situações.
 
-\begin{exem}[O Toro \opcional]
-Considere o toro de revolução gerado pela rotação de um círculo de raio $r$ cujo centro dista $R$ do eixo de rotação ($R > r$). A distância de um ponto da superfície ao eixo de rotação é dada pela função raio $x(u)$, que assume valores estritamente no intervalo fechado $[R-r, R+r]$.
+\begin{exem}[O Toro \opcional]\label{exem:toro_geodesicas}
+Considere o toro gerado por um círculo de raio $r$ cujo centro está a uma distância $R>r$ do eixo de rotação. A distância ao eixo varia de $R-r$, no equador interno, a $R+r$, no equador externo. Seja $c$ a constante de Clairaut de uma geodésica. Trocando o sentido do percurso, se necessário, podemos supor $c\geq0$. Como $c=x\sen\beta\leq x$, temos $0\leq c\leq R+r$, e a geodésica fica na região em que $x\geq c$. O valor de $c$ determina o tipo da geodésica.
 
-Pela Relação de Clairaut, ao longo de uma geodésica parametrizada pelo comprimento de arco, temos a lei de conservação:
-\[ c = x(u) \sen \beta, \]
-onde $\beta$ é o ângulo que a geodésica forma com o meridiano local. Como a restrição trigonométrica impõe $|\sen \beta| \le 1$, e assumindo $c \ge 0$ por simetria direcional, a constante de Clairaut está  limitada a $c \in [0, R+r]$.
+\begin{center}
+\begin{tikzpicture}[xscale=.8,yscale=.95,>=stealth]
+    \fill[maincolor!12] plot[domain=-85:85,samples=60] ({\x/57.3},{2+cos(\x)}) -- cycle;
+    \draw[->] (-3.5,0) -- (3.9,0) node[right] {$u$};
+    \draw[->] (-3.142,-.2) -- (-3.142,3.6) node[left] {$x$};
+    \draw[thick,maincolor] plot[domain=-180:180,samples=90] ({\x/57.3},{2+cos(\x)});
+    \draw[gray,dashed] (-3.142,3) node[left,black] {$R+r$} -- (3.142,3);
+    \draw[gray,dashed] (-3.142,1) node[left,black] {$R-r$} -- (3.142,1);
+    \draw[accentcolor,thick] (-1.484,2.087) -- (1.484,2.087);
+    \draw[accentcolor,thin] (-3.142,2.087) node[left] {$c$} -- (-1.484,2.087);
+    \draw[accentcolor,dashed] (-1.484,2.087) -- (-1.484,0) (1.484,2.087) -- (1.484,0);
+    \node[anchor=base] at (0,-.5) {externo}; \node[anchor=base] at (3.142,-.5) {interno}; \node[anchor=base] at (-3.142,-.5) {interno};
+\end{tikzpicture}
 
-A partição deste intervalo de valores admissíveis para $c$ classifica exaustivamente todas as geodésicas do toro em cinco classes:
+\small Distância ao eixo ao longo de um meridiano do toro. Uma geodésica com constante $c>R-r$ fica presa na faixa em que $x\geq c$.
+\end{center}
 
 \begin{enumerate}
-    \item \textbf{Meridianos ($c = 0$):} Como $x(u) \ge R-r > 0$, a única forma de satisfazer a equação de Clairaut é tendo $\sen \beta = 0$ em todos os pontos. A geodésica corta todos os paralelos ortogonalmente ($u' \neq 0, v' = 0$). Geometricamente, são os círculos verticais que geram o toro.
+    \item \textbf{Meridianos} ($c = 0$). Como $x>0$, temos $\sen \beta = 0$ em todos os pontos. São os círculos que geram o toro.
     \begin{center}
         \includegraphics[scale=.5]{Images/toro_meridiano.pdf}
     \end{center}
 
-    \item \textbf{Geodésicas Livres ($0 < c < R-r$):} A constante $c$ é estritamente menor que o raio mínimo do buraco central. Como $x(u) \ge R-r > c$ em toda a superfície, temos sempre $\sen \beta = c/x(u) < 1$. A geodésica nunca atinge a horizontal. Ela atravessa o equador interno livremente e enrola-se de forma contínua por todo o toro.
+    \item \textbf{Geodésicas livres} ($0 < c < R-r$). Temos sempre $\sen \beta = c/x < 1$, e a geodésica nunca fica tangente a um paralelo. Ela atravessa os dois equadores e dá voltas em torno do tubo.
     \begin{center}
         \includegraphics[scale=.5]{Images/toro_livre.pdf}
     \end{center}
 
-    \item \textbf{Equador Interno e Assintóticas ($c = R-r$):} Este é o caso limite que separa o trânsito livre do aprisionamento. A equação torna-se $\sen \beta = (R-r)/x(u)$. Existem duas trajetórias possíveis consoante a condição inicial:
-    \begin{itemize}
-        \item Se a curva iniciar no raio mínimo $x = R-r$, então $\sen \beta = 1$ instantaneamente e a geodésica é exatamente a circunferência do \textit{Equador Interno}.
-
-        \begin{center}
+    \item \textbf{Caso limite} ($c = R-r$). Há duas possibilidades. Se a geodésica passa por um ponto com $x=R-r$, então ela é o \textit{equador interno}.
+    \begin{center}
         \includegraphics[scale=.5]{Images/toro_interno.pdf}
     \end{center}
-        \item Se a curva iniciar num raio $x > R-r$, ela move-se em direção ao interior. À medida que $x(u) \to R-r$, o ângulo tende para a horizontal ($\sen \beta \to 1$). 
-        %A demonstração formal de que a geodésica nunca cruza o equador recai na integração das equações diferenciais para o comprimento de arco $s$. O cálculo de $s$ para atingir o paralelo crítico resulta em uma integral elíptica imprópria que diverge. 
-        Consequentemente, a curva espirala infinitamente, aproximando-se do equador interno de forma \textit{assintótica}.
-
-        \begin{center}
+    Caso contrário, $x>R-r$ e $\sen\beta<1$ em todos os pontos. A geodésica avança sempre no mesmo sentido em torno do tubo e se aproxima do equador interno, com $\beta\to\frac{\pi}{2}$, sem nunca alcançá-lo. Ela dá infinitas voltas em torno do eixo e é \textit{assintótica} ao equador interno.
+    \begin{center}
         \includegraphics[scale=.5]{Images/toro_assintotico.pdf}
-        \end{center}
-    \end{itemize}
+    \end{center}
 
-    \item \textbf{Geodésicas Aprisionadas ($R-r < c < R+r$):} A constante exige um raio mínimo viável maior que o buraco do toro. A curva não pode aceder à região onde $x(u) < c$, pois isso implicaria a contradição analítica $\sen \beta > 1$. A geodésica fica obrigada a oscilar na faixa exterior da superfície, delimitada pelos dois paralelos críticos $x = c$. Ao atingir estas barreiras, $\sen \beta = 1$, a curva fica tangente ao paralelo e sofre o fenômeno de reflexão (rebate).
-    
+    \item \textbf{Geodésicas presas} ($R-r < c < R+r$). A região permitida é a faixa externa, limitada pelos dois paralelos em que $x=c$ (em vermelho). Neles, $x'\neq0$. A geodésica toca um deles, volta, cruza o equador externo, toca o outro, e assim por diante.
     \begin{center}
         \includegraphics[scale=.5]{Images/toro_aprisionado.pdf}
     \end{center}
 
-    \item \textbf{Equador Externo ($c = R+r$):} A constante assume o seu supremo. Para que $x(u) \sen \beta = R+r$ seja verdade, é necessário e suficiente que a função raio esteja no seu máximo ($x(u) = R+r$) e a direção seja perfeitamente horizontal ($\sen \beta = 1$) simultaneamente. A geodésica reduz-se exclusivamente ao círculo do equador externo.
-    
+    \item \textbf{Equador externo} ($c = R+r$). O único paralelo com $x\geq c$ é o equador externo.
     \begin{center}
         \includegraphics[scale=.5]{Images/toro_externo.pdf}
     \end{center}
 \end{enumerate}
 
-Dado um ponto inicial $p \in S$ e uma direção tangente inicial unitária $w \in T_pS$, existe uma e apenas uma geodésica satisfazendo estas condições. Como a escolha de $p$ e $w$ fixa um único valor para a constante $c \in [0, R+r]$, a geodésica resultante pertencerá a uma das cinco categorias descritas.
+Um ponto e uma direção determinam $c$ e, portanto, o tipo da geodésica que parte dali. Do equador externo, por exemplo, partem geodésicas de todos os tipos, exceto o equador interno, conforme o ângulo inicial com o meridiano.
 \end{exem}
+
+\section{Exercícios}
+
+\begin{exer}
+Na esfera de raio $1$, considere um círculo máximo cuja latitude máxima é $\phi_0$. Mostre que a sua constante de Clairaut é $\pm\cos\phi_0$. Em que ponto a rota mais curta entre duas cidades de mesma latitude, no hemisfério norte, fica mais próxima do polo?
+\end{exer}
+
+\begin{exer}
+Uma \textbf{loxodromia}\index{Loxodromia} é uma curva que corta todos os meridianos com o mesmo ângulo $\beta$. Mostre que, na esfera, as únicas loxodromias que são geodésicas são os meridianos e o equador.
+\end{exer}
+
+\begin{exer}
+Uma geodésica do toro parte de um ponto do equador externo e faz um ângulo $\beta_0\in[0,\frac{\pi}{2}]$ com o meridiano. Para quais valores de $\beta_0$ ela alcança o equador interno? Para quais fica presa na parte externa do toro?
+\end{exer}
+
+\begin{exer}
+Considere o hiperboloide de uma folha $x^2+y^2-z^2=1$.
+\begin{enumerate}[a)]
+    \item Qual é o único paralelo que é uma geodésica?
+    \item Descreva o comportamento das geodésicas com $|c|<1$, $|c|=1$ e $|c|>1$, em que $c$ é a constante de Clairaut.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Seja $\gamma$ uma geodésica do cone $z=\sqrt{x^2+y^2}$, $z>0$, que não é uma geratriz. Mostre que a menor distância de $\gamma$ ao eixo é $|c|$, em que $c$ é a constante de Clairaut, e que $\gamma$ se afasta indefinidamente do vértice nos dois sentidos. \textit{Dica: desenrole o cone.}
+\end{exer}
+
+\begin{exer}
+A relação de Clairaut tem uma recíproca. Seja $\gamma(s)=\sigma(u(s),v(s))$ uma curva em uma superfície de revolução, parametrizada pelo comprimento de arco, ao longo da qual $x\sen\beta$ é constante.
+\begin{enumerate}[a)]
+    \item Suponha que $u'$ não é identicamente nula em nenhum intervalo. Mostre que $\gamma$ é uma geodésica. \textit{Dica: derive $(u')^2+x^2(v')^2=1$.}
+    \item Mostre, com um exemplo, que a hipótese do item anterior é necessária.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+No semiplano de Poincaré (Exemplo \ref{exem:poincare}):
+\begin{enumerate}[a)]
+    \item encontre a geodésica que passa por $(0,1)$ e $(1,1)$;
+    \item mostre que o comprimento do segmento vertical entre $(0,\varepsilon)$ e $(0,1)$ é $-\ln\varepsilon$, e conclua que o eixo $u$ está a uma distância infinita;
+    \item mostre que as translações $(u,v)\mapsto(u+a,v)$ e as homotetias $(u,v)\mapsto(\lambda u,\lambda v)$, com $\lambda>0$, são isometrias.
+\end{enumerate}
+\end{exer}
 
 % \begin{exem}[Toro]
 % Considere um toro de revolução gerado pela rotação de um círculo de raio $r$ cujo centro dista $R$ do eixo de rotação ($R > r$). A função raio $x(u)$ varia continuamente entre um valor máximo $x_{max} = R+r$ (o equador externo) e um valor mínimo $x_{min} = R-r$ (o equador interno).
