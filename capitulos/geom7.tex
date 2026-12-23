@@ -85,23 +85,23 @@ A curvatura total $\kappa$ de uma curva numa superfície está relacionada com a
 % \end{obs}
 
 \begin{exem}[Paralelos de uma Esfera]\label{exem:paralelos_esfera}
-Considere a esfera $S_R$ de raio $R$ centrada na origem, com vetor normal apontando para o exterior $N(p) = p/R$. Vamos analisar um paralelo de latitude $\phi$ (medida em relação ao equador, com $\phi \in (-\pi/2, \pi/2)$).
+Considere a esfera $S_R$ de raio $R$ centrada na origem, com vetor normal apontando para o exterior $N(p) = p/R$. Vamos analisar um paralelo de latitude $u$ (medida em relação ao equador, com $u \in (-\pi/2, \pi/2)$).
 
-O paralelo é um círculo euclidiano contido num plano horizontal, cujo raio é $r = R \cos \phi$. Como é um círculo, a sua curvatura total como curva do $\mathbb{R}^3$ é constante e igual ao inverso do seu raio: $\kappa = \frac{1}{R \cos \phi}$. O seu vetor normal principal $N_\gamma$ aponta para o centro deste círculo menor (no eixo $z$).
+O paralelo é um círculo euclidiano contido num plano horizontal, cujo raio é $r = R \cos u$. Como é um círculo, a sua curvatura total como curva do $\mathbb{R}^3$ é constante e igual ao inverso do seu raio: $\kappa = \frac{1}{R \cos u}$. O seu vetor normal principal $N_\gamma$ aponta para o centro deste círculo menor (no eixo $z$).
 
-O vetor $N_\gamma$ é horizontal e aponta para o eixo, enquanto $N = p/R$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $N_\gamma$ e $N$ é $\theta = \pi - \phi$. Pelo Teorema de Meusnier, a curvatura normal deste paralelo é:
-\[ k_n = \kappa \cos \theta = \left( \frac{1}{R \cos \phi} \right) (-\cos \phi) = -\frac{1}{R}. \]
+O vetor $N_\gamma$ é horizontal e aponta para o eixo, enquanto $N = p/R$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $N_\gamma$ e $N$ é $\theta = \pi - u$. Pelo Teorema de Meusnier, a curvatura normal deste paralelo é:
+\[ k_n = \kappa \cos \theta = \left( \frac{1}{R \cos u} \right) (-\cos u) = -\frac{1}{R}. \]
 (Como esperado: com $N(p) = p/R$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/R$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/R$ em qualquer direção.)
 
 Para descobrir o quanto este paralelo se curva \textit{intrinsecamente} sobre a esfera, utilizamos a relação $\kappa^2 = k_g^2 + k_n^2$:
 \begin{align*}
     k_g^2 &= \kappa^2 - k_n^2 \\
-    k_g^2 &= \left( \frac{1}{R \cos \phi} \right)^2 - \left( \frac{1}{R} \right)^2 \\
-    k_g^2 &= \frac{1 - \cos^2 \phi}{R^2 \cos^2 \phi} = \frac{\sen^2 \phi}{R^2 \cos^2 \phi} = \frac{\tg^2 \phi}{R^2}.
+    k_g^2 &= \left( \frac{1}{R \cos u} \right)^2 - \left( \frac{1}{R} \right)^2 \\
+    k_g^2 &= \frac{1 - \cos^2 u}{R^2 \cos^2 u} = \frac{\sen^2 u}{R^2 \cos^2 u} = \frac{\tg^2 u}{R^2}.
 \end{align*}
-Portanto, a curvatura geodésica do paralelo é $|k_g| = \frac{|\tg \phi|}{R}$. 
+Portanto, a curvatura geodésica do paralelo é $|k_g| = \frac{|\tg u|}{R}$. 
 
-Note que no equador ($\phi = 0$), obtemos $k_g = 0$. À medida que nos aproximamos dos polos ($\phi \to \pi/2$), o paralelo torna-se cada vez mais ``apertado'' sobre a superfície, e a sua curvatura geodésica tende para o infinito.
+Note que no equador ($u = 0$), obtemos $k_g = 0$. À medida que nos aproximamos dos polos ($u \to \pi/2$), o paralelo torna-se cada vez mais ``apertado'' sobre a superfície, e a sua curvatura geodésica tende para o infinito.
 \end{exem}
 
 \section{Geodésica}
@@ -124,9 +124,9 @@ pois $\gamma''(t)$ e $\gamma'(t)$ são ortogonais. Conclui-se que $\|\gamma'(t)\
 Devido a este resultado, assumiremos frequentemente que as geodésicas estão parametrizadas por comprimento de arco $s$ (ou por um múltiplo constante deste).
 
 \begin{obs}[Reparametrizações]\label{obs:geodesica_reparametrizacao}
-Ser uma geodésica depende da parametrização, e não só do traço da curva. Se $\gamma$ é uma geodésica e $\tilde\gamma(t)=\gamma(\varphi(t))$, então
-\[ \tilde\gamma''=(\varphi')^2\,\gamma''+\varphi''\,\gamma', \]
-cuja componente tangencial é $\varphi''\gamma'$. Logo $\tilde\gamma$ é uma geodésica se, e somente se, $\varphi''=0$, ou seja, $\varphi(t)=at+b$ com $a\neq 0$. Por exemplo, no plano, $\gamma(t)=(t,0)$ é uma geodésica, mas $\tilde\gamma(t)=(t^3+t,0)$, que tem o mesmo traço, não é.
+Ser uma geodésica depende da parametrização, e não só do traço da curva. Se $\gamma$ é uma geodésica e $\tilde\gamma(t)=\gamma(\phi(t))$, então
+\[ \tilde\gamma''=(\phi')^2\,\gamma''+\phi''\,\gamma', \]
+cuja componente tangencial é $\phi''\gamma'$. Logo $\tilde\gamma$ é uma geodésica se, e somente se, $\phi''=0$, ou seja, $\phi(t)=at+b$ com $a\neq 0$. Por exemplo, no plano, $\gamma(t)=(t,0)$ é uma geodésica, mas $\tilde\gamma(t)=(t^3+t,0)$, que tem o mesmo traço, não é.
 
 Já a condição $k_g=0$ só depende do traço. Quando se diz que uma curva é uma geodésica sem mencionar a parametrização, entende-se que ela é percorrida com velocidade constante.
 \end{obs}

@@ -184,11 +184,11 @@ Juntando as duas partes,
 Quando os lados são geodésicas, $k_g=0$, e o resultado é a fórmula usada na Aula \ref{ch:gauss_bonnet}.
 
 \begin{coro}[Triângulos geodésicos]\label{coro:triangulo_geodesico}
-Seja $T$ um triângulo geodésico, contido em uma vizinhança coordenada de $S$, com ângulos internos $\phi_1, \phi_2, \phi_3$. Então:
-\[ \phi_1+\phi_2+\phi_3 = \pi + \iint_{T} K \, dA. \]
+Seja $T$ um triângulo geodésico, contido em uma vizinhança coordenada de $S$, com ângulos internos $\alpha_1, \alpha_2, \alpha_3$. Então:
+\[ \alpha_1+\alpha_2+\alpha_3 = \pi + \iint_{T} K \, dA. \]
 \end{coro}
 \begin{proof}
-Como $k_g = 0$ nos lados, o teorema dá $\iint_T K \, dA + \theta_1+\theta_2+\theta_3 = 2\pi$. Basta substituir $\theta_i = \pi - \phi_i$.
+Como $k_g = 0$ nos lados, o teorema dá $\iint_T K \, dA + \theta_1+\theta_2+\theta_3 = 2\pi$. Basta substituir $\theta_i = \pi - \alpha_i$.
 \end{proof}
 
 \section{O Teorema de Gauss-Bonnet Global}
@@ -242,7 +242,7 @@ Seja $S$ uma superfície com $K \le 0$ em todos os pontos. Então:
 
 \textbf{Parte 2.} Suponha que duas geodésicas partem de $p$, encontram-se em $q$ e limitam uma região simples $R$, um ``biângulo''. Os únicos vértices são $p$ e $q$, com ângulos externos $\theta_1$ e $\theta_2$, e o Teorema de Gauss-Bonnet dá
 \[ \theta_1 + \theta_2 = 2\pi - \iint_R K \,dA \geq 2\pi. \]
-Por outro lado, por cada ponto e em cada direção passa uma única geodésica (Teorema \ref{teo:geodesica_unicidade}, na Aula \ref{ch:geodesicas}). Assim, duas geodésicas distintas não são tangentes em $p$ nem em $q$. Os ângulos internos $\phi_1$ e $\phi_2$ são, então, positivos, e $\theta_i = \pi - \phi_i < \pi$. Logo $\theta_1+\theta_2<2\pi$, uma contradição.
+Por outro lado, por cada ponto e em cada direção passa uma única geodésica (Teorema \ref{teo:geodesica_unicidade}, na Aula \ref{ch:geodesicas}). Assim, duas geodésicas distintas não são tangentes em $p$ nem em $q$. Os ângulos internos $\alpha_1$ e $\alpha_2$ são, então, positivos, e $\theta_i = \pi - \alpha_i < \pi$. Logo $\theta_1+\theta_2<2\pi$, uma contradição.
 \end{proof}
 
 \begin{center}
@@ -252,7 +252,7 @@ Por outro lado, por cada ponto e em cada direção passa uma única geodésica (
         \clip (0,0) to[bend left=32] (4.2,0) to[bend left=32] (0,0);
         \draw[accentcolor,thick] (0,0) circle (.6) (4.2,0) circle (.6);
     \end{scope}
-    \node[accentcolor] at (.88,0) {$\phi_1$}; \node[accentcolor] at (3.32,0) {$\phi_2$};
+    \node[accentcolor] at (.88,0) {$\alpha_1$}; \node[accentcolor] at (3.32,0) {$\alpha_2$};
     \fill (0,0) circle (1.5pt) node[left] {$p$}; \fill (4.2,0) circle (1.5pt) node[right] {$q$};
     \node at (2.1,0) {$R$};
 \end{tikzpicture}
@@ -265,7 +265,7 @@ A hipótese de que a região é simples é necessária. No cilindro, em que $K=0
 \section{Exercícios}
 
 \begin{exer}
-Seja $R$ a calota da esfera de raio $r$ limitada pelo paralelo de latitude $\phi$ e que contém o polo norte. Calcule $\iint_R K\,dA$ e $\int_{\partial R}k_g\,ds$ e verifique o Teorema de Gauss-Bonnet para $R$. O valor de $|k_g|$ está no Exemplo \ref{exem:paralelos_esfera}.
+Seja $R$ a calota da esfera de raio $r$ limitada pelo paralelo de latitude $u$ e que contém o polo norte. Calcule $\iint_R K\,dA$ e $\int_{\partial R}k_g\,ds$ e verifique o Teorema de Gauss-Bonnet para $R$. O valor de $|k_g|$ está no Exemplo \ref{exem:paralelos_esfera}.
 \end{exer}
 
 \begin{exer}

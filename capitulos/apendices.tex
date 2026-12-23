@@ -399,14 +399,14 @@ Seja $\mathcal{T} = \{T_1, \dots, T_F\}$ uma triangulação da região $R$ tal q
 
 Para cada triângulo $T_j$, a sua fronteira $\partial T_j$ é orientada positivamente. Aplicando o teorema local a $T_j$ ($\chi(T_j) = 1$):
 \[ \int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA + \sum_{k=1}^{3} \theta_{jk} = 2\pi, \]
-onde $\theta_{jk}$ são os ângulos externos de $T_j$. Substituindo os ângulos externos pelos internos correspondentes, $\phi_{jk} = \pi - \theta_{jk}$, obtemos:
-\[ \int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA + 3\pi - \sum_{k=1}^{3} \phi_{jk} = 2\pi.\]
+onde $\theta_{jk}$ são os ângulos externos de $T_j$. Substituindo os ângulos externos pelos internos correspondentes, $\alpha_{jk} = \pi - \theta_{jk}$, obtemos:
+\[ \int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA + 3\pi - \sum_{k=1}^{3} \alpha_{jk} = 2\pi.\]
 
 Assim,
-\[\int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA - \sum_{k=1}^{3} \phi_{jk} = -\pi. \]
+\[\int_{\partial T_j} k_g(s) \, ds + \iint_{T_j} K \, dA - \sum_{k=1}^{3} \alpha_{jk} = -\pi. \]
 
 Somando esta equação sobre todos os $F$ triângulos da partição:
-\[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds + \sum_{j=1}^{F} \iint_{T_j} K \, dA - \sum_{j=1}^{F} \sum_{k=1}^{3} \phi_{jk} = -\pi F. \]
+\[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds + \sum_{j=1}^{F} \iint_{T_j} K \, dA - \sum_{j=1}^{F} \sum_{k=1}^{3} \alpha_{jk} = -\pi F. \]
 
 Analisemos os três termos do lado esquerdo:
 \begin{enumerate}
@@ -419,7 +419,7 @@ Analisemos os três termos do lado esquerdo:
     A soma de todos os ângulos internos convergentes num vértice interno é exatamente $2\pi$. 
     Para um vértice $v_i \in \partial R$, a soma dos ângulos internos depende da regularidade da curva de fronteira naquele ponto. Se $v_i$ for um vértice de $\partial R$ com ângulo externo $\theta_i$, a soma dos ângulos internos dos triângulos incidentes em $v_i$ é $\pi - \theta_i$. Se $v_i$ for um ponto regular de $\partial R$ inserido apenas por conveniência da triangulação, o ângulo externo é $\theta = 0$, e a soma dos ângulos internos é $\pi$. 
     Assim, a soma global dos ângulos é:
-    \[ \sum_{j=1}^{F} \sum_{k=1}^{3} \phi_{jk} = 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i. \]
+    \[ \sum_{j=1}^{F} \sum_{k=1}^{3} \alpha_{jk} = 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i. \]
 \end{enumerate}
 
 Substituindo estas avaliações na soma global:

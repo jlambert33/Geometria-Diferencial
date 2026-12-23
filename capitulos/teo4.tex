@@ -11,15 +11,15 @@ A ideia da demonstração é somar ângulos. A superfície é dividida em triân
 Um \textbf{triângulo geodésico}\index{Triângulo geodésico} em uma superfície $S$ é uma região homeomorfa a um disco fechado do plano, limitada por três arcos de geodésicas, os \textbf{lados}, que se encontram em três \textbf{vértices}. No plano, a soma dos ângulos internos é $\pi$. Na esfera, ela é maior, e a diferença é proporcional à área.
 
 \begin{prop}\label{prop:girard}
-Seja $T$ um triângulo geodésico na esfera de raio $r$, com ângulos internos $\phi_1,\phi_2,\phi_3$ menores que $\pi$ e área $A(T)$. Então
-\[ \phi_1+\phi_2+\phi_3=\pi+\frac{A(T)}{r^2}. \]
+Seja $T$ um triângulo geodésico na esfera de raio $r$, com ângulos internos $\alpha_1,\alpha_2,\alpha_3$ menores que $\pi$ e área $A(T)$. Então
+\[ \alpha_1+\alpha_2+\alpha_3=\pi+\frac{A(T)}{r^2}. \]
 \end{prop}
 \begin{proof}
-Dois círculos máximos que se cortam com ângulo $\phi$ limitam uma região chamada de \textbf{biângulo}. A sua área é proporcional a $\phi$. Como $\phi=2\pi$ corresponde à esfera toda, de área $4\pi r^2$, a área do biângulo é $2\phi r^2$.
+Dois círculos máximos que se cortam com ângulo $\alpha$ limitam uma região chamada de \textbf{biângulo}. A sua área é proporcional a $\alpha$. Como $\alpha=2\pi$ corresponde à esfera toda, de área $4\pi r^2$, a área do biângulo é $2\alpha r^2$.
 
-Prolongue os lados de $T$ até formar três círculos máximos. Os dois círculos que passam por um vértice de ângulo $\phi_i$ formam um biângulo que contém $T$ e outro, oposto, que contém o triângulo $T'$, antípoda de $T$. Juntos, eles têm área $4\phi_ir^2$. Os três pares de biângulos cobrem a esfera. Os pontos de $T$ e de $T'$ são cobertos três vezes, e os demais, uma única vez, com exceção dos pontos dos círculos, que não contribuem para a área. Como $T$ e $T'$ têm a mesma área,
-\[ 4r^2(\phi_1+\phi_2+\phi_3)=4\pi r^2+2A(T)+2A(T'), \]
-isto é, $4r^2(\phi_1+\phi_2+\phi_3)=4\pi r^2+4A(T)$. Basta dividir por $4r^2$.
+Prolongue os lados de $T$ até formar três círculos máximos. Os dois círculos que passam por um vértice de ângulo $\alpha_i$ formam um biângulo que contém $T$ e outro, oposto, que contém o triângulo $T'$, antípoda de $T$. Juntos, eles têm área $4\alpha_ir^2$. Os três pares de biângulos cobrem a esfera. Os pontos de $T$ e de $T'$ são cobertos três vezes, e os demais, uma única vez, com exceção dos pontos dos círculos, que não contribuem para a área. Como $T$ e $T'$ têm a mesma área,
+\[ 4r^2(\alpha_1+\alpha_2+\alpha_3)=4\pi r^2+2A(T)+2A(T'), \]
+isto é, $4r^2(\alpha_1+\alpha_2+\alpha_3)=4\pi r^2+4A(T)$. Basta dividir por $4r^2$.
 \end{proof}
 
 \begin{center}
@@ -31,7 +31,7 @@ isto é, $4r^2(\phi_1+\phi_2+\phi_3)=4\pi r^2+4A(T)$. Basta dividir por $4r^2$.
         \draw[thick,maincolor] plot coordinates {(0.000,1.350) (0.059,1.342) (0.118,1.318) (0.175,1.279) (0.231,1.225) (0.283,1.157) (0.332,1.075) (0.378,0.980) (0.418,0.874) (0.454,0.758) (0.485,0.632) (0.510,0.500) (0.529,0.361) (0.542,0.218) (0.548,0.073) (0.548,-0.073) (0.542,-0.218) (0.529,-0.361) (0.510,-0.500) (0.485,-0.632) (0.454,-0.758) (0.418,-0.874) (0.378,-0.980) (0.332,-1.075) (0.283,-1.157) (0.231,-1.225) (0.175,-1.279) (0.118,-1.318) (0.059,-1.342) (0.000,-1.350)};
         \fill (0,1.35) circle (1.3pt) (0,-1.35) circle (1.3pt);
         \draw[accentcolor,thick] (-0.483,0.874) to[bend right=12] (0.418,0.874);
-        \node[accentcolor] at (0,.55) {$\phi$};
+        \node[accentcolor] at (0,.55) {$\alpha$};
     \end{scope}
     \begin{scope}[shift={(4.4,0)}]
         \fill[maincolor!8] plot coordinates {(0.569,0.379) (0.514,0.376) (0.458,0.371) (0.402,0.366) (0.344,0.361) (0.286,0.354) (0.228,0.347) (0.169,0.339) (0.109,0.331) (0.050,0.321) (-0.010,0.312) (-0.070,0.301) (-0.129,0.290) (-0.189,0.278) (-0.248,0.266) (-0.306,0.253) (-0.364,0.240) (-0.421,0.226) (-0.477,0.212) (-0.533,0.197) (-0.587,0.182) (-0.640,0.167) (-0.692,0.151) (-0.742,0.135) (-0.742,0.135) (-0.718,0.088) (-0.693,0.041) (-0.667,-0.006) (-0.640,-0.053) (-0.611,-0.100) (-0.582,-0.147) (-0.551,-0.193) (-0.520,-0.239) (-0.487,-0.285) (-0.454,-0.330) (-0.420,-0.375) (-0.385,-0.419) (-0.350,-0.462) (-0.314,-0.505) (-0.277,-0.546) (-0.240,-0.587) (-0.203,-0.627) (-0.165,-0.665) (-0.127,-0.703) (-0.089,-0.739) (-0.050,-0.774) (-0.011,-0.808) (0.027,-0.840) (0.027,-0.840) (0.056,-0.797) (0.085,-0.752) (0.114,-0.706) (0.142,-0.658) (0.170,-0.609) (0.198,-0.559) (0.226,-0.508) (0.253,-0.455) (0.279,-0.402) (0.305,-0.348) (0.331,-0.293) (0.355,-0.237) (0.379,-0.182) (0.402,-0.125) (0.425,-0.069) (0.446,-0.012) (0.467,0.045) (0.486,0.101) (0.505,0.158) (0.522,0.214) (0.539,0.269) (0.554,0.325) (0.569,0.379)} -- cycle;
@@ -52,7 +52,7 @@ isto é, $4r^2(\phi_1+\phi_2+\phi_3)=4\pi r^2+4A(T)$. Basta dividir por $4r^2$.
     \end{scope}
 \end{tikzpicture}
 
-\small À esquerda, um biângulo de ângulo $\phi$. À direita, o triângulo $T$, os três círculos máximos e, atrás, o triângulo antípoda $T'$.
+\small À esquerda, um biângulo de ângulo $\alpha$. À direita, o triângulo $T$, os três círculos máximos e, atrás, o triângulo antípoda $T'$.
 \end{center}
 
 Na esfera de raio $r$, temos $K=1/r^2$, e $A(T)/r^2$ é a integral de $K$ sobre $T$. É nesta forma que o resultado se estende a qualquer superfície. A integral de uma função sobre uma região é definida da mesma forma que a área.
@@ -65,8 +65,8 @@ Se $R \subset \sigma(U)$, a integral de uma função diferenciável $f: S \to \m
 Se $R$ não está contida em uma única vizinhança coordenada, ela é dividida em regiões menores, e as integrais são somadas.
 
 \begin{teo}\label{teo:triangulo_geodesico}
-Seja $T$ um triângulo geodésico, contido em uma vizinhança coordenada de $S$, com ângulos internos $\phi_1, \phi_2, \phi_3$. Então:
-\[ \phi_1+\phi_2+\phi_3 = \pi + \iint_{T} K \, dA. \]
+Seja $T$ um triângulo geodésico, contido em uma vizinhança coordenada de $S$, com ângulos internos $\alpha_1, \alpha_2, \alpha_3$. Então:
+\[ \alpha_1+\alpha_2+\alpha_3 = \pi + \iint_{T} K \, dA. \]
 \end{teo}
 
 A demonstração está na Aula \ref{ch:gauss_bonnet_fronteira} (Corolário \ref{coro:triangulo_geodesico}). Nesta aula, o resultado será usado sem demonstração.
@@ -76,10 +76,10 @@ Quando $K$ é constante, a integral é $K$ vezes a área $A(T)$ do triângulo.
 \begin{itemize}
     \item \textbf{Plano} ($K = 0$). A soma dos ângulos é $\pi$, como na geometria euclidiana.
     \item \textbf{Esfera de raio $r$} ($K = 1/r^2$). A soma é maior que $\pi$:
-    \[ \phi_1+\phi_2+\phi_3 = \pi + \frac{A(T)}{r^2}. \]
+    \[ \alpha_1+\alpha_2+\alpha_3 = \pi + \frac{A(T)}{r^2}. \]
     Por exemplo, o triângulo formado pelo equador e por dois meridianos que fazem um ângulo reto tem três ângulos retos. A sua área é $\frac{\pi}{2}r^2$, um oitavo da área da esfera.
     \item \textbf{Superfícies com $K = -1/r^2$}, como a pseudo-esfera ampliada pelo fator $r$. A soma é menor que $\pi$:
-    \[ \phi_1+\phi_2+\phi_3 = \pi - \frac{A(T)}{r^2}. \]
+    \[ \alpha_1+\alpha_2+\alpha_3 = \pi - \frac{A(T)}{r^2}. \]
     Como a soma dos ângulos é positiva, a área de um triângulo geodésico é sempre menor que $\pi r^2$, por mais longos que sejam os seus lados.
 \end{itemize}
 
@@ -95,7 +95,7 @@ Quando $K$ é constante, a integral é $K$ vezes a área $A(T)$ do triângulo.
             \end{scope}
             \draw[thick,maincolor] (A) to[bend right=\b] (B) to[bend right=\b] (C) to[bend right=\b] (A);
             \node at (0,-1.45) {$\k$};
-            \node at (0,-1.95) {$\phi_1+\phi_2+\phi_3\,\t$};
+            \node at (0,-1.95) {$\alpha_1+\alpha_2+\alpha_3\,\t$};
         \end{scope}
     }
 \end{tikzpicture}
@@ -205,8 +205,8 @@ $$ \iint_{S} K \, dA = 2\pi \chi(S). $$
 
 \begin{proof}
 Seja $T_1, \dots, T_F$ uma triangulação de $S$ por triângulos geodésicos, cada um contido em uma vizinhança coordenada, com $V$ vértices e $E$ arestas. Pelo Teorema \ref{teo:triangulo_geodesico}, para cada $T_j$,
-$$ \phi_{j1}+\phi_{j2}+\phi_{j3} = \pi + \iint_{T_j} K \, dA, $$
-em que $\phi_{j1},\phi_{j2},\phi_{j3}$ são os ângulos internos de $T_j$. Somamos estas igualdades sobre os $F$ triângulos.
+$$ \alpha_{j1}+\alpha_{j2}+\alpha_{j3} = \pi + \iint_{T_j} K \, dA, $$
+em que $\alpha_{j1},\alpha_{j2},\alpha_{j3}$ são os ângulos internos de $T_j$. Somamos estas igualdades sobre os $F$ triângulos.
 
 Do lado esquerdo, está a soma de todos os ângulos internos. Os ângulos em torno de cada vértice somam $2\pi$. Como há $V$ vértices, o total é $2\pi V$. Do lado direito, a soma das integrais é a integral sobre $S$. Logo,
 $$ 2\pi V = \pi F + \iint_{S} K \, dA. $$
