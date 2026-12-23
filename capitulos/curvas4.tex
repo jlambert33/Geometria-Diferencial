@@ -292,6 +292,26 @@ Substituindo nas fórmulas da Proposição \ref{prop:formulas_curvatura_torcao}:
 Este exemplo mostra que a hélice circular tem curvatura  constante e torção constante e não nula se $b \neq 0$.
 \end{exem}
 
+Na hélice, a velocidade escalar, a curvatura e a torção são constantes. No próximo exemplo, nenhuma delas é.
+
+\begin{exem}[Cúbica reversa]\label{exem:cubica_reversa}\index{Cúbica reversa}
+Considere a curva $\gamma(t) = \left(t, \frac{t^2}{2}, \frac{t^3}{6}\right)$. As suas derivadas são
+\[ \gamma'(t) = \left(1, t, \tfrac{t^2}{2}\right), \qquad \gamma''(t) = (0, 1, t), \qquad \gamma'''(t) = (0,0,1). \]
+A velocidade escalar é
+\[ \|\gamma'(t)\| = \sqrt{1+t^2+\tfrac{t^4}{4}} = 1+\tfrac{t^2}{2}. \]
+Logo, a curva não é p.p.c.a., e usamos as fórmulas da Proposição \ref{prop:formulas_curvatura_torcao}. O produto vetorial e a sua norma são
+\[ \gamma'(t)\times\gamma''(t) = \left(\tfrac{t^2}{2}, -t, 1\right), \qquad \|\gamma'(t)\times\gamma''(t)\| = 1+\tfrac{t^2}{2}, \]
+e o produto misto é $(\gamma'\times\gamma'')\cdot\gamma''' = 1$. Portanto,
+\[ \kappa(t) = \frac{1}{\left(1+\frac{t^2}{2}\right)^2}, \qquad \tau(t) = \frac{1}{\left(1+\frac{t^2}{2}\right)^2}. \]
+O triedro de Frenet é
+\[ T = \frac{\left(1, t, \frac{t^2}{2}\right)}{1+\frac{t^2}{2}}, \qquad
+   N = B\times T = \frac{\left(-t, 1-\frac{t^2}{2}, t\right)}{1+\frac{t^2}{2}}, \qquad
+   B = \frac{\left(\frac{t^2}{2}, -t, 1\right)}{1+\frac{t^2}{2}}. \]
+Em $t=0$, ele é a base canônica, e o plano osculador é o plano $z=0$.
+
+A igualdade $\kappa=\|\gamma''\|$ só vale para curvas p.p.c.a. Aqui, em $t=1$, temos $\|\gamma''(1)\|=\sqrt2$, mas $\kappa(1)=\frac49$.
+\end{exem}
+
 % \newpage
 % \section{Caracterização de Curvas Espaciais}
 
@@ -453,6 +473,10 @@ O \hyperref[lab:curvatura]{Laboratório 1} pode ser feito a partir desta aula.
 \item $\gamma(t) = (\frac{1}{3}(1+t)^{\frac{3}{2}},\frac{1}{3}(1-t)^{\frac{3}{2}}, \frac{t}{\sqrt{2}})$
 \item $\gamma(t)=(\cos t+ t\sen t, \sen t -t\cos t)$
 \end{enumerate}
+\begin{answer}
+a) $s(t)=t$, a partir de $t_0=0$, e $\kappa(t)=\tfrac{1}{\sqrt{8(1-t^2)}}$, para $-1<t<1$.\\[2pt]
+b) $s(t)=\tfrac{t^2}{2}$, a partir de $t_0=0$ e para $t\geq0$, e $\kappa(t)=\tfrac1{|t|}$, para $t\neq0$.
+\end{answer}
 \end{exer}
 
 \begin{exer}
@@ -465,4 +489,21 @@ $$
 \item Calcule sua curvatura e torção.
 \item Mostre que $\gamma$ é uma circunferência.
 \end{enumerate}
+\begin{answer}
+a) Sim.\\[2pt]
+b) $\kappa=1$ e $\tau=0$.\\[2pt]
+c) O centro é $(0,1,0)$, e o raio é $1$.
+\end{answer}
+\end{exer}
+
+\begin{exer}
+Considere a curva $\gamma(t)=(e^t\cos t,\,e^t\sen t,\,e^t)$.
+\begin{enumerate}[a)]
+    \item Calcule $\kappa(t)$ e $\tau(t)$.
+    \item Determine o triedro de Frenet e a equação do plano osculador em $t=0$.
+\end{enumerate}
+\begin{answer}
+a) $\kappa(t)=\tfrac{\sqrt2}{3}\,e^{-t}$ e $\tau(t)=\tfrac13\,e^{-t}$.\\[2pt]
+b) $T=\frac{1}{\sqrt3}(1,1,1)$, $N=\frac{1}{\sqrt2}(-1,1,0)$ e $B=\frac{1}{\sqrt6}(-1,-1,2)$. O plano é $-x-y+2z=1$.
+\end{answer}
 \end{exer}

@@ -251,6 +251,8 @@ Falta fazer aparecer o número de arestas. Cada face tem três arestas, e cada a
 
 A integral $\iint_S K\,dA$ é chamada de \textbf{curvatura total}\index{Curvatura!total} de $S$. Pelo teorema, ela só depende do gênero: vale $4\pi$ para toda superfície homeomorfa à esfera, $0$ para todo toro e $-4\pi$ para todo bitoro, qualquer que seja a sua forma no espaço. Além disso, toda superfície compacta em $\mathbb{R}^3$ tem pontos com $K>0$, o que é provado na Aula \ref{ch:liebmann} (Teorema \ref{teo:compacta_curvatura}). Em um toro, em que a curvatura total é $0$, há também, por isso, pontos com $K<0$.
 
+O toro de revolução do Exemplo \ref{exem:toro} mostra como isso acontece. A sua Primeira Forma Fundamental está no Exercício \ref{exer:toro_primeira}, a curvatura gaussiana, no Exercício \ref{exer:toro_K}, e o sinal dela, no Exemplo \ref{exem:toro_sinal}: $K>0$ na parte externa e $K<0$ na interna. A curvatura total da parte externa é $4\pi$, a mesma de uma esfera, e a da parte interna é $-4\pi$. Os valores de $K$ dependem dos raios $a$ e $b$, mas esses dois totais, não.
+
 O teorema também vale para regiões com fronteira. Neste caso, entram na fórmula a curvatura geodésica da fronteira e os ângulos nos seus vértices. Esta versão é o assunto da Aula \ref{ch:gauss_bonnet_fronteira}.
 
 \begin{remark}[history]
@@ -427,9 +429,10 @@ O Teorema de Gauss-Bonnet também vale para estas superfícies, desde que se esc
 \section{Exercícios}
 
 \begin{exer}
-No toro $\sigma(u,v)=((a+b\cos u)\cos v,(a+b\cos u)\sen v,b\sen u)$, com $a>b>0$, a curvatura gaussiana é
-\[ K=\frac{\cos u}{b(a+b\cos u)}. \]
-Calcule diretamente $\iint_S K\,dA$ e compare com o Teorema de Gauss-Bonnet.
+Considere o toro do Exemplo \ref{exem:toro}. Use a curvatura gaussiana do Exercício \ref{exer:toro_K} para calcular diretamente a curvatura total da parte externa, em que $\cos u>0$, e a da parte interna, em que $\cos u<0$. Compare a soma com o Teorema de Gauss-Bonnet.
+\begin{answer}
+$4\pi$ na parte externa e $-4\pi$ na interna. A soma é $0=2\pi\chi(S)$.
+\end{answer}
 \end{exer}
 
 \begin{exer}
@@ -438,6 +441,9 @@ Na esfera de raio $r$, um triângulo tem um vértice no polo norte e dois no equ
     \item Calcule a área do triângulo a partir da soma dos seus ângulos internos.
     \item Confira o resultado comparando o triângulo com o hemisfério norte.
 \end{enumerate}
+\begin{answer}
+a) $\alpha r^2$.
+\end{answer}
 \end{exer}
 
 \begin{exer}
@@ -447,4 +453,9 @@ Em cada caso, determine a característica de Euler e a curvatura total da superf
     \item Um toro, decomposto em $mn$ quadriláteros por $m$ meridianos e $n$ paralelos.
     \item Uma esfera com três alças.
 \end{enumerate}
+\begin{answer}
+a) $V=6$, $E=12$, $F=8$, $\chi=2$ e curvatura total $4\pi$.\\[2pt]
+b) $V=mn$, $E=2mn$, $F=mn$, $\chi=0$ e curvatura total $0$.\\[2pt]
+c) $\chi=-4$ e curvatura total $-8\pi$.
+\end{answer}
 \end{exer}

@@ -246,7 +246,7 @@ A geratriz é $\gamma(u) = (a, 0, u)$ e o eixo de rotação é o eixo $z$.
 \end{center}
 \end{exem}
 
-\begin{exem} O \textbf{toro}\index{Toro} é gerado pela rotação de uma circunferência que não cruza o eixo de rotação. Tomemos uma circunferência de raio $b$ no plano $xz$ com centro em $(a, 0, 0)$, onde $a > b > 0$. A geratriz é $\gamma(u) = (a+b\cos u, 0, b\sen u)$. A sua rotação em torno do eixo $z$ nos dá a parametrização do toro: $$ \sigma(u, v) = ((a+b\cos u)\cos v, (a+b\cos u)\sen v, b\sen u) $$
+\begin{exem}\label{exem:toro} O \textbf{toro}\index{Toro} é gerado pela rotação de uma circunferência que não cruza o eixo de rotação. Tomemos uma circunferência de raio $b$ no plano $xz$ com centro em $(a, 0, 0)$, onde $a > b > 0$. A geratriz é $\gamma(u) = (a+b\cos u, 0, b\sen u)$. A sua rotação em torno do eixo $z$ nos dá a parametrização do toro: $$ \sigma(u, v) = ((a+b\cos u)\cos v, (a+b\cos u)\sen v, b\sen u) $$
 \begin{center} 
 \begin{tikzpicture}[line width=0.6pt,>=stealth,line join=round,line cap=round]
     \begin{scope}[shift={(-6.1,0)}, scale=1.1]
@@ -426,6 +426,9 @@ Considere a \textbf{catenária}\index{Catenária} parametrizada por $\gamma(u) =
     \item Obtenha a parametrização $\sigma(u,v)$ do catenoide, a superfície de revolução gerada pela rotação de $\gamma$ em torno do eixo $z$.
     \item Verifique que o catenoide é uma superfície regular.
 \end{enumerate}
+\begin{answer}
+a) $\sigma(u,v)=(\cosh u\cos v,\,\cosh u\sen v,\,u)$.
+\end{answer}
 \end{exer}
 
 % \begin{exer}
@@ -442,6 +445,9 @@ $$\sigma(u,v) = (\cos u - v \sen u, \sen u + v \cos u, v)$$
     \item Identifique a curva diretriz $\gamma(u)$ e o campo de vetores diretores $\delta(u)$, concluindo que a imagem de $\sigma$ descreve uma superfície regrada.
     \item Mostre que $\sigma_u \times \sigma_v \neq 0$ em todo o $\mathbb{R}^2$, mas que $\sigma$ não é injetiva em $\mathbb{R}^2$. Conclua que as restrições de $\sigma$ a $(0, 2\pi)\times\mathbb{R}$ e a $(-\pi, \pi)\times\mathbb{R}$ formam um atlas de $S$.
 \end{enumerate}
+\begin{answer}
+b) $\gamma(u)=(\cos u,\sen u,0)$ e $\delta(u)=(-\sen u,\cos u,1)$.
+\end{answer}
 \end{exer}
 
 % \begin{exer}

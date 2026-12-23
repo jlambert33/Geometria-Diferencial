@@ -237,14 +237,14 @@ A forma geométrica desta aproximação (um paraboloide) depende do sinal de $k_
 % \end{enumerate}
 % \end{exem}
 
-\begin{exem}[Toro $T^2$]
+\begin{exem}[Toro $T^2$]\label{exem:toro_sinal}
 O toro tem pontos elípticos, hiperbólicos e parabólicos. Considere a parametrização, com $a > b > 0$:
 \begin{equation*}
 \sigma(u,v) = ((a+b\cos u)\cos v,(a+b\cos u)\sen v, b\sen u).
 \end{equation*}
 
 %Para a realização de cálculos práticos, podemos simplificar assumindo $b=1$ e $a=2$.
-Pelo Exemplo \ref{exem:revolucao_K}, adaptado à geratriz $x(u)=a+b\cos u$, a curvatura gaussiana é
+Pelo Exercício \ref{exer:toro_K}, a curvatura gaussiana é
 $$ K = \frac{\cos u}{b(a+b\cos u)}. $$
 Como $a+b\cos u>0$, o sinal de $K$ é o sinal de $\cos u$:
 \begin{itemize}
@@ -347,6 +347,9 @@ O \hyperref[lab:superficie_curva]{Laboratório 3} pode ser feito a partir desta 
 
 \begin{exer}
     Calcule a curvatura normal de um círculo qualquer na esfera (não necessariamente um círculo máximo).
+\begin{answer}
+Em uma esfera de raio $r$, $|k_n|=\frac1r$ para todos os círculos. O sinal depende da orientação.
+\end{answer}
 \end{exer}
 
 \begin{exer}
@@ -356,4 +359,9 @@ O \hyperref[lab:superficie_curva]{Laboratório 3} pode ser feito a partir desta 
 \item Paraboloide hiperbólico;
 \item Cilindro sobre $y=x^{3}$.
 \end{enumerate}
+\begin{answer}
+a) Todos são elípticos.\\[2pt]
+b) Todos são hiperbólicos.\\[2pt]
+c) São planares os pontos com $x=0$, e os demais são parabólicos.
+\end{answer}
 \end{exer}

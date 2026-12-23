@@ -269,18 +269,35 @@ Calcule a primeira forma fundamental das superfícies:
     \item Paraboloide hiperbólico: $\sigma(u,v) = (au \cosh v, bu \senh v, u^{2})$.
     \item Hiperboloide de duas folhas:\\ $\sigma(u,v) = (a\senh u \cos v, b\senh u \sen v, c\cosh u)$.
 \end{enumerate}
+\begin{answer}
+a) $E=(a^2\cos^2v+b^2\sen^2v)\cos^2u+c^2\sen^2u$,\\
+$F=(b^2-a^2)\sen u\cos u\sen v\cos v$ e $G=(a^2\sen^2v+b^2\cos^2v)\sen^2u$.\\[2pt]
+b) $E=a^2\cos^2v+b^2\sen^2v+4u^2$,\\
+$F=(b^2-a^2)u\sen v\cos v$ e $G=(a^2\sen^2v+b^2\cos^2v)u^2$.\\[2pt]
+c) $E=a^2\cosh^2v+b^2\senh^2v+4u^2$,\\
+$F=(a^2+b^2)u\senh v\cosh v$ e $G=(a^2\senh^2v+b^2\cosh^2v)u^2$.\\[2pt]
+d) $E=(a^2\cos^2v+b^2\sen^2v)\cosh^2u+c^2\senh^2u$,\\
+$F=(b^2-a^2)\senh u\cosh u\sen v\cos v$ e $G=(a^2\sen^2v+b^2\cos^2v)\senh^2u$.
+\end{answer}
 \end{exer}
 
 \begin{exer}
 Seja o helicoide parametrizado por $\sigma(u,v) = (v\cos u, v\sen u, au)$, com $a \neq 0$. Calcule os coeficientes da Primeira Forma Fundamental e determine o comprimento do arco da curva dada por $\gamma(t) = \sigma(t, t)$, para $t \in [0, 2\pi]$.
+\begin{answer}
+$E=a^2+v^2$, $F=0$ e $G=1$. Com $q=\sqrt{1+a^2+4\pi^2}$, o comprimento é $\pi q+\frac{1+a^2}{2}\ln\frac{2\pi+q}{\sqrt{1+a^2}}$.
+\end{answer}
 \end{exer}
 
-\begin{exer}
-Considere o toro de revolução parametrizado por
+\begin{exer}\label{exer:toro_primeira}
+Considere o toro do Exemplo \ref{exem:toro}, parametrizado por
 $$ \sigma(u,v) = ((a + b \cos u)\cos v, (a + b \cos u)\sen v, b \sen u), $$
 onde $a > b > 0$ e $(u,v) \in [0, 2\pi] \times [0, 2\pi]$.
 \begin{enumerate}[a)]
     \item Calcule os coeficientes $E$, $F$ e $G$ da primeira forma fundamental.
     \item Determine a área total do toro.
 \end{enumerate}
+\begin{answer}
+a) $E=b^2$, $F=0$ e $G=(a+b\cos u)^2$.\\[2pt]
+b) $4\pi^2ab$.
+\end{answer}
 \end{exer}

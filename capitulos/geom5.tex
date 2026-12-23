@@ -99,6 +99,22 @@ $$
 A curvatura gaussiana da esfera é constante e diminui quando o raio aumenta: quanto maior a esfera, mais ela se parece com um plano perto de cada ponto.
 \end{exem}
 
+Nos dois exemplos, $F=f=0$. No próximo, isso não acontece, e as fórmulas do Corolário \ref{coro:gaussianamedia} são usadas por inteiro.
+
+\begin{exem}[Paraboloide hiperbólico]\label{exem:sela_KH}
+Considere a superfície $z=xy$, parametrizada por $\sigma(u,v)=(u,v,uv)$. As derivadas são
+\[ \sigma_u=(1,0,v), \quad \sigma_v=(0,1,u), \quad \sigma_{uu}=\sigma_{vv}=0, \quad \sigma_{uv}=(0,0,1). \]
+Escreva $D=\sqrt{1+u^2+v^2}$. Como $\sigma_u\times\sigma_v=(-v,-u,1)$, o normal é $\Nsup=\frac1D(-v,-u,1)$, e as matrizes das formas fundamentais são
+\[ A_\I=\begin{pmatrix} 1+v^2 & uv\\ uv & 1+u^2\end{pmatrix}, \qquad A_{\II}=\begin{pmatrix} 0 & \frac1D\\[2pt] \frac1D & 0\end{pmatrix}. \]
+Temos $EG-F^2=(1+v^2)(1+u^2)-u^2v^2=D^2$. Logo,
+\begin{align*}
+K&=\frac{eg-f^2}{EG-F^2}=-\frac{1}{D^4}=-\frac{1}{(1+u^2+v^2)^2},\\
+H&=\frac{eG-2fF+gE}{2(EG-F^2)}=-\frac{uv}{D^3}=-\frac{uv}{(1+u^2+v^2)^{3/2}}.
+\end{align*}
+A curvatura gaussiana é negativa em todos os pontos e se aproxima de zero longe da origem. A curvatura média se anula nas retas $u=0$ e $v=0$.
+\end{exem}
+
+
 
 \section{A interpretação geométrica de Gauss}
 
@@ -206,6 +222,32 @@ Como $\varepsilon>0$ pode ser arbitrariamente pequeno, a razão das áreas deve 
 \end{exem}
 
 \section{Exercícios}
+
+\begin{exer}
+Considere o helicoide $\sigma(u,v)=(v\cos u,\,v\sen u,\,au)$, com $a\neq0$.
+\begin{enumerate}[a)]
+    \item Calcule os coeficientes $e$, $f$ e $g$ da Segunda Forma Fundamental.
+    \item Calcule $K$ e $H$.
+    \item Em quais pontos $|K|$ é máxima?
+\end{enumerate}
+\begin{answer}
+a) $e=g=0$ e $f=\tfrac{a}{\sqrt{a^2+v^2}}$, com $\Nsup$ na direção de $\sigma_u\times\sigma_v$.\\[2pt]
+b) $K=-\tfrac{a^2}{(a^2+v^2)^2}$ e $H=0$.\\[2pt]
+c) Nos pontos do eixo $z$, em que $v=0$ e $K=-\tfrac1{a^2}$.
+\end{answer}
+\end{exer}
+
+\begin{exer}\label{exer:toro_K}
+Considere o toro $\sigma(u,v)=((a+b\cos u)\cos v,\,(a+b\cos u)\sen v,\,b\sen u)$, com $a>b>0$.
+\begin{enumerate}[a)]
+    \item Calcule os coeficientes $e$, $f$ e $g$ da Segunda Forma Fundamental.
+    \item Calcule $K$. Use os coeficientes $E$, $F$ e $G$ do Exercício \ref{exer:toro_primeira}.
+\end{enumerate}
+\begin{answer}
+a) $e=b$, $f=0$ e $g=(a+b\cos u)\cos u$, com $\Nsup$ na direção de $\sigma_u\times\sigma_v$.\\[2pt]
+b) $K=\tfrac{\cos u}{b(a+b\cos u)}$.
+\end{answer}
+\end{exer}
 
 \begin{exer}
 Mostre que as curvaturas gaussiana e média da superfície $z = f(x,y)$, onde $f$ é uma função suave, são dadas por:
