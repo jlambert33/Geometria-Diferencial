@@ -3,8 +3,8 @@
 Na Aula \ref{ch:segunda_forma}, definimos a curvatura normal $k_n(w) = \II_p(w)$ para um vetor tangente unitário $w \in T_pS$. Em quais direções a superfície se curva mais, e em quais se curva menos? A resposta vem da Álgebra Linear: as direções são dadas pelos autovetores da aplicação de Weingarten $\mathcal{W}_p$, e os valores máximo e mínimo de $k_n$ são os seus autovalores.
 
 \begin{prop}\label{prop:weingarten_autoadjunto}
-A aplicação de Weingarten $\mathcal{W}_p: T_pS \to T_pS$ é um operador linear auto-adjunto em relação à Primeira Forma Fundamental, ou seja, para todos $v, w \in T_pS$, vale:
-$$ \langle \mathcal{W}_p(v), w \rangle_p = \langle v, \mathcal{W}_p(w) \rangle_p.$$
+A aplicação de Weingarten $\mathcal{W}_p: T_pS \to T_pS$ é um operador linear auto-adjunto em relação à Primeira Forma Fundamental, ou seja, para todos $w_1, w_2 \in T_pS$, vale:
+$$ \langle \mathcal{W}_p(w_1), w_2 \rangle_p = \langle w_1, \mathcal{W}_p(w_2) \rangle_p.$$
 \end{prop}
 \begin{proof}
 Consideremos a base $\{\sigma_u, \sigma_v\}$ de $T_pS$. O resultado segue diretamente do Lema \ref{lem:segundaforma} aplicado às fórmulas $\mathcal{W}(\sigma_u)=-\Nsup_u$, $\mathcal{W}(\sigma_v)=-\Nsup_v$.
