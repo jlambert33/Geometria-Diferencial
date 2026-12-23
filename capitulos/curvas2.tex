@@ -74,6 +74,30 @@ Se $\gamma(t)$ é a posição de um objeto em movimento, $s'(t)$ é a sua veloci
     Para um círculo completo, de $t=0$ a $t=2\pi$, o comprimento é $s(2\pi) = r(2\pi - 0) = 2\pi r$, que é a conhecida fórmula da circunferência.
 \end{exem}
 
+\begin{exem}[Parábola semicúbica]\label{exem:semicubica}\index{Parábola semicúbica}
+    A curva $\gamma(t) = (t^3, t^2)$, do Exemplo \ref{exem:cuspide}, é chamada de parábola semicúbica. A norma da sua derivada é
+    $$\|\gammap(t)\| = \sqrt{9t^4 + 4t^2} = |t|\sqrt{9t^2+4}.$$
+    O comprimento de arco a partir da cúspide, em $t_0=0$, é, para $t\geq 0$,
+    $$ s(t) = \int_0^t u\sqrt{9u^2+4}\, du = \frac{(9t^2+4)^{3/2} - 8}{27}.$$
+    Da origem ao ponto $(1,1)$, por exemplo, o comprimento é $\frac{13\sqrt{13}-8}{27} \cong 1{,}44$.
+\end{exem}
+
+\begin{remark}[history]
+\par\nopagebreak\smallskip\nopagebreak
+\noindent\begin{minipage}[t]{.27\linewidth}
+\centering\vspace{0pt}
+% Retrato: quando o arquivo existir, descomente a linha do \includegraphics e apague a do \fbox.
+% \includegraphics[width=\linewidth]{Images/retratos/descartes.jpg}
+\fbox{\parbox[c][3.2cm][c]{2.4cm}{\centering\small retrato}}
+
+\vspace{4pt}\footnotesize René Descartes (1596--1650).\\ Imagem: autor, acervo e licença.
+\end{minipage}\hfill
+\begin{minipage}[t]{.69\linewidth}
+\vspace{0pt}
+Em 1637, na sua \emph{Geometria}, Descartes escreveu que a razão entre retas e curvas não podia ser conhecida pela mente humana \cite{richeson2013}. Vinte anos depois, William Neile, com dezenove anos, calculou o comprimento exato de um arco da parábola semicúbica, como no Exemplo \ref{exem:semicubica}. Já se sabia medir algumas curvas, como a espiral logarítmica, mas nenhuma delas era dada por uma equação polinomial. Em 1659, Hendrik van Heuraet publicou um método geral, dentro de uma edição em latim da própria \emph{Geometria} de Descartes \cite{dsb_heuraet}.
+\end{minipage}
+\end{remark}
+
 %A função comprimento de arco $s(t)$ é diferenciável, e sua derivada é $s'(t) = \|\gammap(t)\|$ [3]. Para que $s(t)$ seja suave, é necessário que $\|\gammap(t)\|$ seja uma função suave. Isso é garantido se $\gamma(t)$ é uma curva suave e regular (para evitar que a raiz quadrada de zero cause problemas de diferenciabilidade) [10, 11]. De fato, a Geometria Diferencial geralmente assume que as curvas são \textbf{suaves} (`smooth`) [12].
 
 %Um tipo especial de parametrização, muito útil em Geometria Diferencial, é a parametrização por comprimento de arco.
