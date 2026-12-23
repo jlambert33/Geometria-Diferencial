@@ -239,8 +239,8 @@ Falta fazer aparecer o número de arestas. Cada face tem três arestas, e cada a
 \begin{center}
 \begin{tikzpicture}[scale=1.2,>=stealth]
     \foreach \a/\r in {15/1.35,80/1.2,150/1.35,215/1.25,290/1.2} \coordinate (Q\a) at (\a:\r);
-    \draw[thick] (Q15) to[bend right=8] (Q80) to[bend right=8] (Q150) to[bend right=8] (Q215) to[bend right=8] (Q290) to[bend right=8] (Q15);
-    \foreach \a in {15,80,150,215,290} {\draw[thick] (0,0) -- (Q\a); \fill (Q\a) circle (1.3pt);}
+    \draw[thick,maincolor,fill=maincolor!10] (Q15) to[bend right=8] (Q80) to[bend right=8] (Q150) to[bend right=8] (Q215) to[bend right=8] (Q290) to[bend right=8] (Q15);
+    \foreach \a in {15,80,150,215,290} {\draw[maincolor!60] (0,0) -- (Q\a); \fill (Q\a) circle (1.3pt);}
     \draw[->,accentcolor,thick] (15:.36) arc (15:372:.36);
     \fill (0,0) circle (1.6pt);
     \node[accentcolor] at (-15:.72) {$2\pi$};

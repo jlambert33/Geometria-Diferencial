@@ -90,33 +90,32 @@
 % \end{defic}
 
 
-% Para uma função suave $F: U \subset \mathbb{R}^m \to \mathbb{R}^n$, com $F(x_1, \dots, x_m) = ({f}_1(x_1, \dots, x_m), \dots, f_n(x_1, \dots, x_m))$, a matriz Jacobiana de $F$ em um ponto $p \in U$ é a matriz $n \times m$ cujas entradas são as derivadas parciais de $F$ calculadas em $p$:
+% Para uma função suave $F: U \subset \mathbb{R}^m \to \mathbb{R}^n$, com $F(x_1, \dots, x_m) = ({f}_1(x_1, \dots, x_m), \dots, f_n(x_1, \dots, x_m))$, a matriz jacobiana de $F$ em um ponto $p \in U$ é a matriz $n \times m$ cujas entradas são as derivadas parciais de $F$ calculadas em $p$:
 % \begin{equation*} J(F)(p) = \begin{pmatrix} \frac{\partial f_1}{\partial x_1}(p) & \cdots & \frac{\partial f_1}{\partial x_m}(p) \\ \vdots & \ddots & \vdots \\ \frac{\partial f_n}{\partial x_1}(p) & \cdots & \frac{\partial f_n}{\partial x_m}(p) \end{pmatrix} \end{equation*}
 
-% A matriz Jacobiana generaliza o conceito de derivada para funções de várias variáveis. Ela nos informa como a função se comporta localmente e é a peça central do Teorema da Função Inversa.
+% A matriz jacobiana generaliza o conceito de derivada para funções de várias variáveis. Ela nos informa como a função se comporta localmente e é a peça central do Teorema da Função Inversa.
 
-% \begin{teo}[Teorema da Função Inversa] Seja $F: U \to \mathbb{R}^n$ uma função suave, onde $U$ é um aberto de $\mathbb{R}^n$. Suponha que, para um ponto $p \in U$, a matriz Jacobiana $J(F)(p)$ é invertível. Então, existem abertos $V \subset U$ contendo $p$ e $W \subset \mathbb{R}^n$ contendo $F(p)$ tais que a restrição de $F$ a $V$, $F|_V: V \to W$, é difeomorfismo suave.
+% \begin{teo}[Teorema da Função Inversa] Seja $F: U \to \mathbb{R}^n$ uma função suave, onde $U$ é um aberto de $\mathbb{R}^n$. Suponha que, para um ponto $p \in U$, a matriz jacobiana $J(F)(p)$ é invertível. Então, existem abertos $V \subset U$ contendo $p$ e $W \subset \mathbb{R}^n$ contendo $F(p)$ tais que a restrição de $F$ a $V$, $F|_V: V \to W$, é difeomorfismo suave.
 % \end{teo}
-% Em outras palavras, se a matriz Jacobiana for invertível em um ponto, então $F$ se comporta localmente como um difeomorfismo,. É precisamente este resultado que usaremos para garantir que os mapas de mudança de coordenadas em uma superfície diferenciável são suaves.
+% Em outras palavras, se a matriz jacobiana for invertível em um ponto, então $F$ se comporta localmente como um difeomorfismo,. É precisamente este resultado que usaremos para garantir que os mapas de mudança de coordenadas em uma superfície diferenciável são suaves.
 
 
 \chapter{Pré-requisitos}\label{ap:prerequisitos}
 
 Este apêndice reúne o que é usado sem demonstração ao longo do texto.
 
-\section{Um breve estudo vetorial em \texorpdfstring{$\mathbb{R}^3$}{R3}}\label{ap:vetores}
+\section{Álgebra linear em \texorpdfstring{$\mathbb{R}^3$}{R3}}\label{ap:vetores}
 
-Precisamos revisitar e solidificar alguns conceitos fundamentais da álgebra linear e do cálculo vetorial em $\mathbb{R}^3$. Utilizaremos técnicas de cálculo para o estudo de curvas e superfícies, e as ferramentas básicas para isso são os produtos escalar e vetorial.
+Esta seção revisa os produtos escalar e vetorial, as suas derivadas e a orientação de bases.
 
-% \subsection{O Produto Escalar (ou Produto Interno)}
-O produto escalar é uma operação que associa dois vetores a um escalar, fornecendo informações sobre o comprimento dos vetores e o ângulo entre eles.
+O produto escalar associa um número a cada par de vetores. Com ele, calculamos comprimentos e ângulos.
 \begin{defic}[Produto Escalar]\index{Produto!escalar} Dados dois vetores ${v} = (v_1, v_2, v_3)$ e ${w} = (w_1, w_2, w_3)$ em $\mathbb{R}^3$, o produto escalar, denotado por ${v} \cdot {w}$, é definido como: \begin{equation*} {v} \cdot {w} = v_1 w_1 + v_2 w_2 + v_3 w_3. \end{equation*}
 \end{defic}
 
-O produto escalar possui propriedades algébricas importantes: 
+O produto escalar tem as seguintes propriedades: 
 \begin{itemize} 
 \item \textbf{Comutatividade}: ${v} \cdot {w} = {w} \cdot {v}$. 
-\item \textbf{Linearidade}: ${u} \cdot (a{v} + b{w}) = a({u} \cdot {v}) + b({u} \cdot {w}$), para $a,b\in\R$. 
+\item \textbf{Linearidade}: ${u} \cdot (a{v} + b{w}) = a({u} \cdot {v}) + b({u} \cdot {w})$, para $a,b\in\R$. 
 %\item \textbf{Associatividade com escalar}: $(c{v}) \cdot {w} = c({v} \cdot {w})$, para $c \in \mathbb{R}$. 
 \item \textbf{Não negatividade}: ${v} \cdot  v \geq 0$, e ${v} \cdot {v} = 0$ se e somente se ${v} = {0}$. 
 \end{itemize}
@@ -126,19 +125,34 @@ A norma (ou comprimento) de um vetor ${v}$ é definida em termos do produto esca
 \| {v} \| = \sqrt{{v} \cdot {v}} = \sqrt{v_1^2 + v_2^2 + v_3^2}. \end{equation*} 
 
 Assim, ${v} \cdot {v} = \| {v} \|^2$.
-A interpretação geométrica mais relevante do produto escalar para nossos propósitos é sua relação com o ângulo entre os vetores: \begin{equation*} {v} \cdot {w} = \| {v} \| \| {w} \| \cos \theta, \end{equation*} onde $\theta$ é o ângulo entre ${v}$ e ${w}$ ($0 \leq \theta \leq \pi$).
+O produto escalar também dá o ângulo entre os vetores: \begin{equation*} {v} \cdot {w} = \| {v} \| \| {w} \| \cos \theta, \end{equation*} onde $\theta$ é o ângulo entre ${v}$ e ${w}$ ($0 \leq \theta \leq \pi$).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor!45,densely dashed] (1.500,1.750) -- (1.500,0.000);
+    \draw[maincolor!45,thin] (1.5,.16) -- (1.34,.16) -- (1.34,0);
+    \draw[accentcolor,line width=2pt] (0,0) -- (1.500,0.000);
+    \draw[accentcolor,thick] (.55,0) arc (0:49.4:.55);
+    \node[] at (0.800,0.400) {$\theta$};
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.500,1.750) node[above right] {$v$};
+    \draw[->,maincolor,very thick] (1.500,0.000) -- (3.600,0.000);
+    \node[right] at (3.600,0.000) {$w$};
+    \node[below] at (0.750,-0.050) {$\|v\|\cos\theta$};
+\end{tikzpicture}
+
+\nopagebreak\small O número $\|v\|\cos\theta$ é o comprimento, com sinal, da projeção de $v$ na direção de $w$. O produto escalar $v\cdot w$ é esse número multiplicado por $\|w\|$.
+\end{center}
+
 \begin{prop}[Condição de Ortogonalidade]\index{Condição! de ortogonalidade} Dois vetores não nulos ${v}$ e ${w}$ são ortogonais se e somente se seu produto escalar é zero: ${v} \cdot {w} = 0$. \end{prop}
 % \exem{Produto Escalar e Ortogonalidade} Considere os vetores ${v} = (1, 2, 3)$ e ${w} = (-2, 1, 0)$. O produto escalar é ${v} \cdot {w} = (1)(-2) + (2)(1) + (3)(0) = -2 + 2 + 0 = 0$. Como ${v} \cdot {w} = 0$, os vetores ${v}$ e ${w}$ são ortogonais.
 
-No estudo de curvas e superfícies, frequentemente encontraremos vetores que variam com um parâmetro $t$, como $v(t)$ e $w(t)$. 
-%A regra do produto para a derivada do produto escalar é uma ferramenta essencial:
-A regra de diferenciação do produto escalar de funções vetoriais é análoga à regra do produto para funções escalares: $$ (v(t) \cdot w(t))' = v'(t) \cdot w(t) + v(t) \cdot w'(t).$$
+Quando os vetores variam com um parâmetro $t$, vale a regra do produto: $$ (v(t) \cdot w(t))' = v'(t) \cdot w(t) + v(t) \cdot w'(t).$$
 
 \begin{prop}\label{prop:vet_unit}
     Se $v(t)$ é uma função vetorial unitária, ou seja, $\|v(t)\| = 1$ para todo $t \in I$, então $v'(t) \cdot v(t) = 0$, ou seja, $v'(t)$ e $v(t)$ são ortogonais.
 \end{prop}
 \begin{proof}
-    Dado que $\|v(t)\| = 1$, temos $v(t) \cdot v(t) = 1$. Derivando ambos os lados da equação em relação a $t$ usando a regra do produto escalar:
+    Dado que $\|v(t)\| = 1$, temos $v(t) \cdot v(t) = 1$. Derivando os dois lados em relação a $t$,
     \begin{align*}
         (v(t) \cdot v(t))'& = 0\\
         2(v'(t) \cdot v(t)) &= 0\\
@@ -146,7 +160,7 @@ A regra de diferenciação do produto escalar de funções vetoriais é análoga
     \end{align*}
 \end{proof}
 
-O produto vetorial é uma operação binária em $\mathbb{R}^3$ que associa dois vetores a um terceiro vetor, que é ortogonal aos dois vetores originais.
+O produto vetorial associa a cada par de vetores de $\mathbb{R}^3$ um terceiro vetor, ortogonal aos dois.
 
 \begin{defic}[Produto Vetorial]\index{Produto!vetorial} Dados dois vetores ${v} = (v_1, v_2, v_3)$ e ${w} = (w_1, w_2, w_3)$ em $\mathbb{R}^3$, o produto vetorial, denotado por ${v} \times {w}$, é definido como: \begin{align*}
 {v} \times {w}
@@ -163,26 +177,67 @@ onde $\mathbf i$, $\mathbf j$ e $\mathbf k$ são os vetores canônicos de $\R^3$
 De forma equivalente, $${v} \times {w} = (v_2 w_3 - v_3 w_2, v_3 w_1 - v_1 w_3, v_1 w_2 - v_2 w_1).$$
 \end{defic}
 
-As propriedades algébricas do produto vetorial incluem: \begin{itemize} \item \textbf{Anticomutatividade}: ${v} \times {w} = -({w} \times {v})$. \item \textbf{Linearidade}: ${u} \times (a{v} + b{w}) = a({u} \times {v}) +b( {u} \times {w})$, para $a,b\in\R$. 
+O produto vetorial tem as seguintes propriedades: \begin{itemize} \item \textbf{Anticomutatividade}: ${v} \times {w} = -({w} \times {v})$. \item \textbf{Linearidade}: ${u} \times (a{v} + b{w}) = a({u} \times {v}) +b( {u} \times {w})$, para $a,b\in\R$. 
 %\item \textbf{Associatividade com escalar}: $(c{v}) \times {w} = c({v} \times {w})$, para $c \in \mathbb{R}$. 
-\item \textbf{Ortogonalidade}: O vetor ${v} \times {w}$ é ortogonal a ${v}$ e a ${w}$. \item \textbf{Regra da mão direita}: A direção de ${v} \times {w}$ é determinada pela regra da mão direita. \end{itemize}
+\item \textbf{Ortogonalidade}: O vetor ${v} \times {w}$ é ortogonal a ${v}$ e a ${w}$. \item \textbf{Regra da mão direita}: O sentido de ${v} \times {w}$ é dado pela regra da mão direita. \end{itemize}
 
-A norma do produto vetorial tem uma interpretação geométrica como a área do paralelogramo formado por ${v}$ e ${w}$: \begin{equation*} \| {v} \times {w} \| = \| {v} \| \| {w} \| \sen \theta, \end{equation*} onde $\theta$ é o ângulo entre ${v}$ e ${w}$.
+A norma do produto vetorial é a área do paralelogramo formado por ${v}$ e ${w}$: \begin{equation*} \| {v} \times {w} \| = \| {v} \| \| {w} \| \sen \theta, \end{equation*} onde $\theta$ é o ângulo entre ${v}$ e ${w}$.
 
-Uma identidade útil que relaciona o produto escalar e vetorial é a \textbf{Identidade de Lagrange}\index{Identidade de Lagrange}: \begin{equation*} \| {v} \times {w} \|^2 = \| {v} \|^2 \| {w} \|^2 - ({v} \cdot {w})^2. \end{equation*}
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \fill[maincolor!12] (0.000,0.000) -- (1.766,-0.382) -- (3.073,0.142) -- (1.307,0.523) -- cycle;
+    \draw[maincolor!45,densely dashed] (1.766,-0.382) -- (3.073,0.142);
+    \draw[maincolor!45,densely dashed] (1.307,0.523) -- (3.073,0.142);
+    \draw[maincolor!60,thin] (0.177,-0.038) -- (0.177,0.145);
+    \draw[maincolor!60,thin] (0.177,0.145) -- (0.000,0.183);
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.766,-0.382) node[below right] {$v$};
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.307,0.523) node[above right] {$w$};
+    \draw[->,accentcolor,very thick] (0.000,0.000) -- (0.000,1.644) node[above] {$v\times w$};
+    \draw[accentcolor,thick] plot coordinates {(0.441,-0.095) (0.473,-0.066) (0.493,-0.035) (0.500,-0.003) (0.495,0.029) (0.477,0.061) (0.448,0.090) (0.407,0.118) (0.356,0.143)};
+    \node[] at (0.742,0.044) {$\theta$};
+\end{tikzpicture}
+
+\nopagebreak\small O vetor $v\times w$ é ortogonal ao plano de $v$ e $w$, e a sua norma é a área do paralelogramo destacado.
+\end{center}
+
+
+Os dois produtos estão relacionados pela \textbf{Identidade de Lagrange}\index{Identidade de Lagrange}: \begin{equation*} \| {v} \times {w} \|^2 = \| {v} \|^2 \| {w} \|^2 - ({v} \cdot {w})^2. \end{equation*}
 
 \begin{prop}[Condição de Paralelismo]\index{Condição! de paralelismo} Dois vetores ${v}$ e ${w}$ são paralelos se e somente se seu produto vetorial é o vetor nulo: ${v} \times {w} = {0}$. %Isso ocorre quando $\theta = 0$ ou $\theta = \pi$. 
 \end{prop}
 % \exem{Produto Vetorial e Área} Considere os vetores ${v} = (1, 0, 0)$ e ${w} = (0, 1, 0)$. O produto vetorial é ${v} \times {w} = (0, 0, 1)$. A norma é $| {v} \times {w} | = 1$. Esta é a área do quadrado unitário no plano $xy$, formado pelos vetores. O vetor resultante é ortogonal ao plano $xy$.
 
-O produto misto de três vetores ${u}, {v}, {w}\in\mathbb{R}^3$ é definido como \begin{equation*} {u} \cdot ({v} \times {w}) = \begin{vmatrix} u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \\ w_1 & w_2 & w_3 \end{vmatrix}. \end{equation*} Geometricamente, o valor absoluto do produto misto representa o volume do paralelepípedo formado pelos vetores ${u}$, ${v}$ e ${w}$. Se o produto misto é zero, os três vetores são coplanares (linearmente dependentes).
+O produto misto de três vetores ${u}, {v}, {w}\in\mathbb{R}^3$ é definido como \begin{equation*} {u} \cdot ({v} \times {w}) = \begin{vmatrix} u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \\ w_1 & w_2 & w_3 \end{vmatrix}. \end{equation*} O seu valor absoluto é o volume do paralelepípedo formado por ${u}$, ${v}$ e ${w}$. Ele é zero se, e somente se, os três vetores são linearmente dependentes.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \fill[maincolor!10] (0.000,0.000) -- (1.854,-0.337) -- (2.374,1.105) -- (0.520,1.442) -- cycle;
+    \fill[maincolor!10] (1.854,-0.337) -- (3.094,0.096) -- (3.614,1.538) -- (2.374,1.105) -- cycle;
+    \fill[maincolor!10] (0.520,1.442) -- (2.374,1.105) -- (3.614,1.538) -- (1.760,1.875) -- cycle;
+    \draw[maincolor!60,thick] (1.854,-0.337) -- (3.094,0.096);
+    \draw[maincolor!60,thick] (1.854,-0.337) -- (2.374,1.105);
+    \draw[maincolor!60,thick] (3.094,0.096) -- (3.614,1.538);
+    \draw[maincolor!60,thick] (0.520,1.442) -- (2.374,1.105);
+    \draw[maincolor!60,thick] (2.374,1.105) -- (3.614,1.538);
+    \draw[maincolor!60,thick] (0.520,1.442) -- (1.760,1.875);
+    \draw[maincolor!60,thick] (1.760,1.875) -- (3.614,1.538);
+    \draw[maincolor!40,thin,densely dashed] (1.240,0.433) -- (3.094,0.096);
+    \draw[maincolor!40,thin,densely dashed] (1.240,0.433) -- (1.760,1.875);
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.854,-0.337) node[below] {$v$};
+    \draw[->,maincolor,very thick,densely dashed] (0.000,0.000) -- (1.240,0.433) node[right] {$w$};
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (0.520,1.442);
+    \node[right] at (0.323,0.894) {$u$};
+    \draw[->,accentcolor,very thick] (0.000,0.000) -- (0.000,1.973) node[above] {$v\times w$};
+\end{tikzpicture}
+
+\nopagebreak\small O volume do paralelepípedo é $|u\cdot(v\times w)|$: a área da base é $\|v\times w\|$, e a altura é o comprimento da projeção de $u$ na direção de $v\times w$.
+\end{center}
+
 
 %O produto vetorial triplo é ${u} \times ({v} \times {w})$. 
-O produto vetorial não é associativo. De fato, a \textbf{Fórmula de Lagrange}\index{Fórmula de Lagrange} estabelece que: 
+O produto vetorial não é associativo. De fato, a \textbf{Fórmula de Lagrange}\index{Fórmula de Lagrange} diz que: 
 \begin{equation*} {u} \times ({v} \times {w}) = ({u} \cdot {w}){v} - ({u} \cdot {v}){w}. \end{equation*} 
-Esta identidade é útil para simplificar expressões que envolvem múltiplos produtos vetoriais.
-
-Similar ao produto escalar, a derivada do produto vetorial de funções vetoriais obedece à regra do produto:
+A derivada do produto vetorial também segue a regra do produto, mantendo a ordem dos fatores:
 $$ (v(t) \times w(t))' = v'(t) \times w(t) + v(t) \times w'(t).$$
 
 % \begin{obs} Esta proposição é um resultado padrão do cálculo vetorial e sua inclusão aqui serve para complementar a discussão sobre as derivadas de produtos, dada sua relevância análoga à derivada do produto escalar, conforme explicitamente solicitado.
@@ -190,24 +245,43 @@ $$ (v(t) \times w(t))' = v'(t) \times w(t) + v(t) \times w'(t).$$
 
 \subsection{Orientação de Bases em \texorpdfstring{$\mathbb{R}^3$}{R3}}
 
-No estudo de curvas e, futuramente, para definir a orientabilidade de superfícies, é necessária a distinção entre as duas possíveis orientações do plano e do espaço.
+O plano e o espaço têm duas orientações possíveis. Elas são usadas no estudo das curvas e na definição de superfície orientável.
 
 Sejam $\mathcal{B} = \{v_1, v_2, v_3\}$ e $\mathcal{B}' = \{w_1, w_2, w_3\}$ duas bases ordenadas de $\mathbb{R}^3$. Existe uma única matriz de transição $A = (a_{ij})$ de ordem $3 \times 3$, invertível, tal que $w_j = \sum_{i=1}^3 a_{ij} v_i$ para $j=1,2,3$. 
 
-Dizemos que as bases $\mathcal{B}$ e $\mathcal{B}'$ possuem a \textbf{mesma orientação} se $\det(A) > 0$, e \textbf{orientações opostas} se $\det(A) < 0$. A relação de possuir a mesma orientação é uma relação de equivalência no conjunto de todas as bases ordenadas de $\mathbb{R}^3$, dividindo-o em duas classes de equivalência disjuntas. Cada uma destas classes é chamada de uma \textbf{orientação} do $\mathbb{R}^3$.
+Dizemos que as bases $\mathcal{B}$ e $\mathcal{B}'$ têm a \textbf{mesma orientação} se $\det(A) > 0$, e \textbf{orientações opostas} se $\det(A) < 0$. Ter a mesma orientação é uma relação de equivalência no conjunto das bases ordenadas de $\mathbb{R}^3$, com exatamente duas classes. Cada uma destas classes é chamada de uma \textbf{orientação} do $\mathbb{R}^3$.
 
 \begin{defic}[Base Positivamente Orientada]\index{Base!orientada}
-Fixamos a base canônica $\mathcal{C}=\{\mathbf{i},\mathbf{j},\mathbf{k}\}$ de $\mathbb{R}^3$ para representar a classe de equivalência da \textbf{orientação positiva} (frequentemente associada à regra da mão direita). Uma base ordenada $\mathcal{B} = \{v_1, v_2, v_3\}$ é dita \textbf{positivamente orientada} se a matriz de transição de $C$ para $\mathcal{B}$ (cujas colunas são as coordenadas dos vetores $v_i$) possui determinante estritamente positivo. Caso o determinante seja negativo, a base é dita \textbf{negativamente orientada}.
+Fixamos a base canônica $\mathcal{C}=\{\mathbf{i},\mathbf{j},\mathbf{k}\}$ de $\mathbb{R}^3$ para representar a classe de equivalência da \textbf{orientação positiva} (frequentemente associada à regra da mão direita). Uma base ordenada $\mathcal{B} = \{v_1, v_2, v_3\}$ é dita \textbf{positivamente orientada} se a matriz de transição de $\mathcal{C}$ para $\mathcal{B}$ (cujas colunas são as coordenadas dos vetores $v_i$) tem determinante positivo. Se o determinante é negativo, a base é dita \textbf{negativamente orientada}.
 \end{defic}
 
-A matriz cujas colunas são os vetores $v_1, v_2, v_3$ é precisamente a matriz que calcula o produto misto destes vetores. Logo:
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.501,-0.325) node[below right] {$v_1$};
+    \draw[->,maincolor,very thick] (0.000,0.000) -- (1.022,0.608) node[above right] {$v_2$};
+    \draw[->,accentcolor,very thick] (0.000,0.000) -- (0.226,1.414) node[above] {$v_3$};
+    \draw[maincolor!60,thick,-{Stealth[length=6pt]}] plot coordinates {(0.662,-0.143) (0.715,-0.092) (0.744,-0.038) (0.749,0.018) (0.728,0.073) (0.684,0.125) (0.616,0.174) (0.528,0.216) (0.423,0.252)};
+    \fill (0.000,0.000) circle (1.4pt);
+    \node[] at (0.600,-1.350) {positiva};
+    \draw[->,maincolor,very thick] (4.200,0.000) -- (5.701,-0.325) node[below right] {$v_2$};
+    \draw[->,maincolor,very thick] (4.200,0.000) -- (5.222,0.608) node[above right] {$v_1$};
+    \draw[->,accentcolor,very thick] (4.200,0.000) -- (4.426,1.414) node[above] {$v_3$};
+    \draw[maincolor!60,thick,-{Stealth[length=6pt]}] plot coordinates {(4.623,0.252) (4.728,0.216) (4.816,0.174) (4.884,0.125) (4.928,0.073) (4.949,0.018) (4.944,-0.038) (4.915,-0.092) (4.862,-0.143)};
+    \fill (4.200,0.000) circle (1.4pt);
+    \node[] at (4.800,-1.350) {negativa};
+\end{tikzpicture}
+
+\nopagebreak\small Trocar a ordem de dois vetores troca a orientação da base.
+\end{center}
+
+O determinante da matriz com colunas $v_1, v_2, v_3$ é o produto misto destes vetores:
 \begin{equation*}
     \det(v_1, v_2, v_3) = v_1 \cdot (v_2 \times v_3).
 \end{equation*}
 
-Portanto, uma base ordenada $\{v_1, v_2, v_3\}$ é positivamente orientada se, e somente se, o seu produto misto é estritamente positivo.
+Portanto, uma base ordenada $\{v_1, v_2, v_3\}$ é positivamente orientada se, e somente se, o seu produto misto é positivo.
 
-Uma consequência imediata é que, para quaisquer dois vetores linearmente independentes $v, w \in \mathbb{R}^3$, a base ordenada $\{v, w, v \times w\}$ é sempre positivamente orientada. De fato, avaliando o produto misto, obtemos:
+Uma consequência imediata é que, para quaisquer dois vetores linearmente independentes $v, w \in \mathbb{R}^3$, a base ordenada $\{v, w, v \times w\}$ é sempre positivamente orientada. De fato,
 \begin{align*}
 \det(v,w,v\times w) &= v \cdot (w \times (v\times w)) = v \cdot \left( (w \cdot w)v - (w \cdot v)w \right) \\
 %&= (w \cdot w)(v \cdot v) - (w \cdot v)(v \cdot w) \
@@ -215,11 +289,11 @@ Uma consequência imediata é que, para quaisquer dois vetores linearmente indep
 =\|v \times w\|^2 > 0.
 \end{align*}
 
-Podemos tratar a orientação do plano $\R^2$ como um caso particular da orientação do espaço, identificando $\mathbb{R}^2$ com o plano $xy$ do $\mathbb{R}^3$ através da inclusão $(x, y) \mapsto (x, y, 0)$. 
+A orientação do plano vem da orientação do espaço, identificando $\mathbb{R}^2$ com o plano $xy$ pela inclusão $(x, y) \mapsto (x, y, 0)$. 
 
-Nesta imersão, uma base ordenada $\{v_1, v_2\}$ de $\mathbb{R}^2$ é \textbf{positivamente orientada} se, ao estendê-la com o vetor canônico $\mathbf{k} = (0, 0, 1)$, a base resultante $\{v_1, v_2, \mathbf{k}\}$ for positiva em $\mathbb{R}^3$. Isso equivale a exigir que $\det(v_1, v_2) > 0$. 
+Uma base ordenada $\{v_1, v_2\}$ de $\mathbb{R}^2$ é \textbf{positivamente orientada} se a base $\{v_1, v_2, \mathbf{k}\}$ é positivamente orientada em $\mathbb{R}^3$. Isso equivale a $\det(v_1, v_2) > 0$. 
 
-Uma consequência é que a rotação de um vetor por $90^\circ$ no sentido anti-horário gera sempre uma base positivamente orientada. De fato, seja $v = (x, y) \in \mathbb{R}^2$ um vetor não nulo; então, a rotação em $90^\circ$ anti-horária é dada por $w=(-y,x)$. Ao considerarmos a base ordenada $\{v, w\}$, temos:
+Por exemplo, um vetor não nulo $v = (x, y)$ e a sua rotação por $90^\circ$ no sentido anti-horário, $w=(-y,x)$, formam uma base positivamente orientada:
 \begin{equation*}
     \det(v, w) = \begin{vmatrix} x & -y \\ y & x \end{vmatrix} = x^2 + y^2 = \|v\|^2>0.
 \end{equation*}
@@ -243,22 +317,21 @@ Derivando a equação em relação a $s$, obtemos
 $$x'(s)x''(s) + y'(s)y''(s) = 0.$$ 
 
 %Fixemos um ponto arbitrário $s_0 \in I$. Como $x'(s_0)^2 + y'(s_0)^2 = 1$, existe um ângulo $\varphi_0 \in \R$ tal que $x'(s_0) = \cos \varphi_0$ e $y'(s_0) = \sen \varphi_0$. 
-Definimos a função $\varphi: I \to \R$ através da integração direta:
+Defina $\varphi: I \to \R$ por
 $$ \varphi(s) = \varphi_0 + \int_{s_0}^s \Big( x'(u)y''(u) - x''(u)y'(u) \Big) \, du. $$
 
-Claramente, $\varphi(s_0)=\varphi_0$. 
-Pelo Teorema Fundamental do Cálculo, sua derivada é:
+Então $\varphi(s_0)=\varphi_0$ e, pelo Teorema Fundamental do Cálculo,
 $$ \varphi'(s) = x'(s)y''(s) - x''(s)y'(s).$$
 
-Assim, $\varphi$ é suave. Pretendemos demonstrar que as funções $X(s) = \cos \varphi(s)$ e $Y(s) = \sen \varphi(s)$ coincidem identicamente com $x'(s)$ e $y'(s)$ em todo o intervalo $I$. Para tal, definimos a função auxiliar de erro global:
+Assim, $\varphi$ é suave. Mostraremos que $x'=\cos\varphi$ e $y'=\sen\varphi$ em todo o intervalo $I$. Para isso, considere a função
 $$ F(s) = (x'(s) - \cos \varphi(s))^2 + (y'(s) - \sen \varphi(s))^2. $$
 
-Avaliando $F$ em $s_0$, temos $F(s_0) = (\cos \varphi_0 - \cos \varphi_0)^2 + (\sen \varphi_0 - \sen \varphi_0)^2 = 0$. 
-Derivamos $F(s)$ para verificar o seu crescimento:
+No ponto $s_0$, temos $F(s_0) = (\cos \varphi_0 - \cos \varphi_0)^2 + (\sen \varphi_0 - \sen \varphi_0)^2 = 0$. 
+Derivando $F$,
 \begin{align*}
 F'(s) &= 2(x' - \cos \varphi)(x'' + \varphi' \sen \varphi) + 2(y' - \sen \varphi)(y'' - \varphi' \cos \varphi) \\
       &= 2 \Big( x'x'' + x'\varphi'\sen\varphi - x''\cos\varphi - \varphi'\sen\varphi\cos\varphi \\
-      &\quad + y'y'' - y'\varphi'\cos\varphi - y''\sen\varphi + \varphi'\sen\varphi\cos\varphi \Big)= \\
+      &\quad + y'y'' - y'\varphi'\cos\varphi - y''\sen\varphi + \varphi'\sen\varphi\cos\varphi \Big) \\
   &= 2 \Big( (x'\varphi' - y'')\sen\varphi - (x'' + y'\varphi')\cos\varphi \Big) \\
   &= 2 \Big( (x'(x'y'' - x''y') - y'')\sen\varphi - (x'' + y'(x'y'' - x''y'))\cos\varphi \Big) \\
   &= 2 \Big( ((x'^2-1)y'' - x'x''y')\sen\varphi
@@ -270,7 +343,7 @@ F'(s) &= 2(x' - \cos \varphi)(x'' + \varphi' \sen \varphi) + 2(y' - \sen \varphi
   &= 0.
 \end{align*}
 
-Portanto, a derivada $F'(s)$ é identicamente nula em todo o intervalo $I$. Como $F(s_0) = 0$ e $F'(s) = 0$ para todo $s$, conclui-se que $F(s) = 0$ para todo $s \in I$. Uma soma de quadrados de números reais só é nula se cada parcela for nula, o que implica que $x'(s) = \cos \varphi(s)$ e $y'(s) = \sen \varphi(s)$ para todo $s \in I$. Isto garante a existência.
+Portanto, $F$ é constante e, como $F(s_0) = 0$, temos $F(s) = 0$ para todo $s \in I$. Como $F$ é uma soma de quadrados, $x'(s) = \cos \varphi(s)$ e $y'(s) = \sen \varphi(s)$ para todo $s \in I$. Isto prova a existência.
 
 Resta provar a unicidade de $\varphi$. Suponha que exista outra função suave $\psi: I \to \R$ satisfazendo $\gamma'(s) = (\cos\psi(s), \sen\psi(s))$ para todo $s \in I$, com a mesma condição inicial $\psi(s_0) = \varphi_0$. Como as funções $\varphi$ e $\psi$ representam o mesmo vetor unitário, as suas coordenadas coincidem:
 $$\cos\psi(s) = \cos\varphi(s) \quad \text{e} \quad \sen\psi(s) = \sen\varphi(s).$$
@@ -278,18 +351,16 @@ $$\cos\psi(s) = \cos\varphi(s) \quad \text{e} \quad \sen\psi(s) = \sen\varphi(s)
 Isto implica que, para cada $s \in I$, a diferença entre os ângulos é um múltiplo inteiro de $2\pi$. Logo, existe uma função $k: I \to \Z$ tal que:
 $$\psi(s) - \varphi(s) = 2\pi k(s).$$
 
-Como $\varphi$ e $\psi$ são contínuas, a diferença $\psi - \varphi$ é uma função contínua. Sendo o intervalo $I$ um conjunto conexo e a imagem de $k(s)$ contida no conjunto discreto $\Z$, a função $k(s)$ deve ser constante. Assim, existe um inteiro $k \in \Z$ tal que $k(s) = k$ para todo $s \in I$.
-
-Avaliando a igualdade no ponto inicial $s_0$:
+Como $\varphi$ e $\psi$ são contínuas, a diferença $\psi - \varphi$ é uma função contínua. Logo $k$ é uma função contínua em um intervalo, com valores inteiros, e portanto é constante. No ponto $s_0$,
 $$\psi(s_0) - \varphi(s_0) = 2\pi k \implies \varphi_0 - \varphi_0 = 2\pi k \implies k = 0.$$
 
-Portanto, $\psi(s) = \varphi(s)$ para todo $s \in I$, o que demonstra a unicidade do levantamento.
+Portanto, $\psi(s) = \varphi(s)$ para todo $s \in I$, o que demonstra a unicidade.
 \end{proof}
 
 \section{O Teorema Fundamental das Curvas no Espaço}\label{ap:tfce}
 
 %Apresentamos a demonstração do Teorema Fundamental das Curvas no Espaço, modelando a construção do triedro de Frenet como um problema de valor inicial (PVI) matricial no espaço $M_{3 \times 3}(\mathbb{R})$. 
-A demonstração é antecedida pela formulação do Teorema de Existência e Unicidade Global para Sistemas Lineares.
+A demonstração usa o seguinte resultado sobre equações diferenciais lineares.
 %, o qual garante a existência de uma solução única para o problema de valor inicial (PVI).
 
 \begin{teo}[Existência e Unicidade para Sistemas Lineares -- \emph{EDO}]
@@ -361,28 +432,52 @@ f'(s) &= (\tilde{T}' \cdot T_{M}) + (\tilde{N}' \cdot N_{M}) + (\tilde{B}' \cdot
 Consequentemente, $f(s)$ é constante, ou seja, $f(s) = 3$ para qualquer $s \in I$. % [cite: 62] 
 Como $\tilde{T}(s)$ e $T_{M}(s)$ são vetores unitários, seu produto escalar é $\tilde{T}(s) \cdot T_{M}(s) \le 1$, com a igualdade ocorrendo se e somente se $\tilde{T}(s) = T_{M}(s)$. O mesmo argumento se aplica aos vetores normais e binormais. % [cite: 62]
 
-Portanto, a equação $f(s) = 3$ implica necessariamente que $\tilde{T}(s) \cdot T_{M}(s) = 1$, ou seja, $\tilde{\gamma}'(s) = (M \circ \gamma)'(s)$. % [cite: 63] 
+Portanto, a equação $f(s) = 3$ implica que $\tilde{T}(s) \cdot T_{M}(s) = 1$, ou seja, $\tilde{\gamma}'(s) = (M \circ \gamma)'(s)$. % [cite: 63] 
 Segue que $\tilde{\gamma}(s) - M (\gamma(s))$ é um vetor constante. Como por construção $\tilde{\gamma}(s_0) = M(\gamma(s_0))$, essa constante é nula. Portanto, concluímos que $\tilde{\gamma} = M \circ \gamma$. % [cite: 63, 64]
 \end{proof}
 
-\section{Difeomorfismo do mapa de mudança de parâmetros}\label{ap:mudanca_parametros}
+\section{A mudança de parâmetros é um difeomorfismo}\label{ap:mudanca_parametros}
 
 \begin{prop}[Prop. \ref{prop:mudanca_parametros}]
-Seja $S$ uma superfície regular. Se $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ são duas parametrizações regulares e suaves cujas imagens se sobrepõem então o mapa de mudança de parâmetros $\Phi = \sigma^{-1} \circ \tilde{\sigma}$ é um difeomorfismo. \end{prop}
+Seja $S$ uma superfície regular. Se $\sigma: U \to W$ e $\tilde{\sigma}: \tilde{U} \to \tilde{W}$ são duas parametrizações regulares e suaves cujas imagens se sobrepõem, então a função de mudança de parâmetros $\Phi = \sigma^{-1} \circ \tilde{\sigma}$ é um difeomorfismo. \end{prop}
 \begin{proof} 
-Seja $p$ um ponto na interseção das imagens, ou seja, $p = \sigma(u_0, v_0) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. Denote $\sigma(u,v)=(x(u,v), y(u,v), z(u,v))$. Como $\sigma$ é regular, os vetores $\sigma_u = (x_u, y_u, z_u)$ e $\sigma_v = (x_v, y_v, z_v)$ são linearmente independentes em $(u_0, v_0)$. Isso significa que a matriz Jacobiana de $\sigma$:
+Seja $p$ um ponto na interseção das imagens, ou seja, $p = \sigma(u_0, v_0) = \tilde{\sigma}(\tilde{u}_0, \tilde{v}_0)$. Denote $\sigma(u,v)=(x(u,v), y(u,v), z(u,v))$. Como $\sigma$ é regular, os vetores $\sigma_u = (x_u, y_u, z_u)$ e $\sigma_v = (x_v, y_v, z_v)$ são linearmente independentes em $(u_0, v_0)$. Isso significa que a matriz jacobiana de $\sigma$:
 $$ J(\sigma) = \begin{pmatrix} x_u & x_v \\ y_u & y_v \\ z_u & z_v \end{pmatrix} $$
 tem posto 2. Portanto, pelo menos uma de suas submatrizes $2 \times 2$ é invertível.
 Suponhamos, sem perda de generalidade, que a submatriz 
 $$\begin{pmatrix} x_u & x_v \\ y_u & y_v \end{pmatrix}$$
-seja invertível em $(u_0, v_0)$. Considere o mapa $F: U \to \mathbb{R}^2$ dado por $$F(u,v) = (x(u,v), y(u,v)).$$
+seja invertível em $(u_0, v_0)$. Considere a aplicação $F: U \to \mathbb{R}^2$ dado por $$F(u,v) = (x(u,v), y(u,v)).$$
 
 
-A matriz Jacobiana de $F$ é precisamente a submatriz que supusemos invertível. Pelo Teorema da Função Inversa, existe um aberto $V \subset \mathbb{R}^2$ contendo $(x_0, y_0) = (x(u_0, v_0), y(u_0, v_0))$ e um aberto $W' \subset U$ contendo $(u_0, v_0)$ tais que $F: W' \to V$ é um difeomorfismo suave.
-O mapa $\sigma^{-1}$ pode ser localmente escrito como a composição da projeção $\pi(x,y,z) = (x,y)$ com a inversa de $F$, ou seja, $\sigma^{-1}(x,y,z) =  F^{-1}(x,y)=F^{-1}\circ \pi(x,y,z)$.
+A matriz jacobiana de $F$ é a submatriz que supusemos invertível. Pelo Teorema da Função Inversa, existe um aberto $V \subset \mathbb{R}^2$ contendo $(x_0, y_0) = (x(u_0, v_0), y(u_0, v_0))$ e um aberto $W' \subset U$ contendo $(u_0, v_0)$ tais que $F: W' \to V$ é um difeomorfismo suave.
+Seja $\pi(x,y,z) = (x,y)$ a projeção no plano $xy$. Como $F=\pi\circ\sigma$, temos $\sigma^{-1} = F^{-1}\circ \pi$ em $\sigma(W')$, que é uma vizinhança de $p$ em $S$, pois $\sigma$ é um homeomorfismo.
 
-Assim, a mudança de parâmetros  $\Phi = \sigma^{-1} \circ \tilde \sigma = F^{-1}\circ \pi \circ \tilde \sigma$ 
-é suave, pois $F^{-1}$, $\pi$ e $\tilde{\sigma}$ são suaves. O mesmo argumento prova que $\Phi^{-1}$ é suave, concluindo que $\Phi$ é um difeomorfismo.
+\begin{center}
+\begin{tikzpicture}[scale=1.25,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \filldraw[accentcolor!50,fill=accentcolor,fill opacity=.06] (-2.523,-0.410) -- (0.921,-1.486) -- (2.611,0.382) -- (-0.833,1.458) -- cycle;
+    \draw[accentcolor,thick,fill=accentcolor,fill opacity=.2] plot coordinates {(0.833,-0.260) (0.840,-0.224) (0.840,-0.188) (0.834,-0.152) (0.807,-0.085) (0.747,0.002) (0.582,0.189) (0.511,0.257) (0.450,0.299) (0.336,0.353) (0.245,0.378) (0.097,0.396) (-0.056,0.393) (-0.207,0.370) (-0.353,0.333) (-0.490,0.280) (-0.572,0.235) (-0.609,0.209) (-0.670,0.152) (-0.693,0.121) (-0.709,0.088) (-0.719,0.054) (-0.722,0.020) (-0.718,-0.013) (-0.707,-0.047) (-0.688,-0.079) (-0.633,-0.137) (-0.558,-0.186) (-0.430,-0.239) (-0.162,-0.317) (0.057,-0.412) (0.210,-0.459) (0.329,-0.476) (0.454,-0.477) (0.576,-0.458) (0.632,-0.441) (0.683,-0.419) (0.728,-0.393) (0.766,-0.363) (0.796,-0.331) (0.818,-0.296) (0.833,-0.260)} -- cycle;
+    \draw[maincolor!40,thin,densely dashed] (-0.722,2.360) -- (-0.722,0.020);
+    \draw[maincolor!40,thin,densely dashed] (0.840,2.178) -- (0.840,-0.188);
+    \draw[->,maincolor,thick,densely dashed] (0.088,2.402) -- (0.088,-0.028);
+    \draw[maincolor,thick,fill=maincolor!10] plot coordinates {(-1.961,1.557) (-1.764,1.577) (-1.633,1.583) (-1.501,1.584) (-1.304,1.576) (-1.107,1.556) (-0.976,1.536) (-0.779,1.495) (-0.648,1.461) (-0.385,1.378) (-0.188,1.301) (-0.057,1.243) (0.140,1.147) (0.271,1.075) (0.403,0.999) (0.600,0.874) (0.774,1.158) (0.949,1.415) (1.088,1.602) (1.263,1.811) (1.437,1.993) (1.612,2.149) (1.786,2.277) (1.961,2.379) (1.698,2.543) (1.501,2.652) (1.370,2.718) (1.239,2.778) (1.042,2.859) (0.845,2.927) (0.714,2.967) (0.517,3.015) (0.385,3.041) (0.188,3.069) (0.057,3.081) (-0.140,3.090) (-0.271,3.088) (-0.403,3.082) (-0.600,3.062) (-0.774,2.960) (-0.949,2.832) (-1.123,2.676) (-1.263,2.533) (-1.437,2.329) (-1.612,2.098) (-1.786,1.841) (-1.961,1.557)} -- cycle;
+    \draw[maincolor,thick,fill=maincolor!30] plot coordinates {(0.833,2.097) (0.840,2.137) (0.840,2.178) (0.834,2.218) (0.807,2.293) (0.747,2.391) (0.603,2.563) (0.537,2.628) (0.450,2.687) (0.336,2.734) (0.245,2.755) (0.097,2.768) (-0.056,2.758) (-0.207,2.730) (-0.353,2.685) (-0.490,2.625) (-0.572,2.575) (-0.609,2.547) (-0.670,2.488) (-0.693,2.456) (-0.709,2.424) (-0.719,2.392) (-0.722,2.360) (-0.718,2.329) (-0.707,2.299) (-0.688,2.271) (-0.663,2.246) (-0.598,2.202) (-0.558,2.185) (-0.474,2.157) (-0.196,2.095) (-0.129,2.070) (0.057,1.979) (0.155,1.938) (0.268,1.905) (0.329,1.893) (0.454,1.883) (0.516,1.886) (0.576,1.895) (0.632,1.910) (0.683,1.930) (0.728,1.956) (0.766,1.986) (0.796,2.020) (0.818,2.058) (0.833,2.097)} -- cycle;
+    \draw[->,maincolor,thick] (0.088,1.479) -- (0.088,0.032);
+    \node[right] at (0.088,0.944) {$\pi$};
+    \fill (0.088,2.402) circle (1.4pt) node[right] {$p$};
+    \fill (0.088,-0.028) circle (1.4pt);
+    \draw[gray,thin] (0.088,-0.028) -- (-1.412,-1.028) node[below,black] {\small$(x_0,y_0)$};
+    \node[right] at (1.961,2.379) {$S$};
+    \node[right] at (0.840,-0.188) {$V$};
+    \node[below] at (-0.672,2.180) {\small$\sigma(W')$};
+    \node[right] at (0.921,-1.486) {$xy$};
+\end{tikzpicture}
+
+\nopagebreak\small Perto de $p$, a superfície é projetada no plano $xy$ de forma injetora. Assim, a inversa de $\sigma$ é a projeção $\pi$ seguida de $F^{-1}$.
+\end{center}
+
+
+Assim, perto de $(\tilde u_0,\tilde v_0)$, a mudança de parâmetros $\Phi = \sigma^{-1} \circ \tilde \sigma = F^{-1}\circ \pi \circ \tilde \sigma$ 
+é suave, pois $F^{-1}$, $\pi$ e $\tilde{\sigma}$ são suaves. Como $p$ é qualquer ponto da interseção, $\Phi$ é suave. O mesmo argumento prova que $\Phi^{-1}$ é suave, concluindo que $\Phi$ é um difeomorfismo.
 \end{proof}
 
 \section{Teorema de Gauss-Bonnet para superfícies}\label{ap:gauss-bonnet}
@@ -406,26 +501,99 @@ Assim,
 Somando esta equação sobre todos os $F$ triângulos da partição:
 \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds + \sum_{j=1}^{F} \iint_{T_j} K \, dA - \sum_{j=1}^{F} \sum_{k=1}^{3} \alpha_{jk} = -\pi F. \]
 
-Analisemos os três termos do lado esquerdo:
+Vejamos os três termos do lado esquerdo:
 \begin{enumerate}
-    \item \textbf{Integrais de Área:} A aditividade da integral dupla garante que $\sum_{j=1}^{F} \iint_{T_j} K \, dA = \iint_{R} K \, dA$.
+    \item \textbf{Integrais de Área:} Pela aditividade da integral, $\sum_{j=1}^{F} \iint_{T_j} K \, dA = \iint_{R} K \, dA$.
     
-    \item \textbf{Integrais de Linha:} O conjunto de arestas da triangulação é particionado em arestas internas ($E_{int}$) e arestas de fronteira ($E_{ext} \subset \partial R$). Cada aresta interna é partilhada por exatamente dois triângulos adjacentes, os quais induzem orientações opostas sobre a aresta. Consequentemente, as integrais da curvatura geodésica $k_g$ ao longo das arestas internas cancelam-se na soma global. Restam apenas as integrais sobre as arestas que compõem $\partial R$:
+    \item \textbf{Integrais de Linha:} Há $E_{int}$ arestas internas e $E_{ext}$ arestas contidas em $\partial R$. Cada aresta interna pertence a dois triângulos, que a percorrem em sentidos opostos. Por isso, as integrais de $k_g$ nas arestas internas se cancelam. Restam apenas as integrais sobre as arestas que compõem $\partial R$:
     \[ \sum_{j=1}^{F} \int_{\partial T_j} k_g(s) \, ds = \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds. \]
 
-    \item \textbf{Soma dos Ângulos Internos:} Particionamos os vértices em internos ($V_{int}$) e vértices na fronteira ($V_{ext}$). 
-    A soma de todos os ângulos internos convergentes num vértice interno é exatamente $2\pi$. 
-    Para um vértice $v_i \in \partial R$, a soma dos ângulos internos depende da regularidade da curva de fronteira naquele ponto. Se $v_i$ for um vértice de $\partial R$ com ângulo externo $\theta_i$, a soma dos ângulos internos dos triângulos incidentes em $v_i$ é $\pi - \theta_i$. Se $v_i$ for um ponto regular de $\partial R$ inserido apenas por conveniência da triangulação, o ângulo externo é $\theta = 0$, e a soma dos ângulos internos é $\pi$. 
-    Assim, a soma global dos ângulos é:
+    \item \textbf{Soma dos Ângulos Internos:} Há $V_{int}$ vértices no interior de $R$ e $V_{ext}$ vértices na fronteira. 
+    Os ângulos em torno de um vértice interior somam $2\pi$. 
+    Na fronteira, se $v_i$ for um vértice de $\partial R$ com ângulo externo $\theta_i$, a soma dos ângulos internos dos triângulos incidentes em $v_i$ é $\pi - \theta_i$. Se $v_i$ é um ponto em que $\partial R$ é regular, usado apenas na triangulação, a soma é $\pi$. 
+    Assim, a soma de todos os ângulos é:
     \[ \sum_{j=1}^{F} \sum_{k=1}^{3} \alpha_{jk} = 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i. \]
 \end{enumerate}
 
-Substituindo estas avaliações na soma global:
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[draw=none,fill=maincolor!10] plot coordinates {(0.000,1.442) (-1.796,1.229) (-2.752,0.279) (-2.175,-0.721) (-0.956,-1.508) (0.956,-1.508) (2.175,-0.721) (2.752,0.279) (1.796,1.229)} -- cycle;
+    \draw[maincolor!55,thin] (-1.000,0.100) -- (0.950,0.150);
+    \draw[maincolor!55,thin] (0.000,1.442) -- (0.950,0.150);
+    \draw[maincolor!55,thin] (0.000,1.442) -- (-1.000,0.100);
+    \draw[maincolor!55,thin] (1.796,1.229) -- (0.950,0.150);
+    \draw[maincolor,very thick] (1.796,1.229) -- (0.000,1.442);
+    \draw[maincolor!55,thin] (0.950,0.150) -- (-0.956,-1.508);
+    \draw[maincolor,very thick] (-0.956,-1.508) -- (0.956,-1.508);
+    \draw[maincolor!55,thin] (0.950,0.150) -- (0.956,-1.508);
+    \draw[maincolor!55,thin] (-1.000,0.100) -- (-0.956,-1.508);
+    \draw[maincolor!55,thin] (0.950,0.150) -- (2.752,0.279);
+    \draw[maincolor,very thick] (1.796,1.229) -- (2.752,0.279);
+    \draw[maincolor!55,thin] (0.950,0.150) -- (2.175,-0.721);
+    \draw[maincolor,very thick] (2.175,-0.721) -- (2.752,0.279);
+    \draw[maincolor,very thick] (0.956,-1.508) -- (2.175,-0.721);
+    \draw[maincolor!55,thin] (-1.000,0.100) -- (-1.796,1.229);
+    \draw[maincolor,very thick] (-1.796,1.229) -- (-2.752,0.279);
+    \draw[maincolor!55,thin] (-1.000,0.100) -- (-2.752,0.279);
+    \draw[maincolor,very thick] (0.000,1.442) -- (-1.796,1.229);
+    \draw[maincolor!55,thin] (-1.000,0.100) -- (-2.175,-0.721);
+    \draw[maincolor,very thick] (-2.752,0.279) -- (-2.175,-0.721);
+    \draw[maincolor,very thick] (-2.175,-0.721) -- (-0.956,-1.508);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-0.526,0.253) -- (0.482,0.278);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (0.563,0.388) -- (0.072,1.055);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-0.087,1.051) -- (-0.604,0.358);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.008,0.491) -- (1.445,1.048);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.368,1.154) -- (0.440,1.264);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (0.370,1.176) -- (0.861,0.508);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (0.592,-0.339) -- (-0.393,-1.195);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-0.393,-1.331) -- (0.595,-1.331);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (0.751,-1.195) -- (0.748,-0.339);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-0.602,-1.024) -- (0.383,-0.167);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (0.380,-0.036) -- (-0.628,-0.062);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-0.784,-0.197) -- (-0.761,-1.028);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.739,0.924) -- (1.302,0.367);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.380,0.289) -- (2.311,0.356);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (2.380,0.444) -- (1.886,0.935);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.373,-0.000) -- (2.006,-0.450);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (2.153,-0.440) -- (2.451,0.077);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (2.351,0.148) -- (1.420,0.081);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.814,-0.641) -- (1.181,-0.191);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.082,-0.255) -- (1.085,-1.112);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (1.185,-1.183) -- (1.815,-0.776);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-1.337,0.332) -- (-1.748,0.915);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-1.891,0.930) -- (-2.385,0.438);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-2.320,0.346) -- (-1.415,0.254);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-1.455,1.039) -- (-1.043,0.456);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-0.897,0.473) -- (-0.380,1.166);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-0.445,1.258) -- (-1.373,1.149);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-2.015,-0.460) -- (-1.408,-0.035);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-1.455,0.046) -- (-2.361,0.138);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-2.456,0.071) -- (-2.158,-0.445);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-1.820,-0.781) -- (-1.190,-1.188);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-1.094,-1.121) -- (-1.117,-0.290);
+    \draw[accentcolor!75,thin,-{Stealth[length=4pt]}] (-1.216,-0.226) -- (-1.823,-0.650);
+    \fill (0.000,1.442) circle (1.4pt);
+    \fill (-1.796,1.229) circle (1.4pt);
+    \fill (-2.752,0.279) circle (1.4pt);
+    \fill (-2.175,-0.721) circle (1.4pt);
+    \fill (-0.956,-1.508) circle (1.4pt);
+    \fill (0.956,-1.508) circle (1.4pt);
+    \fill (2.175,-0.721) circle (1.4pt);
+    \fill (2.752,0.279) circle (1.4pt);
+    \fill (1.796,1.229) circle (1.4pt);
+    \fill (-1.000,0.100) circle (1.4pt);
+    \fill (0.950,0.150) circle (1.4pt);
+\end{tikzpicture}
+
+\nopagebreak\small Cada aresta interna é percorrida duas vezes, em sentidos opostos. Só as arestas da fronteira sobram na soma.
+\end{center}
+
+Substituindo na soma:
 \[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA - \left( 2\pi V_{int} + \pi V_{ext} - \sum_{i=1}^{m} \theta_i \right) = -\pi F. \]
 Rearranjando os termos:
 \[ \sum_{l=1}^{p} \int_{\gamma_l} k_g(s) \, ds + \iint_{R} K \, dA + \sum_{i=1}^{m} \theta_i = 2\pi V_{int} + \pi V_{ext} - \pi F. \]
 
-Para reduzir o lado direito à Característica de Euler $\chi(R)$, evocamos as relações de Euler para a triangulação. Como cada face possui três arestas e as arestas internas são contadas duas vezes, temos $3F = 2E_{int} + E_{ext}$. Além disso, como a fronteira $\partial R$ é composta por curvas fechadas particionadas pelas arestas e vértices externos, $E_{ext} = V_{ext}$. Temos $E = E_{int} + E_{ext}$ e $V = V_{int} + V_{ext}$. Assim,
+Falta escrever o lado direito em termos de $\chi(R)=V-E+F$. Como cada face tem três arestas e as arestas internas são contadas duas vezes, temos $3F = 2E_{int} + E_{ext}$. Além disso, como a fronteira $\partial R$ é composta por curvas fechadas particionadas pelas arestas e vértices externos, $E_{ext} = V_{ext}$. Temos $E = E_{int} + E_{ext}$ e $V = V_{int} + V_{ext}$. Assim,
 \begin{align*}
     2\pi V_{int} + \pi V_{ext} - \pi F &= \pi (2V_{int} + V_{ext}) - \pi F \\
     &= \pi (2V - V_{ext}) - \pi F \\
@@ -439,6 +607,6 @@ Substituindo $E_{ext} = 3F - 2E_{int} = 3F - 2(E - E_{ext})$, obtemos $E_{ext} =
   &= \pi (2V + 3F - 2E - F) \\
   &= \pi (2V - 2E + 2F) \\
   &= 2\pi \, \chi(R).
+\qedhere
 \end{align*}
-O teorema está demonstrado.
 \end{proof}
