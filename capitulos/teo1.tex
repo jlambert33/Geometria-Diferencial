@@ -117,21 +117,21 @@
 % ---------------------
 
 
-\chapter{Teorema Egregium de Gauss}
+\chapter{A curvatura é intrínseca: o Teorema Egregium}
 \label{ch:teorema_egregium}
 
 
-Definimos a curvatura Gaussiana $K$ através do Mapa de Weingarten $\mathcal{W}$, que por sua vez é calculado usando os coeficientes das Primeira ($E,F,G$) e Segunda ($e,f,g$) Formas Fundamentais. A Segunda Forma Fundamental, por sua definição, depende do vetor normal $N$ e, portanto, de como a superfície está mergulhada no espaço ambiente $\mathbb{R}^3$. Logo, $K$ é, por esta definição, uma medida \emph{extrínseca}.
+A curvatura Gaussiana foi definida pelo mapa de Weingarten $\mathcal{W}$, calculado a partir das duas formas fundamentais. A Segunda Forma Fundamental depende do vetor normal $N$ e, portanto, de como a superfície está no espaço. À primeira vista, a curvatura $K$ é uma medida \emph{extrínseca}.
 
-A questão mais profunda da geometria de superfícies, respondida por Gauss é: $K$ pode ser calculada por um ``habitante'' bidimensional da superfície, que só pode medir distâncias \emph{sobre} a superfície (ou seja, usando apenas a Primeira Forma Fundamental)?
-Para provar a resposta afirmativa de Gauss, precisamos primeiro decompor as segundas derivadas da parametrização $\sigma(u,v)$, o que nos leva aos Símbolos de Christoffel.
+Imagine, porém, um habitante bidimensional da superfície, que só consegue medir comprimentos e ângulos \emph{sobre} ela. Ele conhece $E$, $F$ e $G$, mas não tem acesso ao vetor $N$. É possível para ele calcular $K$? Gauss mostrou que sim, e chamou o resultado de \textit{Theorema Egregium}, teorema notável.
 
-%\section{Os Símbolos de Christoffel}
+A estratégia é escrever as derivadas segundas da parametrização na base $\{\sigma_u,\sigma_v,N\}$ e usar o fato de que a ordem das derivadas não importa.
 
-Seja $\sigma: U\to W\subset S$ uma parametrização regular de uma vizinhança em $S$ e $N$ o campo de vetores normais unitários compatível com $\sigma$. Em qualquer ponto $p = \sigma(u,v)$, temos que $\{\sigma_u, \sigma_v, N\}$ forma uma base do $\mathbb{R}^3$ e podemos, portanto, decompor as segundas derivadas $\sigma_{uu}, \sigma_{uv} $ e $\sigma_{vv}$ em suas componentes tangenciais e sua componente normal.
+\section{Símbolos de Christoffel}
 
-\newpage
-\begin{defic}[Símbolos de Christoffel]
+Seja $\sigma: U\to S$ uma parametrização regular e seja $N$ o campo normal unitário compatível com $\sigma$. Em cada ponto, $\{\sigma_u, \sigma_v, N\}$ é uma base de $\mathbb{R}^3$, na qual as derivadas segundas podem ser decompostas.
+
+\begin{defic}[Símbolos de Christoffel]\index{Símbolos de Christoffel}
 As segundas derivadas parciais de $\sigma$ são escritas como
 \begin{align*}
     \sigma_{uu} &= \Gamma_{11}^1 \sigma_u + \Gamma_{11}^2 \sigma_v + e N, \\
@@ -142,14 +142,12 @@ As segundas derivadas parciais de $\sigma$ são escritas como
 onde $e, f, g$ são os coeficientes da Segunda Forma Fundamental. Os coeficientes $\Gamma_{ij}^k$ (para $i, j, k \in \{1, 2\}$) são chamados \textbf{Símbolos de Christoffel} da parametrização.
 \end{defic}
 
-Note que a componente normal corresponde aos coeficientes da Segunda Forma Fundamental, diretamente da definição destes.
-
-Além disso, como $\sigma_{uv}=\sigma_{vu}$, então os símbolos de Christoffel são simétricos em relação aos índices inferiores, i.e.,
+As componentes na direção de $N$ são $e$, $f$ e $g$ pela própria definição desses coeficientes. Como $\sigma_{uv}=\sigma_{vu}$, os símbolos são simétricos nos índices inferiores:
 $$
 \Gamma_{12}^1=\Gamma_{21}^1 \quad \text{ e } \quad \Gamma_{12}^2=\Gamma_{21}^2.
 $$
 
-Para calcular $\Gamma_{ij}^k$, aplicamos o produto escalar das equações acima com os vetores $\sigma_u$ e $\sigma_v$ e obtemos os seguintes sistemas:
+Para calcular $\Gamma_{ij}^k$, fazemos o produto escalar das equações acima com $\sigma_u$ e $\sigma_v$. Os produtos que aparecem são derivadas de $E$, $F$ e $G$. Por exemplo, $E_u=(\sigma_u\cdot\sigma_u)_u=2\,\sigma_{uu}\cdot\sigma_u$. O resultado são três sistemas lineares:
 \[
 \begin{cases}
 \Gamma_{11}^1 E + \Gamma_{11}^2 F = \sigma_{uu}\cdot \sigma_u  = \frac{1}{2} E_u \\
@@ -171,20 +169,22 @@ Para calcular $\Gamma_{ij}^k$, aplicamos o produto escalar das equações acima 
 \end{cases}
 \]
 
-As equações foram agrupadas de modo que podemos resolver os três sistemas e calcular os símbolos de Christoffel em termos dos coeficientes $E$, $F$ e $G$ da Primeira Forma Fundamental.
+Os três sistemas têm a mesma matriz, com determinante $EG-F^2>0$. Logo, cada um tem uma única solução, que só depende de $E$, $F$, $G$ e das suas derivadas.
 
 \begin{prop}
 \label{prop:christoffel_intrinseco}
-Os Símbolos de Christoffel $\Gamma_{ij}^k$ são valores intrínsecos da superfície, ou seja, eles dependem apenas dos coeficientes da Primeira Forma Fundamental $E, F, G$ e suas derivadas parciais.
-
-Além disso, todos os conceitos que são expressos em termos dos símbolos de Christoffel são invariantes por isometria.
+Os Símbolos de Christoffel são \emph{intrínsecos}: dependem apenas dos coeficientes $E$, $F$, $G$ da Primeira Forma Fundamental e das suas derivadas. Assim, tudo o que se expressa por meio deles é invariante por isometrias.
 \end{prop}
+
+É o caso das geodésicas: na Aula \ref{ch:geodesicas}, elas são descritas por equações diferenciais que só envolvem os $\Gamma_{ij}^k$. Por isso, isometrias levam geodésicas em geodésicas.
 
 \section{As Equações de Compatibilidade e o Teorema Egregium}
 
-O próximo passo é usar a condição de compatibilidade do Cálculo: as derivadas mistas de terceira ordem devem ser iguais. Especificamente, analisamos a identidade vetorial:
-$$ (\sigma_{uu})_v = (\sigma_{uv})_u $$
-Derivamos as Equações de Gauss e substituímos $\sigma_{uu}, \sigma_{uv}, \sigma_{vv}$ e as derivadas de $N$ sempre que aparecem. O resultado é um vetor que, ao decompor este na base $\{\sigma_u, \sigma_v, N\}$ e igualar as componentes, obtemos as seguintes equações:
+As derivadas terceiras de $\sigma$ também não dependem da ordem. Em particular,
+\begin{equation}\label{eq:compatibilidade}
+(\sigma_{uu})_v = (\sigma_{uv})_u.
+\end{equation}
+Escrevendo os dois lados na base $\{\sigma_u, \sigma_v, N\}$ e igualando as componentes, obtêm-se relações entre os símbolos de Christoffel e os coeficientes $e$, $f$, $g$. O mesmo vale para $(\sigma_{vv})_u=(\sigma_{uv})_v$.
 
 \begin{prop}[Equações de Codazzi-Mainardi]
 \begin{align*}
@@ -198,99 +198,207 @@ Derivamos as Equações de Gauss e substituímos $\sigma_{uu}, \sigma_{uv}, \sig
 EK &= (\Gamma_{11}^{2})_v - (\Gamma_{12}^{2})_u + \Gamma_{11}^{1} \Gamma_{12}^{2} + \Gamma_{11}^{2} \Gamma_{22}^{2} - \Gamma_{12}^{1} \Gamma_{11}^{2} - (\Gamma_{12}^{2})^2 \\
 FK &= (\Gamma_{12}^{1})_u - (\Gamma_{11}^{1})_v + \Gamma_{12}^{2} \Gamma_{12}^{1} - \Gamma_{11}^{2} \Gamma_{22}^{1} \\
 FK &= (\Gamma_{12}^{2})_v - (\Gamma_{22}^{2})_u + \Gamma_{12}^{1} \Gamma_{12}^{2} - \Gamma_{22}^{1} \Gamma_{11}^{2} \\
-GK &= (\Gamma_{22}^{1})_u - (\Gamma_{12}^{1})_v + \Gamma_{22}^{1} \Gamma_{11}^{1} + \Gamma_{22}^{2} \Gamma_{12}^{1} - (\Gamma_{12}^{1})^2 - \Gamma_{12}^{2} \Gamma_{12}^{1}.
+GK &= (\Gamma_{22}^{1})_u - (\Gamma_{12}^{1})_v + \Gamma_{22}^{1} \Gamma_{11}^{1} + \Gamma_{22}^{2} \Gamma_{12}^{1} - (\Gamma_{12}^{1})^2 - \Gamma_{12}^{2} \Gamma_{22}^{1}.
 \end{align*}
 \end{prop}
 
-As fórmulas acima não precisam ser memorizadas. O ponto crucial é que a curvatura Gaussiana $K$ (que foi definida usando $e, f, g$) pode ser escrita \emph{inteiramente} em termos dos $\Gamma_{ij}^k$.
+\begin{proof}
+Calculamos a primeira equação de cada proposição; as outras são análogas. Derivando a expressão de $\sigma_{uu}$ em relação a $v$ e a de $\sigma_{uv}$ em relação a $u$,
+\begin{align*}
+(\sigma_{uu})_v &= (\Gamma_{11}^1)_v\sigma_u+\Gamma_{11}^1\sigma_{uv}+(\Gamma_{11}^2)_v\sigma_v+\Gamma_{11}^2\sigma_{vv}+e_vN+eN_v,\\
+(\sigma_{uv})_u &= (\Gamma_{12}^1)_u\sigma_u+\Gamma_{12}^1\sigma_{uu}+(\Gamma_{12}^2)_u\sigma_v+\Gamma_{12}^2\sigma_{uv}+f_uN+fN_u.
+\end{align*}
 
-Isso nos leva ao Teorema ``Notável'' (Egregium) de Gauss.
+\textbf{Componente de $N$.} Os vetores $N_u$ e $N_v$ são tangentes e não contribuem. Substituindo $\sigma_{uu}$, $\sigma_{uv}$ e $\sigma_{vv}$, a igualdade \eqref{eq:compatibilidade} dá
+\[ \Gamma_{11}^1f+\Gamma_{11}^2g+e_v=\Gamma_{12}^1e+\Gamma_{12}^2f+f_u, \]
+que é a primeira equação de Codazzi-Mainardi.
+
+\textbf{Componente de $\sigma_v$.} Pela matriz de Weingarten $A_\I^{-1}A_\II$, as componentes de $N_u$ e $N_v$ na direção de $\sigma_v$ são
+\[ -\frac{fE-eF}{EG-F^2} \qquad\text{e}\qquad -\frac{gE-fF}{EG-F^2}. \]
+Logo, \eqref{eq:compatibilidade} dá
+\begin{multline*}
+(\Gamma_{11}^2)_v+\Gamma_{11}^1\Gamma_{12}^2+\Gamma_{11}^2\Gamma_{22}^2-(\Gamma_{12}^2)_u-\Gamma_{12}^1\Gamma_{11}^2-(\Gamma_{12}^2)^2\\
+=\frac{e(gE-fF)-f(fE-eF)}{EG-F^2}=E\,\frac{eg-f^2}{EG-F^2}=EK,
+\end{multline*}
+que é a primeira equação de Gauss.
+\end{proof}
+
+Não é preciso memorizar essas fórmulas. O que importa é o que aconteceu na última conta: a combinação de $e$, $f$ e $g$ que apareceu é exatamente $eg-f^2$, e a curvatura $K$ ficou escrita só com os símbolos de Christoffel.
 
 \begin{teo}[Teorema Egregium de Gauss]\index{Teorema!Egregium de Gauss}
-A curvatura Gaussiana $K$ de uma superfície é um \textit{invariante intrínseco}. Ou seja, $K$ depende apenas da Primeira Forma Fundamental ($E, F, G$) e suas derivadas.
+A curvatura Gaussiana $K$ é \textit{intrínseca}: depende apenas dos coeficientes $E$, $F$, $G$ da Primeira Forma Fundamental e das suas derivadas.
 \end{teo}
 \begin{proof}
-A prova é uma consequência direta da lógica que construímos:
-\begin{enumerate}
-    \item A \textbf{Equação de Gauss} mostra que $K$ é uma função dos Símbolos de Christoffel $\Gamma_{ij}^k$ e suas derivadas. 
-    \item Os \textbf{Símbolos de Christoffel}  são funções de $E, F, G$ e suas derivadas.
-\end{enumerate}
-Portanto, $K$ é uma função apenas de $E, F, G$ e suas derivadas.
+Pela primeira Equação de Gauss, e como $E>0$, a curvatura $K$ é uma função de $E$, dos símbolos $\Gamma_{ij}^k$ e das suas derivadas. Pela Proposição \ref{prop:christoffel_intrinseco}, os símbolos são funções de $E$, $F$, $G$ e das suas derivadas.
 \end{proof}
 
 \begin{coro}
-Se duas superfícies $S_1$ e $S_2$ são localmente isométricas, então elas possuem a mesma curvatura Gaussiana em pontos correspondentes. 
+Se duas superfícies $S_1$ e $S_2$ são localmente isométricas, então têm a mesma curvatura Gaussiana em pontos correspondentes. 
 \end{coro}
 
+Quando as curvas coordenadas são ortogonais, a Equação de Gauss se reduz a uma fórmula que pode ser usada diretamente.
 
-\begin{exem}[O Problema dos Mapas]
-É impossível criar um mapa plano de uma região da Terra (uma esfera) sem distorcer distâncias.
-Se tal mapa existisse, ele seria uma isometria local entre um aberto da esfera $S_r$ (onde $K = 1/r^2 > 0$)  e um aberto do plano $\mathbb{R}^2$ (onde $K = 0$). Pelo Teorema Egregium, isso é impossível, pois suas curvaturas Gaussianas intrínsecas diferem.
+\begin{prop}\label{prop:K_ortogonal}
+Seja $\sigma(u,v)$ uma parametrização com $F = 0$. Então
+$$ K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right]. $$
+\end{prop}
+\begin{proof}
+Com $F=0$, os símbolos de Christoffel são
+$$ \Gamma_{11}^1=\frac{E_u}{2E},\quad \Gamma_{11}^2=-\frac{E_v}{2G},\quad \Gamma_{12}^1=\frac{E_v}{2E},\quad \Gamma_{12}^2=\frac{G_u}{2G},\quad \Gamma_{22}^2=\frac{G_v}{2G}. $$
+Substituindo na primeira das Equações de Gauss,
+\begin{align*}
+EK &= -\left(\frac{E_v}{2G}\right)_v-\left(\frac{G_u}{2G}\right)_u+\frac{E_uG_u}{4EG}-\frac{E_vG_v}{4G^2}+\frac{E_v^2}{4EG}-\frac{G_u^2}{4G^2}\\
+&= \left(-\frac{E_{vv}}{2G}+\frac{E_vG_v}{4G^2}+\frac{E_v^2}{4EG}\right)+\left(-\frac{G_{uu}}{2G}+\frac{G_u^2}{4G^2}+\frac{E_uG_u}{4EG}\right).
+\end{align*}
+Por outro lado,
+$$ \left(\frac{E_v}{\sqrt{EG}}\right)_v=\frac{E_{vv}}{\sqrt{EG}}-\frac{E_v(E_vG+EG_v)}{2(EG)^{3/2}}. $$
+Multiplicando por $-\frac12\sqrt{E/G}$, obtém-se o primeiro parêntese. Da mesma forma, $-\frac12\sqrt{E/G}\left(\frac{G_u}{\sqrt{EG}}\right)_u$ é o segundo. Dividindo tudo por $E$, chega-se à fórmula do enunciado.
+\end{proof}
+
+
+\begin{exem}[Cilindro e plano]
+O cilindro é localmente isométrico ao plano: basta desenrolá-lo. Pelo Teorema Egregium, a sua curvatura Gaussiana é a do plano, $K=0$, embora o cilindro seja curvo no espaço. As curvaturas principais do cilindro e do plano são diferentes, mas o produto delas é o mesmo.
+
+\begin{center}
+\begin{tikzpicture}[scale=1,>=stealth]
+    \begin{scope}
+        \fill[maincolor!7] (-1,0) arc (180:360:1 and .3) -- (1,2.6) arc (0:180:1 and .3) -- cycle;
+        \draw[thick] (0,2.6) circle (1 and .3);
+        \draw[thick] (-1,0) arc (180:360:1 and .3); \draw[gray,dashed] (-1,0) arc (180:0:1 and .3);
+        \draw[thick] (-1,0) -- (-1,2.6) (1,0) -- (1,2.6);
+        \draw[maincolor,very thick] (0,-.3) -- (0,2.3);
+        \draw[accentcolor,thick] plot[domain=-90:0,samples=30] ({cos(\x)},{.3*sin(\x)+2.6*(\x+90)/360});
+        \draw[accentcolor,thick,dashed] plot[domain=0:180,samples=50] ({cos(\x)},{.3*sin(\x)+2.6*(\x+90)/360});
+        \draw[accentcolor,thick] plot[domain=180:270,samples=30] ({cos(\x)},{.3*sin(\x)+2.6*(\x+90)/360});
+    \end{scope}
+    \draw[->] (1.6,1.3) to[bend left=15] (2.7,1.3);
+    \begin{scope}[shift={(3.3,0)},scale=.85]
+        \draw[thick,fill=maincolor!7] (0,0) rectangle (6.283,2.6);
+        \draw[maincolor,very thick] (0,0) -- (0,2.6) (6.283,0) -- (6.283,2.6);
+        \draw[accentcolor,thick] (0,0) -- (6.283,2.6);
+        \node[below] at (3.14,0) {$2\pi$};
+    \end{scope}
+\end{tikzpicture}
+
+\small O cilindro, cortado ao longo de uma geratriz, é desenrolado sem deformação. A hélice se torna um segmento de reta.
+\end{center}
 \end{exem}
 
-\begin{exem}[Cilindro e Plano]
-Sabemos que o cilindro é localmente isométrico a um plano. Logo, o Teorema Egregium confirma que ambos têm $K=0$.%A isometria local (o ``desenrolar'' do cilindro) é possível precisamente porque suas curvaturas Gaussianas são idênticas.
+\begin{exem}[O problema dos mapas]
+Não existe mapa plano de uma região da Terra que represente todas as distâncias na mesma escala. Depois de ajustada a escala, um mapa assim seria uma isometria local entre um aberto da esfera $S_r$, em que $K = 1/r^2$, e um aberto do plano, em que $K = 0$, o que contradiz o Teorema Egregium. Todo mapa distorce alguma coisa. A escolha é qual propriedade preservar: os ângulos, nas projeções conformes, ou as áreas, nas equirreais.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth]
+    \begin{scope}
+        \draw[gray] (0,0) circle (1.25);
+        \fill[maincolor!12] plot[domain=0:360,samples=73] ({1.25*sin(70)*cos(\x)},{1.25*(.42*sin(70)*sin(\x)+.907*cos(70))});
+        \fill[maincolor!12] ({1.25*sin(70)},{1.25*.907*cos(70)}) arc (17:163:1.25) -- cycle;
+        \draw[maincolor,thick] plot[domain=165:375,samples=60] ({1.25*sin(70)*cos(\x)},{1.25*(.42*sin(70)*sin(\x)+.907*cos(70))});
+        \foreach \a in {198,234,270,306,342} \draw[maincolor] plot[domain=0:70,samples=20] ({1.25*sin(\x)*cos(\a)},{1.25*(.42*sin(\x)*sin(\a)+.907*cos(\x))});
+        \draw[maincolor] plot[domain=0:360,samples=60] ({1.25*sin(20)*cos(\x)},{1.25*(.42*sin(20)*sin(\x)+.907*cos(20))});
+        \draw[gray,thick] (0,0) circle (1.25);
+        \fill (0,1.134) circle (1.2pt);
+    \end{scope}
+    \draw[->] (1.6,.2) to[bend left=15] (2.6,.2);
+    \begin{scope}[shift={(4.6,0)}]
+        \draw[maincolor,thick,fill=maincolor!12] (-18.00:0.000) -- (-17.98:0.109) -- (-17.91:0.218) -- (-17.80:0.327) -- (-17.64:0.436) -- (-17.43:0.545) -- (-17.19:0.654) -- (-16.90:0.764) -- (-16.57:0.873) -- (-16.21:0.982) -- (-15.80:1.091) -- (-15.36:1.200) -- (-14.89:1.309) -- (-14.38:1.418) -- (-13.84:1.527) arc (-13.84:13.84:1.527) -- (14.38:1.418) -- (14.89:1.309) -- (15.36:1.200) -- (15.80:1.091) -- (16.21:0.982) -- (16.57:0.873) -- (16.90:0.764) -- (17.19:0.654) -- (17.43:0.545) -- (17.64:0.436) -- (17.80:0.327) -- (17.91:0.218) -- (17.98:0.109) -- (18.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (18.00:0.000) -- (18.02:0.109) -- (18.09:0.218) -- (18.20:0.327) -- (18.36:0.436) -- (18.57:0.545) -- (18.81:0.654) -- (19.10:0.764) -- (19.43:0.873) -- (19.79:0.982) -- (20.20:1.091) -- (20.64:1.200) -- (21.11:1.309) -- (21.62:1.418) -- (22.16:1.527) arc (22.16:49.84:1.527) -- (50.38:1.418) -- (50.89:1.309) -- (51.36:1.200) -- (51.80:1.091) -- (52.21:0.982) -- (52.57:0.873) -- (52.90:0.764) -- (53.19:0.654) -- (53.43:0.545) -- (53.64:0.436) -- (53.80:0.327) -- (53.91:0.218) -- (53.98:0.109) -- (54.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (54.00:0.000) -- (54.02:0.109) -- (54.09:0.218) -- (54.20:0.327) -- (54.36:0.436) -- (54.57:0.545) -- (54.81:0.654) -- (55.10:0.764) -- (55.43:0.873) -- (55.79:0.982) -- (56.20:1.091) -- (56.64:1.200) -- (57.11:1.309) -- (57.62:1.418) -- (58.16:1.527) arc (58.16:85.84:1.527) -- (86.38:1.418) -- (86.89:1.309) -- (87.36:1.200) -- (87.80:1.091) -- (88.21:0.982) -- (88.57:0.873) -- (88.90:0.764) -- (89.19:0.654) -- (89.43:0.545) -- (89.64:0.436) -- (89.80:0.327) -- (89.91:0.218) -- (89.98:0.109) -- (90.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (90.00:0.000) -- (90.02:0.109) -- (90.09:0.218) -- (90.20:0.327) -- (90.36:0.436) -- (90.57:0.545) -- (90.81:0.654) -- (91.10:0.764) -- (91.43:0.873) -- (91.79:0.982) -- (92.20:1.091) -- (92.64:1.200) -- (93.11:1.309) -- (93.62:1.418) -- (94.16:1.527) arc (94.16:121.84:1.527) -- (122.38:1.418) -- (122.89:1.309) -- (123.36:1.200) -- (123.80:1.091) -- (124.21:0.982) -- (124.57:0.873) -- (124.90:0.764) -- (125.19:0.654) -- (125.43:0.545) -- (125.64:0.436) -- (125.80:0.327) -- (125.91:0.218) -- (125.98:0.109) -- (126.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (126.00:0.000) -- (126.02:0.109) -- (126.09:0.218) -- (126.20:0.327) -- (126.36:0.436) -- (126.57:0.545) -- (126.81:0.654) -- (127.10:0.764) -- (127.43:0.873) -- (127.79:0.982) -- (128.20:1.091) -- (128.64:1.200) -- (129.11:1.309) -- (129.62:1.418) -- (130.16:1.527) arc (130.16:157.84:1.527) -- (158.38:1.418) -- (158.89:1.309) -- (159.36:1.200) -- (159.80:1.091) -- (160.21:0.982) -- (160.57:0.873) -- (160.90:0.764) -- (161.19:0.654) -- (161.43:0.545) -- (161.64:0.436) -- (161.80:0.327) -- (161.91:0.218) -- (161.98:0.109) -- (162.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (162.00:0.000) -- (162.02:0.109) -- (162.09:0.218) -- (162.20:0.327) -- (162.36:0.436) -- (162.57:0.545) -- (162.81:0.654) -- (163.10:0.764) -- (163.43:0.873) -- (163.79:0.982) -- (164.20:1.091) -- (164.64:1.200) -- (165.11:1.309) -- (165.62:1.418) -- (166.16:1.527) arc (166.16:193.84:1.527) -- (194.38:1.418) -- (194.89:1.309) -- (195.36:1.200) -- (195.80:1.091) -- (196.21:0.982) -- (196.57:0.873) -- (196.90:0.764) -- (197.19:0.654) -- (197.43:0.545) -- (197.64:0.436) -- (197.80:0.327) -- (197.91:0.218) -- (197.98:0.109) -- (198.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (198.00:0.000) -- (198.02:0.109) -- (198.09:0.218) -- (198.20:0.327) -- (198.36:0.436) -- (198.57:0.545) -- (198.81:0.654) -- (199.10:0.764) -- (199.43:0.873) -- (199.79:0.982) -- (200.20:1.091) -- (200.64:1.200) -- (201.11:1.309) -- (201.62:1.418) -- (202.16:1.527) arc (202.16:229.84:1.527) -- (230.38:1.418) -- (230.89:1.309) -- (231.36:1.200) -- (231.80:1.091) -- (232.21:0.982) -- (232.57:0.873) -- (232.90:0.764) -- (233.19:0.654) -- (233.43:0.545) -- (233.64:0.436) -- (233.80:0.327) -- (233.91:0.218) -- (233.98:0.109) -- (234.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (234.00:0.000) -- (234.02:0.109) -- (234.09:0.218) -- (234.20:0.327) -- (234.36:0.436) -- (234.57:0.545) -- (234.81:0.654) -- (235.10:0.764) -- (235.43:0.873) -- (235.79:0.982) -- (236.20:1.091) -- (236.64:1.200) -- (237.11:1.309) -- (237.62:1.418) -- (238.16:1.527) arc (238.16:265.84:1.527) -- (266.38:1.418) -- (266.89:1.309) -- (267.36:1.200) -- (267.80:1.091) -- (268.21:0.982) -- (268.57:0.873) -- (268.90:0.764) -- (269.19:0.654) -- (269.43:0.545) -- (269.64:0.436) -- (269.80:0.327) -- (269.91:0.218) -- (269.98:0.109) -- (270.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (270.00:0.000) -- (270.02:0.109) -- (270.09:0.218) -- (270.20:0.327) -- (270.36:0.436) -- (270.57:0.545) -- (270.81:0.654) -- (271.10:0.764) -- (271.43:0.873) -- (271.79:0.982) -- (272.20:1.091) -- (272.64:1.200) -- (273.11:1.309) -- (273.62:1.418) -- (274.16:1.527) arc (274.16:301.84:1.527) -- (302.38:1.418) -- (302.89:1.309) -- (303.36:1.200) -- (303.80:1.091) -- (304.21:0.982) -- (304.57:0.873) -- (304.90:0.764) -- (305.19:0.654) -- (305.43:0.545) -- (305.64:0.436) -- (305.80:0.327) -- (305.91:0.218) -- (305.98:0.109) -- (306.00:0.000);
+        \draw[maincolor,thick,fill=maincolor!12] (306.00:0.000) -- (306.02:0.109) -- (306.09:0.218) -- (306.20:0.327) -- (306.36:0.436) -- (306.57:0.545) -- (306.81:0.654) -- (307.10:0.764) -- (307.43:0.873) -- (307.79:0.982) -- (308.20:1.091) -- (308.64:1.200) -- (309.11:1.309) -- (309.62:1.418) -- (310.16:1.527) arc (310.16:337.84:1.527) -- (338.38:1.418) -- (338.89:1.309) -- (339.36:1.200) -- (339.80:1.091) -- (340.21:0.982) -- (340.57:0.873) -- (340.90:0.764) -- (341.19:0.654) -- (341.43:0.545) -- (341.64:0.436) -- (341.80:0.327) -- (341.91:0.218) -- (341.98:0.109) -- (342.00:0.000);
+        \fill (0,0) circle (1.2pt);
+    \end{scope}
+\end{tikzpicture}
+
+\small Uma calota da esfera só pode ser achatada se for rasgada: os círculos em torno do polo são mais curtos que os círculos do plano com o mesmo raio.
+\end{center}
 \end{exem}
 
-\begin{exem}[Superfícies de Revolução]
-Para uma superfície de revolução parametrizada por $\sigma(u,v) = (x(u) \cos v, x(u) \sin v, z(u))$, onde $u$ é o comprimento do arco da curva geratriz (ou seja, $(x')^2 + (z')^2 = 1$), calculamos $K = -x''(u) / x(u)$ (Exemplo \ref{exem:revolucao_K}). Como $x(u)$ é o raio do paralelo, uma propriedade intrínseca, e $x''(u)$ pode ser calculado a partir de $x$ e $x'$ (que são intrínsecos), a curvatura $K$ é intrínseca.
+\begin{exem}[Superfícies de revolução]
+Considere a superfície de revolução
+\[ \sigma(u,v) = (x(u) \cos v, x(u) \sen v, z(u)), \qquad (x')^2 + (z')^2 = 1, \quad x>0. \]
+A Primeira Forma Fundamental tem $E=1$, $F=0$ e $G=x(u)^2$. Pela Proposição \ref{prop:K_ortogonal},
+\[ K=-\frac{1}{2x}\left(\frac{2xx'}{x}\right)_u=-\frac{x''}{x}, \]
+o mesmo valor do Exemplo \ref{exem:revolucao_K}, agora sem usar a Segunda Forma Fundamental.
 \end{exem}
 
 
-É importante notar que a igualdade das curvaturas Gaussianas é uma condição \textit{necessária}, mas não \textit{suficiente} para a existência de uma isometria local. 
+A igualdade das curvaturas Gaussianas é uma condição \textit{necessária} para a existência de uma isometria local, mas não é \textit{suficiente}.
 
-\begin{exem}
-Considere o helicoide $\sigma(u,v) = (u \cos v, u \sen v, v)$ e a superfície de revolução $\tilde{\sigma}(u,v) = (u \cos v, u \sen v, \ln u)$, $u>0$. Ambas possuem a mesma curvatura Gaussiana:
+\begin{exem}[Mesma curvatura, sem isometria]\label{exem:mesma_curvatura}
+Considere o helicoide $\sigma(u,v) = (u \cos v, u \sen v, v)$ e a superfície de revolução $\tilde{\sigma}(u,v) = (u \cos v, u \sen v, \ln u)$, $u>0$. Ambas têm a mesma curvatura Gaussiana:
 \[ K = \tilde{K} = -\frac{1}{(1+u^2)^2}. \]
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[hide axis,view={35}{28},width=6.6cm,height=6.2cm]
+        \addplot3[surf,gray,faceted color=gray!80,fill opacity=.45,domain=.15:1.6,y domain=0:360,samples=9,samples y=37,z buffer=sort,variable=\u,variable y=\t] ({u*cos(t)},{u*sin(t)},{t/115});
+        \addplot3[accentcolor,very thick,domain=0:360,samples=60,samples y=0,variable=\t] ({cos(t)},{sin(t)},{t/115});
+        \addplot3[maincolor,very thick,domain=.15:1.6,samples=2,samples y=0,variable=\t] ({t*cos(240)},{t*sin(240)},{240/115});
+    \end{axis}
+    \begin{axis}[at={(6.2cm,0)},hide axis,view={35}{28},width=6.6cm,height=6.2cm]
+        \addplot3[surf,gray,faceted color=gray!80,fill opacity=.45,domain=.15:1.6,y domain=0:360,samples=12,samples y=37,z buffer=sort,variable=\u,variable y=\t] ({u*cos(t)},{u*sin(t)},{ln(u)});
+        \addplot3[accentcolor,very thick,domain=0:360,samples=60,samples y=0,variable=\t] ({cos(t)},{sin(t)},{0});
+        \addplot3[maincolor,very thick,domain=.15:1.6,samples=30,samples y=0,variable=\t] ({t*cos(240)},{t*sin(240)},{ln(t)});
+    \end{axis}
+\end{tikzpicture}
+
+\small O helicoide e a superfície $\tilde\sigma$. Nas curvas laranja, $u=1$ e a curvatura é a mesma. As curvas azuis, $v=\text{const}$, têm comprimentos diferentes entre os mesmos valores de $u$.
+\end{center}
+
 No entanto, as suas Primeiras Formas Fundamentais são:
 \[ \I = du^2 + (1+u^2)dv^2, \quad \tilde{\I} = \left(1 + \frac{1}{u^2}\right)du^2 + u^2 dv^2. \]
-Assim, a correspondência $\sigma(u,v)\mapsto\tilde\sigma(u,v)$ preserva a curvatura gaussiana, mas não é uma isometria. Mais do que isso, não existe isometria local entre um aberto do helicoide em torno de um ponto com $u_0>0$ e um aberto da segunda superfície.
+Assim, a correspondência $\sigma(u,v)\mapsto\tilde\sigma(u,v)$ preserva a curvatura gaussiana, mas não é uma isometria. De fato, não existe isometria local entre um aberto do helicoide em torno de um ponto com $u_0>0$ e um aberto da segunda superfície.
 
-De fato, suponha que $\phi$ seja uma tal isometria local. Pelo Teorema Egregium, $\tilde K\circ\phi = K$. Como $K$ e $\tilde K$ são dadas pela mesma função de $u$, estritamente monótona para $u>0$, $\phi$ leva cada curva $u=c$ do helicoide na curva $u=c$ da outra superfície. As curvas $v=\text{const}$ são ortogonais às curvas $u=\text{const}$ nas duas superfícies ($F=\tilde F=0$). Como $\phi$ preserva ângulos, ela leva o arco de $v=v_0$ entre $u=a$ e $u=b$ ($0<a<b$) em um arco de uma curva $v=\text{const}$ entre $u=a$ e $u=b$. Mas esses arcos têm comprimentos diferentes. De fato, o arco $u\mapsto\sigma(u,v_0)$, $u\in[a,b]$, tem vetor tangente $\sigma_u$ e $\|\sigma_u\| = \sqrt{E}$; o mesmo vale para $\tilde\sigma$, com $\|\tilde\sigma_u\|=\sqrt{\tilde E}$. Como $E$ e $\tilde E$ não dependem de $v$, os comprimentos são:
+Para ver isso, suponha que $\phi$ seja uma tal isometria. Pelo Teorema Egregium, $\tilde K\circ\phi = K$. Como $K$ e $\tilde K$ são dadas pela mesma função de $u$, estritamente monótona para $u>0$, $\phi$ leva cada curva $u=c$ do helicoide na curva $u=c$ da outra superfície. As curvas $v=\text{const}$ são ortogonais às curvas $u=\text{const}$ nas duas superfícies ($F=\tilde F=0$). Como $\phi$ preserva ângulos, ela leva o arco de $v=v_0$ entre $u=a$ e $u=b$ ($0<a<b$) em um arco de uma curva $v=\text{const}$ entre $u=a$ e $u=b$. Mas esses arcos têm comprimentos diferentes. De fato, o arco $u\mapsto\sigma(u,v_0)$, $u\in[a,b]$, tem vetor tangente $\sigma_u$ e $\|\sigma_u\| = \sqrt{E}$; o mesmo vale para $\tilde\sigma$, com $\|\tilde\sigma_u\|=\sqrt{\tilde E}$. Como $E$ e $\tilde E$ não dependem de $v$, os comprimentos são:
 \[ \int_a^b \sqrt{E}\,du = b-a \quad\text{e}\quad \int_a^b \sqrt{\tilde E}\,du = \int_a^b\sqrt{1+\frac{1}{u^2}}\,du > b-a, \]
 o que contradiz o fato de $\phi$ preservar comprimentos.
 \end{exem}
 
 \section{Teoremas Fundamentais da Teoria de Superfícies}
 
-As Equações de Gauss e Codazzi-Mainardi não são apenas identidades que toda a superfície deve obedecer; elas são as \emph{condições de integrabilidade} que garantem que um conjunto abstrato de coeficientes possa, de fato, definir uma superfície no $\mathbb{R}^3$. Elas culminam no Teorema Fundamental da Teoria de Superfícies.
+As Equações de Gauss e de Codazzi-Mainardi valem em toda superfície. Reciprocamente, elas são as únicas restrições: seis funções que as satisfazem são os coeficientes das formas fundamentais de alguma superfície. Este é o análogo, para superfícies, do Teorema Fundamental das Curvas.
 
 \begin{teo}[Teorema de Bonnet (Existência e Unicidade)]\index{Teorema!de Bonnet}\ \\
 %\begin{itemize}
 %\item \textbf{(Unicidade)} 
-Sejam $E, F, G$ e $e, f, g$ seis funções suaves definidas num aberto $U \subset \mathbb{R}^2$, satisfazendo $E>0, G>0, EG-F^2>0$. Se estas funções satisfazem as \textbf{Equações de Gauss} e as \textbf{Equações de Codazzi-Mainardi}, então existe (localmente) uma superfície $\sigma(u,v)$ cujas formas fundamentais têm exatamente esses coeficientes.
+Sejam $E, F, G$ e $e, f, g$ seis funções suaves definidas em um aberto conexo $U \subset \mathbb{R}^2$, satisfazendo $E>0, G>0, EG-F^2>0$. Se estas funções satisfazem as \textbf{Equações de Gauss} e as \textbf{Equações de Codazzi-Mainardi}, então existe (localmente) uma superfície $\sigma(u,v)$ cujas formas fundamentais têm exatamente esses coeficientes.
 
-Além disso, se duas superfícies conexas $S_1$ e $S_2$ possuem as mesmas Primeira e Segunda Formas Fundamentais (relativas a parametrizações $\sigma_1, \sigma_2$), então $S_1$ e $S_2$ são congruentes. Ou seja, existe um movimento rígido $M: \mathbb{R}^3 \to \mathbb{R}^3$  tal que $S_1 = M(S_2)$.
+Além disso, se duas parametrizações $\sigma_1,\sigma_2:U\to\mathbb{R}^3$ têm os mesmos coeficientes, então elas são congruentes: existe um movimento rígido $M$ de $\mathbb{R}^3$, que preserva a orientação, tal que $\sigma_1 = M\circ\sigma_2$.
 %\item \textbf{(Existência)}    
 %\end{itemize}
 \end{teo}
 
-A demonstração analítica da parte da existência baseia-se no teorema de existência e unicidade para sistemas de equações diferenciais parciais. O exemplo a seguir ilustra este processo de construção \emph{na prática}, mostrando como encontrar a parametrização $X(u,v)$ resolvendo as EDPs associadas.
+A demonstração usa um teorema de existência e unicidade para sistemas de equações diferenciais parciais e está em \cite{docarmo2010portuguese}, no apêndice do Capítulo 4. O exemplo a seguir mostra, em um caso simples, como a superfície é obtida das equações.
 
 \begin{exem}
-Suponha que nos sejam dadas as seguintes formas fundamentais num aberto $U \subset \mathbb{R}^2$:
+Considere as seguintes formas fundamentais em um aberto $U \subset \mathbb{R}^2$:
 \begin{itemize}
     \item 1ª Forma: $du^2 + dv^2$ (logo, $E = 1$, $F = 0$, $G = 1$);
     \item 2ª Forma: $dv^2$ (logo, $e = 0$, $f = 0$, $g = 1$).
 \end{itemize}
-Existe alguma parametrização $X(u,v)$ com estas formas?
+Que superfícies têm essas formas?
 
 \noindent\textbf{1. Verificação das Condições de Compatibilidade:}
-Primeiro, notamos que $E=1>0$ e $EG-F^2=1>0$. Como $E,F,G$ são constantes, todas as suas derivadas são nulas, implicando que todos os Símbolos de Christoffel se anulam ($\Gamma_{ij}^k = 0$).
+Temos $E=1>0$ e $EG-F^2=1>0$. Como $E,F,G$ são constantes, todos os símbolos de Christoffel são nulos.
 A curvatura Gaussiana é:
 \[ K = \frac{eg - f^2}{EG - F^2} = 0. \]
 
-Verificamos a Equação de Gauss: $EK = 0$ iguala o lado direito da equação, que é composto por derivadas de constantes e produtos nulos.
-Para as Equações de Codazzi-Mainardi:
+Os dois lados das Equações de Gauss são, então, nulos. O mesmo ocorre com as Equações de Codazzi-Mainardi, pois $e$, $f$ e $g$ são constantes:
 \begin{align*}
     e_v - f_u &= 0  \\
     f_v - g_u &= 0.
 \end{align*}
 
-Como as equações de compatibilidade são válidas, o Teorema de Bonnet assegura que existe uma parametrização $\sigma(u,v)$. Vamos determiná-la.
+Pelo Teorema de Bonnet, existe uma parametrização $\sigma(u,v)$ com essas formas.
 
 \noindent\textbf{2. Integração das Equações da Superfície:}
-Das equações de definição de Christoffel, como os $\Gamma_{ij}^k$ e $f, g$ são zero, obtemos:
+Como $\Gamma_{ij}^k=0$, $e=f=0$ e $g=1$, a definição dos símbolos de Christoffel dá
 \[ \sigma_{uu} = 0, \quad \sigma_{uv} = 0, \quad \sigma_{vv} = N. \]
 
 Integrando $\sigma_{uu} = 0$ em relação a $u$, resulta $\sigma_u = a(v)$. Como $\sigma_{uv} = 0$, a derivada de $a(v)$ tem de ser zero, logo $\sigma_u = a$ é constante. 
@@ -301,7 +409,7 @@ Integrando novamente em relação a $u$, obtemos a forma da superfície:
 onde $b(v)$ é uma função vetorial que depende apenas de $v$. Sabendo que $\sigma_{vv} = N$, deduzimos que $N = b''(v)$.
 
 \noindent\textbf{3. Equações de Weingarten e Determinação da Geratriz:}
-Vamos analisar as derivadas de $N$. A matriz de Weingarten na base $\{\sigma_u,\sigma_v\}$ é:
+A matriz de Weingarten na base $\{\sigma_u,\sigma_v\}$ é:
 \[
 \mathcal{W} = A_\I^{-1} A_\II= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.
 \]
@@ -309,14 +417,14 @@ Assim, $-N_u = 0$ e $-N_v = 0 \cdot \sigma_u + 1 \cdot \sigma_v = \sigma_v$.
 Substituindo $N = b''(v)$ em $N_v = -\sigma_v$, obtemos:
 \[ b'''(v) = -b'(v). \]
 
-Integrando em relação a $v$, vem $b''(v) + b(v) = c$ (vetor constante). Definindo uma nova curva $B(v) = b(v) - c$ (uma translação geométrica pura), a equação simplifica-se para a EDO de 2a ordem vetorial:
+Integrando em relação a $v$, vem $b''(v) + b(v) = c$ (vetor constante). Definindo uma nova curva $B(v) = b(v) - c$ (uma translação), a equação fica
 \[ B''(v) + B(v) = 0, \]
 cuja solução geral é $B(v) = c_1\cos v  + d_1\sen v$, com $c_1, d_1 \in \mathbb{R}^3$ vetores constantes. 
 
 Note que $N = b''(v) = B''(v) = -B(v)$. Como $\|N\| = 1$, temos $\|B(v)\| = 1$ para todo $v$:
 \[ 1 = B\cdot B = \|c_1\|^2 \cos^2 v  + 2(c_1\cdot d_1)\cos v\sen v  + \|d_1\|^2\sen^2 v.\]
 
-Avaliando em $v=0$ e $v=\pi/2$, verificamos que $\|c_1\|=1$ e $\|d_1\|=1$. Assim, $c_1 \cdot d_1 = 0$ e os vetores $c_1$ e $d_1$ são ortonormais. A menos de um movimento rígido do espaço ambiente, podemos fixar $c_1 = (1,0,0)$ e $d_1 = (0,1,0)$. Logo, a translação $B(v)$ gera a curva plana $B(v) = (\cos v, \sen v, 0)$. O seu vetor tangente é $B'(v) = b'(v) = (-\sen v, \cos v, 0)$.
+Avaliando em $v=0$ e $v=\pi/2$, verificamos que $\|c_1\|=1$ e $\|d_1\|=1$. Assim, $c_1 \cdot d_1 = 0$ e os vetores $c_1$ e $d_1$ são ortonormais. A menos de um movimento rígido do espaço ambiente, podemos fixar $c_1 = (1,0,0)$ e $d_1 = (0,1,0)$. Logo, $B(v) = (\cos v, \sen v, 0)$ e $B'(v) = b'(v) = (-\sen v, \cos v, 0)$.
 
 \noindent\textbf{4. Conclusão:}
 Para descobrir o vetor $a$, usamos a relação 
@@ -324,42 +432,27 @@ $\sigma_u \times \sigma_v = \|\sigma_u \times \sigma_v\| N$. Sabemos que $\sigma
 Escrevendo $a = (a_1, a_2, a_3)$, o produto vetorial resulta em:
 \[ \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ a_1 & a_2 & a_3\\ -\sen v & \cos v & 0 \end{vmatrix} = (-a_3 \cos v, -a_3 \sen v, a_1 \cos v + a_2 \sen v). \]
 
-Igualando isto a $-B = (-\cos v, -\sen v, 0)$, deduzimos imediatamente que $a_3 = 1$ e $a_1 = a_2 = 0$, ou seja, $a = (0,0,1)$.
+Igualando isto a $-B = (-\cos v, -\sen v, 0)$, obtemos $a_3 = 1$ e $a_1 = a_2 = 0$, ou seja, $a = (0,0,1)$.
 
-Substituindo $a$ e $B(v)$ na equação inicial, a menos de um movimento rígido, encontramos a parametrização final:
+Substituindo em \eqref{eq:cilindro_forma}, a menos de um movimento rígido,
 \[ \sigma(u,v) = (\cos v, \sen v, u). \]
-Construímos rigorosamente o cilindro circular reto partindo apenas das suas propriedades métricas intrínsecas e extrínsecas.
+A superfície procurada é o cilindro circular reto de raio $1$.
 \end{exem}
-
-Finalmente, o Lema de Hilbert, que usaremos para provar o Teorema de Liebmann no próximo capítulo, é ele próprio uma consequência direta das Equações de Codazzi-Mainardi.
-
-\begin{prop}[Lema de Hilbert]\index{Lema de Hilbert}\label{prop:hilbert}
-Seja $m$ um ponto de uma superfície $S$ que não é umbílico $(k_{1}(m)>k_{2}(m))$. Se a curvatura principal $k_{1}$ tem um máximo local em $m$, e a curvatura principal $k_{2}$ tem um mínimo local em $m$, então a curvatura Gaussiana $K(m)$ deve ser menor ou igual a zero.
-\end{prop}
-\begin{proof}
-Como $k_1(m) > k_2(m)$, por continuidade temos $k_1 > k_2$ em uma vizinhança de $m$, e nela $k_1$ e $k_2$ são funções suaves. Além disso, em torno de um ponto não umbílico existe uma parametrização $\sigma(u,v)$ cujas curvas coordenadas são linhas de curvatura (Exercício \ref{exer:linha_curvatura}), isto é, com $F = f = 0$ (ver, por exemplo, \cite{docarmo2010portuguese}, Seção 3-4). Podemos escolhê-la de modo que $\sigma(u_0,v_0) = m$ e
-$$ k_1 = \frac{e}{E}, \qquad k_2 = \frac{g}{G}. $$
-
-Com $F = f = 0$, os símbolos de Christoffel que aparecem nas Equações de Codazzi-Mainardi são $\Gamma_{12}^1 = \frac{E_v}{2E}$, $\Gamma_{11}^2 = -\frac{E_v}{2G}$, $\Gamma_{22}^1 = -\frac{G_u}{2E}$ e $\Gamma_{12}^2 = \frac{G_u}{2G}$, e as equações ficam
-$$ e_v = \frac{E_v}{2}\left(\frac{e}{E} + \frac{g}{G}\right), \qquad g_u = \frac{G_u}{2}\left(\frac{e}{E} + \frac{g}{G}\right). $$
-Substituindo $e = k_1 E$ e $g = k_2 G$, obtemos
-$$ (k_1)_v = \frac{E_v}{2E}\,(k_2 - k_1), \qquad (k_2)_u = \frac{G_u}{2G}\,(k_1 - k_2). $$
-
-Como $k_1$ tem um máximo local em $m$, a função $v \mapsto k_1(u_0, v)$ tem um máximo local em $v_0$, logo $(k_1)_v = 0$ e $(k_1)_{vv} \le 0$ em $m$. Analogamente, $(k_2)_u = 0$ e $(k_2)_{uu} \ge 0$ em $m$. Como $k_1 - k_2 \neq 0$, segue que $E_v = G_u = 0$ em $m$. Derivando as relações acima, em relação a $v$ e a $u$ respectivamente, e avaliando em $m$:
-$$ E_{vv} = -\frac{2E\,(k_1)_{vv}}{k_1 - k_2} \ge 0, \qquad G_{uu} = \frac{2G\,(k_2)_{uu}}{k_1 - k_2} \ge 0. $$
-
-Por fim, para uma parametrização com $F = 0$, a curvatura Gaussiana é dada por (Exercício \ref{exer:K_ortogonal})
-$$ K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right]. $$
-Em $m$, os termos que contêm $E_v$ ou $G_u$ se anulam, e resta
-$$ K(m) = -\frac{E_{vv} + G_{uu}}{2EG} \le 0. \qedhere $$
-\end{proof}
 
 \section{Exercícios}
 
-\begin{exer}\label{exer:K_ortogonal}
-Seja $\sigma(u,v)$ uma parametrização com $F = 0$. Usando a primeira das Equações de Gauss, mostre que
-$$ K = -\frac{1}{2\sqrt{EG}}\left[\left(\frac{E_v}{\sqrt{EG}}\right)_v + \left(\frac{G_u}{\sqrt{EG}}\right)_u\right]. $$
-Use esta fórmula para calcular a curvatura Gaussiana da esfera de raio $r$, com a parametrização $\sigma(u,v) = (r\cos u\cos v, r\cos u \sen v, r\sen u)$.
+\begin{exer}
+Use a Proposição \ref{prop:K_ortogonal} para calcular a curvatura Gaussiana:
+\begin{enumerate}[a)]
+    \item da esfera de raio $r$, com $\sigma(u,v) = (r\cos u\cos v, r\cos u \sen v, r\sen u)$;
+    \item do helicoide e da superfície $\tilde\sigma$ do Exemplo \ref{exem:mesma_curvatura}.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Seja $\sigma$ uma parametrização com $E=G=\lambda(u,v)$ e $F=0$. Mostre que
+$$ K=-\frac{1}{2\lambda}\,\Delta(\ln\lambda), $$
+onde $\Delta h=h_{uu}+h_{vv}$ é o Laplaciano de $h$.
 \end{exer}
 
 % \section{Teoremas Fundamentais da Teoria de Superfícies}

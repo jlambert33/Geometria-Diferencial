@@ -1,0 +1,314 @@
+\chapter{Curvatura geodésica e geodésicas}\label{ch:geodesicas_extrinseca}
+
+Nesta aula, introduzimos a curvatura geodésica e o conceito de geodésica, que generaliza a noção de ``linha reta'' para o ambiente de uma superfície. Usamos apenas o que já vimos sobre a Segunda Forma Fundamental: a descrição das geodésicas por equações diferenciais, e a sua invariância por isometrias, ficam para a Parte IV. Em $\mathbb{R}^3$, uma reta caracteriza-se por ter aceleração nula. Em uma superfície, a ``melhor aproximação'' de uma reta será uma curva cuja aceleração não possui componente tangencial à própria superfície, ou seja, toda a sua aceleração atua na direção normal.
+
+% \section{Definição Geométrica}
+
+% \begin{defic}[Geodésica]\index{Geodésica}
+% Uma curva regular $\gamma: I \to S$ é uma \textbf{geodésica} se, em todo o ponto $t \in I$, o seu vetor aceleração $\gamma''(t)$ for normal à superfície, ou seja, paralelo ao vetor normal $N(\gamma(t))$. Equivalentemente, a componente tangencial da aceleração é nula em todos os pontos.
+% \end{defic}
+
+% Uma consequência imediata e fundamental desta definição geométrica é que as geodésicas são naturalmente percorridas com velocidade constante.
+
+% \begin{prop}
+% Se $\gamma: I \to S$ é uma geodésica, então a sua velocidade  $v(t)=\|\gamma'(t)\|$ é constante.
+% \end{prop}
+% \begin{proof}
+% Vamos derivar o quadrado da velocidade em relação ao parâmetro $t$:
+% \[ \frac{d}{dt} \|\gamma'(t)\|^2 = \frac{d}{dt} (\gamma'(t)\cdot \gamma'(t))  = 2 \gamma''(t)\cdot \gamma'(t)=0,\]
+% pois $\gamma''(t)$ e $\gamma'(t)$ são ortogonais. Conclui-se que $\|\gamma'(t)\|^2$ é constante, o que implica que a velocidade escalar $\|\gamma'(t)\|$ também o é.
+% \end{proof}
+
+% Devido a este resultado, assumiremos frequentemente que as geodésicas estão parametrizadas pelo comprimento de arco $s$ (ou um múltiplo constante deste).
+
+\section{Curvatura Geodésica}
+
+Vimos que a curvatura normal $k_n$ mede a forma como a superfície obriga uma curva a dobrar-se no espaço $\mathbb{R}^3$ na direção do vetor normal $N$. Contudo, uma curva pode ter uma informação de curvatura tangente à superfície. Esta flexão lateral, perceptível por um ser bidimensional que habite estritamente a superfície, é quantificada pela curvatura geodésica.
+
+Para estudar este fenômeno, abandonamos temporariamente o referencial de Frenet clássico e construímos um referencial adaptado à superfície, conhecido como \textbf{Referencial de Darboux}\index{Referencial!de Darboux}.
+
+Seja $\gamma(s)$ uma curva regular parametrizada pelo comprimento de arco contida em uma superfície orientada $S$. Em cada ponto $p = \gamma(s)$, consideramos o vetor tangente unitário $T(s) = \gamma'(s)$ e o vetor normal à superfície $N(s) = N(\gamma(s))$. Para completar a base ortonormal com orientação positiva, definimos o \textbf{vetor normal tangente} como:
+\[ V(s) = N(s) \times T(s). \]
+
+O vetor $V(s)$ é, por construção, tangente à superfície e ortogonal à curva. A base ortonormal ordenada $\{T(s), V(s), N(s)\}$ é o \textbf{referencial de Darboux} ao longo de $\gamma$.
+
+Como a curva é parametrizada pelo comprimento de arco, a sua aceleração $\gamma''(s)$ é sempre ortogonal à velocidade $T(s)$. Isto significa que o vetor aceleração vive inteiramente no plano gerado por $V(s)$ e $N(s)$. Podemos, portanto, decompor $\gamma''(s)$ de forma única como uma combinação linear destes dois vetores:
+\[ \gamma''(s) = c_1 V(s) + c_2 N(s). \]
+
+O coeficiente da direção normal $N(s)$ é, como já vimos, a curvatura normal $k_n = \gamma''(s)\cdot N(s)$. O coeficiente da direção $V(s)$ define uma nova curvatura.
+
+\begin{defic}[Curvatura geodésica]\index{Curvatura!geodésica}
+A componente tangencial da aceleração de uma curva $\gamma(s)$ parametrizada pelo comprimento de arco, dada pelo produto interno na direção de $V$, é denominada \textbf{curvatura geodésica} $k_g$:
+\[ k_g =  \gamma''(s)\cdot V(s) = \gamma''(s)\cdot( N(s) \times \gamma'(s)). \]
+
+A equação de decomposição da aceleração no referencial de Darboux escreve-se, então, como:
+\[ \gamma''(s) = k_g V(s) + k_n N(s). \]
+\end{defic}
+
+Pode-se mostrar que a curvatura geodésica $k_g$ é um \textit{invariante intrínseco}: a menos do sinal, que depende da orientação, ela pode ser calculada apenas com os coeficientes da Primeira Forma Fundamental e suas derivadas. Já a curvatura normal $k_n$ é \textit{extrínseca}. 
+
+\begin{center}
+    \begin{tikzpicture}[x={(170:1cm)},y={(55:.7cm)},z={(90:1cm)},>=stealth]
+  \draw[fill=gray,opacity=1, fill opacity=0.25] (2,-2,0) -- (2,2,0) -- (-2,2,0) -- (-2,-2,0) -- cycle;
+  \draw[looseness=.5] (2.5,-2.5,.8)
+  to[bend right] (2.5,2.5,.8)
+  to[bend right] coordinate[pos=0.45] (mp) (-2.5,2.5,.8) node[above left] {$S$}
+  to[bend left] (-2.5,-2.5,.8)
+  to[bend left] coordinate[pos=0.6] (mm) (2.5,-2.5,.8)
+  -- cycle;
+  \draw[thick,looseness=1.36] (mm)  to[bend right] (mp);
+  % \path[looseness=.2] (mm) to[bend left]
+  % node[pos=.2,pin={[pin distance=1cm,pin edge={solid,<-}]below right:$\gamma$}] {} (0,0,0);
+  \draw (0,0,0) node[below] {$\gamma$};
+  \draw[->] (0,0,0) -- (3,0,0) node[left] {$V$};
+  \draw[->] (0,0,0) -- (0,3,0) node[midway, right] {$T$};
+  \draw[->] (0,0,0) -- (0,0,3) node[right] {$N$};
+  %\draw[dotted] (0,0,2) -- (1,0,2) -- (1,0,0);
+  \draw[dashed] (0,0,2) -- (1,0,2) -- (1,0,0);
+  \draw[->] (0,0,0) -- coordinate[pos=.3] (psi) (1,0,2) node[midway, left] {$\gamma''$};
+  \node[right] at (0,0,1.6) {$k_n$};
+  \node[above] at (.7,0,-.6) {$k_g$};
+  \draw (0,0,.8) to[out=170,in=55] node[above] {$\theta$} (psi);
+\end{tikzpicture}
+\end{center}
+
+No referencial de Frenet, sabemos que $\|\gamma''(s)\| = \kappa$, onde $\kappa \ge 0$ é a curvatura da curva como um objeto do $\mathbb{R}^3$. Ao calcularmos o quadrado da norma do vetor aceleração através do referencial de Darboux, obtemos:
+\[ \kappa^2 =\|\gamma''(s)\|^2 = \|k_g V + k_n N\|^2 = k_g^2 \|V\|^2 + k_n^2 \|N\|^2 = k_g^2 + k_n^2. \]
+
+\begin{teo}[Teorema de Pitágoras das Curvaturas]
+A curvatura total $\kappa$ de uma curva numa superfície está relacionada com a sua curvatura geodésica $k_g$ e a sua curvatura normal $k_n$ pela equação:
+\[ \kappa^2 = k_g^2 + k_n^2. \]
+\end{teo}
+
+% \begin{obs}
+% Esta decomposição reforça a definição de geodésica discutida anteriormente. Uma curva p.p.c.a. é uma \textbf{geodésica} se e só se o seu vetor aceleração for paralelo a $N$. Isto equivale a exigir que a componente tangencial da aceleração seja nula em todos os pontos, ou seja, $k_g = 0$. Numa geodésica, toda a curvatura da trajetória é ditada estritamente pela curvatura normal da superfície ($\kappa^2 = k_n^2$).
+% \end{obs}
+
+\begin{exem}[Paralelos de uma Esfera]\label{exem:paralelos_esfera}
+Considere a esfera $S^2_R$ de raio $R$ centrada na origem, com vetor normal apontando para o exterior $N(p) = p/R$. Vamos analisar um paralelo de latitude $\phi$ (medida em relação ao equador, com $\phi \in (-\pi/2, \pi/2)$).
+
+O paralelo é um círculo euclidiano contido num plano horizontal, cujo raio é $r = R \cos \phi$. Como é um círculo, a sua curvatura total como curva do $\mathbb{R}^3$ é constante e igual ao inverso do seu raio: $\kappa = \frac{1}{R \cos \phi}$. O seu vetor normal principal $n$ aponta para o centro deste círculo menor (no eixo $z$).
+
+O vetor $n$ é horizontal e aponta para o eixo, enquanto $N = p/R$ aponta para fora da esfera. Assim, o ângulo $\theta$ entre $n$ e $N$ é $\theta = \pi - \phi$. Pelo Teorema de Meusnier, a curvatura normal deste paralelo é:
+\[ k_n = \kappa \cos \theta = \left( \frac{1}{R \cos \phi} \right) (-\cos \phi) = -\frac{1}{R}. \]
+(Como esperado: com $N(p) = p/R$, a Segunda Forma Fundamental da esfera é $\II_p(w) = -\|w\|^2/R$ (Exemplo \ref{exem:II_esfera}), logo $k_n = -1/R$ em qualquer direção.)
+
+Para descobrir o quanto este paralelo se curva \textit{intrinsecamente} sobre a esfera, utilizamos a relação $\kappa^2 = k_g^2 + k_n^2$:
+\begin{align*}
+    k_g^2 &= \kappa^2 - k_n^2 \\
+    k_g^2 &= \left( \frac{1}{R \cos \phi} \right)^2 - \left( \frac{1}{R} \right)^2 \\
+    k_g^2 &= \frac{1 - \cos^2 \phi}{R^2 \cos^2 \phi} = \frac{\sin^2 \phi}{R^2 \cos^2 \phi} = \frac{\tan^2 \phi}{R^2}.
+\end{align*}
+Portanto, a curvatura geodésica do paralelo é $|k_g| = \frac{|\tan \phi|}{R}$. 
+
+Note que no Equador ($\phi = 0$), obtemos $k_g = 0$. À medida que nos aproximamos dos polos ($\phi \to \pi/2$), o paralelo torna-se cada vez mais ``apertado'' sobre a superfície, e a sua curvatura geodésica tende para o infinito.
+\end{exem}
+
+\section{Geodésica}
+
+\begin{defic}[Geodésica]\index{Geodésica}
+Uma curva regular $\gamma: I \to S$ é uma \textbf{geodésica} se, em todo o ponto $t \in I$, o seu vetor aceleração $\gamma''(t)$ for normal à superfície, ou seja, paralelo ao vetor normal $N(\gamma(t))$. Quando $\gamma$ está parametrizada pelo comprimento de arco, isto equivale a ter curvatura geodésica identicamente nula ($k_g=0$).
+\end{defic}
+
+Uma consequência imediata e fundamental desta geometria é que as geodésicas são percorridas naturalmente com velocidade constante.
+
+\begin{prop}
+Se $\gamma: I \to S$ é uma geodésica, então a sua velocidade escalar $v(t)=\|\gamma'(t)\|$ é constante.
+\end{prop}
+\begin{proof}
+Vamos derivar o quadrado da velocidade em relação ao parâmetro $t$:
+\[ \frac{d}{dt} \|\gamma'(t)\|^2 = \frac{d}{dt} (\gamma'(t)\cdot \gamma'(t))  = 2 \gamma''(t)\cdot \gamma'(t)=0, \]
+pois $\gamma''(t)$ e $\gamma'(t)$ são ortogonais. Conclui-se que $\|\gamma'(t)\|^2$ é constante, o que implica que a velocidade escalar $\|\gamma'(t)\|$ também o é.
+\end{proof}
+
+Devido a este resultado, assumiremos frequentemente que as geodésicas estão parametrizadas pelo comprimento de arco $s$ (ou por um múltiplo constante deste).
+
+\begin{obs}[Reparametrizações]\label{obs:geodesica_reparametrizacao}
+Ser uma geodésica depende da parametrização, e não só do traço da curva. Se $\gamma$ é uma geodésica e $\tilde\gamma(t)=\gamma(\varphi(t))$, então
+\[ \tilde\gamma''=(\varphi')^2\,\gamma''+\varphi''\,\gamma', \]
+cuja componente tangencial é $\varphi''\gamma'$. Logo $\tilde\gamma$ é uma geodésica se, e somente se, $\varphi''=0$, ou seja, $\varphi(t)=at+b$ com $a\neq 0$. Por exemplo, no plano, $\gamma(t)=(t,0)$ é uma geodésica, mas $\tilde\gamma(t)=(t^3+t,0)$, que tem o mesmo traço, não é.
+
+Já a condição $k_g=0$ só depende do traço. Quando se diz que uma curva é uma geodésica sem mencionar a parametrização, entende-se que ela é percorrida com velocidade constante.
+\end{obs}
+
+\begin{prop}
+Toda a reta contida numa superfície $S$ é uma geodésica de $S$.
+\end{prop}
+\begin{proof}
+Seja $\gamma: I \to S$ uma reta contida na superfície. Podemos parametrizá-la pelo comprimento de arco como $\gamma(s) = p + s v$, onde $p \in S$ é um ponto inicial e $v \in \mathbb{R}^3$ é um vetor diretor unitário. 
+
+Derivando em relação a $s$, obtemos o vetor velocidade $\gamma'(s) = v$ e o vetor aceleração $\gamma''(s) = 0$. Como o vetor nulo tem projeção zero em qualquer direção, a componente tangencial da aceleração é identicamente nula em todos os pontos. Portanto, a reta $\gamma$ satisfaz a definição de geodésica.
+\end{proof}
+
+\begin{prop}\label{prop:geodesica_plana}
+Seja $\gamma$ uma curva plana contida numa superfície $S$. Se o plano suporte de $\gamma$ for ortogonal ao plano tangente de $S$ em todos os pontos de $\gamma$ (ou seja, se o plano contiver o vetor normal $N$ da superfície em toda a curva), então $\gamma$, percorrida com velocidade constante, é uma geodésica.
+\end{prop}
+\begin{proof}
+Seja $\Pi$ o plano que contém a curva $\gamma(s)$, parametrizada pelo comprimento de arco. Como o movimento da curva está restrito a $\Pi$, tanto o seu vetor tangente unitário $T(s) = \gamma'(s)$ quanto o seu vetor aceleração $\gamma''(s)$ pertencem ao plano $\Pi$. 
+
+Por hipótese, o plano $\Pi$ é ortogonal à superfície em cada ponto $\gamma(s)$. Isto significa que a reta normal à superfície está contida no plano, ou seja, o vetor normal da superfície $N(\gamma(s)) \in \Pi$.
+
+Sabemos da cinemática básica que a aceleração $\gamma''(s)$ é ortogonal à velocidade $\gamma'(s)$. Como estamos dentro de um plano bidimensional ($\Pi$), existe apenas uma direção ortogonal a $\gamma'(s)$. Dado que tanto $\gamma''(s)$ quanto $N(\gamma(s))$ são ortogonais a $\gamma'(s)$ e ambos estão no plano $\Pi$, eles têm obrigatoriamente de ser colineares. Logo, $\gamma''(s)$ é paralelo a $N(\gamma(s))$ em todos os pontos, provando que a curva plana $\gamma$ é uma geodésica de $S$.
+\end{proof}
+
+\section{Exemplos}
+
+Os exemplos a seguir usam apenas a condição $\gamma''\parallel N$ e a Proposição \ref{prop:geodesica_plana}, sem resolver equações diferenciais.
+
+\begin{exem}[Círculos máximos]\label{exem:circulos_maximos}
+Seja $S^2_R$ a esfera de raio $R$ centrada na origem. Um \textbf{círculo máximo}\index{Círculo máximo} é a interseção de $S^2_R$ com um plano $\Pi$ que passa pela origem. Em cada ponto $p$ dessa interseção, o vetor normal $N(p)=\frac{1}{R}p$ é paralelo ao segmento que liga a origem a $p$, que está contido em $\Pi$. Assim, $\Pi$ contém o vetor normal ao longo de toda a curva e, pela Proposição \ref{prop:geodesica_plana}, \emph{todo círculo máximo, percorrido com velocidade constante, é uma geodésica}.
+
+Entre os paralelos, o único círculo máximo é o equador, e ele é também o único com $k_g=0$, como calculado no Exemplo \ref{exem:paralelos_esfera}.
+\end{exem}
+
+\begin{exem}[Meridianos e paralelos]\label{exem:meridianos}
+Considere a superfície de revolução $\sigma(u,v)=(x(u)\cos v, x(u)\sen v, z(u))$, com $(x')^2+(z')^2=1$ e $x(u)>0$. O vetor normal é (Exemplo \ref{exem:II_revolucao})
+\[ N=(-z'\cos v,\,-z'\sen v,\,x'). \]
+
+\textbf{Meridianos.} O meridiano $v=v_0$ está contido no plano $\Pi$ gerado por $(\cos v_0,\sen v_0,0)$ e $(0,0,1)$, que contém o eixo de rotação. Ao longo dele,
+\[ N=-z'(u)\,(\cos v_0,\sen v_0,0)+x'(u)\,(0,0,1)\in\Pi. \]
+Pela Proposição \ref{prop:geodesica_plana}, \emph{todo meridiano é uma geodésica}.
+
+\textbf{Paralelos.} O paralelo $u=u_0$ é um círculo de raio $x=x(u_0)$ contido em um plano horizontal. Parametrizado pelo comprimento de arco, a sua aceleração aponta para o eixo e tem norma $1/x$:
+\[ \gamma''=-\frac{1}{x}(\cos v,\sen v,0). \]
+Daí $k_n=\gamma''\cdot N=\dfrac{z'}{x}$ e, como $\kappa=1/x$,
+\[ k_g^2=\kappa^2-k_n^2=\frac{1-(z')^2}{x^2}=\frac{(x')^2}{x^2}, \qquad\text{ou seja,}\qquad |k_g|=\frac{|x'(u_0)|}{x(u_0)}. \]
+Portanto, \emph{um paralelo é uma geodésica se, e somente se, $x'(u_0)=0$}, isto é, nos pontos críticos da distância ao eixo. Nesses paralelos, $N$ é horizontal e, portanto, paralelo à aceleração.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.7,>=stealth]
+    \draw[->,gray] (0,-1.5) -- (0,1.75) node[left,black] {$z$};
+    \draw[thick] plot[domain=-1.3:1.4,samples=60] ({1.4+.45*cos(1.6*\x r)},\x);
+    \node[right] at (1.05,1.5) {meridiano};
+    % paralelo com x' = 0
+    \draw[dashed,gray] (0,0) -- (1.85,0);
+    \draw[->,very thick,accentcolor] (1.85,0) -- (1.35,0);
+    \draw[->,thick,maincolor] (1.85,0) -- (.95,0) node[below] {$N$};
+    \node[above,accentcolor] at (1.4,0) {$\gamma''$};
+    \fill (1.85,0) circle (1pt) node[right] {$x'=0$};
+    % paralelo com x' != 0
+    \draw[dashed,gray] (0,.9) -- (1.459,.9);
+    \draw[->,very thick,accentcolor] (1.459,.9) -- (.84,.9) node[above] {$\gamma''$};
+    \draw[->,thick,maincolor] (1.459,.9) -- (.726,.377) node[left] {$N$};
+    \fill (1.459,.9) circle (1pt) node[right] {$x'\neq 0$};
+\end{tikzpicture}
+
+\small Corte pelo plano $\Pi$: aceleração $\gamma''$ de dois paralelos e o vetor normal $N$. O vetor $N$ está sempre em $\Pi$; só é paralelo a $\gamma''$ quando $x'=0$.
+\end{center}
+\end{exem}
+
+\begin{exem}[Cilindro]\label{exem:geodesicas_cilindro}
+No cilindro $x^2+y^2=1$, toda curva pode ser escrita como
+\[ \gamma(t)=(\cos\theta(t),\sen\theta(t),h(t)), \]
+com $\theta$ e $h$ funções suaves. Sejam $e_r=(\cos\theta,\sen\theta,0)$, $e_\theta=(-\sen\theta,\cos\theta,0)$ e $e_3=(0,0,1)$. O vetor normal ao cilindro é $N=e_r$, e $\{e_\theta,e_3\}$ é uma base do plano tangente. Derivando,
+\[ \gamma'=\theta'e_\theta+h'e_3, \qquad \gamma''=\theta''e_\theta+h''e_3-(\theta')^2e_r. \]
+Logo $\gamma''\parallel N$ se, e somente se, $\theta''=0$ e $h''=0$, isto é, $\theta(t)=at+b$ e $h(t)=ct+d$. As geodésicas do cilindro são, portanto, as curvas
+\[ \gamma(t)=(\cos(at+b),\sen(at+b),ct+d), \qquad (a,c)\neq(0,0): \]
+\begin{itemize}
+    \item retas verticais, as geratrizes (se $a=0$);
+    \item círculos horizontais (se $c=0$);
+    \item hélices circulares (se $a\neq0$ e $c\neq0$).
+\end{itemize}
+
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+    \tdplotsetmaincoords{75}{135}
+    \begin{scope}[shift={(0,0)}, tdplot_main_coords, line width=0.6pt,>=stealth]
+        % Eixos do R^3
+        \draw[->] (-2,0,0) -- (2,0,0) node[anchor=north east]{$x$};
+        \draw[->] (0,-2,0) -- (0,2,0) node[anchor=west]{$y$};
+        \draw[->] (0,0,-2) -- (0,0,2) node[anchor=south]{$z$};
+
+        % O cone S
+        % Desenhamos elipses para as bordas superior e inferior da interseção
+        \draw[thick] (0,0,1.414) circle (1);
+        \draw[thick] (-.707, .707,-1.414) arc (135:-45:1);
+        \draw[dashed, thick] (-.707, .707,-1.414) arc (135:315:1);
+        % Linhas laterais do cone
+        %\draw[thick] (-1, 0, 1.414) -- (1, 0, -1.414);
+        \draw[thick] (.707, -.707, 1.414) -- (.707, -.707, -1.414);
+        \draw[thick] (-.707, .707, -1.414) -- (-.707, .707, 1.414);
+        \draw[red, thick] (1, 0, -1.414) -- (1, 0, 1.414);
+        \draw[green!70!black, thick] (0,0,0) circle (1);
+        \draw[blue,
+            samples=100, % Número de pontos para uma curva suave
+            domain={-pi:pi}
+        ] plot ({ 1*cos(\x r) }, { 1*sin(\x r) }, { pi/7*\x });
+        %\draw[] (.5, .886,  -1.414) -- (.5, .886, 1.414);
+        %\node[below] at (1,0,-1.5) {$\gamma$};
+        %\fill (.5, .886, 1) circle (1.5pt);% node[right] {\small$\sigma(u,v)$};
+        %\fill[red] (1,0, 1) circle (1.5pt);% node[right,black] {\small$\gamma(u)$};
+        %\draw (0,0,0) to (.5, .886, 0);
+        %\draw (.4,0,0) node[below] {$v$} arc (0:60:.4) ;
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Dois pontos do cilindro que não estão no mesmo círculo horizontal são ligados por infinitas geodésicas: basta que a hélice dê mais voltas antes de chegar ao segundo ponto. No plano, ao contrário, há um único segmento de reta entre dois pontos.
+\end{exem}
+
+\section{Exercícios}
+
+\begin{exer}\label{exer:kg_qualquer_parametro}
+Seja $\gamma(t)$ uma curva regular em uma superfície orientada $S$, com parâmetro qualquer. Mostre que
+\[ k_g=\frac{\gamma''\cdot(N\times\gamma')}{\|\gamma'\|^3}. \]
+\end{exer}
+
+\begin{exer}
+Verifique o que acontece com $k_n$ e $k_g$ quando:
+\begin{enumerate}[a)]
+    \item a orientação de $S$ é trocada, isto é, $N$ é substituído por $-N$;
+    \item a curva é percorrida no sentido contrário.
+\end{enumerate}
+Conclua que a condição $k_g=0$ não depende dessas escolhas.
+\end{exer}
+
+\begin{exer}
+Considere o toro parametrizado por
+\[ \sigma(u,v)=((a+b\cos u)\cos v,(a+b\cos u)\sen v,b\sen u), \qquad a>b>0. \]
+\begin{enumerate}[a)]
+    \item Mostre que a curvatura geodésica do paralelo $u=u_0$ satisfaz
+    \[ |k_g|=\frac{|\sen u_0|}{a+b\cos u_0}. \]
+    \item Quais paralelos são geodésicas?
+    \item Os paralelos $u=\pm\frac{\pi}{2}$ são círculos ao longo dos quais o plano tangente é horizontal. Verifique que, neles, $k_n=0$ e $|k_g|=\kappa$.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Considere o cone $z=\sqrt{x^2+y^2}$, sem o vértice.
+\begin{enumerate}[a)]
+    \item Mostre que as geratrizes são geodésicas e que nenhum paralelo é uma geodésica.
+    \item Mostre que, no paralelo cujos pontos estão a uma distância $\ell$ do vértice, medida ao longo das geratrizes, vale $|k_g|=1/\ell$.
+    \item O cone, cortado ao longo de uma geratriz, pode ser desenrolado sobre um setor circular do plano. Em que curva se transforma o paralelo do item anterior? Compare a sua curvatura com $|k_g|$.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Sejam $\Pi$ um plano e $S$ uma superfície simétrica em relação a $\Pi$. Suponha que $\Pi$ não é o plano tangente a $S$ em nenhum ponto de $S\cap\Pi$.
+\begin{enumerate}[a)]
+    \item Mostre que, em cada ponto de $S\cap\Pi$, o vetor normal a $S$ está contido em $\Pi$. \textit{Dica: a reflexão em relação a $\Pi$ preserva o plano tangente nesses pontos.}
+    \item Conclua que uma curva regular contida em $S\cap\Pi$, percorrida com velocidade constante, é uma geodésica.
+    \item Encontre três geodésicas do elipsoide $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$.
+\end{enumerate}
+\end{exer}
+
+\begin{exer}
+Seja $\gamma$ uma curva contida em duas superfícies $S_1$ e $S_2$ que têm o mesmo plano tangente em todos os pontos de $\gamma$. Mostre que $\gamma$ é uma geodésica de $S_1$ se, e somente se, é uma geodésica de $S_2$. Use esse resultado, com um cilindro, para mostrar novamente que o equador da esfera é uma geodésica.
+\end{exer}
+
+\begin{exer}
+Seja $S$ um cilindro generalizado, isto é, uma superfície formada por retas paralelas a um vetor unitário $a$. Mostre que toda geodésica de $S$ faz um ângulo constante com $a$.
+\end{exer}
+
+\begin{exer}
+Uma curva é \textbf{assintótica} se a sua curvatura normal é identicamente nula. Mostre que uma geodésica é uma curva assintótica se, e somente se, é um segmento de reta.
+\end{exer}
+
+\begin{exer}
+Uma \textbf{linha de curvatura} é uma curva cujo vetor tangente é um vetor principal em todos os pontos; equivalentemente, $N'=-\lambda\gamma'$ ao longo da curva (Exercício \ref{exer:linha_curvatura}).
+\begin{enumerate}[a)]
+    \item Mostre que uma geodésica que também é uma linha de curvatura é uma curva plana. \textit{Dica: derive $\gamma'\times N$.}
+    \item Mostre que uma geodésica plana com curvatura $\kappa>0$ é uma linha de curvatura.
+    \item Dê exemplo de uma geodésica do cilindro que não é uma linha de curvatura.
+\end{enumerate}
+\end{exer}
