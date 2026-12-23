@@ -39,25 +39,18 @@ B(s) = T(s) \times N(s).
 
 Com essa definição, os vetores $T(s)$, $N(s)$ e $B(s)$ formam um referencial ortonormal direto em cada ponto da curva, conhecido como \textbf{triedro de Frenet}\index{Triedro de Frenet} ou referencial de Frenet-Serret.
 \begin{center}
-\begin{tikzpicture}[scale=1.25,>=stealth,line width=0.6pt,line join=round,line cap=round]
-    \draw[maincolor,very thick] plot coordinates {(-2.450,-0.895) (-2.313,-0.773) (-2.164,-0.653) (-2.032,-0.557) (-1.888,-0.464)};
-    \draw[maincolor!50,thin,fill=maincolor!10] plot coordinates {(-1.764,-0.609) (2.277,0.013) (1.217,1.244) (-2.824,0.622)} -- cycle;
-    \draw[maincolor!60,thick,densely dashed] plot coordinates {(-1.888,-0.464) (-1.706,-0.361) (-1.516,-0.272) (-1.319,-0.197) (-1.117,-0.139) (-0.934,-0.100) (-0.736,-0.070) (-0.175,-0.021) (-0.005,-0.001)};
-    \draw[accentcolor!60,densely dotted,thick] plot coordinates {(-2.450,0.435) (-2.075,0.302) (-1.720,0.192) (-1.397,0.107) (-1.080,0.040) (-0.782,-0.004) (-0.503,-0.025) (-0.244,-0.024) (-0.127,-0.016) (-0.005,-0.001) (0.104,0.019) (0.216,0.045) (0.315,0.076) (0.417,0.114) (0.513,0.159) (0.598,0.205) (0.678,0.257) (0.760,0.319) (0.837,0.387) (0.903,0.455) (0.965,0.529) (1.026,0.614) (1.083,0.705) (1.130,0.795) (1.173,0.890) (1.215,0.999)};
-    \draw[maincolor!35,thin] (-2.142,-0.637) -- (-2.142,0.325);
-    \draw[maincolor!35,thin] (-1.565,-0.293) -- (-1.565,0.149);
-    \draw[maincolor!35,thin] (0.808,0.567) -- (0.808,0.360);
-    \draw[maincolor!35,thin] (0.997,1.064) -- (0.997,0.572);
-    \draw[maincolor!35,thin] (1.147,1.792) -- (1.147,0.831);
-    \draw[maincolor,very thick] plot coordinates {(-0.005,-0.001) (0.139,0.027) (0.266,0.065) (0.378,0.113) (0.477,0.173) (0.570,0.248) (0.659,0.341) (0.736,0.445) (0.808,0.568) (0.876,0.712) (0.939,0.878) (0.998,1.069) (1.049,1.266) (1.099,1.508) (1.141,1.755) (1.180,2.029) (1.215,2.329)};
-    \draw[maincolor,very thick,-{Stealth[length=7pt]}] (1.138,1.735) -- (1.147,1.794);
-    \draw[->,very thick,accentcolor] (0.000,0.000) -- (1.175,0.181) node[below right,black] {$T$};
-    \draw[->,very thick,accentcolor] (0.000,0.000) -- (-0.428,0.496) node[above,black] {$N$};
-    \draw[->,very thick,accentcolor] (0.000,0.000) -- (0.000,1.133) node[above,black] {$B$};
-    \fill (0.000,0.000) circle (1.4pt) node[below left=-1pt] {$\gamma(s)$};
+\begin{tikzpicture}[scale=1.35,>=stealth,line width=0.6pt,line join=round,line cap=round]
+    \draw[maincolor,very thick] plot coordinates {(-1.125,-1.203) (-0.920,-1.226) (-0.689,-1.236) (-0.449,-1.229) (-0.210,-1.207)};
+    \draw[accentcolor!60,fill=accentcolor,fill opacity=.1] (0.566,-1.608) -- (2.569,-0.525) -- (1.172,0.193) -- (-0.831,-0.890) -- cycle;
+    \draw[maincolor!60,thick,densely dashed] plot coordinates {(-0.210,-1.207) (-0.047,-1.185) (0.116,-1.155) (0.278,-1.119) (0.437,-1.076) (0.591,-1.027) (0.729,-0.976) (0.870,-0.915) (0.993,-0.853)};
+    \draw[maincolor,very thick] plot coordinates {(0.993,-0.853) (1.160,-0.752) (1.304,-0.642) (1.366,-0.584) (1.422,-0.525) (1.504,-0.414) (1.538,-0.351) (1.566,-0.287) (1.585,-0.222) (1.597,-0.157) (1.600,-0.091) (1.597,-0.039) (1.586,0.026) (1.567,0.091) (1.540,0.155) (1.506,0.218) (1.464,0.281) (1.415,0.341) (1.295,0.458) (1.150,0.568) (0.982,0.668) (0.793,0.758) (0.590,0.836) (0.352,0.909)};
+    \draw[->,thick] (0.993,-0.853) -- (1.841,-0.395) node[below right] {$T$};
+    \draw[->,thick] (0.993,-0.853) -- (0.310,-0.502) node[above] {$N$};
+    \draw[->,accentcolor,very thick] (0.993,-0.853) -- (0.834,0.084) node[above] {$B$};
+    \fill (0.993,-0.853) circle (1.4pt) node[below] {$\gamma(s)$};
 \end{tikzpicture}
 
-\nopagebreak\small O triedro de Frenet. $T$ e $N$ geram o plano destacado, e $B$ é ortogonal a ele. Neste exemplo, a curva atravessa o plano em $\gamma(s)$: o trecho tracejado está abaixo dele. A linha pontilhada é a projeção da curva no plano.
+\nopagebreak\small O triedro de Frenet. $T$ e $N$ geram o plano destacado, e $B$ é ortogonal a ele. Neste exemplo, a curva atravessa o plano em $\gamma(s)$: o trecho tracejado está por baixo dele.
 \end{center}
 
 Isso significa que:
