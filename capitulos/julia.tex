@@ -1,0 +1,176 @@
+\chapter{Um pouco de Julia}\label{ap:julia}
+
+Este apêndice apresenta o que os laboratórios e os projetos usam da linguagem Julia. Ele foi escrito para quem nunca a usou e pode ser lido com um notebook aberto, experimentando cada exemplo. O manual oficial, em \url{https://docs.julialang.org}, cobre o restante.
+
+\section{Por que Julia}
+
+Nos laboratórios, uma curva é uma função que recebe um número e devolve um vetor. A linguagem escolhida deve deixar essa ideia visível. Em Julia, a hélice se escreve quase como no caderno:
+\begin{verbatim}
+γ(t) = [2cos(t), 2sin(t), t]
+\end{verbatim}
+Há três razões principais para a escolha.
+\begin{itemize}
+    \item \textbf{A notação é próxima da matemática.} Letras gregas são nomes válidos, \texttt{2cos(t)} dispensa o sinal de multiplicação e os índices começam em $1$. Um programa que calcula a curvatura se parece com a fórmula da curvatura.
+    \item \textbf{Os laços são rápidos.} Julia traduz cada função para a linguagem da máquina na primeira vez em que ela é usada. Por isso, pode-se andar em milhares de passos ao longo de uma geodésica com um laço simples, sem truques.
+    \item \textbf{Não é preciso instalar nada.} O Google Colab executa Julia no navegador, até no celular.
+\end{itemize}
+
+Python também serviria para estes laboratórios. É mais usado e tem mais material de estudo. As ideias são as mesmas nas duas linguagens, e quem aprende uma lê a outra com pouco esforço. A Seção \ref{sec:julia_python} lista as diferenças que mais confundem.
+
+\section{Primeiros passos}
+
+No Colab, escolha \emph{Ambiente de execução}, \emph{Alterar o tipo de ambiente de execução} e \emph{Julia}. Uma célula é executada com \texttt{Shift+Enter}.
+\begin{verbatim}
+a = 2              # uma variável
+b = a / 4          # 0.5
+a^3 + 1            # 9
+println("a vale $a, e o dobro é $(2a)")
+\end{verbatim}
+O texto depois de \texttt{\#} é um comentário. O sinal \texttt{=} guarda um valor, e \texttt{==} compara dois valores. Uma célula mostra apenas o resultado da última linha. Para mostrar outros, usa-se \texttt{println}.
+
+Para digitar uma letra grega, escreve-se o seu nome em \LaTeX{} e aperta-se a tecla \texttt{Tab}: \verb|\gamma| vira \texttt{γ}. O número $\pi$ já está definido, com o nome \texttt{π} ou \texttt{pi}. Quando não houver a tecla \texttt{Tab}, como no celular, qualquer nome comum serve: \texttt{gama}, \texttt{kappa}.
+
+\begin{remark}[tip][A primeira execução demora]
+A primeira execução de uma célula inclui a tradução do código e pode levar vários segundos, principalmente com gráficos. As execuções seguintes são rápidas.
+\end{remark}
+
+\section{Funções}
+
+Uma função curta cabe em uma linha. Uma função maior fica entre \texttt{function} e \texttt{end}, e \texttt{return} indica o que ela devolve.
+\begin{verbatim}
+f(x) = x^2 + 1
+
+function media(x, y)
+    soma = x + y
+    return soma / 2
+end
+
+f(3)               # 10
+media(2, 5)        # 3.5
+\end{verbatim}
+
+Um argumento pode ter um valor padrão, escrito depois de um ponto e vírgula. Nos laboratórios, isso é usado para o passo $h$ das derivadas:
+\begin{verbatim}
+derivada(f, t; h = 1e-4) = (f(t + h) - f(t - h)) / (2h)
+
+derivada(f, 3)              # aproximadamente 6
+derivada(f, 3, h = 0.1)     # com outro passo
+\end{verbatim}
+Aqui, \texttt{1e-4} é $10^{-4}$. A função \texttt{derivada} recebe outra função como argumento. Essa é a ideia mais usada nos laboratórios: uma vez escrita, \texttt{derivada} serve para qualquer função. Se \texttt{f} devolve um vetor, ela calcula o vetor derivada, sem nenhuma mudança.
+
+Uma função pode ser escrita sem nome, com uma seta: \texttt{s -> 1 + s\^{}2} é a função $s\mapsto1+s^2$. Assim, \texttt{derivada(s -> 1 + s\^{}2, 3)} dá o mesmo resultado.
+
+\section{Vetores, curvas e superfícies}
+
+Um vetor é uma lista entre colchetes. As operações de Álgebra Linear ficam em um pacote, que é carregado com \texttt{using}.
+\begin{verbatim}
+using LinearAlgebra
+
+v = [1, 2, 0]
+w = [0, 1, 1]
+v[1]               # 1, a primeira coordenada
+v[end]             # 0, a última
+2v + w             # [2, 5, 1]
+dot(v, w)          # 2, o produto escalar
+cross(v, w)        # [2, -1, 1], o produto vetorial
+norm(v)            # 2.23606797749979
+\end{verbatim}
+
+Uma curva é uma função de uma variável que devolve um vetor, e uma parametrização de superfície é uma função de duas variáveis.
+\begin{verbatim}
+γ(t) = [2cos(t), 2sin(t), t]
+σ(u, v) = [cos(u)*cos(v), cos(u)*sin(v), sin(u)]
+
+γ(0)               # [2.0, 0.0, 0.0]
+derivada(γ, 0)     # aproximadamente [0, 2, 1]
+\end{verbatim}
+As funções \texttt{sin} e \texttt{cos} usam radianos, e \texttt{deg2rad(30)} converte graus em radianos.
+
+Uma função pode devolver vários valores, que são recebidos em vários nomes. Os coeficientes da Primeira Forma Fundamental são calculados assim:
+\begin{verbatim}
+function primeira_forma(σ, u, v)
+    σu = derivada(x -> σ(x, v), u)
+    σv = derivada(y -> σ(u, y), v)
+    return dot(σu, σu), dot(σu, σv), dot(σv, σv)
+end
+
+E, F, G = primeira_forma(σ, 0.5, 1.0)
+\end{verbatim}
+Na primeira linha da função, \texttt{x -> σ(x, v)} é a curva coordenada em que $v$ está fixo. A sua derivada é $\sigma_u$.
+
+\section{Repetir e decidir}
+
+O laço \texttt{for} repete um bloco para cada valor de uma sequência. A sequência \texttt{1:n} vai de $1$ a $n$. O comprimento de uma curva é aproximado pelo comprimento de uma poligonal:
+\begin{verbatim}
+function comprimento(γ, a, b; n = 1000)
+    h = (b - a) / n
+    total = 0.0
+    for i in 1:n
+        total += norm(γ(a + i*h) - γ(a + (i-1)*h))
+    end
+    return total
+end
+
+comprimento(γ, 0, 2π)       # aproximadamente 14.0496
+2π * sqrt(5)                # 14.049629462081453
+\end{verbatim}
+A linha \texttt{total += x} abrevia \texttt{total = total + x}.
+
+O comando \texttt{if} executa um bloco apenas quando uma condição é verdadeira.
+\begin{verbatim}
+function tipo_do_ponto(K)
+    if abs(K) < 1e-6
+        return "K = 0"
+    elseif K > 0
+        return "elíptico"
+    else
+        return "hiperbólico"
+    end
+end
+\end{verbatim}
+A primeira condição não é \texttt{K == 0} por um bom motivo. O computador guarda cerca de $16$ algarismos, e uma conta que deveria dar zero costuma dar um número como \texttt{1.3e-10}. Em contas aproximadas, pergunta-se se a diferença é pequena. Também se pode escrever \texttt{a ≈ b}, digitando \verb|\approx| e \texttt{Tab}. Para comparar com zero, é preciso dizer o que conta como pequeno, como no exemplo.
+
+\section{Listas de pontos e gráficos}
+
+Uma lista pode ser construída com uma regra, em uma notação parecida com a dos conjuntos.
+\begin{verbatim}
+[k^2 for k in 1:5]                # [1, 4, 9, 16, 25]
+ts = range(0, 2π, length = 200)   # 200 valores de 0 a 2π
+xs = [γ(t)[1] for t in ts]        # a primeira coordenada
+ys = [γ(t)[2] for t in ts]
+\end{verbatim}
+Os gráficos ficam no pacote \texttt{Plots}.
+\begin{verbatim}
+using Plots
+plot(xs, ys, aspect_ratio = :equal)  # a projeção no plano
+plot(xs, ys, collect(ts))            # a hélice no espaço
+\end{verbatim}
+Sem \texttt{aspect\_ratio = :equal}, os dois eixos têm escalas diferentes, e um círculo aparece como uma elipse. O comando \texttt{plot!}, com exclamação, desenha sobre o gráfico que já existe.
+
+Um ponto depois do nome aplica a função a cada elemento de uma lista: \texttt{sqrt.([1, 4, 9])} dá \texttt{[1.0, 2.0, 3.0]}, e \texttt{round.(γ(1), digits = 3)} arredonda as três coordenadas.
+
+\section{Quando algo dá errado}
+
+Uma mensagem de erro costuma ser longa, mas a primeira linha já diz quase tudo. As mais comuns são:
+\begin{itemize}
+    \item \texttt{UndefVarError}: um nome não foi definido. Em geral, uma célula anterior não foi executada ou o nome tem um erro de digitação.
+    \item \texttt{MethodError}: uma função recebeu argumentos de um tipo que não aceita ou em número errado, como em \texttt{media(2)}.
+    \item \texttt{DimensionMismatch}: os vetores não têm o tamanho certo. O produto vetorial, por exemplo, só aceita vetores com três coordenadas.
+    \item \texttt{BoundsError}: a posição pedida não existe na lista, como em \texttt{v[0]}.
+    \item \texttt{DomainError}: a conta não faz sentido com números reais, como em \texttt{sqrt(-1)}. Às vezes, o número deveria ser zero e saiu ligeiramente negativo. Nesse caso, \texttt{sqrt(max(x, 0))} resolve.
+    \item \texttt{NaN}: não é um erro, e sim o resultado de uma conta como $0/0$. Aparece, por exemplo, ao calcular a curvatura em um ponto em que a curva não é regular.
+\end{itemize}
+
+Um programa também pode estar errado sem dar mensagem alguma. O melhor teste é um caso em que a resposta é conhecida: um círculo de raio $3$ deve ter curvatura $\frac13$, e uma curva plana, torção nula.
+
+\section{Para quem conhece Python}\label{sec:julia_python}
+
+As diferenças que mais aparecem nos laboratórios são:
+\begin{itemize}
+    \item os índices começam em $1$, e a última posição é \texttt{end};
+    \item os blocos terminam com \texttt{end}, e o recuo serve apenas para facilitar a leitura;
+    \item a potência é \texttt{x\^{}2}, e não \texttt{x**2};
+    \item \texttt{1:5} inclui o $5$, enquanto \texttt{range(1, 5)}, em Python, não o inclui;
+    \item os vetores e as funções matemáticas já fazem parte da linguagem, sem NumPy;
+    \item para aplicar uma função a cada elemento de uma lista, usa-se o ponto: \texttt{sin.(xs)}.
+\end{itemize}

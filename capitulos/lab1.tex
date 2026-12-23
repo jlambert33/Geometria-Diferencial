@@ -1,0 +1,23 @@
+\backchapter{Laboratório 1. A curvatura determina a curva?}\label{lab:curvatura}
+
+\noindent\textbf{Quando fazer:} depois da Aula \ref{ch:curvas_espaco}. \quad \textbf{Duração:} uma aula de 2 horas.
+
+\medskip
+Nas aulas, a curva é dada e a curvatura é calculada. Neste laboratório, faz-se também o caminho contrário: dada uma função $k(s)$, o computador desenha a curva. A demonstração do Teorema Fundamental das Curvas Planas (Teorema \ref{teo:fundamental_curvas_planas}) já é um algoritmo: basta somar os ângulos e andar na direção que eles indicam.
+
+\medskip
+% \colab{notebooks/laboratorio1.ipynb}{Laboratório 1}   % ativar quando o notebook tiver endereço
+
+\section*{O que é usado}
+\begin{itemize}
+    \item As fórmulas de $\kappa$ e $\tau$ para um parâmetro qualquer (Proposição \ref{prop:formulas_curvatura_torcao}).
+    \item A função ângulo e a relação $\ksinal=\varphi'$ (Proposição \ref{prop:curvatura_com_sinal}).
+\end{itemize}
+Não é preciso conhecer Julia: o notebook começa com uma introdução curta, e o Apêndice \ref{ap:julia} apresenta a linguagem com mais calma.
+
+\section*{Para entregar}
+\begin{enumerate}
+    \item As três funções que o notebook pede para completar.
+    \item O menor $a>0$ para o qual a curva com $k(s)=a\cos s$, em $[0,2\pi]$, é fechada.
+    \item Uma função $k(s)$ não constante cuja curva é fechada, com o desenho e o número de voltas da tangente.
+\end{enumerate}
