@@ -41,6 +41,10 @@ WEB = BUILD / "web"        # LaTeXML input
 CACHE = ROOT / ".azulejo-cache" / "figs"   # compiled figures kept between builds (see figure_cache)
 FIG_SRC = {}      # figure name -> its TikZ code, for the cache
 FIG_SETUP = []    # \tikzset and similar settings found in the chapters (they change how figures look)
+FIG_AVULSA = {}   # figures of \figureenvironments / \figurecommands -> settings of the chapter before them; each one
+                  # is compiled in a document of its own (TikZ externalization does not work with them)
+FIG_FALHAS = []   # figures that did not compile: (name, where, reason)
+SO_UM = None      # --only: the one chapter built (a quick test site; nothing outside build/ and site/ is written)
 
 
 def run(cmd, cwd, check=True, timeout=3000, **kw):
@@ -542,20 +546,37 @@ def process_chapter(name, counter):
     """Returns (text_for_figs, text_for_web) with the figures numbered."""
     text = strip_comments((ROOT / (name + ".tex")).read_text(encoding="utf-8"))
     # code shown in the text (verbatim, \verb) is skipped: a tikzpicture there is an example, not a figure
-    pat = re.compile(r"(\\begin\{verbatim\}.*?\\end\{verbatim\}|\\verb(.).*?\2)"
-                     r"|\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", re.S)
+    envs, cmds = figuras_autor()
+    alts = [r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}"]
+    if envs:   # one group for all the environments (a named group cannot be repeated)
+        alts.append(r"(?P<env>\\begin\{(?P<envnome>" + "|".join(map(re.escape, envs)) + r")\}.*?\\end\{(?P=envnome)\})")
+    if cmds:
+        alts.append(r"(?P<cmd>\\(?:" + "|".join(map(re.escape, cmds)) + r")(?![A-Za-z@]))")
+    pat = re.compile(r"(\\begin\{verbatim\}.*?\\end\{verbatim\}|\\verb(.).*?\2)|" + "|".join(alts), re.S)
     figs_parts, web_parts, pos = [], [], 0
-    for m in pat.finditer(text):
+    busca = 0
+    while True:
+        m = pat.search(text, busca)
+        if not m:
+            break
         if m.group(1):
-            continue
+            busca = m.end(); continue
+        fim = fim_argumentos(text, m.end()) if m.groupdict().get("cmd") else m.end()
+        codigo = text[m.start():fim]
+        avulsa = bool(m.groupdict().get("env") or m.groupdict().get("cmd"))
         counter[0] += 1
         fig = f"fig{counter[0]:03d}"
         figs_parts.append(text[pos:m.start()])
-        figs_parts.append(f"\\tikzsetnextfilename{{{fig}}}" + m.group(0))
-        FIG_SRC[fig] = m.group(0)
+        # an author's figure stays in the figures document as written, but TikZ must not try to externalize it
+        figs_parts.append("\\tikzexternaldisable " + codigo + "\\tikzexternalenable " if avulsa
+                          else f"\\tikzsetnextfilename{{{fig}}}" + codigo)
+        FIG_SRC[fig] = codigo
+        FIG_ORIGEM[fig] = f"{name}.tex:{text.count(chr(10), 0, m.start()) + 1}"
+        if avulsa:   # the settings of the chapter written before it (\newcommand, \tikzset...) go into its document
+            FIG_AVULSA[fig] = "\n".join(settings_outside_figures(text[:m.start()], pat))
         web_parts.append(text[pos:m.start()])
         web_parts.append(f"\\htmlfig{{{fig}}}")
-        pos = m.end()
+        pos = busca = fim
     figs_parts.append(text[pos:])
     web_parts.append(text[pos:])
     FIG_SETUP.extend(settings_outside_figures(text, pat))
@@ -589,6 +610,210 @@ def process_chapter(name, counter):
         LARG_IMG[m.group(3)] = float(m.group(1) or 1) * UN[m.group(2)]
     web = re.sub(r"(Images/[\w\-/]+)\.pdf", r"\1.svg", web)
     return figs, web
+
+
+AUTO_RX = (r">mod</mo>|>lim</mo>|>:</mo>|[\u2a7d\u2a7e\u21a6\u22a4\u27c2\u22a5\u2297\u23df\u23de\u2223]"
+           r"|&#(?:10877|10878|8614|8868|10178|8869|8855|9183|9182|8739);")   # maths that intencao() looks at even without azi- marks
+AVISOS_DITO = set()  # \\mathmeaning words already warned about
+FUNCOES = set()      # characters of the symbols of \\functions (σ, γ, f...), for groups like (σ∘φ)^{-1}(p)
+SIGNIFICADOS = {}    # code of each \\mathmeaning (azi-said-N) -> its words; filled by significados_tex()
+_GREGO = {"phi": "\u03d5", "varphi": "\u03c6", "epsilon": "\u03f5", "varepsilon": "\u03b5", "theta": "\u03b8",
+          "vartheta": "\u03d1", "rho": "\u03c1", "varrho": "\u03f1", "sigma": "\u03c3", "varsigma": "\u03c2"}
+
+
+def caractere_funcao(x):
+    """\\sigma -> σ, f -> f (the character LaTeXML writes in the MathML)."""
+    import unicodedata
+    if not x.startswith("\\"):
+        return x
+    n = x[1:]
+    if n in _GREGO:
+        return _GREGO[n]
+    try:
+        return unicodedata.lookup(("GREEK CAPITAL LETTER " if n[0].isupper() else "GREEK SMALL LETTER ") + n.upper())
+    except KeyError:
+        return None
+
+
+def texto_intent(w):
+    """Words for a free-text intent: "não é, em geral, igual a" -> "_não-é-em-geral-igual-a" (MathCAT ignores an
+    intent with a comma or other punctuation)."""
+    w = re.sub(r"[^\w]+", "-", w, flags=re.UNICODE).strip("-_")
+    return "_" + w if w else ""
+
+
+def argumento(t, i):
+    """The balanced {...} group that starts at t[i] (after spaces), without the braces; None if there is none."""
+    while i < len(t) and t[i] in " \t\n":
+        i += 1
+    if i >= len(t) or t[i] != "{":
+        return None
+    n = 0
+    for j in range(i, len(t)):
+        n += {"{": 1, "}": -1}.get(t[j], 0) if t[j - 1:j] != "\\" else 0
+        if n == 0:
+            return t[i + 1:j]
+    return None
+
+
+def simbolo_ou_grupo(a):
+    """True for one symbol (*, \\times, \\sim) or a group between delimiters ([#1,#2], (a,b), \\{..\\}, |..|, \\langle..\\rangle)."""
+    a = a.strip()
+    if re.fullmatch(r"\\[A-Za-z]+|\\.|[^\\\s{}]|#\d", a):
+        return True
+    pares = [("(", ")"), ("[", "]"), ("\\{", "\\}"), ("|", "|"), ("\\|", "\\|"), ("\\langle", "\\rangle"),
+             ("\\lbrack", "\\rbrack"), ("\\left(", "\\right)"), ("\\left[", "\\right]"), ("\\left\\langle", "\\right\\rangle")]
+    return any(a.startswith(x) and a.endswith(y) and len(a) > len(x) + len(y) for x, y in pares)
+
+
+def significados_tex(textos):
+    """\\mathmeaning{words}{symbol}: the words cannot go in a class (LaTeXML splits and reorders them at the spaces), so
+    each one gets a number, azi-said-N, defined here for LaTeX; build.py keeps the words in SIGNIFICADOS."""
+    SIGNIFICADOS.clear()
+    linhas = []
+    for t in textos:
+        for m in re.finditer(r"\\mathmeaning\s*\{([^{}]*)\}", t):
+            w = m.group(1).strip()
+            segundo = argumento(t, m.end())
+            if segundo is not None and not simbolo_ou_grupo(segundo):
+                print(f"  warning: \\mathmeaning{{{w}}}{{{segundo}}}: give one symbol (\\times, *) or a group between "
+                      "delimiters ([X,Y], (a,b), \\langle..\\rangle); for more, only its first symbol would carry the meaning")
+            if w and w not in SIGNIFICADOS.values():
+                n = str(len(SIGNIFICADOS) + 1)
+                SIGNIFICADOS[n] = w
+                linhas.append(f"\\expandafter\\def\\csname azi@mm@\\detokenize{{{w}}}\\endcsname{{{n}}}\n")
+    return "\\makeatletter\n" + "".join(linhas) + "\\makeatother\n" if linhas else ""
+
+
+def declaracoes_funcao(fun):
+    """\\lxDeclare lines for the symbols of \\functions, with their accented forms (other symbols to LaTeXML)."""
+    acentos = ("tilde", "bar", "hat", "widetilde", "overline", "dot", "ddot")
+    FUNCOES.update(c for c in map(caractere_funcao, fun) if c)
+    return [f"\\lxDeclare[role=FUNCTION]{{${v}$}}\n" for x in fun for v in [x] + [f"\\{a}{{{x}}}" for a in acentos]]
+
+
+# packages of the book that only change the PDF's layout, or that the website's preamble already loads
+PACOTES_SO_PDF = {"geometry", "fancyhdr", "titlesec", "titletoc", "tocloft", "babel", "inputenc", "fontenc", "microtype",
+                  "tcolorbox", "mdframed", "tikz", "pgf", "pgfplots", "hyperref", "xcolor", "graphicx", "amsmath", "amssymb",
+                  "amsthm", "listings", "enumerate", "enumitem", "multicol", "longtable", "booktabs", "makeidx", "imakeidx",
+                  "bm", "latexml", "biblatex", "natbib", "lmodern", "xcharter", "XCharter", "newtxmath", "newtxtext",
+                  "setspace", "parskip", "emptypage", "afterpage", "caption", "float", "wrapfig", "pdfpages", "qrcode"}
+
+
+@functools.lru_cache(maxsize=None)
+def pasta_latexml():
+    """The folder of LaTeXML's package bindings (gensymb.sty.ltxml...), or None."""
+    try:
+        r = subprocess.run(["perl", "-MLaTeXML", "-e", 'print $INC{"LaTeXML.pm"}'], capture_output=True, text=True, timeout=60)
+        p = Path(r.stdout.strip()).with_suffix("") / "Package"
+        return p if p.is_dir() else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def pacotes_autor():
+    """\\usepackage lines of the book's preamble.tex that LaTeXML knows (gensymb, colortbl, subfigure, comment, siunitx...):
+    without them, \\degree, \\rowcolor, \\subfigure, the comment environment... come out in red on the website."""
+    pasta = pasta_latexml()
+    if not pasta:
+        return ""
+    linhas = []
+    for f in ("preamble.tex", "preambulo.tex"):
+        if not (ROOT / f).is_file():
+            continue
+        for m in re.finditer(r"\\usepackage\s*(\[[^\]]*\])?\s*\{([^}]*)\}", strip_comments((ROOT / f).read_text(encoding="utf-8"))):
+            for nome in (x.strip() for x in m.group(2).split(",")):
+                if nome and nome not in PACOTES_SO_PDF and not nome.startswith("tkz") and (pasta / (nome + ".sty.ltxml")).is_file():
+                    linhas.append(f"\\usepackage{m.group(1) or ''}{{{nome}}}")
+    return ("\n% packages of the book that LaTeXML knows (preamble.tex)\n" + "\n".join(dict.fromkeys(linhas)) + "\n") if linhas else ""
+
+
+def verificar_imagens():
+    """\\includegraphics of the book: an image outside Images/, or with a name the website cannot use ("f(x)=2",
+    spaces, accents), is said at the start, with its file and line (the site only copies Images/)."""
+    avisos = 0
+    for f in sorted(ROOT.rglob("*.tex")):
+        if any(p in f.relative_to(ROOT).parts for p in ("template", "build", "site", ".git", ".azulejo-cache")):
+            continue
+        texto = strip_comments(f.read_text(encoding="utf-8", errors="replace"))
+        for m in re.finditer(r"\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}", texto):
+            arq = m.group(1).strip()
+            if arq.startswith("figs/") or "#" in arq or "\\" in arq:   # the site's own figures; a macro argument
+                continue
+            linha = texto.count("\n", 0, m.start()) + 1
+            erros = (["is outside Images/"] if not arq.startswith("Images/") else []) + \
+                    (["has characters other than letters, digits, - _ . / in its name"] if not re.fullmatch(r"[A-Za-z0-9_./-]+", arq) else [])
+            if not erros and not any((ROOT / (arq + e)).is_file() for e in ("", ".pdf", ".png", ".jpg", ".jpeg", ".svg")):
+                erros = ["does not exist"]
+            problema = " and ".join(erros)
+            if problema:
+                print(f"warning: {f.relative_to(ROOT)}:{linha}: \\includegraphics{{{arq}}}: the image {problema}; "
+                      "the website will not show it", flush=True)
+                avisos += 1
+    return avisos
+
+
+def figuras_autor():
+    """\\figureenvironments{signtbl, venndiagram} and \\figurecommands{\\realline, \\polylongdiv} of config.tex:
+    the author's environments and commands that draw a figure (on the website they become an image, as a tikzpicture)."""
+    cfg = ler_config()
+    envs = [e.strip() for m in re.finditer(r"\\figureenvironments\{([^}]*)\}", cfg) for e in m.group(1).split(",") if e.strip()]
+    cmds = [c.strip().lstrip("\\") for m in re.finditer(r"\\figurecommands\{([^}]*)\}", cfg) for c in m.group(1).split(",") if c.strip()]
+    env_ok = lambda x: re.fullmatch(r"[A-Za-z@][A-Za-z@0-9]*\*?", x)   # environments may have digits (venndiagram2sets)
+    cmd_ok = lambda x: re.fullmatch(r"[A-Za-z@]+", x)                  # commands: letters only, as in LaTeX
+    for x in envs:
+        if not env_ok(x):
+            print(f"  warning: \\figureenvironments: '{x}' is not an environment name; ignored")
+    for x in cmds:
+        if not cmd_ok(x):
+            print(f"  warning: \\figurecommands: '\\{x}' is not a command of letters; ignored")
+    return [e for e in envs if env_ok(e)], [c for c in cmds if cmd_ok(c)]
+
+
+def fim_argumentos(text, i):
+    """End of the arguments of a command that starts its arguments at i: *, [..] and {..} groups, balanced
+    (spaces and one line break between them are allowed, a blank line is not)."""
+    n, j = len(text), i
+    if j < n and text[j] == "*":
+        j += 1
+    while True:
+        k = j
+        while k < n and text[k] in " \t":
+            k += 1
+        if k < n and text[k] == "\n":
+            k += 1
+            while k < n and text[k] in " \t":
+                k += 1
+        if k >= n or text[k] not in "{[":
+            return j
+        abre = text[k]; fecha = "}" if abre == "{" else "]"; prof = 0
+        while k < n:
+            c = text[k]
+            if c == "\\":
+                k += 2; continue
+            if c == abre:
+                prof += 1
+            elif c == fecha:
+                prof -= 1
+                if prof == 0:
+                    break
+            k += 1
+        if k >= n:
+            return j
+        j = k + 1
+
+
+def simbolos_funcao():
+    """Symbols listed in \\functions{...} of config.tex (letters or commands such as \\sigma)."""
+    out = []
+    for m in re.finditer(r"\\functions\{([^}]*)\}", ler_config()):
+        for s in m.group(1).split(","):
+            s = s.strip()
+            if re.fullmatch(r"\\[A-Za-z]+|[A-Za-z]", s):
+                out.append(s)
+            elif s:
+                print(f"  warning: \\functions: '{s}' is not a letter or a command such as \\sigma; ignored")
+    return list(dict.fromkeys(out))
 
 
 @functools.lru_cache(maxsize=None)   # read once per build
@@ -844,6 +1069,9 @@ def geogebra_cartoes(h):
     # lecture title as in the PDF: "Lecture 1" -> label and number in their own spans (the CSS puts the number big)
     h = re.sub(r'<span class="ltx_tag ltx_tag_chapter">([^<]*?)\s*(\d+)\s*</span>(.*?)</h1>',
                r'<span class="ltx_tag ltx_tag_chapter"><span class="cap-num">\2</span><span class="cap-rot">\1</span></span><span class="cap-tit">\3</span></h1>', h, count=1, flags=re.S)
+    # part title the same way: "Part I" -> the roman numeral big in the accent, the label beside it
+    h = re.sub(r'<span class="ltx_tag ltx_tag_part">([^<]*?)\s*([IVXLC]+)\s*</span>(.*?)</h1>',
+               r'<span class="ltx_tag ltx_tag_part"><span class="cap-num">\2</span><span class="cap-rot">\1</span></span><span class="cap-tit">\3</span></h1>', h, count=1, flags=re.S)
     # \\begin{exercises}[n]: the marks become paragraphs of their own, siblings of the exercises between them;
     # the opening one becomes the box with n columns and the closing one closes it
     par = r'<div[^>]*class="ltx_para[^"]*"[^>]*>\s*<p class="ltx_p"><span class="ltx_text ltx_font_bold">{}</span></p>\s*</div>'
@@ -1041,8 +1269,8 @@ def head_tema(cfg):
     return ('<script>try{var d=document.documentElement,L=localStorage,f=L.getItem("' + p + '-fs");'
             'if(L.getItem("' + p + '-foco")=="1")d.classList.add("foco");'
             'var l=L.getItem("' + p + '-lado");if(l)d.setAttribute("data-lado",l);'
-            '["tema","fonte","lh","alin"].forEach(function(k){var v=L.getItem("' + p + '-"+k);if(v)d.setAttribute("data-"+k,v)});'
-            'f=parseFloat(f);if(f>=.8&&f<=1.6)d.style.setProperty("--fs",f)}catch(e){}</script>'
+            '["tema","fonte","lh","esp","ui","alin"].forEach(function(k){var v=L.getItem("' + p + '-"+k);if(v)d.setAttribute("data-"+k,v)});'
+            'f=parseFloat(f);if(f>=.8&&f<=2){d.style.setProperty("--fs",Math.round(f*10)/10);if(f>=1.6)d.setAttribute("data-fs-grande","")}}catch(e){}</script>'
             '<script src="app.js" defer></script>'
             '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="' + html.escape(cfg["theme_color"]) + '">'
             '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">')
@@ -1089,6 +1317,8 @@ def direitos(autor):
     lic = (T('license') + ' ' + (f'<a href="{html.escape(url)}">{html.escape(nome)}</a>' if url else html.escape(nome)) + ' · ') if nome else ""
     return ('<div class="direitos">© {ano} ' + html.escape(autor) + ' · ' + lic +
             '<a href="index.html#direitos">' + T('copyright') + '</a> · ' +
+            (f'<a href="{ler_site()["privacy_page"]}">' + T('Privacy').lower() + '</a> · ' if ler_site()["privacy_page"] else "") +
+            f'<a href="{pagina_acessibilidade()}">' + html.escape(termo_texto(termos().get("termaccessibility", "Accessibility")).lower()) + '</a> · ' +
             T('made with <a href="https://github.com/jlambert33/azulejo">Azulejo</a>') + '</div>')
 
 
@@ -1137,6 +1367,398 @@ def decodifica_verbatim(h):
     return re.sub(r"azu([0-9A-F]{4,6})zua", lambda m: chr(int(m.group(1), 16)), h)
 
 
+MATHNS = "http://www.w3.org/1998/Math/MathML"
+
+
+def alt_sem_marcas(t):
+    """The LaTeX of a formula (alttext, "Copy LaTeX") as the author wrote it: \\lxWithClass{azi-cross}{\\times} -> \\cross..."""
+    def grupo(i):   # t[i] == "{": the end of the balanced group
+        n = 0
+        for j in range(i, len(t)):
+            n += {"{": 1, "}": -1}.get(t[j], 0)
+            if n == 0:
+                return j
+        return len(t) - 1
+    t = re.sub(r"(?<!\\)%\n\s*", "", t)   # LaTeXML wraps long alttexts with "%<newline>", even inside a command name
+    simples = {"azi-cross": r"\cross", "azi-dot": r"\dotprod", "azi-boundary": r"\boundary", "azi-optional": r"\optional"}
+    while True:
+        m = re.search(r"\\lxWithClass\{(azi-[a-z]+(?:-\w+)?)\}\{", t)
+        if not m:
+            return t
+        a = m.end() - 1; b = grupo(a); dentro = t[a + 1:b]; k = m.group(1)
+        k = {"azi-said-iso": "azi-iso", "azi-said-dirsum": "azi-dirsum", "azi-said-quot": "azi-quot"}.get(k, k)
+        simples.update({"azi-iso": r"\iso", "azi-dirsum": r"\dirsum"})
+        par = re.fullmatch(r"\\left\s*\\langle\s*(.*)\\right\s*\\rangle", re.sub(r"%\n\s*", "", dentro), flags=re.S)
+        if k == "azi-card":
+            x = re.fullmatch(r"\\left\s*\|(.*)\\right\s*\|", re.sub(r"%\n\s*", "", dentro), flags=re.S)
+            t = t[:m.start()] + (r"\card{" + x.group(1) + "}" if x else dentro) + t[b + 1:]
+        elif k == "azi-gen":
+            t = t[:m.start()] + (r"\gen{" + par.group(1) + "}" if par else dentro) + t[b + 1:]
+        elif k == "azi-inner":
+            x = par.group(1) if par else None
+            corte = None
+            if x is not None:   # the comma between the two arguments: the first one outside {}, () and [] (f(x,y))
+                n = 0
+                for j, ch in enumerate(x):
+                    n += {"{": 1, "}": -1, "(": 1, ")": -1, "[": 1, "]": -1}.get(ch, 0)
+                    if ch == "," and n == 0:
+                        corte = j; break
+            t = t[:m.start()] + (r"\inner{" + x[:corte] + "}{" + x[corte + 1:] + "}" if corte is not None else dentro) + t[b + 1:]
+        elif k == "azi-quot":
+            k = "azi-restrict"   # same shape: {A}<mark>{/}{B}
+        if k in ("azi-card", "azi-gen", "azi-inner"):
+            continue
+        if k in simples:
+            t = t[:m.start()] + simples[k] + (" " if t[b + 1:b + 2].isalpha() else "") + t[b + 1:]
+        elif k == "azi-abs":
+            x = re.fullmatch(r"\\left\s*\|(.*)\\right\s*\|", dentro, flags=re.S)
+            t = t[:m.start()] + (r"\abs{" + re.sub(r"%\n\s*$", "", x.group(1)) + "}" if x else dentro) + t[b + 1:]
+        elif k == "azi-restrict":
+            # {f}\lxWithClass{azi-restrict}{|}_{U}  ->  \restrict{f}{U}
+            ini = None
+            if m.start() > 0 and t[m.start() - 1] == "}":
+                n = 0
+                for j in range(m.start() - 1, -1, -1):
+                    n += {"}": 1, "{": -1}.get(t[j], 0)
+                    if n == 0:
+                        ini = j; break
+            fim = b + 1
+            quoc = dentro == "/"
+            sub = t[fim:fim + 1] == "{" if quoc else t[fim:fim + 2] == "_{"
+            if ini is not None and sub:
+                e = grupo(fim if quoc else fim + 1)
+                t = t[:ini] + (r"\quot" if quoc else r"\restrict") + t[ini:m.start()] + t[(fim if quoc else fim + 1):e + 1] + t[e + 1:]
+            else:
+                t = t[:m.start()] + dentro + t[b + 1:]
+        else:   # \mathmeaning of the author: the symbol (the name of the author's macro is not known here)
+            t = t[:m.start()] + dentro + (" " if re.search(r"\\[A-Za-z]+$", dentro) and t[b + 1:b + 2].isalpha() else "") + t[b + 1:]
+
+
+def intencao(h, tm):
+    """Math with meaning: the classes azi-* that \\abs, \\cross, \\dotprod, \\boundary, \\restrict and \\optional leave
+    (html/preamble.tex) become MathML "intent", which screen readers speak: "the absolute value of K", "cross product",
+    "boundary of R", "sigma restricted to U". Standard concepts are translated by the reader itself; the others are
+    read as written, so they come from the language file (\\termspoken...)."""
+    if not re.search(r"azi-|\u2061|&#8289;|\^\{-1\}|" + AUTO_RX, h):
+        return h
+    import xml.etree.ElementTree as ET
+    h = re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + alt_sem_marcas(a.group(1)) + '"' if "azi-" in a.group(1) else a.group(0), h)
+    ET.register_namespace("", MATHNS)
+    nome = lambda e: e.tag.rsplit("}", 1)[-1]   # LaTeXML's MathML may come without the namespace
+    livre = lambda k, padrao: texto_intent(tm.get(k, padrao))   # free text: words joined by hyphens
+
+    def agrupa(pai, filhos, nome):
+        """The argument: one element, or several wrapped in an mrow."""
+        if len(filhos) == 1:
+            filhos[0].set("arg", nome); return
+        i = list(pai).index(filhos[0]); m = ET.Element(filhos[0].tag.rsplit("}", 1)[0] + "}mrow" if "}" in filhos[0].tag else "mrow", {"arg": nome})
+        for f in filhos:
+            pai.remove(f); m.append(f)
+        pai.insert(i, m)
+
+    def xml(m):
+        """The math, with an alttext the XML parser will not change (it turns newlines in attributes into spaces)."""
+        return re.sub(r'alttext="([^"]*)"', lambda a: 'alttext="' + re.sub(r"(?<!\\)%\n\s*", "", a.group(1)).replace("\n", "&#10;") + '"', m)
+
+    def um(mm):
+        try:
+            return um_(mm)
+        except Exception as e:   # a reading that fails must not stop the build: the formula stays without intent
+            alt = re.search(r'alttext="([^"]*)"', mm.group(0))
+            print(f"warning: math with meaning skipped ({type(e).__name__}: {e}) in {alt.group(1)[:80] if alt else 'a formula'!r}", flush=True)
+            return re.sub(r'class="([^"]*)"', lambda c: 'class="' + " ".join(x for x in c.group(1).split() if not x.startswith("azi-")) + '"', mm.group(0)).replace(' class=""', "")
+
+    def um_(mm):
+        try:
+            raiz = ET.fromstring(xml(mm.group(0)))
+        except ET.ParseError:
+            return mm.group(0)
+        pais = {c: p for p in raiz.iter() for c in p}
+        cercas = {"azi-abs": ("|", "|"), "azi-card": ("|", "|"), "azi-gen": ("⟨", "⟩"), "azi-inner": ("⟨", "⟩")}
+        for el in list(raiz.iter()):
+            cls = el.get("class", "")
+            dito = re.search(r"azi-said-(\w+)", cls)   # \mathmeaning{words}{symbol}: a number; iso, dirsum, quot: a term
+            if dito:
+                resto = (cls[:dito.start()] + cls[dito.end():]).split()
+                k = "azi-said"
+            else:
+                k = next((c for c in cls.split() if c.startswith("azi-")), None)
+                if not k:
+                    continue
+                resto = [c for c in cls.split() if c != k]
+            if resto: el.set("class", " ".join(resto))
+            else: el.attrib.pop("class")
+            pai = pais.get(el)
+            if k == "azi-cross":
+                el.set("intent", "cross-product")
+            elif k == "azi-dot":
+                el.set("intent", "dot-product")
+            elif k == "azi-boundary":
+                el.set("intent", livre("termspokenboundary", "boundary of"))
+            elif k == "azi-optional":
+                el.set("intent", livre("termspokenoptional", "optional"))
+            elif k == "azi-said":
+                c = dito.group(1)
+                if c.isdigit():
+                    w = SIGNIFICADOS.get(c, "")
+                else:   # the term \termspoken<c> of the language file
+                    w = tm.get("termspoken" + c, {"iso": "isomorphic to", "dirsum": "direct sum", "quot": "modulo"}.get(c, c))
+                if texto_intent(w):
+                    el.set("intent", texto_intent(w))
+                    if c.isdigit():
+                        grupo_dito(el, pai, texto_intent(w), w)
+                if (el.text or "").strip() == "/":   # \quot: a slash, not a relation (LaTeXML gives it wide spaces)
+                    el.set("lspace", "0em"); el.set("rspace", "0em")
+            elif k in cercas:
+                abre, fecha_c = cercas[k]
+                cerca = lambda e, c: nome(e) == "mo" and (e.text or "").strip() == c
+                if not cerca(el, abre):   # the class fell on the group (e.g. the whole formula): look for the fence inside it
+                    alvo = el
+                    while len(alvo) == 1 and not cerca(alvo[0], abre):
+                        alvo = alvo[0]
+                    el, pai = (alvo[0], alvo) if len(alvo) and cerca(alvo[0], abre) else (None, None)
+                if pai is not None and el not in list(pai):   # an earlier grouping moved it: find its parent again
+                    pai = next((p for p in raiz.iter() if any(c is el for c in p)), None)
+                if pai is not None:
+                    irmaos = list(pai); i = irmaos.index(el)
+                    if abre == fecha_c:   # |a|.|b|: the next bar that does not open another \abs closes this one
+                        prof, fecha = 0, None
+                        for j in range(i + 1, len(irmaos)):
+                            if cerca(irmaos[j], fecha_c):
+                                if any(c in (irmaos[j].get("class") or "") for c in ("azi-abs", "azi-card")):
+                                    prof += 1
+                                elif prof:
+                                    prof -= 1
+                                else:
+                                    fecha = j; break
+                    else:
+                        fecha = next((j for j in range(len(irmaos) - 1, i, -1) if cerca(irmaos[j], fecha_c)), None)
+                    if fecha and fecha > i + 1:
+                        if i > 0 or fecha < len(irmaos) - 1:   # other things around it: |a| gets an mrow of its own
+                            g = ET.Element(el.tag.rsplit("}", 1)[0] + "}mrow" if "}" in el.tag else "mrow")
+                            for f in irmaos[i:fecha + 1]:
+                                pai.remove(f); g.append(f)
+                            pai.insert(i, g); pai = g; irmaos = list(g); i, fecha = 0, len(irmaos) - 1
+                        agrupa(pai, irmaos[i + 1:fecha], "a")
+                        pai.set("intent", "absolute-value($a)" if k == "azi-abs" else
+                                livre({"azi-card": "termspokencardinality", "azi-gen": "termspokengenerated",
+                                       "azi-inner": "termspokeninner"}[k], {"azi-card": "cardinality of", "azi-gen": "generated by",
+                                                                            "azi-inner": "inner product of"}[k]) + ":prefix($a)")
+            elif k == "azi-restrict" and pai is not None:
+                sub = pais.get(pai)
+                antes = list(pai)[:list(pai).index(el)]
+                if sub is not None and nome(sub) == "msub" and list(sub)[0] is pai and antes and len(sub) == 2:
+                    agrupa(pai, antes, "f"); list(sub)[1].set("arg", "u")
+                    sub.set("intent", livre("termspokenrestricted", "restricted to") + ":infix($f,$u)")
+                else:
+                    el.set("intent", livre("termspokenrestricted", "restricted to"))
+        modulo(raiz, nome)
+        automaticas(raiz, nome)
+        funcoes(raiz, nome)
+        inclinados(raiz, nome)
+        return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
+
+    PARES = {"(": ")", "[": "]", "{": "}", "|": "|", "‖": "‖", "⟨": "⟩"}
+
+    def grupo_dito(el, pai, intent, w):
+        """\\mathmeaning{words}{[X,Y]}: the class falls on the opening delimiter; the whole group gets
+        intent="_words:prefix($a)" with arg="a" on what is inside (as \\gen and \\inner do)."""
+        if nome(el) != "mo" and len(el) and nome(el[0]) == "mo" and (el[0].text or "").strip() in PARES:
+            pai, el = el, el[0]   # the class fell on the group itself
+        abre = (el.text or "").strip()
+        if nome(el) != "mo" or abre not in PARES:
+            return   # one symbol: the intent stays on it
+        irmaos = list(pai) if pai is not None else []
+        i = irmaos.index(el) if el in irmaos else None
+        j, prof, fecha = None, 0, PARES[abre]
+        for k in range(i if i is not None else len(irmaos), len(irmaos)):
+            tk = (irmaos[k].text or "").strip() if nome(irmaos[k]) == "mo" else ""
+            if abre == fecha:   # |..|: the next bar closes
+                if k > i and tk == fecha:
+                    j = k; break
+            elif tk == abre:
+                prof += 1
+            elif tk == fecha:
+                prof -= 1
+                if prof == 0:
+                    j = k; break
+        if i is None or j is None or j <= i + 1:
+            if w not in AVISOS_DITO:
+                AVISOS_DITO.add(w)
+                print(f"  warning: \\mathmeaning{{{w}}}: the group between delimiters was not found; only its first symbol carries the meaning")
+            return
+        el.attrib.pop("intent", None)
+        if i == 0 and j == len(irmaos) - 1:
+            alvo = pai
+        else:
+            alvo = ET.Element(el.tag[:-2] + "mrow")
+            for x in irmaos[i:j + 1]:
+                pai.remove(x); alvo.append(x)
+            pai.insert(i, alvo)
+        agrupa(alvo, list(alvo)[1:-1], "a")
+        alvo.set("intent", intent + ":prefix($a)")
+
+    def automaticas(raiz, nome):
+        """Notation read wrong by screen readers, given its meaning without changing the symbol: sin^{-1} (arcsine), ↦,
+        f: A → B, a^+ under lim, A^⊤, ⊥ as a relation, ⊗."""
+        texto = lambda e: (e.text or "").strip()
+        pais = {c: p for p in raiz.iter() for c in p}
+        menos_um = lambda e: nome(e) == "mrow" and len(e) == 2 and texto(e[0]) in ("−", "-") and texto(e[1]) == "1"
+        arco = {"sin": "arcsin", "sen": "arcsin", "cos": "arccos", "tan": "arctan", "tg": "arctan"}
+        padrao = {"arcsin": "arcsine", "arccos": "arccosine", "arctan": "arctangent"}
+        # \\underbrace / \\overbrace: "a + b with a brace below (marking) n terms" (MathCAT says "modified modified")
+        for e in list(raiz.iter()):
+            if nome(e) in ("munder", "mover") and len(e) == 2 and texto(e[1]) in ("\u23df", "\u23de") and not e.get("intent"):
+                baixo = texto(e[1]) == "\u23df"
+                p = pais.get(e)
+                if p is not None and nome(p) == nome(e) and len(p) == 2 and p[0] is e and not p.get("intent"):   # with a label
+                    e[0].set("arg", "a"); p[1].set("arg", "b")
+                    p.set("intent", livre("termspokenunderbracelabel" if baixo else "termspokenoverbracelabel",
+                                          "with a brace below marking" if baixo else "with a brace above marking") + ":infix($a,$b)")
+                else:
+                    e[0].set("arg", "a")
+                    e.set("intent", livre("termspokenunderbrace" if baixo else "termspokenoverbrace",
+                                          "with a brace below" if baixo else "with a brace above") + ":postfix($a)")
+        # {x | P(x)}: the bar between set braces is "such that", not "divides"
+        for e in raiz.iter():
+            f = list(e)
+            if len(f) >= 4 and nome(f[0]) == "mo" and texto(f[0]) == "{" and nome(f[-1]) == "mo" and texto(f[-1]) == "}":
+                for x in f[1:-1]:
+                    if nome(x) == "mo" and texto(x) in ("\u2223", "|") and not x.get("intent"):
+                        x.set("intent", livre("termspokensuchthat", "such that")); break
+
+        def sob_lim(e):
+            while e in pais:
+                p = pais[e]
+                if nome(p) in ("msub", "munder") and len(p) == 2 and texto(p[0]) == "lim" and p[1] is e:
+                    return True
+                e = p
+            return False
+        for e in list(raiz.iter()):
+            if e.get("intent"):
+                continue
+            n, t = nome(e), texto(e)
+            if n == "msup" and len(e) == 2 and not e[0].get("intent"):
+                b, sup = e[0], e[1]
+                if nome(b) in ("mi", "mo") and texto(b) in arco and menos_um(sup):
+                    k = arco[texto(b)]
+                    e.set("intent", livre("termspoken" + k, padrao[k]))
+                elif nome(sup) == "mo" and texto(sup) == "\u22a4":
+                    b.set("arg", "a"); e.set("intent", "transpose($a)")
+                elif nome(sup) == "mo" and texto(sup) in ("+", "−", "-") and sob_lim(e):
+                    b.set("arg", "a")
+                    e.set("intent", (livre("termspokenfromright", "from the right") if texto(sup) == "+"
+                                     else livre("termspokenfromleft", "from the left")) + ":postfix($a)")
+            elif n == "mo" and t == "\u21a6":
+                e.set("intent", livre("termspokenmapsto", "maps to"))
+            elif n == "mo" and t in ("\u27c2", "\u22a5"):
+                p = pais.get(e)
+                if not (p is not None and nome(p) in ("msup", "msub", "msubsup") and list(p).index(e) > 0):   # V^⊥ is not a relation
+                    e.set("intent", livre("termspokenperp", "perpendicular to"))
+            elif n == "mo" and t == "\u2297":
+                e.set("intent", livre("termspokentensor", "tensor"))
+            elif n == "mo" and t == ":" and e in pais:
+                f = list(pais[e]); i = f.index(e)
+                seta = None   # f : A → B, the arrow right after the colon (":" alone is also "such that")
+                if i + 1 < len(f) and nome(f[i + 1]) == "mrow":
+                    seta = next((x for x in f[i + 1] if nome(x) == "mo" and texto(x) == "\u2192"), None)
+                if seta is None and i + 2 < len(f) and nome(f[i + 2]) == "mo" and texto(f[i + 2]) == "\u2192":
+                    seta = f[i + 2]
+                if seta is not None and not seta.get("intent"):
+                    e.set("intent", livre("termspokenfrom", "from")); seta.set("intent", livre("termspokento", "to"))
+
+    def funcoes(raiz, nome):
+        """Around a function application (U+2061, from \\functions): σ^{-1}(p) is read "inverse of sigma, of p" (MathCAT
+        says "the minus 1 power of sigma of p", which sounds like 1/σ(p)); and f|_U(x) is an application, not a product."""
+        texto = lambda e: (e.text or "").strip()
+        menos_um = lambda e: nome(e) == "mrow" and len(e) == 2 and texto(e[0]) in ("−", "-") and texto(e[1]) == "1"
+        for g in list(raiz.iter()):
+            f = list(g)
+            for i in range(1, len(f)):
+                if nome(f[i]) != "mo":
+                    continue
+                ant = f[i - 1]
+                if texto(f[i]) == "\u2061" and not ant.get("intent"):
+                    if nome(ant) == "msubsup" and len(ant) == 3 and menos_um(ant[2]):   # σ_1^{-1}: the base with its index is the function
+                        base = ET.Element(ant.tag.replace("msubsup", "msub"))
+                        base.extend([ant[0], ant[1]]); sup = ant[2]
+                        for c in list(ant):
+                            ant.remove(c)
+                        ant.tag = ant.tag.replace("msubsup", "msup"); ant.extend([base, sup])
+                    if nome(ant) == "msup" and len(ant) == 2 and menos_um(ant[1]):
+                        ant[0].set("arg", "f"); ant.set("intent", livre("termspokeninverse", "inverse of") + ":prefix($f)")
+                elif (texto(f[i]) == "\u2062" and nome(ant) == "msup" and len(ant) == 2 and menos_um(ant[1]) and not ant.get("intent")
+                      and nome(ant[0]) == "mrow" and len(ant[0]) and texto(ant[0][0]) == "("
+                      and any(texto(e) in FUNCOES for e in ant[0].iter() if nome(e) == "mi")
+                      and i + 1 < len(f) and nome(f[i + 1]) == "mrow" and len(f[i + 1]) and texto(f[i + 1][0]) == "("):
+                    f[i].text = "\u2061"   # (σ∘φ)^{-1}(p): the inverse of the composite, applied to p
+                    ant[0].set("arg", "f"); ant.set("intent", livre("termspokeninverse", "inverse of") + ":prefix($f)")
+                elif texto(f[i]) == "\u2062" and ":infix($f,$u)" in (ant.get("intent") or "") and i + 1 < len(f) \
+                        and nome(f[i + 1]) == "mrow" and len(f[i + 1]) and texto(f[i + 1][0]) == "(":
+                    f[i].text = "\u2061"   # f|_U (x): the restricted function applied to x
+
+    def inclinados(raiz, nome):
+        """⩽ and ⩾ (\\leqslant, used by many books for ≤): MathCAT reads them "less than or slanted equal to"."""
+        for e in raiz.iter():
+            if nome(e) == "mo" and not e.get("intent") and (e.text or "").strip() in ("\u2a7d", "\u2a7e"):
+                e.set("intent", livre("termspokenleq", "less than or equal to") if e.text.strip() == "\u2a7d"
+                      else livre("termspokengeq", "greater than or equal to"))
+
+    def modulo(raiz, nome):
+        """\\pmod{n}: "(mod n)" is read "módulo n", and the ≡ before it "congruente a" (MathCAT says "idêntico a 1 vezes mod")."""
+        achou = False
+        for g in raiz.iter():
+            f = list(g)
+            if (len(f) == 3 and nome(f[0]) == "mo" and (f[0].text or "").strip() == "(" and nome(f[2]) == "mo"
+                    and (f[2].text or "").strip() == ")" and nome(f[1]) == "mrow" and len(f[1]) == 2
+                    and nome(f[1][0]) == "mo" and (f[1][0].text or "").strip() == "mod" and not g.get("intent")):
+                f[1][1].set("arg", "n"); g.set("intent", livre("termspokenmodulo", "modulo") + ":prefix($n)"); achou = True
+        if achou:
+            for e in raiz.iter():
+                if nome(e) == "mo" and (e.text or "").strip() == "≡" and not e.get("intent"):
+                    e.set("intent", livre("termspokencongruent", "congruent to"))
+
+    def talvez(mm):
+        m = mm.group(0)
+        if "azi-" in m:
+            return um(mm)
+        if re.search(AUTO_RX, m) or (re.search(r"\u2061|&#8289;|\^\{-1\}", m) and "<msu" in m):   # \pmod, ⩽, ↦, σ^{-1}(p)...
+            try:
+                raiz = ET.fromstring(xml(m))
+            except ET.ParseError:
+                return m
+            nm = lambda e: e.tag.rsplit("}", 1)[-1]
+            try:
+                modulo(raiz, nm); automaticas(raiz, nm); funcoes(raiz, nm); inclinados(raiz, nm)
+            except Exception as e:
+                print(f"warning: math with meaning skipped ({type(e).__name__}: {e})", flush=True)
+                return m
+            return ET.tostring(raiz, encoding="unicode", short_empty_elements=True)
+        return m
+    return re.sub(r"<math\b.*?</math>", talvez, h, flags=re.S)
+
+
+FIG_DESC = []     # (page, file of the figure, has a description) of every figure, filled by pos_processar
+FIG_ORIGEM = {}   # figNNN -> "chapters/x.tex:line" of its tikzpicture
+NOMES_NOVOS = {}  # Ch1.html -> what-is-a-curve.html, the names given by renomear() in this build
+
+
+def resumo_figuras():
+    """At the end of the build: how many figures a screen reader can describe (caption or \\alttext)."""
+    if not FIG_DESC:
+        return
+    nomes = NOMES_NOVOS   # pages are renamed at the end (Ch1.html -> what-is-a-curve.html), in this build
+    sem = [(p, a) for p, a, ok in FIG_DESC if not ok]
+    print(f"Figures with a description (caption or \\alttext): {len(FIG_DESC) - len(sem)} of {len(FIG_DESC)}")
+    if sem:
+        print("  without one (read only as \"Figure\"); page, then the figure's source:")
+        for p, a in sem[:40]:
+            fig = re.search(r"(fig\d{3})", a)
+            print(f"    {nomes.get(p, p):40} {FIG_ORIGEM.get(fig.group(1), a) if fig else a}")
+        if len(sem) > 40:
+            print(f"    ... and {len(sem) - 40} more")
+
+
 def pos_processar(site):
     """Document language, collapsible table of contents, primes in MathML and the site script (app.js)."""
     cfg, tm = ler_site(), termos()
@@ -1147,6 +1769,7 @@ def pos_processar(site):
     DIREITOS = direitos(capa_textos()[3])
     for f in sorted(site.glob("*.html")):
         h = decodifica_verbatim(f.read_text(encoding="utf-8"))
+        h = intencao(h, tm)
         h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
         tipo = ("cap" if re.match(r"(Ch|A)\d", f.name) else "capx" if f.name.startswith("Chx") else "parte" if f.name.startswith("Pt")
                 else "capa" if f.name == "index.html" else "outro")
@@ -1315,6 +1938,31 @@ def pos_processar(site):
                 return f"<h{n}{m.group(2)}>"
             return f"</h{pilha.pop() if pilha else m.group(3)}>"
         h = re.sub(r"<h([1-6])(\b[^>]*)>|</h([1-6])>", _nivel, h)
+        # \alttext{...}: the author's description goes to the nearest figure before it (or else after it), for screen readers
+        def _alt(h):
+            rx = re.compile(r'(?:<div class="ltx_para"[^>]*>\s*)?<p class="ltx_p"[^>]*><span class="ltx_text ltx_font_bold">@alttext:</span>(.*?)</p>(?:\s*</div>)?', re.S)
+            while True:
+                m = rx.search(h)
+                if not m:
+                    return h
+                t = re.sub(r'<math[^>]*alttext="([^"]*)".*?</math>', lambda x: " " + tex_texto(html.unescape(x.group(1))) + " ", m.group(1), flags=re.S)
+                t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+                t = re.sub(r"\s+([.,;:)])", r"\1", t)
+                if len(t) > 500:
+                    print(f"  warning: \\alttext in {f.name} has {len(t)} characters; only the first 500 are kept: {t[:60]}…")
+                t = html.escape(t[:500], quote=True)
+                h = h[:m.start()] + h[m.end():]
+                antes = [g for g in re.finditer(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>', h[:m.start()])]
+                g = antes[-1] if antes and m.start() - antes[-1].end() < 6000 else re.compile(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>').search(h, m.start())
+                if g and t and 'data-alttext="1"' in g.group(0):
+                    print(f"  warning: two \\alttext for the same figure in {f.name}; the second one is ignored: {html.unescape(t)[:60]}…")
+                elif not g:
+                    print(f"  warning: \\alttext with no figure near it in {f.name}: {html.unescape(t)[:60]}…")
+                elif t:
+                    tag = re.sub(r'\s(?:aria-label|alt|role|data-alttext)="[^"]*"', "", g.group(0))
+                    tag = re.sub(r"^<object", '<object role="img" data-alttext="1" aria-label="' + t + '"', tag) if tag.startswith("<object") else re.sub(r"^<img", '<img data-alttext="1" alt="' + t + '"', tag)
+                    h = h[:g.start()] + tag + h[g.end():]
+        h = _alt(h)
         # figures (SVG in <object>): description for screen readers, from the caption when there is one
         def _fig_desc(m):
             blk = m.group(0)
@@ -1329,6 +1977,12 @@ def pos_processar(site):
             return re.sub(r"<object(?![^>]*aria-label)", '<object role="img" aria-label="' + html.escape(t[:300], quote=True) + '"', blk)
         h = re.sub(r"<figure\b.*?</figure>", _fig_desc, h, flags=re.S)
         h = re.sub(r'<object(?![^>]*aria-label)([^>]*)>', r'<object role="img" aria-label="' + tm.get("termfigure", "Figure") + r'"\1>', h)
+        # figures of the text (not icons or the cover): which ones have a description, for the summary at the end of the build
+        for g in re.finditer(r'<(?:object|img)\b[^>]*ltx_graphics[^>]*>', h):
+            rot = re.search(r'(?:aria-label|alt)="([^"]*)"', g.group(0))
+            arq = re.search(r'\s(?:data|src)="([^"]*)"', g.group(0))
+            FIG_DESC.append((f.name, arq.group(1) if arq else "",
+                             bool(rot and rot.group(1).strip() and rot.group(1) != tm.get("termfigure", "Figure"))))
         h = notacoes_da_pagina(h, f.name)
         # security policy: only the site's scripts (and Google sign-in), connections only to Google Drive
         h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", h)
@@ -1615,7 +2269,7 @@ def renomear(site):
         if list(base.values()).count(nome) > 1 and " · " in caps.get(f, ""):
             nome = _slug(tm.get("termexercises", "Exercises") + " "
                          + re.sub(r"^" + re.escape(tm.get("termpart", "Part")) + r" [IVXLC]+\s+", "", caps[f].split(" · ")[0]))
-        while nome in usados or nome in ("index", "bib", "idx", "busca", ler_site()["privacy_page"][:-5]):
+        while nome in usados or nome in ("index", "bib", "idx", "busca", ler_site()["privacy_page"][:-5], pagina_acessibilidade()[:-5]):
             nome += "-2"
         usados[nome] = f
         novo[f] = nome + ".html"
@@ -1626,11 +2280,12 @@ def renomear(site):
         if t2 != t: f.write_text(t2, encoding="utf-8")
     for velho, n in novo.items():
         (site / velho).rename(site / n)
+    NOMES_NOVOS.update(novo)
     # frozen map of the old names (from the first publication only): migration of marks and redirects
     cong = PROPRIO / "renamed.json"
-    if not cong.exists():
+    if not cong.exists() and not SO_UM:   # --only: the frozen map is made by a full build
         cong.write_text(json.dumps(novo, ensure_ascii=False, indent=1), encoding="utf-8")
-    mapa = {k: v for k, v in json.loads(cong.read_text(encoding="utf-8")).items() if (site / v).exists() and not (site / k).exists()}
+    mapa = {k: v for k, v in (json.loads(cong.read_text(encoding="utf-8")) if cong.exists() else {}).items() if (site / v).exists() and not (site / k).exists()}
     (site / "renamed.json").write_text(json.dumps(mapa, ensure_ascii=False), encoding="utf-8")
     lang = termos().get("htmllanguage", "en")
     for velho, n in mapa.items():
@@ -1648,19 +2303,81 @@ def gerar_privacidade(site):
     pagina = ler_site()["privacy_page"]
     if not pagina:
         return
-    # the layout comes from a back-matter page (bibliography or index), or else from the first chapter
-    modelo = next((f for f in ("bib.html", "idx.html") if (site / f).exists()), None) or \
-        sorted(c["f"] for c in json.loads((site / "capitulos.json").read_text(encoding="utf-8")))[0]
-    base = (site / modelo).read_text(encoding="utf-8")
     fonte = (PROPRIO / pagina).read_text(encoding="utf-8")
     corpo = re.search(r"<body>(.*)</body>", fonte, re.S).group(1)
     corpo = re.sub(r'<p><a href="index.html">[^<]*</a></p>\s*', "", corpo, count=1)        # the "back" link is replaced by the site toolbar
     corpo = re.sub(r"<h1>(.*?)</h1>", r'<h1 class="ltx_title ltx_title_document">\1</h1>', corpo, count=1)
     corpo = corpo.replace('class="sub"', 'class="priv-sub"')
-    h = re.sub(r"<title>.*?</title>", "<title>" + T('Privacy policy') + " ‣ " + html.escape(front_matter()[0]) + "</title>", base, count=1, flags=re.S)
+    pagina_avulsa(site, pagina, T('Privacy policy'), corpo)
+
+
+def config_acessibilidade():
+    """\\websiteurl, \\accessibilitycontact and \\accessibilitytested of config.tex (empty when missing)."""
+    cfg = strip_comments(ler_config())
+    pega = lambda c: (re.search(r"\\" + c + r"\{([^{}]*)\}", cfg) or [None, ""])[1].strip()
+    return {"url": pega("websiteurl").rstrip("/"), "contato": pega("accessibilitycontact"), "testado": pega("accessibilitytested")}
+
+
+def pagina_acessibilidade():
+    """acessibilidade.html / accessibility.html (from \\urlaccessibility of the language file)."""
+    return _slug(termos().get("urlaccessibility", "accessibility")) + ".html"
+
+
+def termo_texto(t):
+    """A term of the language file as plain text: \\% -> %, ~ -> no-break space, \\, -> thin space."""
+    return re.sub(r"\\([%&#$_])", r"\1", t).replace("~", "\u00a0").replace("\\,", "\u2009")
+
+
+def contagem_figuras():
+    """(figures with a description, figures), as in resumo_figuras; None when the book has no figures."""
+    if not FIG_DESC:
+        return None
+    return sum(1 for _, _, ok in FIG_DESC if ok), len(FIG_DESC)
+
+
+def gerar_acessibilidade(site):
+    """The accessibility note of the book: what the website and the PDF offer, figures with a description, testing and
+    contact. Texts from the language file; the PDF has a short version (\\accessibilitynote)."""
+    tm, a = termos(), config_acessibilidade()
+    t = lambda k: html.escape(termo_texto(tm.get(k, "")))
+    itens = [t("termaccessibilityweb"), t("termaccessibilitycontrast"), t("termaccessibilitymath"), t("termaccessibilitykeyboard")]
+    n = contagem_figuras()
+    if n:
+        itens.append(f'{n[0]} {t("termaccessibilityof")} {n[1]} {t("termaccessibilityfigures")}.')
+    if ler_site()["pdf"] is not False and tem_pdf(site):
+        itens.append(t("termaccessibilitypdf"))
+    corpo = f'<h1 class="ltx_title ltx_title_document">{t("termaccessibility")}</h1>\n<p>{t("termaccessibilityintro")}</p>\n<ul>'
+    corpo += "".join(f"<li>{i}</li>" for i in itens) + "</ul>\n"
+    corpo += (f'<p>{t("termaccessibilitytested")}: {html.escape(termo_texto(a["testado"]))}.</p>\n' if a["testado"]
+              else f'<p>{t("termaccessibilityuntested")}</p>\n')
+    if a["contato"]:
+        c = a["contato"]
+        href = c if "://" in c else ("mailto:" + c if "@" in c else c)
+        corpo += f'<p>{t("termaccessibilitycontact")} <a href="{html.escape(href)}">{html.escape(c)}</a>.</p>\n'
+    pagina_avulsa(site, pagina_acessibilidade(), termo_texto(tm.get("termaccessibility", "Accessibility")), corpo)
+
+
+def escrever_contagem_figuras():
+    """build/accessibility-figures.tex: the count of resumo_figuras, for \\accessibilitynote in the PDF (a PDF
+    compiled without the website has no such file and leaves the number out)."""
+    n = contagem_figuras()
+    arq = BUILD / "accessibility-figures.tex"
+    if n:
+        arq.write_text(f"\\def\\az@figdescribed{{{n[0]}}}\\def\\az@figtotal{{{n[1]}}}\n", encoding="utf-8")
+    elif arq.exists():
+        arq.unlink()
+
+
+def pagina_avulsa(site, pagina, titulo, corpo):
+    """A page outside the book (privacy, accessibility), in the layout of the other pages (toolbar, theme, contents,
+    footer). It is left out of search and the indexes."""
+    modelo = next((f for f in ("bib.html", "idx.html") if (site / f).exists()), None) or \
+        sorted(c["f"] for c in json.loads((site / "capitulos.json").read_text(encoding="utf-8")))[0]
+    base = (site / modelo).read_text(encoding="utf-8")
+    h = re.sub(r"<title>.*?</title>", "<title>" + html.escape(titulo) + " ‣ " + html.escape(front_matter()[0]) + "</title>", base, count=1, flags=re.S)
     h, n = re.subn(r'(<div class="ltx_page_content"[^>]*>).*(</div>\s*<footer)', lambda m: m.group(1) + '<article class="ltx_document privacidade">' + corpo + "</article>" + m.group(2), h, count=1, flags=re.S)
     if not n:
-        sys.exit("ERROR: privacy page: the layout of " + modelo + " has no page content to replace")
+        sys.exit("ERROR: page " + pagina + ": the layout of " + modelo + " has no page content to replace")
     h = re.sub(r'(<footer class="ltx_page_footer">)\s*<div class="ltx_align_center">.*?</div>', r"\1", h, count=1, flags=re.S)   # no previous/next
     # in the menu, the page the layout came from becomes a link again
     h = re.sub(r'<li class="ltx_tocentry ([^"]*?) ?ltx_ref_self"><span class="ltx_ref ltx_ref_self">(.*?)</span></li>',
@@ -1850,6 +2567,18 @@ def gerar_capa(site):
         if len(titulos) > 110: titulos = titulos[:107].rsplit(" ", 1)[0] + "…"
         cards.append(f'<a class="parte-card" href="{arq}"><span class="parte-num">{esc(romano)}</span><span class="parte-corpo"><span class="parte-tit">{esc(nome)}</span>'
                      f'<span class="parte-faixa">{esc(faixa)}</span><span class="parte-desc">{esc(titulos)}</span></span></a>')
+    if not partes:   # a book without \part: one card per lecture, as on the page of a part (before, the cover had none)
+        apx = set(re.findall(r'<link rel="appendix" href="([^"#]+)"', h))
+        vistos = set()
+        for c in re.finditer(r'<li class="ltx_tocentry ltx_tocentry_chapter">\s*<a href="(Ch[^"#]*\.html)"[^>]*><span class="ltx_text ltx_ref_title">(?:<span class="ltx_tag ltx_tag_ref">([^<]*)</span>)?(.*?)</span></a>', h, re.S):
+            arq, num, nome = c.group(1), (c.group(2) or "").strip(), txt(c.group(3))
+            if arq in vistos or arq in apx or nome == pref or not (site / arq).is_file() \
+                    or 'class="notacoes"' in (site / arq).read_text(encoding="utf-8"):   # the list of symbols has its own card
+                continue
+            vistos.add(arq)
+            faixa = f"{tm['termlecture']} {num}" if num.isdigit() else ""
+            cards.append(f'<a class="parte-card" href="{arq}"><span class="parte-num">{esc(num or "+")}</span><span class="parte-corpo"><span class="parte-tit">{esc(nome)}</span>'
+                         + (f'<span class="parte-faixa">{esc(faixa)}</span>' if faixa else "") + '</span></a>')
     extras_capa = ""
     apendices = []                               # appendices: cards of their own, after the bibliography
     paginas_apx = "".join(f.read_text(encoding="utf-8")[:4000] for f in sorted(site.glob("Ch*.html"))[:1] + sorted(site.glob("*.html"))[:3])
@@ -1886,6 +2615,7 @@ def gerar_capa(site):
     else:
         texto_lic = "<p>" + nota_lic.strip() + "</p>" if nota_lic.strip() else ""
     priv = " " + T('See the <a href="{page}">privacy policy</a>.', page=cfg["privacy_page"]) if cfg["privacy_page"] else ""
+    priv += f' <a href="{pagina_acessibilidade()}">{esc(termo_texto(termos().get("termaccessibility", "Accessibility")))}</a>.' 
     google = bool(cfg["google_client_id"])
     curva = ""
     lad = ladrilho_svg()
@@ -1908,7 +2638,7 @@ def gerar_capa(site):
 <li>{TT('<b>Tap a reference</b> such as “{ref}” to see the statement in a box, without leaving your place.', ref=tm["termlemma"] + " 13.1")}</li>
 <li>{TT('<b>Select a passage</b> to look up the definition, highlight it or add a note.')}</li>
 <li>{TT('Mark exercises as <b>Done</b> or <b>Question</b>; the <b>book</b> button at the top shows your study and opens a study session.')}</li>
-<li>{TT('Under the <b>gear</b>: font size and typeface, light, sepia or dark theme, and the <b>full help</b>.')}{(" " + T('With the <b>account</b> button, sign in with Google to have your highlights and progress on all your devices.')) if google else ""}</li>
+<li>{TT('Under the <b>gear</b>: text size (up to 200%) and typeface, light, sepia, dark or high-contrast theme, a font for low vision, and the <b>full help</b>.')}{(" " + T('With the <b>account</b> button, sign in with Google to have your highlights and progress on all your devices.')) if google else ""}</li>
 </ul></section>
 <div class="capa-direitos" id="direitos"><h2>{TT('Copyright')}</h2>
 <p>© {ano} {esc(author)}. {creditos}</p>
@@ -2122,7 +2852,7 @@ CSS_LABELS = {"--t-prev": "Previous", "--t-next": "Next", "--t-done": "Done", "-
 # ready-made palettes of \\colorpalette{...} (the same as in azulejo.cls): main color (titles, ~30%) and accent (~10%)
 PALETAS = {"azulejo": ("0B2A5B", "C2410C"), "forest": ("1B4332", "B45309"), "graphite": ("2B2D42", "C1121F"),
            "wine": ("5B1A32", "0F766E"), "petrol": ("0E4D64", "94600B"), "plum": ("3B1F5C", "0E7490"),
-           "ink": ("1C1917", "A16207"), "terracotta": ("7C2D12", "0369A1")}
+           "ink": ("1C1917", "985C06"), "terracotta": ("7C2D12", "0369A1")}
 
 
 def cor_config(nome, padrao):
@@ -2308,7 +3038,9 @@ def escrever_app(site):
     t, _, _, autor = capa_textos()
     az = {k: cfg[k] for k in ("storage_prefix", "id", "short_name", "sidebar_line", "google_client_id", "account", "correction_form", "privacy_page", "copy_latex", "copy_code", "lecture_summary")}
     az.update({"title": t, "author": autor, "language": idioma_doc(), "booktype": "book" if livro() else "lectures",
-               "pdf": cfg["pdf"] if tem_pdf(site) else ""})
+               "pdf": cfg["pdf"] if tem_pdf(site) else "",
+               "accessibility_page": pagina_acessibilidade(),
+               "accessibility_label": termo_texto(termos().get("termaccessibility", "Accessibility"))})
     az["showcase"] = ""   # filled in by vitrine(), once the pages have their final names
     # all interface translations (the reader can change the app language in the settings)
     i18n = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((HTML / "i18n").glob("*.json"))}
@@ -2446,11 +3178,86 @@ def env_names(env):
     return [env] + re.findall(r"\\newenvironment\{(\w+)\}\{\\begin\{" + env + r"\}\}", src)
 
 
+ERRO_TEX = re.compile(r"^! (?!Package \w+ Warning).*(?:\n.*){0,2}", re.M)   # a LaTeX error and the lines after it
+
+
+def copiar_raiz(destino, capitulos):
+    """The book's own files of the root (config.tex, preamble.tex, macros.tex, .bib, .sty...) go along into the figures
+    document. A chapter in the root (cap_x.tex, not in chapters/) was already written there with its figures numbered:
+    copying it again would undo that."""
+    for f in ROOT.glob("*"):
+        if (f.is_file() and f.suffix in (".tex", ".bib", ".sty", ".cls", ".ist") and f.name != "main.tex"
+                and f.with_suffix("").name not in capitulos):
+            shutil.copy(f, destino / f.name)
+
+
+def compilar_avulsas(pre):
+    """\figureenvironments / \figurecommands: each figure in a document of its own (the book's preamble, the settings
+    of its chapter before it, the preview package to cut the page to the figure), several at a time.
+    A figure already in build/figs/figs (from the cache) is not compiled again."""
+    import concurrent.futures
+    faltam = [f for f in FIG_AVULSA if not (FIGS / "figs" / (f + ".pdf")).is_file()]
+    if not faltam:
+        return
+
+    def uma(fig):
+        doc = (pre + "\n\\usepackage[active,tightpage]{preview}\\setlength\\PreviewBorder{2pt}\n"
+               + "\n".join(FIG_SETUP) + "\n\\begin{document}\n" + FIG_AVULSA[fig]
+               + "\n\\begin{preview}\n" + FIG_SRC[fig] + "\n\\end{preview}\n\\end{document}\n")
+        job = "avulsa-" + fig
+        (FIGS / (job + ".tex")).write_text(doc, encoding="utf-8")
+        try:
+            subprocess.run(["pdflatex", "-shell-escape", "-interaction=nonstopmode", job + ".tex"], cwd=FIGS,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
+        except subprocess.TimeoutExpired:
+            pass
+        for ext in (".pdf", ".log"):
+            if (FIGS / (job + ext)).is_file():
+                shutil.copy(FIGS / (job + ext), FIGS / "figs" / (fig + ext))
+
+    print(f"figures of \\figureenvironments / \\figurecommands to compile: {len(faltam)}", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 2)) as ex:
+        list(ex.map(uma, faltam))
+
+
+def verificar_figuras(n, log_doc):
+    """Every figure that has no PDF, or whose log has a LaTeX error, goes to FIG_FALHAS with the first error."""
+    erro_doc = ERRO_TEX.search(log_doc)
+    norm = lambda x: " ".join(x.split())
+    # an externalized figure compiles the whole document again: errors of the text around it are in its log too
+    do_doc = {norm(x) for x in ERRO_TEX.findall(log_doc)}
+    for i in range(1, n + 1):
+        fig = f"fig{i:03d}"
+        pdf, log = FIGS / "figs" / (fig + ".pdf"), FIGS / "figs" / (fig + ".log")
+        texto = log.read_text(errors="replace") if log.is_file() else ""
+        erros = [x for x in ERRO_TEX.findall(texto) if fig in FIG_AVULSA or norm(x) not in do_doc]
+        # the cause, not TikZ's "externalization failed" that follows it
+        e = next((x for x in erros if "externalization failed" not in x), erros[0] if erros else None)
+        if e:
+            FIG_FALHAS.append((fig, FIG_ORIGEM.get(fig, ""), " ".join(e.split())[:300]))
+        elif not pdf.is_file():
+            FIG_FALHAS.append((fig, FIG_ORIGEM.get(fig, ""), "not compiled" + (
+                "; the figures document stopped before it: " + " ".join(erro_doc.group(0).split())[:300] + " (build/figs/figs.log)"
+                if erro_doc else "")))
+
+
+def relatorio_figuras():
+    if not FIG_FALHAS:
+        return
+    print(f"\n{len(FIG_FALHAS)} figure(s) did not compile (the others were kept and are reused next time):", flush=True)
+    for fig, onde, porque in FIG_FALHAS:
+        print(f"  {fig}  {onde}: {porque}", flush=True)
+    print("  (the whole log of each one: build/figs/figs/figNNN.log)\n", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", help="an already compiled PDF, offered for download on the site")
     ap.add_argument("--sem-figs", action="store_true",
                     help="do not recompile the figures (reuse the existing build/figs)")
+    ap.add_argument("--only", metavar="CHAPTER",
+                    help="build the website of one chapter only, to test it quickly (e.g. --only lecture2); "
+                         "numbers of lectures, figures and references are not those of the book")
     args = ap.parse_args()
     # files named in site.json: check them before the long build, not after
     cfg = ler_site()
@@ -2459,7 +3266,18 @@ def main():
         if cfg.get(chave) and not (chave == "icon" and cfg[chave] == "figure") and not arq.is_file() and not (arq.suffix == ".svg" and arq.with_suffix(".pdf").is_file()):  # Images/*.pdf become .svg
             sys.exit(f'error: html/site.json: {chave} "{cfg[chave]}" not found (the path is relative to the book folder)')
 
+    verificar_imagens()
     pre, items = read_main()
+    if args.only:
+        global SO_UM
+        nomes = [it[1] for it in items if it[0] == "file"]
+        alvo = [n for n in nomes if n == args.only or Path(n).name == args.only or Path(n).stem == Path(args.only).stem]
+        if len(alvo) != 1:
+            sys.exit(f"--only {args.only}: " + ("more than one chapter matches: " if alvo else "no chapter with this name. ")
+                     + "Chapters: " + ", ".join(Path(n).name for n in nomes))
+        SO_UM = alvo[0]
+        items = [it for it in items if it[0] != "part" and it[0] != "partintro" and (it[0] != "file" or it[1] == SO_UM)]
+        print(f"--only: the website of {SO_UM}.tex only (a test site, not the book)", flush=True)
     title, sub, author, preface = front_matter()
 
     if not args.sem_figs and BUILD.exists():
@@ -2513,9 +3331,7 @@ def main():
 
     # ---- 2. figures document (real LaTeX, PDF preamble) -------------------------
     # the preamble of main.tex loads config.tex, template/ and preambulo.tex: everything is copied along
-    for f in ROOT.glob("*"):
-        if f.is_file() and f.suffix in (".tex", ".bib", ".sty", ".cls", ".ist") and f.name != "main.tex":
-            shutil.copy(f, FIGS / f.name)
+    copiar_raiz(FIGS, {it[1] for it in items if it[0] == "file"})
     if (ROOT / "Images").is_dir():
         shutil.copytree(ROOT / "Images", FIGS / "Images", dirs_exist_ok=True)
     shutil.copytree(MODELO, FIGS / MODELO.name, dirs_exist_ok=True, ignore=shutil.ignore_patterns("html"))
@@ -2547,11 +3363,14 @@ def main():
                 reused += 1
         print(f"figures from the cache: {reused} of {len(keys)}", flush=True)
         run(["make", "-j2", "-k", "-f", "figs.makefile"], FIGS, check=False)
-        for fig, key in keys.items():
+        compilar_avulsas(pre)
+        verificar_figuras(counter[0], (FIGS / "figs.log").read_text(errors="replace") if (FIGS / "figs.log").exists() else "")
+        ruins = {f for f, _, _ in FIG_FALHAS}
+        for fig, key in keys.items():   # a figure with errors is not kept: it is compiled again next time
             pdf = FIGS / "figs" / (fig + ".pdf")
-            if pdf.is_file() and not (CACHE / (key + ".pdf")).is_file():
+            if pdf.is_file() and fig not in ruins and not (CACHE / (key + ".pdf")).is_file():
                 shutil.copy(pdf, CACHE / (key + ".pdf"))
-        for old in CACHE.glob("*.pdf"):   # keep only the figures of this version
+        for old in CACHE.glob("*.pdf") if not SO_UM else []:   # keep only the figures of this version
             if old.stem not in keys.values():
                 old.unlink()
 
@@ -2560,17 +3379,30 @@ def main():
         run(["pdftocairo", "-svg", str(pdf), str(WEB / "figs" / (pdf.stem + ".svg"))], FIGS)
         n_svg += 1
     print(f"figures converted: {n_svg} of {counter[0]}")
-    missing = [f"fig{i:03d}" for i in range(1, counter[0] + 1)
-               if not (WEB / "figs" / f"fig{i:03d}.svg").exists()]
-    if missing:
-        # a figure that failed to compile must stop the build (and the CI), not leave a gap on the site
-        sys.exit("ERROR: no figure for " + ", ".join(missing) + " (the LaTeX errors of each figure are in build/figs/figs/figNNN.log)")
+    for i in range(1, counter[0] + 1):   # a figure that failed: a visible box on the site, and the build fails at the end
+        fig = f"fig{i:03d}"
+        if not (WEB / "figs" / f"{fig}.svg").exists():
+            if fig not in {f for f, _, _ in FIG_FALHAS}:
+                FIG_FALHAS.append((fig, FIG_ORIGEM.get(fig, ""), "no PDF of the figure"))
+            (WEB / "figs" / f"{fig}.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="60" viewBox="0 0 320 60">'
+                '<rect x="1" y="1" width="318" height="58" fill="none" stroke="#b91c1c" stroke-dasharray="6 4"/>'
+                f'<text x="160" y="35" font-family="sans-serif" font-size="13" fill="#b91c1c" text-anchor="middle">'
+                f'{fig} did not compile ({html.escape(FIG_ORIGEM.get(fig, ""))})</text></svg>', encoding="utf-8")
+    relatorio_figuras()
 
+    img_raiz = (ROOT / "Images").resolve()
+    fora = lambda f: f.is_symlink() and not f.resolve().is_relative_to(img_raiz)   # a link to a file outside Images/
     for pdf in (ROOT / "Images").rglob("*.pdf"):
+        if fora(pdf):
+            continue
         svg = (WEB / pdf.relative_to(ROOT)).with_suffix(".svg")   # Images/ may have folders inside
         svg.parent.mkdir(parents=True, exist_ok=True)
         run(["pdftocairo", "-svg", str(pdf), str(svg)], ROOT)
     for f in (ROOT / "Images").rglob("*"):
+        if fora(f):
+            print(f"warning: {f.relative_to(ROOT)} is a link to a file outside Images/; not copied to the website")
+            continue
         if f.suffix.lower() in (".svg", ".png", ".jpg", ".jpeg"):
             dest = WEB / f.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -2585,6 +3417,12 @@ def main():
     preface_w = (preface.replace(r"\total{totalexamples}", str(n_exem))
                       .replace(r"\total{totalexercises}", str(n_exer)))
     head = (HTML / "preamble.tex").read_text(encoding="utf-8")
+    head = head.replace("\\begin{document}", pacotes_autor() + "\\begin{document}", 1) if "\\begin{document}" in head else head + pacotes_autor()
+    fun = simbolos_funcao()
+    if fun:   # \functions{...} of config.tex: LaTeXML marks "σ(u,v)" as function application, not as an invisible product
+        head += "\n" + "".join(declaracoes_funcao(fun))
+    head += significados_tex([f.read_text(encoding="utf-8") for f in sorted(ROOT.rglob("*.tex"))
+                              if not any(p in f.parts for p in ("template", "build", "site", ".git"))])
     temas_tex, temas_css = temas_web(temas_livro())
     head += temas_tex
     web_doc = (
@@ -2635,6 +3473,7 @@ def main():
     renomear(SITE)
     vitrine(SITE)
     gerar_privacidade(SITE)
+    gerar_acessibilidade(SITE)
     sumario_completo(SITE)
     rotulo_exercicio(SITE)
     titulos_aba(SITE)
@@ -2644,7 +3483,12 @@ def main():
         print(line)
     if not (SITE / "index.html").exists():
         sys.exit("LaTeXML did not produce index.html; see build/web/latexml.log")
+    resumo_figuras()
+    escrever_contagem_figuras()
     print(f"\nDone: {SITE / 'index.html'}")
+    if FIG_FALHAS:
+        relatorio_figuras()
+        sys.exit(f"ERROR: {len(FIG_FALHAS)} figure(s) did not compile (listed above); the site was made anyway, check them")
 
 
 if __name__ == "__main__":

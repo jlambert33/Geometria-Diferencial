@@ -15,6 +15,46 @@ html[data-tema="sepia"] { --cor: #6b3e1d; --acc: #874c18; --muted: #6e5a40; --li
   --caixa: #efe4cc; --caixa2: #f1e8d4; --hover: #ebdfc5; --hover-b: #cdb88f; --atual: #ecdfc3; --nav-t: #3d3123; --nav-t2: #5f4e3a; --vidro: rgba(246,239,223,.92); color-scheme: light; }
 html[data-tema="sepia"] .ltx_graphics, html[data-tema="sepia"] .ltx_figure img { mix-blend-mode: multiply; }
 html[data-fonte="sans"] .ltx_page_content, html[data-fonte="sans"] .ltx_page_main { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+/* accessibility: a font drawn for low vision (Atkinson Hyperlegible: I, l and 1, O and 0 stay apart), wider letter and
+   word spacing (WCAG 1.4.12) and a high-contrast theme (WCAG 1.4.6, 7:1 or more; links always underlined) */
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-Bold.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Legivel"; src: url(fonts/AtkinsonHyperlegible-BoldItalic.woff2) format("woff2"); font-weight: 600 900; font-style: italic; font-display: swap; }
+html[data-fonte="legivel"] .ltx_page_content, html[data-fonte="legivel"] .ltx_page_main { font-family: "Legivel", system-ui, sans-serif; }
+html[data-esp="amplo"] .ltx_page_content p, html[data-esp="amplo"] .ltx_page_content li, html[data-esp="amplo"] .ltx_page_content figcaption { letter-spacing: .06em; word-spacing: .16em; }
+html[data-esp="amplo"] .ltx_page_content .ltx_para + .ltx_para { margin-top: 1.1em; }
+html[data-tema="contraste"] { --p-tit: #000; --p-sec-1: #000; --p-sec-2: #000; --p-sec-3: #000; --p-dest: #0033a0; --p-dest-claro: #e6ecff;
+  --p-dest-hover: #dce4ff; --p-dest-borda: #0033a0; --p-sobre-dest: #fff; --cor: #000; --acc: #0033a0; --muted: #222; --linha: #000; --linha2: #000;
+  --fundo: #fff; --bg: #fff; --texto: #000; --caixa: #fff; --caixa2: #fff; --hover: #dce4ff; --hover-b: #0033a0; --atual: #e6ecff;
+  --nav-t: #000; --nav-t2: #000; --vidro: #fff; color-scheme: light; }
+html[data-tema="contraste"] .ltx_theorem_notation, html[data-tema="contraste"] .ltx_theorem_vocabulary, html[data-tema="contraste"] .ltx_theorem_problem { padding: .6em .8em; border-radius: 6px; }
+html[data-tema="contraste"] .ltx_page_content a { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+html[data-tema="contraste"] .ltx_theorem, html[data-tema="contraste"] .ltx_proof, html[data-tema="contraste"] .parte-card,
+html[data-tema="contraste"] .cfg-pop, html[data-tema="contraste"] .mais-pop { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; }
+html[data-tema="contraste"] .ltx_page_navbar .ltx_tocentry > a, html[data-tema="contraste"] .ltx_page_navbar .ltx_tocentry > span.ltx_ref { color: #000; }
+html[data-tema="contraste"] .seg { background: #fff; border: 1.5px solid #000; }
+html[data-tema="contraste"] .seg button { color: #000; }
+html[data-tema="contraste"] .seg button.on { background: #000 !important; color: #fff !important; box-shadow: none; }
+html[data-tema="contraste"] :focus-visible { outline: 3px solid #000 !important; outline-offset: 2px; }
+/* larger interface (Settings → Interface: Large): menus, panels and contents grow; the text keeps its own size */
+html[data-ui="grande"] { font-size: 127%; }
+@media (max-width: 40rem) { html[data-ui="grande"] { font-size: 120%; } }
+html[data-ui="grande"] .ltx_page_content { font-size: calc(1rem * var(--fs, 1) / 1.13); }
+html[data-ui="grande"] .ltx_page_main { max-width: calc(46rem * var(--fs, 1) / 1.13); }
+html[data-ui="grande"] .cfg-pop .seg button { line-height: 1.15; }
+/* very large text on a phone: thinner box margins, so a line keeps more than three words */
+@media (max-width: 40rem) {
+  html[data-fs-grande] .ltx_page_content .ltx_theorem { padding: .35em .45em; }
+  html[data-fs-grande] .ltx_page_content .ltx_theorem .ltx_title_theorem { font-size: .85em; }
+  html[data-fs-grande] .ltx_page_main { padding: 0 .5rem 3rem; }
+}
+/* Windows high contrast (forced colors): the system picks every color; keep borders and the current item visible */
+@media (forced-colors: active) {
+  .fbtn, .parte-card, .ltx_theorem, .cfg-pop, .mais-pop, .previa, .seg button { border: 1px solid CanvasText !important; }
+  .seg button.on, .ltx_page_navbar .ltx_tocentry.atual > a, .fbtn.ativo { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ltx_graphics { forced-color-adjust: none; background: #fff; }
+}
 html[data-lh="amplo"] .ltx_page_content { line-height: 1.9; }
 html[data-alin="just"] .ltx_page_content .ltx_p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 /* in environments (theorem, proof...) the title and the 1st paragraph share a line: the paragraph becomes "inline" and the environment box does the justifying */
@@ -149,8 +189,9 @@ details.sumario[open] > .ltx_TOC { display: block; position: fixed; left: .5rem;
   line-height: 1.3; color: var(--nav-t); text-decoration: none; font-size: .95rem; }
 .ltx_page_navbar .ltx_tocentry > a:hover { background: var(--hover); color: var(--cor); }
 .ltx_page_navbar .ltx_tag_ref { color: var(--muted); font-weight: 600; margin-right: .15rem; }
-.ltx_page_navbar .ltx_tocentry_part > a, .ltx_page_navbar .ltx_tocentry_part > span.ltx_ref { margin-top: .9rem; font-size: .72rem; font-weight: 700;
-  letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+/* parts: the size of the other entries, number in the accent (small capitals at .72rem were hard to read, with gaps between them) */
+.ltx_page_navbar .ltx_tocentry_part > a, .ltx_page_navbar .ltx_tocentry_part > span.ltx_ref { margin-top: .15rem; font-weight: 600; color: var(--cor); }
+.ltx_page_navbar .ltx_tocentry_part > a .ltx_tag_ref, .ltx_page_navbar .ltx_tocentry_part > span.ltx_ref .ltx_tag_ref { color: var(--acc); }
 .ltx_page_navbar .ltx_tocentry_section > a { font-size: .86rem; color: var(--nav-t2); padding: .35rem .6rem; }
 .ltx_page_navbar span.ltx_ref_self { background: var(--atual); color: var(--cor) !important; font-weight: 700; box-shadow: inset 3px 0 0 var(--acc); }
 
@@ -575,6 +616,7 @@ html[data-tema="escuro"] mark.grifo.g-amarelo { background: rgba(240,228,66,.32)
 .cfg-dois { display: flex; gap: .45rem; margin-top: .45rem; }
 .cfg-dois .cfg-acao { flex: 1; }
 .cfg-priv { display: inline-block; margin-top: .5rem; font-size: .78rem; color: var(--muted) !important; }
+.cfg-links { margin: 0; display: flex; gap: 1rem; flex-wrap: wrap; }
 .cfg-pop { max-height: calc(100vh - 6rem); overflow-y: auto; }
 
 /* settings: top and signed-in user */
@@ -606,11 +648,24 @@ html[data-tema="escuro"] mark.grifo.g-amarelo { background: rgba(240,228,66,.32)
 details.sumario > summary { font-size: 0; gap: 0; padding: 0; justify-content: center; box-sizing: border-box; }
 
 /* account status: badge in the button's corner (symbol + color, readable with color blindness too) */
-.fbtn-conta { position: relative; }
-.fbtn-conta.ok::after, .fbtn-conta.alerta::after { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%;
+.fbtn-conta, .fbtn-mais { position: relative; }
+.fbtn-conta.ok::after, .fbtn-conta.alerta::after, .fbtn-mais.ok::after, .fbtn-mais.alerta::after { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%;
   border: 2px solid var(--bg); color: #fff; font: 800 9px/12px var(--sans); text-align: center; }
-.fbtn-conta.ok::after { content: "✓"; background: #0072B2; }
-.fbtn-conta.alerta::after { content: "!"; background: #D55E00; }
+.fbtn-conta.ok::after, .fbtn-mais.ok::after { content: "✓"; background: #0072B2; }
+.fbtn-conta.alerta::after, .fbtn-mais.alerta::after { content: "!"; background: #D55E00; }
+.fbtn-mais.ok::after, .fbtn-mais.alerta::after { right: 2px; bottom: 4px; }
+/* "⋯" menu: the account item shows the photo or initials, the name and the sync state */
+.mais-pop .mp-av { width: 28px; height: 28px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; margin: -2px 0;
+  box-shadow: 0 0 0 1.5px var(--acc); }
+.mais-pop .mp-av img { width: 100%; height: 100%; object-fit: cover; }
+.mais-pop .mp-av span { font: 700 .75rem var(--sans); color: var(--acc); }
+.mais-pop .mp-txt { display: flex; flex-direction: column; text-align: left; min-width: 0; }
+.mais-pop .mp-txt > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mais-pop .mp-txt small { font-size: .78rem; color: var(--muted); }
+.mais-pop .mp-txt small.mp-ok::before, .mais-pop .mp-txt small.mp-pausa::before { display: inline-block; width: 13px; height: 13px; margin-right: .35em;
+  border-radius: 50%; color: #fff; font: 800 9px/13px var(--sans); text-align: center; vertical-align: .05em; }
+.mais-pop .mp-txt small.mp-ok::before { content: "✓"; background: #0072B2; }
+.mais-pop .mp-txt small.mp-pausa::before { content: "!"; background: #D55E00; }
 html.sincronizando .fbtn-conta { animation: pulsaSinc 1.1s ease-out infinite; }
 @keyframes pulsaSinc { 0% { box-shadow: 0 0 0 0 rgba(0,114,178,.55); } 100% { box-shadow: 0 0 0 8px rgba(0,114,178,0); } }
 .cfg-status { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .4rem; }
@@ -732,15 +787,26 @@ html[data-tema="escuro"] .cfg-acao.perigo { color: #ff8a80; }
 .cfg-pop .cfg-l > span, .pop-lado .cfg-l > span { margin: 0; font-size: .7rem; letter-spacing: .04em; }
 .cfg-pop .seg, .pop-lado .seg { padding: 2px; }
 .cfg-pop .seg button, .pop-lado .seg button { padding: .38rem .2rem; font-size: .8rem; }
+/* the sidebar is narrow: the label goes above its buttons, so four of them (theme) fit without being cut */
+.pop-lado .cfg-l { display: block; margin-bottom: .6rem; }
+.cfg-mais { margin: .2rem 0 .5rem; border-top: 1px solid var(--linha); }
+.cfg-mais > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .4rem; padding: .55rem .1rem; font: 600 .85rem var(--sans); color: var(--cor); }
+.cfg-mais > summary::-webkit-details-marker { display: none; }
+.cfg-mais > summary::after { content: ""; margin-left: auto; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+.cfg-mais[open] > summary::after { transform: rotate(-135deg); }
+.cfg-mais > summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+.cfg-mudou { width: .45rem; height: .45rem; border-radius: 50%; background: var(--acc); }
+.pop-lado .cfg-l > span { margin-bottom: .25rem; }
 .cfg-pop .cfg-reset, .pop-lado .cfg-reset { margin-top: 0; padding: .3rem; }
 .cfg-app { display: block !important; margin-top: .5rem; padding-top: .6rem; }
 .cfg-app > span { display: block !important; margin-bottom: .35rem !important; }
 .cfg-app .app-btn { padding: .45rem; font-size: .82rem; margin-bottom: .35rem; }
 .cfg-topo { margin-bottom: .5rem; }
 /* cover: continue reading as the main button */
-.btn-cont { display: inline-flex; flex-direction: column; align-items: center; padding: .65rem 1.4rem; line-height: 1.25; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.btn-cont { max-width: calc(100vw - 72px); box-sizing: border-box; border-radius: 1.3rem !important; display: inline-flex; flex-direction: column; align-items: center; padding: .65rem 1.1rem; line-height: 1.25; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 .bc-rot { font-size: 1rem; }
-.bc-tit { font-size: .78rem; font-weight: 600; opacity: .75; max-width: 17rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc-tit { font-size: .78rem; font-weight: 600; opacity: .75; max-width: min(17rem, calc(100vw - 8rem)); overflow: hidden; text-align: center;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }   /* up to 2 lines, then "…" */
 .capa-cont { margin: 1rem 0 .2rem; }
 .painel-tit { flex: 1; align-self: center; font-size: 1.05rem; color: var(--cor); }
 .marc-chips { margin-bottom: .4rem; }
@@ -768,7 +834,7 @@ li.tem-filhos.fechado > ol { display: none; }
 .toc-seta:hover { background: var(--hover); color: var(--cor); }
 .toc-seta svg { transition: transform .15s ease; transform: rotate(90deg); }
 li.fechado > .toc-seta svg { transform: rotate(0deg); }
-.ltx_tocentry_part.tem-filhos > .toc-seta { top: .75rem; }
+.ltx_tocentry_part.tem-filhos > .toc-seta { top: .45rem; }
 .ltx_page_navbar .lado-vista li { white-space: normal; overflow: visible; }
 /* computer: highlight editor as a card next to the passage */
 .previa.grifo-pop { position: absolute; right: auto; bottom: auto; margin: 0; max-height: none; border-radius: 14px; box-shadow: 0 12px 36px rgba(0,0,0,.25); border: 1px solid var(--linha2); animation: popIn .14s ease-out; }
@@ -1091,6 +1157,9 @@ h1, h2, h3, h4, .ltx_title { font-family: var(--sans); font-weight: 600; }
 /* captions: label in sans and the main color */
 .ltx_caption .ltx_tag { font-family: var(--sans); font-weight: 600; color: var(--cor); }
 /* lecture title: the rule runs along the whole block (label and title, any number of lines); the number is centered on it */
+.ltx_title_part .ltx_tag_part:has(.cap-num) { display: contents; opacity: 1; font-size: .8em; letter-spacing: 0; text-transform: none; margin: 0; }
+.ltx_title_part .cap-tit { grid-column: 2; padding: 0 0 .1em .55em; border-left: 1.5px solid var(--cor); }
+.ltx_title_part:has(.cap-num) { display: grid; grid-template-columns: auto 1fr; column-gap: 0; align-items: center; }
 .ltx_title_chapter:has(.cap-num) { display: grid; grid-template-columns: auto 1fr; column-gap: 0; align-items: center; }
 .cap-num { grid-row: 1 / span 2; align-self: center; font-size: 2.4em; line-height: .82; color: var(--acc); padding-right: .125em; }
 .cap-rot { grid-column: 2; align-self: end; padding: .1em 0 0 .55em; border-left: 1.5px solid var(--cor); font-size: .42em; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }

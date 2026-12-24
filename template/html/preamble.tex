@@ -5,7 +5,9 @@
 
 \documentclass{book}
 
+\usepackage[T1]{fontenc}   % "<" and ">" in the text (OT1 gives "¡" and "¿")
 \usepackage{amsmath, amssymb, amsthm}
+\usepackage{latexml}   % \lxWithClass, \lxDeclare (math with meaning)
 \usepackage{bm}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -99,6 +101,23 @@
 
 % --- the author's macros (shared with the PDF); after the environments, so aliases can see them ---
 \input{macros}
+% --- math with meaning (see azulejo.cls): a class on the symbol; build.py turns it into MathML "intent" ---
+\makeatletter
+\@ifundefined{abs}{\newcommand{\abs}[1]{\left|#1\right|}}{}
+\let\az@abs\abs\renewcommand{\abs}[1]{\lxWithClass{azi-abs}{\az@abs{#1}}}% keeps the look of your \abs
+\providecommand{\cross}{\lxWithClass{azi-cross}{\times}}
+\providecommand{\dotprod}{\lxWithClass{azi-dot}{\cdot}}
+\providecommand{\boundary}{\lxWithClass{azi-boundary}{\partial}}
+\providecommand{\restrict}[2]{{#1}\lxWithClass{azi-restrict}{|}_{#2}}
+\providecommand{\optional}{\ensuremath{\lxWithClass{azi-optional}{\bigstar}}}
+\newcommand{\mathmeaning}[2]{\lxWithClass{azi-said-\ifcsname azi@mm@\detokenize{#1}\endcsname\csname azi@mm@\detokenize{#1}\endcsname\else 0\fi}{#2}}
+\providecommand{\card}[1]{\lxWithClass{azi-card}{\left|#1\right|}}
+\providecommand{\gen}[1]{\lxWithClass{azi-gen}{\left\langle #1\right\rangle}}
+\providecommand{\inner}[2]{\lxWithClass{azi-inner}{\left\langle #1,#2\right\rangle}}
+\providecommand{\iso}{\lxWithClass{azi-said-iso}{\cong}}
+\providecommand{\dirsum}{\lxWithClass{azi-said-dirsum}{\oplus}}
+\providecommand{\quot}[2]{{#1}\lxWithClass{azi-said-quot}{/}{#2}}
+\makeatother
 
 \providecommand{\qedhere}{}
 
@@ -106,6 +125,9 @@
 \newcommand{\geogebra}[2]{\par\noindent\textbf{GeoGebra:} \href{#1}{#2}\par}
 \newcommand{\video}[2]{\par\noindent\textbf{\termvideo:} \href{#1}{#2}\par}
 \newcommand{\link}[2]{\par\noindent\textbf{@link:} \href{#1}{#2}\par}% marker: build.py makes a card
+\providecommand{\functions}[1]{}% read from config.tex by build.py (symbols read as functions)
+\providecommand{\figureenvironments}[1]{}\providecommand{\figurecommands}[1]{}% read from config.tex by build.py (figures)
+\newcommand{\alttext}[1]{\par\noindent\textbf{@alttext:} #1\par}% marker: build.py moves it to the figure as its description
 \newcommand{\colab}[2]{\par\noindent\textbf{@colab:} \href{#1}{#2}\par}% marker: build.py makes the Colab card
 \newcommand{\colabrepo}[1]{}\newcommand{\colabbranch}[1]{}% read from config.tex by build.py
 \newcommand{\nosummary}{\par\noindent\textbf{@nosummary}\par}% marker: no lecture summary on this page

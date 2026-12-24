@@ -63,7 +63,7 @@
      Each device has its own (theme, text size, font...). Sync stores those of every device in Drive,
      but does not apply one device's settings on another. Only a "blank" device (no setting changed)
      recovers those of the last device of the same kind (e.g. Android phone), as after clearing the browser. */
-  var CFG_K = ["tema", "fonte", "lh", "alin", "fig", "form", "fs"], RX_AP = /^[a-z0-9]{8,16}$/;
+  var CFG_K = ["tema", "fonte", "lh", "esp", "ui", "alin", "fig", "form", "fs"], RX_AP = /^[a-z0-9]{8,16}$/;
   function aparelhoId() { var id = LS.get("gd-aparelho"); if (!RX_AP.test(id || "")) { id = Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, "x"); while (id.length < 8) id += "0"; LS.set("gd-aparelho", id); } return id; }
   function aparelhoTipo() {
     var u = navigator.userAgent;
@@ -359,6 +359,17 @@
   var TIPOS = [["symbol", "α"], ["definitionT", T("Definitions")], ["theoremeT", T("Theorems")], ["propT", T("Propositions")], ["lemaT", T("Lemmas")], ["corollaryT", T("Corollaries")], ["exampleT", T("Examples")], ["exerciseT", T("Exercises")], ["obs", T("Remarks")]];
 
   var titulo = "";
+  /* "Aula 2 · Parametrização…": label, number and title of the page (the h1 has them in separate spans, with no space) */
+  function tituloPagina() {
+    var h = document.querySelector("h1.ltx_title"), q = function (s) { var e = h && h.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
+    if (h && q(".cap-tit")) return ((q(".cap-rot") + " " + q(".cap-num")).trim() ? (q(".cap-rot") + " " + q(".cap-num")).trim() + " · " : "") + q(".cap-tit");
+    return ((h || {}).textContent || document.title).replace(/\s+/g, " ").trim();
+  }
+  /* a title saved by an older version: "2AulaParametrização…" -> "Aula 2 · Parametrização…" */
+  function tituloSalvo(t) {
+    var m = String(t || "").match(/^([0-9IVXLC]+)(\p{Lu}\p{Ll}+)(\p{Lu}.*)$/u);
+    return m ? m[2] + " " + m[1] + " · " + m[3] : String(t || "");
+  }
 
   /* sidebar state (computer) in this tab: view, search, filters and scroll survive page changes */
   function SSget(k) { try { return sessionStorage.getItem(K(k)); } catch (e) { return null; } }
@@ -531,7 +542,7 @@
       setTimeout(function () { toast(T("That page is not saved on this device. Connect to the internet, or choose “Download everything to read offline” in Settings.")); }, 400);
     }
     var tmFig; addEventListener("resize", function () { clearTimeout(tmFig); tmFig = setTimeout(escalaFig, 200); });
-    titulo = ((document.querySelector("h1.ltx_title") || {}).textContent || document.title).replace(/\s+/g, " ").trim();
+    titulo = tituloPagina();
     /* accessibility: "Skip to content" and names for the navigation regions */
     if (document.getElementById("conteudo") && !document.querySelector(".pular")) {
       var pular = el("a", "pular", esc(T("Skip to content"))); pular.href = "#conteudo";
@@ -685,9 +696,11 @@
       });
 
       /* ---- reading settings: each one becomes a data-* attribute on <html> ---- */
-      var CFG = [["tema", T("Theme"), [["claro", T("Light")], ["sepia", T("Sepia")], ["escuro", T("Dark")]]],
-                 ["fonte", T("Font"), [["serif", T("Original")], ["sans", T("Sans serif")]]],
+      var CFG = [["tema", T("Theme"), [["claro", T("Light")], ["sepia", T("Sepia")], ["escuro", T("Dark")], ["contraste", T("Contrast")]]],
+                 ["fonte", T("Font"), [["serif", T("Original")], ["sans", T("Sans serif")], ["legivel", T("Legible")]]],
                  ["lh", T("Lines"), [["normal", T("Normal")], ["amplo", T("Wide")]]],
+                 ["esp", T("Spacing"), [["normal", T("Normal")], ["amplo", T("Wide")]]],
+                 ["ui", T("Interface"), [["normal", T("Normal")], ["grande", T("Large")]]],
                  ["alin", T("Align"), [["esq", T("Left")], ["just", T("Justified")]]],
                  ["form", T("Formulas"), [["encaixa", T("Fit")], ["natural", T("Actual size")]]]];
       /* interface language (synced with the reader's other devices, like the study data). With no choice stored it follows
@@ -702,8 +715,9 @@
       }
       function setFig(v) { v = Math.max(0.7, Math.min(1.5, Math.round(v * 10) / 10)); LS.set("gd-fig", String(v)); escalaFig(); }
       function setCfg(k, v) { LS.set("gd-" + k, v); root.setAttribute("data-" + k, v); if (k === "fig") escalaFig(); if (k === "form") dispatchEvent(new Event("gd-formulas")); }
-      function fs() { var v = parseFloat(LS.get("gd-fs")); return isFinite(v) ? v : 1; }
-      function setFs(v) { v = Math.max(0.82, Math.min(1.5, Math.round(v * 100) / 100)); root.style.setProperty("--fs", v); LS.set("gd-fs", v); }
+      function fs() { var v = parseFloat(LS.get("gd-fs")); return isFinite(v) ? Math.round(v * 10) / 10 : 1; }   /* steps of 10%: an old 1.02 reads as 100% */
+      function setFs(v) { v = Math.max(0.8, Math.min(2, Math.round(v * 10) / 10));   /* 80% to 200% (WCAG 1.4.4), always on the 10% grid */
+        root.style.setProperty("--fs", v); root.toggleAttribute("data-fs-grande", v >= 1.6); LS.set("gd-fs", v); dispatchEvent(new Event("gd-formulas")); }
       /* ---- help ---- */
       function ico(path) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>"; }
       var IC = { marc: ico('<path d="M6 3h12v18l-6-4-6 4z"/>'), busca: ico('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
@@ -724,7 +738,7 @@
           '<li><span class="aj-b">' + IC.marc + '</span> ' + T("your <b>bookmarks</b>, <b>highlights</b> and <b>notes</b>.") + '</li>' +
           '<li><span class="aj-b">' + IC.busca + '</span> ' + T("<b>search</b> in definitions, results, index and text; with the field empty, browse by type (all definitions, theorems…).") + '</li>' +
           '<li><span class="aj-b">' + IC.livro + '</span> ' + (LIVRO ? T("your <b>study</b>: where you stopped, <b>progress</b> per chapter, <b>pending</b> exercises and those marked as <b>question</b>; and <b>focus mode</b> (full screen, screen kept on, toolbar that hides as you scroll). While it is on, a round button sits at the edge (on a computer, in the corner): tap it to leave. No timer: focus mode ends when you leave it or after 15 idle minutes, and then shows how long it lasted.") : T("your <b>study</b>: where you stopped, <b>progress</b> per lecture, <b>pending</b> exercises and those marked as <b>question</b>; and <b>focus mode</b> (full screen, screen kept on, toolbar that hides as you scroll). While it is on, a round button sits at the edge (on a computer, in the corner): tap it to leave. No timer: focus mode ends when you leave it or after 15 idle minutes, and then shows how long it lasted.")) + '</li>' +
-          '<li><span class="aj-b">' + IC.eng + '</span> ' + T("text size and font, theme (light, sepia, dark), line spacing, alignment, figure size (100%: as in the PDF), whether wide formulas shrink to fit the screen and the language; and this help.") + " " + T("Pinch a figure to enlarge only it; a tap brings it back.") + '</li>' +
+          '<li><span class="aj-b">' + IC.eng + '</span> ' + T("text size (up to 200%) and font (including a font for low vision), theme (light, sepia, dark, high contrast), line and letter spacing, alignment, figure size (100%: as in the PDF), whether wide formulas shrink to fit the screen and the language; and this help.") + " " + T("Pinch a figure to enlarge only it; a tap brings it back.") + '</li>' +
           (!CONTA ? "" : '<li><span class="aj-b">' + IC.user + '</span> ' + (CLIENTE ? T("your account: sign in with Google to sync your data across devices. Once signed in, your photo or initials appear.") :
             T("your data: export and import a file to take highlights, notes and progress to another device.")) + '</li>') +
           '<li><span class="aj-b">' + IC.foco + '</span> ' + T("on a computer, hides the side panel so you can focus on reading.") + '</li></ul>' +
@@ -771,6 +785,7 @@
         return d.toDateString() === new Date().toDateString() ? h : ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + " " + h;
       }
       function iniciais(n) { var w = String(n || "").trim().split(/\s+/); return ((w[0] || "?").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(); }
+      window.__pintaSinc = function () { pintaSinc(); };
       function pintaSinc() {
         var u = sincLigada() ? J(LS.get("gd-sinc-user"), null) : null;
         bConta.classList.toggle("alerta", sincLigada() && !tok());
@@ -781,9 +796,18 @@
         var est = !sincLigada() ? T("not connected") : tok() ? T("sync on") : T("sync paused, tap to reconnect");
         bConta.setAttribute("aria-label", u ? T("Account: {nome}. {estado}", { nome: u.displayName || u.emailAddress, estado: est }) : T("Your account: {estado}", { estado: est }));
         bConta.title = est.charAt(0).toUpperCase() + est.slice(1);
+        /* phone: the account lives in the "⋯" menu, so the button carries the same badge and the item shows who is signed in */
+        bMais.classList.toggle("alerta", sincLigada() && !tok());
+        bMais.classList.toggle("ok", sincLigada() && !!tok());
+        var it = document.querySelector('.mais-pop [data-m="conta"]');
+        if (it) it.innerHTML = (u ? '<span class="mp-av">' + bConta.innerHTML + '</span>' : ICO_USER) +
+          '<span class="mp-txt"><span>' + esc(u ? (u.displayName || u.emailAddress) : T("Account and sync")) + '</span>' +
+          (CLIENTE ? '<small class="' + (!sincLigada() ? "" : tok() ? "mp-ok" : "mp-pausa") + '">' + esc(est.charAt(0).toUpperCase() + est.slice(1)) + '</small>' : "") + '</span>';
       }
       /* the privacy policy: in Settings always, and also in the account panel */
       function linkPriv() { return cfgSite("privacy_page", "privacy.html") ? '<a class="cfg-priv" href="' + esc(cfgSite("privacy_page", "")) + '">' + T("Privacy") + '</a>' : ""; }
+      /* the accessibility note of the book, in Settings next to the privacy policy */
+      function linkAcess() { return cfgSite("accessibility_page", "") ? '<a class="cfg-priv" href="' + esc(cfgSite("accessibility_page", "")) + '">' + esc(cfgSite("accessibility_label", "")) + '</a>' : ""; }
       function secaoDados() {
         var on = sincLigada(), t = tok(), ult = parseInt(LS.get("gd-sinc-ult"), 10), h = '<div class="cfg-dados">';
         if (!CLIENTE) h += '<p class="cfg-txt">' + T("Highlights, notes, bookmarks and progress stay on this device only. Use Export and Import to take them to another device.") + '</p>';
@@ -911,20 +935,30 @@
         }, function () { pintaSinc(); });
       }
 
+      var MAIS = ["lh", "esp", "ui", "alin", "form"];
+      function linhaCfg(k) {
+        var c = CFG.filter(function (x) { return x[0] === k; })[0];
+        return '<div class="cfg-l"><span>' + c[1] + '</span><div class="seg">' + c[2].map(function (o) {
+          return '<button type="button" data-k="' + c[0] + '" data-v="' + o[0] + '" class="' + (cfg(c[0]) === o[0] ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+      }
       popup(bCfg, "cfg-pop", function montaCfg(p) {
         p.innerHTML = '<div class="cfg-topo"><b>' + T("Settings") + '</b><button type="button" class="cfg-ajuda" data-ajuda="1">' + T("? Help") + '</button></div>' +
           '<div class="cfg-l"><span>' + T("Text") + '</span><div class="seg"><button type="button" data-d="-1" aria-label="' + T("Smaller") + '">A−</button>' +
           '<button type="button" class="aa-v" data-d="0" title="' + T("Back to 100%") + '">' + Math.round(fs() * 100) + '%</button><button type="button" data-d="1" aria-label="' + T("Larger") + '">A+</button></div></div>' +
-          '<div class="cfg-l"><span>' + T("Figures") + '</span><div class="seg"><button type="button" data-fd="-1" aria-label="' + T("Smaller figures") + '">−</button>' +
-          '<button type="button" class="aa-v" data-fd="0" title="' + T("Back to 100% (as in the PDF)") + '">' + Math.round(figK() * 100) + '%</button><button type="button" data-fd="1" aria-label="' + T("Larger figures") + '">+</button></div></div>' +
-          CFG.map(function (c) {
-            return '<div class="cfg-l"><span>' + c[1] + '</span><div class="seg">' + c[2].map(function (o) {
-              return '<button type="button" data-k="' + c[0] + '" data-v="' + o[0] + '" class="' + (cfg(c[0]) === o[0] ? "on" : "") + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
-          }).join("") +
+          linhaCfg("tema") + linhaCfg("fonte") +
           (IDIOMAS.length > 1 ? '<div class="cfg-l"><span>' + T("Language") + '</span><div class="seg">' + IDIOMAS.map(function (o) {
             return '<button type="button" data-idioma="' + esc(o[0]) + '" title="' + esc(o[1]) + '" aria-label="' + esc(o[1]) + '" lang="' + esc(o[0]) + '" class="' + (idiomaUI() === o[0] ? "on" : "") + '">' + esc(o[0].toUpperCase()) + "</button>"; }).join("") + "</div></div>" : "") +
+          /* the options used less often stay in "More options", closed by default (open again if the reader left it open);
+             a dot on its title says that one of them is not at its default */
+          '<details class="cfg-mais"' + (LS.get("gd-cfg-mais") === "1" ? " open" : "") + '><summary>' + T("More options") +
+          (figK() !== 1 || MAIS.some(function (k) { return cfg(k) !== padrao(CFG.filter(function (x) { return x[0] === k; })[0]); }) ? ' <span class="cfg-mudou" title="' + T("Some of these are changed") + '"></span>' : "") + '</summary>' +
+          '<div class="cfg-l"><span>' + T("Figures") + '</span><div class="seg"><button type="button" data-fd="-1" aria-label="' + T("Smaller figures") + '">−</button>' +
+          '<button type="button" class="aa-v" data-fd="0" title="' + T("Back to 100% (as in the PDF)") + '">' + Math.round(figK() * 100) + '%</button><button type="button" data-fd="1" aria-label="' + T("Larger figures") + '">+</button></div></div>' +
+          MAIS.map(linhaCfg).join("") + '</details>' +
           '<button type="button" class="cfg-reset">' + T("Restore defaults") + '</button>' + secaoApp() +
-          (CONTA ? "" : '<div class="cfg-l cfg-app"><span>' + T("Your study data") + '</span>' + secaoDados() + '</div>') + linkPriv();
+          (CONTA ? "" : '<div class="cfg-l cfg-app"><span>' + T("Your study data") + '</span>' + secaoDados() + '</div>') +
+          '<p class="cfg-links">' + linkPriv() + linkAcess() + '</p>';
+        var dm = p.querySelector(".cfg-mais"); if (dm) dm.addEventListener("toggle", function () { LS.set("gd-cfg-mais", dm.open ? "1" : ""); });
         p.onclick = function (e) {
           e.stopPropagation();
           var b = e.target.closest("button"); if (!b) return;
@@ -935,7 +969,7 @@
             if (vi !== idiomaUI()) { LS.set("gd-idioma", vi === codIdioma(cfgSite("language", "en")) ? "" : vi); location.reload(); }
             return;
           }
-          if (b.hasAttribute("data-d")) { var d = parseInt(b.getAttribute("data-d"), 10); setFs(d ? fs() + 0.06 * d : 1); }
+          if (b.hasAttribute("data-d")) { var d = parseInt(b.getAttribute("data-d"), 10); setFs(d ? fs() + 0.1 * d : 1); }
           else if (b.hasAttribute("data-fd")) { var fd = parseInt(b.getAttribute("data-fd"), 10); setFig(fd ? figK() + 0.1 * fd : 1); }
           else if (b.hasAttribute("data-k")) setCfg(b.getAttribute("data-k"), b.getAttribute("data-v"));
           else if (b.classList.contains("cfg-reset")) { setFs(1); setFig(1); CFG.forEach(function (c) { setCfg(c[0], padrao(c)); }); }
@@ -1055,6 +1089,8 @@
       };
       window.__lado.previa = function (d, antes) {
         var k = root.getAttribute("data-lado");
+        /* a link to this same page ("#id") is saved with the page's name: on another page it would find nothing */
+        if (d && typeof d.href === "string" && d.href.charAt(0) === "#") d = { href: arquivo + d.href, rot: d.rot };
         salvaEst({ previa: d, antes: antes || (k && k !== "previa" ? k : estLado().antes || "") });
         mostraLado("previa", [d]);
       };
@@ -1085,6 +1121,7 @@
           if (b.getAttribute("data-m") === "share") compartilha(); else bConta.click();
         });
         new MutationObserver(function () { bMais.setAttribute("aria-expanded", String(!pm.hidden)); }).observe(pm, { attributes: true, attributeFilter: ["hidden"] });
+        if (window.__pintaSinc) window.__pintaSinc();
       }
       /* phone: the button whose popover is open is highlighted */
       function pintaAbertos() {
@@ -1939,7 +1976,8 @@
       var Q = function (sel) { return raiz ? raiz.querySelectorAll(sel) : document.querySelectorAll(sel.split(", ").map(function (x) { return ".ltx_page_content " + x; }).join(", ")); };
       /* Settings → Formulas: fit (down to 64%), shrink a little (down to 85%) or actual size.
          Tapping a shrunk formula shows it at actual size (scrolling sideways); tapping again goes back. */
-      var encaixa = LS.get("gd-form") !== "natural", MIN = 64;   /* an old "shrink a little" counts as fit */
+      var encaixa = LS.get("gd-form") !== "natural" && !root.hasAttribute("data-fs-grande"), MIN = 64;   /* an old "shrink a little" counts as fit;
+         with text at 160% or more the reader wants formulas big: they scroll sideways instead of shrinking */
       Q("table.ltx_eqn_table").forEach(function (t) {
         t.style.fontSize = ""; t.classList.remove("rola", "aperta", "reduzida");
         var w = t.clientWidth, sw = t.scrollWidth;
@@ -2348,8 +2386,8 @@
       if (b1) {
         var bc = el("a", "btn btn-cont", '<span class="bc-rot">' + T("Continue reading") + '</span><span class="bc-tit"></span>');
         bc.href = mapa._ultimo + (ult.id ? "#" + ult.id : "");
-        var tt = String(ult.t || ""), mA = tt.match(/^Aula (\d+)\s+(.*)$/);
-        bc.querySelector(".bc-tit").textContent = (mA ? "Aula " + mA[1] + " · " + Math.round(ult.p * 100) + "% · " + mA[2] : tt + " · " + Math.round(ult.p * 100) + "%");
+        var tt = tituloSalvo(ult.t), pct = Math.round(ult.p * 100) + "%", iA = tt.indexOf(" · ");
+        bc.querySelector(".bc-tit").textContent = (iA > 0 ? tt.slice(0, iA) + " · " + pct + " · " + tt.slice(iA + 3) : tt + " · " + pct);
         /* right below the title, so it shows without scrolling */
         var sub = document.querySelector(".capa-sub"), cx2 = el("div", "capa-acoes capa-cont"); cx2.appendChild(bc);
         if (sub) sub.parentNode.insertBefore(cx2, sub.nextSibling); else acoes.insertBefore(bc, acoes.firstChild);
@@ -2357,7 +2395,7 @@
       } else if (alvo) {
         var c = el("a", "continuar", '<span class="continuar-rot">' + T("Continue reading") + '</span><span class="continuar-tit"></span><span class="continuar-pct"></span>');
         c.href = mapa._ultimo + (ult.id ? "#" + ult.id : "");
-        c.querySelector(".continuar-tit").textContent = String(ult.t || "");
+        c.querySelector(".continuar-tit").textContent = tituloSalvo(ult.t);
         c.querySelector(".continuar-pct").textContent = (LIVRO ? T("{p}% of the chapter", { p: Math.round(ult.p * 100) }) : T("{p}% of the lecture", { p: Math.round(ult.p * 100) }));
         if (slot) slot.appendChild(c); else alvo.parentNode.insertBefore(c, alvo);
       }

@@ -71,7 +71,7 @@
 \az@pal{wine}{5B1A32}{0F766E}     % wine + teal
 \az@pal{petrol}{0E4D64}{94600B}   % petrol blue + ochre
 \az@pal{plum}{3B1F5C}{0E7490}     % plum + cyan
-\az@pal{ink}{1C1917}{A16207}      % near black + gold
+\az@pal{ink}{1C1917}{985C06}      % near black + gold
 \az@pal{terracotta}{7C2D12}{0369A1} % terracotta + petrol blue
 \newcommand{\colorpalette}[1]{%
 	\@ifundefined{az@pal@#1}{\ClassError{azulejo}{Unknown palette `#1'}{Available: azulejo, forest, graphite, wine, petrol, plum, ink, terracotta.}}%
@@ -881,6 +881,36 @@
 % \nosummary: no "Lecture summary" at the end of this lecture on the website (nothing in the PDF)
 \newcommand{\nosummary}{}
 
+% \functions{\sigma, \gamma, f}: on the website, these symbols followed by parentheses are read as functions
+% ("sigma of u, v"), not as products ("sigma times u, v"), by screen readers. Nothing changes in the PDF.
+\newcommand{\functions}[1]{}
+% \figureenvironments{signtbl, venn} and \figurecommands{\realline}: your environments and commands that draw a figure.
+% The PDF is not changed; on the website each one becomes an image, compiled on its own (as a tikzpicture is)
+\newcommand{\figureenvironments}[1]{}
+\newcommand{\figurecommands}[1]{}
+% Math with meaning: same look in the PDF; on the website screen readers say what the symbol means
+% ("cross product", "boundary of R", "sigma restricted to U") instead of "times", "partial derivative"...
+% Defined at \begin{document}, so a macro of yours with the same name wins.
+\AtBeginDocument{%
+  \providecommand{\abs}[1]{\left|#1\right|}%
+  \providecommand{\cross}{\times}%
+  \providecommand{\dotprod}{\cdot}%
+  \providecommand{\boundary}{\partial}%
+  \providecommand{\restrict}[2]{#1|_{#2}}%
+  \providecommand{\optional}{\ensuremath{\bigstar}}%
+  \providecommand{\card}[1]{\left|#1\right|}%
+  \providecommand{\gen}[1]{\left\langle #1\right\rangle}%
+  \providecommand{\inner}[2]{\left\langle #1,#2\right\rangle}%
+  \providecommand{\iso}{\cong}%
+  \providecommand{\dirsum}{\oplus}%
+  \providecommand{\quot}[2]{#1/#2}%
+}
+% \mathmeaning{words}{symbol}: your own symbol read as these words by screen readers; nothing changes in the PDF.
+%   \newcommand{\acts}{\mathmeaning{acts on}{\curvearrowright}}
+\newcommand{\mathmeaning}[2]{#2}
+% \alttext{description}: what a figure shows, for readers who cannot see it (read by screen readers on the website;
+% nothing in the PDF). Put it next to the \includegraphics or tikzpicture.
+\newcommand{\alttext}[1]{}
 % \link, \video, \geogebra, \colab: a box with the QR code of the address and, beside it, the title
 % (the title wraps beside the QR code, never under it)
 \newcommand{\az@caixalink}[3]{% address, icon, title: a rounded box without border, as on the website
@@ -990,6 +1020,20 @@
 \newcommand{\booksubtitle}{}
 \newcommand{\bookauthor}{}
 \newcommand{\bookversion}{date} % line under the author: date ("Version: <today>") | none | any text, e.g. 2nd edition, 2026
+% Accessibility note (\accessibilitynote, on the page after the cover; the website has the long version)
+\def\az@acontact{}\def\az@atested{}\def\az@siteurl{}
+\newcommand{\accessibilitycontact}[1]{\def\az@acontact{#1}} % e-mail or web address; empty: no sentence
+\newcommand{\accessibilitytested}[1]{\def\az@atested{#1}}   % who tested and how; empty: "not yet tested"
+\newcommand{\websiteurl}[1]{\def\az@siteurl{#1}}            % address of the website, for the link
+\newcommand{\az@alink}[1]{\in@{@}{#1}\ifin@\in@{://}{#1}\ifin@\url{#1}\else\href{mailto:#1}{\nolinkurl{#1}}\fi\else\url{#1}\fi}
+\newcommand{\accessibilitynote}{%
+  \IfFileExists{build/accessibility-figures.tex}{\makeatletter\input{build/accessibility-figures.tex}\makeatother}{}% written by the website build
+  \par\noindent{\small\textbf{\termaccessibility.} \termaccessibilityweb{} \termaccessibilitymath{}
+  \ifdefined\az@figdescribed \az@figdescribed{} \termaccessibilityof{} \az@figtotal{} \termaccessibilityfigures. \fi
+  \termaccessibilitypdf{}
+  \ifx\az@atested\@empty\termaccessibilityuntested\else\termaccessibilitytested: \az@atested.\fi
+  \ifx\az@acontact\@empty\else{} \termaccessibilitycontact{} \az@alink{\az@acontact}.\fi
+  \ifx\az@siteurl\@empty\else{} \termaccessibilitymore{} \url{\az@siteurl/\urlaccessibility.html}.\fi\par}}
 \newcommand{\coverlogo}{}
 \newcommand{\coverlogosize}{1.3cm} % height of the logo (footer cover); width on the classic cover: 19/13 of this
 \input{template/figures/figures}
