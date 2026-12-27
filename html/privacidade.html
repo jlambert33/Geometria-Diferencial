@@ -23,25 +23,40 @@
 <p>Este site é uma versão para leitura na web das notas de aula de Geometria Diferencial. Não tem anúncios, não usa cookies de rastreamento, não faz estatísticas de acesso e não tem servidor próprio que receba dados dos leitores.</p>
 
 <h2>O que fica salvo no seu aparelho</h2>
-<p>Para facilitar o estudo, o site guarda no armazenamento local do seu navegador (<code>localStorage</code>): a posição de leitura, marcadores, grifos e notas, exercícios marcados como feitos ou com dúvida, dicas já abertas, a sessão de estudo em andamento e as preferências de leitura (tema, tamanho e tipo de letra, entrelinhas, alinhamento). Esses dados ficam apenas no seu navegador. Ninguém mais tem acesso a eles, e você pode apagá-los limpando os dados do site nas configurações do navegador.</p>
+<p>Para facilitar o estudo, o site guarda no armazenamento local do seu navegador (<code>localStorage</code>): a posição de leitura, marcadores, grifos e notas, exercícios marcados como feitos ou com dúvida, dicas já abertas, a sessão de estudo em andamento e as preferências de leitura (tema, tamanho e tipo de letra, entrelinhas, alinhamento). O site também guarda as páginas já abertas, para leitura sem internet. Sem a sincronização descrita abaixo, esses dados ficam apenas no seu navegador, e o autor não tem acesso a eles. Para apagar tudo, limpe os dados do site nas configurações do navegador.</p>
 
 <h2>Sincronização opcional com o Google Drive</h2>
 <p>Se você tocar em <b>Entrar com Google</b> (no botão de conta, o ícone de pessoa no topo da página), o site pede permissão de acesso apenas à <b>pasta de dados do aplicativo</b> no seu próprio Google Drive (escopo <code>drive.appdata</code>). Essa é uma pasta oculta, separada dos seus arquivos: o site não vê, não lê e não altera nenhum outro arquivo do seu Drive.</p>
-<p>Nessa pasta o site grava um único arquivo, <code>apostila-gd.json</code>, com os mesmos dados de estudo listados acima (marcadores, grifos, notas, exercícios, dicas e posição de leitura), para que eles apareçam nos seus outros aparelhos. As preferências de leitura não são sincronizadas.</p>
-<p>Para mostrar qual conta está conectada, o site também lê do Google o nome, o e-mail e a foto do perfil. Essas informações ficam só no seu navegador e são apagadas ao desconectar.</p>
-<p>A comunicação acontece diretamente entre o seu navegador e o Google. O autor das notas de aula <b>não recebe e não tem acesso</b> a esses dados, nem ao seu nome ou e-mail. O uso das informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado.</p>
+<p>Nessa pasta o site grava um único arquivo, <code>apostila-gd.json</code>, com os mesmos dados de estudo listados acima (marcadores, grifos, notas, exercícios, dicas e posição de leitura), para que eles apareçam nos seus outros aparelhos. O arquivo leva também o idioma e as preferências de leitura de cada aparelho, com o tipo do aparelho (por exemplo, “Android celular”) e um código aleatório que serve só para distinguir um aparelho do outro.</p>
+<p>Para mostrar qual conta está conectada, o site também lê do Google o nome, o e-mail e a foto do perfil. Essas informações ficam só no seu navegador e são apagadas ao desconectar. Fica guardado apenas um código da conta, para o site avisar se outra conta entrar no mesmo aparelho; ele é apagado se você escolher apagar os dados do aparelho. Se você alternar entre contas no mesmo aparelho, os dados de estudo da conta anterior continuam guardados nele até você limpar os dados do site no navegador.</p>
+<p>Para isso, o navegador carrega um programa do Google quando você usa o botão de conta, e o Google recebe o seu endereço IP. A comunicação acontece diretamente entre o seu navegador e o Google. O autor das notas de aula <b>não recebe e não tem acesso</b> a esses dados, nem ao seu nome ou e-mail. O uso das informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado.</p>
 
 <h2>Como desconectar e apagar</h2>
-<p>No botão de conta, toque em <b>Desconectar</b> para revogar a permissão neste aparelho. Você também pode remover o acesso em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Ao desconectar, você pode escolher apagar também os dados deste aparelho. Para apagar o arquivo guardado no Drive, primeiro desconecte em <b>todos</b> os seus aparelhos (senão um deles envia tudo de novo) e então abra o Google Drive no computador, vá em Configurações → Gerenciar apps, encontre “Apostila de Geometria Diferencial” e escolha “Excluir dados ocultos do app”.</p>
+<p>No botão de conta, toque em <b>Desconectar</b> para parar a sincronização neste aparelho. O site também pede ao Google que retire a permissão, mas isso só funciona com a sessão ainda válida e com internet. Para ter certeza, confira em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Sem a permissão, seus outros aparelhos pedem para conectar de novo. Ao desconectar, você pode escolher apagar também os dados de estudo deste aparelho. Para apagar o arquivo guardado no Drive, primeiro desconecte em <b>todos</b> os seus aparelhos (senão um deles envia tudo de novo) e então abra o Google Drive no computador, vá em Configurações → Gerenciar apps, encontre “Apostila de Geometria Diferencial” e escolha “Excluir dados ocultos do app”.</p>
 
 <h2>Exportar e importar</h2>
 <p>Também é possível salvar seus dados de estudo num arquivo (<b>Exportar</b>) e carregá-lo em outro aparelho (<b>Importar</b>), sem usar conta nenhuma. O arquivo fica onde você o guardar.</p>
 
 <h2>Sugestões de correção</h2>
-<p>Ao selecionar um trecho e tocar em <b>Corrigir</b>, você pode enviar uma sugestão ao autor. O envio vai para um Formulário Google do autor e leva apenas o que aparece na caixa: o trecho selecionado, o lugar na apostila, o texto que você escreveu e, se quiser, seu nome ou e-mail. Nada é enviado sem você tocar em <b>Enviar</b>.</p>
+<p>Ao reportar um erro ou sugerir uma correção, o que você escreve vai para um Formulário Google do autor. São enviados o trecho selecionado, o lugar nas notas de aula (com o endereço da página), o seu texto e, <b>se você quiser informar</b>, seu nome ou e-mail. Nada é enviado sem você tocar em <b>Enviar</b>. Sem internet, a sugestão fica no seu navegador e é enviada quando a conexão voltar.</p>
+<ul>
+<li><b>Para que serve:</b> corrigir as notas de aula. O nome ou e-mail é usado só para responder a você.</li>
+<li><b>Quem recebe:</b> o autor. O Google guarda as respostas do formulário em nome dele. Elas não são vendidas nem repassadas a mais ninguém.</li>
+<li><b>Por quanto tempo:</b> até a correção ser feita e, no máximo, por 1 ano. Depois disso, a resposta é apagada.</li>
+</ul>
+
+<h2>Outros serviços</h2>
+<ul>
+<li><b>GitHub Pages</b> hospeda este site. Como em qualquer hospedagem, o GitHub recebe o endereço IP de quem visita e pode registrá-lo por segurança (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">política do GitHub</a>). O autor não tem acesso a esses registros.</li>
+<li><b>GeoGebra</b> só é carregado se você tocar para abrir a figura interativa. Nesse momento, o GeoGebra recebe o seu endereço IP e pode usar cookies próprios.</li>
+<li><b>Google Colab</b>, nos laboratórios, é um link comum: ao abri-lo, você sai deste site e passa a valer a política do Google.</li>
+</ul>
+
+<h2>Seus direitos</h2>
+<p>Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir ao autor para ver, corrigir ou apagar o que enviou pelo formulário, e pode retirar o consentimento quando quiser. Diga a data aproximada e o assunto da sugestão, para que ela seja encontrada. Os dados de estudo não passam pelo autor: você mesmo os apaga, como explicado acima. Se achar que seu pedido não foi atendido, você pode procurar a <a href="https://www.gov.br/anpd">Autoridade Nacional de Proteção de Dados</a>.</p>
 
 <h2>Contato</h2>
-<p>Jordan Lambert — Departamento de Matemática, Instituto de Ciências Exatas, Universidade Federal Fluminense, Volta Redonda. Página: <a href="https://www.jordan.mat.br">jordan.mat.br</a>.</p>
+<p>Responsável por este site: Jordan Lambert — Departamento de Matemática, Instituto de Ciências Exatas, Universidade Federal Fluminense, Volta Redonda. Página: <a href="https://www.jordan.mat.br">jordan.mat.br</a>.</p>
 <p class="sub">Última atualização: dezembro de 2026.</p>
 </body>
 </html>
